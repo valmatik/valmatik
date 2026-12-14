@@ -1,11 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="148" viewBox="0 0 760 148" fill="none">
-  <rect x="8" y="14" width="120" height="120" rx="26" fill="#0B0F14" stroke="#1E293B" stroke-width="2"/>
-  <g transform="translate(12, 17) scale(0.11)">
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="96" viewBox="0 0 460 96" fill="none">
+  <g transform="translate(8, 2) scale(0.095)">
     <polygon points="193.3,475.1 299.2,713.0 450.7,372.9 415.0,292.8 299.2,552.7 264.7,475.1" fill="#00D58A"/>
     <polygon points="434.5,496.9 530.7,713.0 646.5,453.1 756.9,701.1 828.2,701.1 646.5,292.8 530.7,552.7 470.2,416.8" fill="#E2E8F0"/>
   </g>
-  <text x="154" y="76" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="54" font-weight="800" letter-spacing="-1.5">ValMatik</text>
-  <rect x="396" y="44" width="76" height="28" rx="14" fill="#062E22" stroke="#059669" stroke-width="1.2"/>
-  <text x="434" y="63" text-anchor="middle" fill="#00D58A" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700">v1.0.0</text>
-  <text x="156" y="108" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13.5" font-weight="700" letter-spacing="2.2">DETERMINISTIC E-INVOICING · RUST &amp; WASM ENGINE</text>
+  <text x="116" y="68" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="56" font-weight="800" letter-spacing="-1.8">ValMatik</text>
 </svg>

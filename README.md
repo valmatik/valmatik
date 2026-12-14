@@ -3,16 +3,13 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/logo-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/brand/logo-light.svg">
-  <img alt="ValMatik v1.0.0" src="assets/brand/logo-light.svg" width="520">
+  <img alt="ValMatik" src="assets/brand/logo-light.svg" width="340">
 </picture>
 
 <br>
 
-[![License: Apache-2.0 OR MIT](https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-10B981?style=flat-square)](LICENSE)
-[![Rust 2024](https://img.shields.io/badge/rust-2024%20edition-0F172A?style=flat-square&logo=rust)](Cargo.toml)
-[![Zero External Crates](https://img.shields.io/badge/external%20crates-0-00D58A?style=flat-square)](Cargo.toml)
-[![WASM32](https://img.shields.io/badge/wasm32-supported-0F172A?style=flat-square&logo=webassembly)](crates/valmatik/src/wasm_inspector.rs)
-[![128K QA Decisions](https://img.shields.io/badge/128K%20QA%20decisions-99.971%25-10B981?style=flat-square)](docs/AUTONOMOUS-FRONTIER-RND-REPORT.md)
+[![CI](https://github.com/valmatik/valmatik/actions/workflows/ci.yml/badge.svg)](https://github.com/valmatik/valmatik/actions/workflows/ci.yml)
+[![License: Apache-2.0 OR MIT](https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-slate?style=flat-square)](LICENSE)
 
 [Benchmarks](#benchmarks-valmatik-vs-saxon-he-131-and-saxonjs-270) | [Competitor Comparison](#comparison-with-other-validation-engines) | [128K Conformance](#128466-document-conformance-and-throughput) | [Quickstart](#quickstart) | [X-Ray Inspector](#valmatik-x-ray-inspector) | [Workspace](#4-crate-open-core-workspace)
 
