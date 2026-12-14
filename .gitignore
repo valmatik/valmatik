@@ -1,0 +1,24 @@
+# Rust / Cargo build outputs
+/target/
+**/target/
+**/*.rs.bk
+
+# Local inspection & generated bundles
+/inspection.html
+/xray.html
+/*.vmpack
+
+# Node.js / Benchmarks / Editors
+node_modules/
+bench/competitors/sx.jar
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# OS & Editor metadata
+.DS_Store
+Thumbs.db
+.idea/
+*.swp

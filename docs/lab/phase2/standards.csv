@@ -1,0 +1,1462 @@
+group,case,expected,actual,outcome,note
+QT3 fn:contains,fn-contains2args-1,valid,valid,pass,
+QT3 fn:contains,fn-contains2args-2,valid,valid,pass,
+QT3 fn:contains,fn-contains2args-3,valid,valid,pass,
+QT3 fn:contains,fn-contains2args-4,valid,valid,pass,
+QT3 fn:contains,fn-contains2args-5,valid,valid,pass,
+QT3 fn:contains,fn-contains-1,valid,valid,pass,
+QT3 fn:contains,fn-contains-1-dyn,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,fn-contains-2,invalid,invalid,pass,
+QT3 fn:contains,fn-contains-3,valid,valid,pass,
+QT3 fn:contains,fn-contains-4,valid,valid,pass,
+QT3 fn:contains,fn-contains-4-dyn,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,fn-contains-5,valid,valid,pass,
+QT3 fn:contains,fn-contains-5-dyn,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,fn-contains-6,valid,valid,pass,
+QT3 fn:contains,fn-contains-7,invalid,invalid,pass,
+QT3 fn:contains,fn-contains-8,valid,valid,pass,
+QT3 fn:contains,fn-contains-9,invalid,invalid,pass,
+QT3 fn:contains,fn-contains-10,invalid,invalid,pass,
+QT3 fn:contains,fn-contains-11,invalid,invalid,pass,
+QT3 fn:contains,fn-contains-11-dyn,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,fn-contains-12,valid,valid,pass,
+QT3 fn:contains,fn-contains-13,valid,valid,pass,
+QT3 fn:contains,fn-contains-14,valid,valid,pass,
+QT3 fn:contains,fn-contains-15,invalid,invalid,pass,
+QT3 fn:contains,fn-contains-16,invalid,invalid,pass,
+QT3 fn:contains,fn-contains-17,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,fn-contains-17-dyn,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,fn-contains-18,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,fn-contains-18-dyn,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,fn-contains-19,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,fn-contains-20,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,fn-contains-21,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,fn-contains-22,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,fn-contains-23,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,fn-contains-24,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,fn-contains-25,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,fn-contains-26,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,fn-contains-27,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,fn-contains-28,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,fn-contains-29,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,fn-contains-30,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,fn-contains-31,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,fn-contains-32,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,fn-contains-33,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,fn-contains-34,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,fn-contains-35,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,fn-contains-36,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,fn-contains-37,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,fn-contains-38,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,K-ContainsFunc-1,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,K-ContainsFunc-2,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,K-ContainsFunc-3,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,K-ContainsFunc-3-dyn,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,K-ContainsFunc-4,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,K-ContainsFunc-4-dyn,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,K-ContainsFunc-5,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function contains#3 
+QT3 fn:contains,K-ContainsFunc-6,valid,valid,pass,
+QT3 fn:contains,K-ContainsFunc-7,valid,valid,pass,
+QT3 fn:contains,K-ContainsFunc-8,valid,valid,pass,
+QT3 fn:contains,K-ContainsFunc-9,valid,valid,pass,
+QT3 fn:contains,K-ContainsFunc-10,valid,valid,pass,
+QT3 fn:contains,K-ContainsFunc-11,valid,valid,pass,
+QT3 fn:contains,K2-ContainsFunc-1,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,K2-ContainsFunc-2,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,K2-ContainsFunc-3,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,K2-ContainsFunc-4,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,K2-ContainsFunc-5,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,K2-ContainsFunc-6,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,cbcl-contains-001,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:contains#3 
+QT3 fn:contains,cbcl-contains-002,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:contains#3 
+QT3 fn:contains,cbcl-contains-003,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,liam-contains-001,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,liam-contains-002,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,liam-contains-003,,skipped,skipped,Outside direct boolean subset
+QT3 fn:contains,liam-contains-004,,skipped,skipped,Outside direct boolean subset
+QT3 fn:starts-with,fn-starts-with2args-1,valid,valid,pass,
+QT3 fn:starts-with,fn-starts-with2args-2,valid,valid,pass,
+QT3 fn:starts-with,fn-starts-with2args-3,valid,valid,pass,
+QT3 fn:starts-with,fn-starts-with2args-4,valid,valid,pass,
+QT3 fn:starts-with,fn-starts-with2args-5,valid,valid,pass,
+QT3 fn:starts-with,fn-starts-with-1,valid,valid,pass,
+QT3 fn:starts-with,fn-starts-with-2,invalid,invalid,pass,
+QT3 fn:starts-with,fn-starts-with-3,valid,valid,pass,
+QT3 fn:starts-with,fn-starts-with-4,valid,valid,pass,
+QT3 fn:starts-with,fn-starts-with-5,valid,valid,pass,
+QT3 fn:starts-with,fn-starts-with-6,valid,valid,pass,
+QT3 fn:starts-with,fn-starts-with-7,invalid,invalid,pass,
+QT3 fn:starts-with,fn-starts-with-8,invalid,invalid,pass,
+QT3 fn:starts-with,fn-starts-with-9,invalid,invalid,pass,
+QT3 fn:starts-with,fn-starts-with-10,invalid,invalid,pass,
+QT3 fn:starts-with,fn-starts-with-11,invalid,invalid,pass,
+QT3 fn:starts-with,fn-starts-with-12,valid,valid,pass,
+QT3 fn:starts-with,fn-starts-with-13,valid,valid,pass,
+QT3 fn:starts-with,fn-starts-with-14,valid,valid,pass,
+QT3 fn:starts-with,fn-starts-with-15,invalid,invalid,pass,
+QT3 fn:starts-with,fn-starts-with-16,invalid,invalid,pass,
+QT3 fn:starts-with,fn-starts-with-17,,skipped,skipped,Outside direct boolean subset
+QT3 fn:starts-with,fn-starts-with-18,,skipped,skipped,Outside direct boolean subset
+QT3 fn:starts-with,fn-starts-with-19,,skipped,skipped,Outside direct boolean subset
+QT3 fn:starts-with,fn-starts-with-20,,skipped,skipped,Outside direct boolean subset
+QT3 fn:starts-with,fn-starts-with-21,,skipped,skipped,Outside direct boolean subset
+QT3 fn:starts-with,fn-starts-with-22,,skipped,skipped,Outside direct boolean subset
+QT3 fn:starts-with,fn-starts-with-23,,skipped,skipped,Outside direct boolean subset
+QT3 fn:starts-with,fn-starts-with-24,,skipped,skipped,Outside direct boolean subset
+QT3 fn:starts-with,fn-starts-with-25,,skipped,skipped,Outside direct boolean subset
+QT3 fn:starts-with,fn-starts-with-26,,skipped,skipped,Outside direct boolean subset
+QT3 fn:starts-with,fn-starts-with-27,,skipped,skipped,Outside direct boolean subset
+QT3 fn:starts-with,fn-starts-with-28,,skipped,skipped,Outside direct boolean subset
+QT3 fn:starts-with,fn-starts-with-29,,skipped,skipped,Outside direct boolean subset
+QT3 fn:starts-with,fn-starts-with-30,,skipped,skipped,Outside direct boolean subset
+QT3 fn:starts-with,fn-starts-with-31,,skipped,skipped,Outside direct boolean subset
+QT3 fn:starts-with,fn-starts-with-32,,skipped,skipped,Outside direct boolean subset
+QT3 fn:starts-with,fn-starts-with-33,,skipped,skipped,Outside direct boolean subset
+QT3 fn:starts-with,fn-starts-with-34,,skipped,skipped,Outside direct boolean subset
+QT3 fn:starts-with,fn-starts-with-35,,skipped,skipped,Outside direct boolean subset
+QT3 fn:starts-with,fn-starts-with-36,,skipped,skipped,Outside direct boolean subset
+QT3 fn:starts-with,fn-starts-with-37,,skipped,skipped,Outside direct boolean subset
+QT3 fn:starts-with,fn-starts-with-38,,skipped,skipped,Outside direct boolean subset
+QT3 fn:starts-with,fn-starts-with-39,,skipped,skipped,Outside direct boolean subset
+QT3 fn:starts-with,fn-starts-with-40,,skipped,skipped,Outside direct boolean subset
+QT3 fn:starts-with,fn-starts-with-41,,skipped,skipped,Outside direct boolean subset
+QT3 fn:starts-with,K-StartsWithFunc-1,,skipped,skipped,Outside direct boolean subset
+QT3 fn:starts-with,K-StartsWithFunc-2,,skipped,skipped,Outside direct boolean subset
+QT3 fn:starts-with,K-StartsWithFunc-3,,skipped,skipped,Outside direct boolean subset
+QT3 fn:starts-with,K-StartsWithFunc-4,,skipped,skipped,Outside direct boolean subset
+QT3 fn:starts-with,K-StartsWithFunc-5,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function starts-with#3 
+QT3 fn:starts-with,K-StartsWithFunc-6,valid,valid,pass,
+QT3 fn:starts-with,K-StartsWithFunc-7,valid,valid,pass,
+QT3 fn:starts-with,K-StartsWithFunc-8,valid,valid,pass,
+QT3 fn:starts-with,K-StartsWithFunc-9,valid,valid,pass,
+QT3 fn:starts-with,K-StartsWithFunc-10,valid,valid,pass,
+QT3 fn:starts-with,K-StartsWithFunc-11,valid,valid,pass,
+QT3 fn:starts-with,K2-StartsWithFunc-1,,skipped,skipped,Outside direct boolean subset
+QT3 fn:starts-with,K2-StartsWithFunc-2,,skipped,skipped,Outside direct boolean subset
+QT3 fn:starts-with,K2-StartsWithFunc-3,,skipped,skipped,Outside direct boolean subset
+QT3 fn:starts-with,K2-StartsWithFunc-4,,skipped,skipped,Outside direct boolean subset
+QT3 fn:starts-with,K2-StartsWithFunc-5,,skipped,skipped,Outside direct boolean subset
+QT3 fn:starts-with,K2-StartsWithFunc-6,,skipped,skipped,Outside direct boolean subset
+QT3 fn:starts-with,cbcl-starts-with-001,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:starts-with#3 
+QT3 fn:ends-with,fn-ends-with2args-1,valid,valid,pass,
+QT3 fn:ends-with,fn-ends-with2args-2,valid,valid,pass,
+QT3 fn:ends-with,fn-ends-with2args-3,valid,valid,pass,
+QT3 fn:ends-with,fn-ends-with2args-4,valid,valid,pass,
+QT3 fn:ends-with,fn-ends-with2args-5,valid,valid,pass,
+QT3 fn:ends-with,fn-ends-with-1,valid,valid,pass,
+QT3 fn:ends-with,fn-ends-with-2,invalid,invalid,pass,
+QT3 fn:ends-with,fn-ends-with-3,valid,valid,pass,
+QT3 fn:ends-with,fn-ends-with-4,valid,valid,pass,
+QT3 fn:ends-with,fn-ends-with-5,valid,valid,pass,
+QT3 fn:ends-with,fn-ends-with-6,valid,valid,pass,
+QT3 fn:ends-with,fn-ends-with-7,invalid,invalid,pass,
+QT3 fn:ends-with,fn-ends-with-8,invalid,invalid,pass,
+QT3 fn:ends-with,fn-ends-with-9,invalid,invalid,pass,
+QT3 fn:ends-with,fn-ends-with-10,invalid,invalid,pass,
+QT3 fn:ends-with,fn-ends-with-11,invalid,invalid,pass,
+QT3 fn:ends-with,fn-ends-with-12,valid,valid,pass,
+QT3 fn:ends-with,fn-ends-with-13,valid,valid,pass,
+QT3 fn:ends-with,fn-ends-with-14,valid,valid,pass,
+QT3 fn:ends-with,fn-ends-with-15,invalid,invalid,pass,
+QT3 fn:ends-with,fn-ends-with-16,invalid,invalid,pass,
+QT3 fn:ends-with,fn-ends-with-17,,skipped,skipped,Outside direct boolean subset
+QT3 fn:ends-with,fn-ends-with-18,,skipped,skipped,Outside direct boolean subset
+QT3 fn:ends-with,fn-ends-with-19,,skipped,skipped,Outside direct boolean subset
+QT3 fn:ends-with,fn-ends-with-20,,skipped,skipped,Outside direct boolean subset
+QT3 fn:ends-with,fn-ends-with-21,,skipped,skipped,Outside direct boolean subset
+QT3 fn:ends-with,fn-ends-with-22,,skipped,skipped,Outside direct boolean subset
+QT3 fn:ends-with,fn-ends-with-23,,skipped,skipped,Outside direct boolean subset
+QT3 fn:ends-with,fn-ends-with-24,,skipped,skipped,Outside direct boolean subset
+QT3 fn:ends-with,fn-ends-with-25,,skipped,skipped,Outside direct boolean subset
+QT3 fn:ends-with,fn-ends-with-26,,skipped,skipped,Outside direct boolean subset
+QT3 fn:ends-with,fn-ends-with-27,,skipped,skipped,Outside direct boolean subset
+QT3 fn:ends-with,fn-ends-with-28,,skipped,skipped,Outside direct boolean subset
+QT3 fn:ends-with,fn-ends-with-29,,skipped,skipped,Outside direct boolean subset
+QT3 fn:ends-with,fn-ends-with-30,,skipped,skipped,Outside direct boolean subset
+QT3 fn:ends-with,fn-ends-with-31,,skipped,skipped,Outside direct boolean subset
+QT3 fn:ends-with,fn-ends-with-32,,skipped,skipped,Outside direct boolean subset
+QT3 fn:ends-with,fn-ends-with-33,,skipped,skipped,Outside direct boolean subset
+QT3 fn:ends-with,K-EndsWithFunc-1,,skipped,skipped,Outside direct boolean subset
+QT3 fn:ends-with,K-EndsWithFunc-2,,skipped,skipped,Outside direct boolean subset
+QT3 fn:ends-with,K-EndsWithFunc-3,,skipped,skipped,Outside direct boolean subset
+QT3 fn:ends-with,K-EndsWithFunc-4,,skipped,skipped,Outside direct boolean subset
+QT3 fn:ends-with,K-EndsWithFunc-5,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function ends-with#3 
+QT3 fn:ends-with,K-EndsWithFunc-6,valid,valid,pass,
+QT3 fn:ends-with,K-EndsWithFunc-7,valid,valid,pass,
+QT3 fn:ends-with,K-EndsWithFunc-8,valid,valid,pass,
+QT3 fn:ends-with,K-EndsWithFunc-9,valid,valid,pass,
+QT3 fn:ends-with,K-EndsWithFunc-10,valid,valid,pass,
+QT3 fn:ends-with,K2-EndsWithFunc-1,,skipped,skipped,Outside direct boolean subset
+QT3 fn:ends-with,K2-EndsWithFunc-2,,skipped,skipped,Outside direct boolean subset
+QT3 fn:ends-with,K2-EndsWithFunc-3,,skipped,skipped,Outside direct boolean subset
+QT3 fn:ends-with,K2-EndsWithFunc-4,,skipped,skipped,Outside direct boolean subset
+QT3 fn:ends-with,K2-EndsWithFunc-5,,skipped,skipped,Outside direct boolean subset
+QT3 fn:ends-with,K2-EndsWithFunc-6,,skipped,skipped,Outside direct boolean subset
+QT3 fn:ends-with,cbcl-ends-with-001,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:ends-with#3 
+QT3 fn:matches,fn-matches2args-1,valid,valid,pass,
+QT3 fn:matches,fn-matches2args-2,valid,valid,pass,
+QT3 fn:matches,fn-matches2args-3,valid,valid,pass,
+QT3 fn:matches,fn-matches2args-4,valid,valid,pass,
+QT3 fn:matches,fn-matches2args-5,valid,valid,pass,
+QT3 fn:matches,fn-matchesErr-1,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,fn-matchesErr-2,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,fn-matchesErr-3,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,fn-matchesErr-4,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,fn-matchesErr-5,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,fn-matches-1,valid,valid,pass,
+QT3 fn:matches,fn-matches-2,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,fn-matches-3,invalid,invalid,pass,
+QT3 fn:matches,fn-matches-4,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,fn-matches-5,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,fn-matches-6,valid,valid,pass,
+QT3 fn:matches,fn-matches-7,valid,valid,pass,
+QT3 fn:matches,fn-matches-8,valid,valid,pass,
+QT3 fn:matches,fn-matches-9,valid,valid,pass,
+QT3 fn:matches,fn-matches-10,valid,valid,pass,
+QT3 fn:matches,fn-matches-11,valid,valid,pass,
+QT3 fn:matches,fn-matches-12,valid,valid,pass,
+QT3 fn:matches,fn-matches-13,valid,valid,pass,
+QT3 fn:matches,fn-matches-14,valid,valid,pass,
+QT3 fn:matches,fn-matches-15,valid,valid,pass,
+QT3 fn:matches,fn-matches-16,valid,valid,pass,
+QT3 fn:matches,fn-matches-17,valid,valid,pass,
+QT3 fn:matches,fn-matches-18,valid,valid,pass,
+QT3 fn:matches,fn-matches-19,valid,valid,pass,
+QT3 fn:matches,fn-matches-20,valid,valid,pass,
+QT3 fn:matches,fn-matches-21,valid,valid,pass,
+QT3 fn:matches,fn-matches-22,valid,valid,pass,
+QT3 fn:matches,fn-matches-23,valid,valid,pass,
+QT3 fn:matches,fn-matches-24,valid,valid,pass,
+QT3 fn:matches,fn-matches-25,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,fn-matches-26,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,fn-matches-27,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,fn-matches-28,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,fn-matches-29,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,fn-matches-30,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,fn-matches-31,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,fn-matches-32,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,fn-matches-33,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,fn-matches-34,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,fn-matches-35,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,fn-matches-36,valid,invalid,fail,
+QT3 fn:matches,fn-matches-37,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,fn-matches-38,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,fn-matches-39,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,fn-matches-40,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,fn-matches-41,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,fn-matches-42,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,fn-matches-43,invalid,invalid,pass,
+QT3 fn:matches,fn-matches-44,valid,valid,pass,
+QT3 fn:matches,fn-matches-45,invalid,invalid,pass,
+QT3 fn:matches,fn-matches-46,valid,valid,pass,
+QT3 fn:matches,fn-matches-47,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,fn-matches-48,valid,valid,pass,
+QT3 fn:matches,fn-matches-49,valid,valid,pass,
+QT3 fn:matches,fn-matches-50,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,fn-matches-51,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,fn-matches-52,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,fn-matches-53,valid,valid,pass,
+QT3 fn:matches,fn-matches-54,valid,valid,pass,
+QT3 fn:matches,fn-matches-55,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,fn-matches-56,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,fn-matches-57,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,fn-matches-58,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,fn-matches-59,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,fn-matches-60,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,fn-matches-61,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,caselessmatch01,valid,valid,pass,
+QT3 fn:matches,caselessmatch02,valid,valid,pass,
+QT3 fn:matches,caselessmatch03,valid,valid,pass,
+QT3 fn:matches,caselessmatch04,valid,invalid,fail,
+QT3 fn:matches,caselessmatch05,valid,valid,pass,
+QT3 fn:matches,caselessmatch06,valid,valid,pass,
+QT3 fn:matches,caselessmatch07,valid,valid,pass,
+QT3 fn:matches,caselessmatch08,valid,invalid,fail,
+QT3 fn:matches,caselessmatch09,valid,invalid,fail,
+QT3 fn:matches,caselessmatch10,invalid,invalid,pass,
+QT3 fn:matches,caselessmatch11,invalid,invalid,pass,
+QT3 fn:matches,caselessmatch12,invalid,invalid,pass,
+QT3 fn:matches,caselessmatch13,invalid,invalid,pass,
+QT3 fn:matches,caselessmatch14,invalid,invalid,pass,
+QT3 fn:matches,caselessmatch15,valid,invalid,fail,
+QT3 fn:matches,K-MatchesFunc-1,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,K-MatchesFunc-2,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,K-MatchesFunc-3,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,K-MatchesFunc-4,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,K-MatchesFunc-5,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,K-MatchesFunc-6,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,K2-MatchesFunc-1,valid,invalid,fail,
+QT3 fn:matches,K2-MatchesFunc-2,valid,valid,pass,
+QT3 fn:matches,K2-MatchesFunc-3,valid,valid,pass,
+QT3 fn:matches,K2-MatchesFunc-4,valid,valid,pass,
+QT3 fn:matches,K2-MatchesFunc-5,valid,invalid,fail,
+QT3 fn:matches,K2-MatchesFunc-6,valid,invalid,fail,
+QT3 fn:matches,K2-MatchesFunc-7,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,K2-MatchesFunc-8,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,K2-MatchesFunc-9,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,K2-MatchesFunc-10,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,K2-MatchesFunc-11,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,K2-MatchesFunc-12,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,K2-MatchesFunc-13,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,K2-MatchesFunc-14,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,K2-MatchesFunc-15,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,K2-MatchesFunc-16,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,K2-MatchesFunc-16a,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,K2-MatchesFunc-17,valid,invalid,fail,
+QT3 fn:matches,cbcl-matches-001,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,cbcl-matches-002,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,cbcl-matches-003,valid,invalid,fail,
+QT3 fn:matches,cbcl-matches-004,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,cbcl-matches-005,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,cbcl-matches-006,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,cbcl-matches-006b,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,cbcl-matches-007,valid,valid,pass,
+QT3 fn:matches,cbcl-matches-008,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,cbcl-matches-009,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,cbcl-matches-010,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,cbcl-matches-011,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,cbcl-matches-012,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,cbcl-matches-013,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,cbcl-matches-014,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,cbcl-matches-015,invalid,invalid,pass,
+QT3 fn:matches,cbcl-matches-016,valid,invalid,fail,
+QT3 fn:matches,cbcl-matches-017,valid,invalid,fail,
+QT3 fn:matches,cbcl-matches-018,valid,invalid,fail,
+QT3 fn:matches,cbcl-matches-019,valid,invalid,fail,
+QT3 fn:matches,cbcl-matches-020,valid,invalid,fail,
+QT3 fn:matches,cbcl-matches-021,valid,invalid,fail,
+QT3 fn:matches,cbcl-matches-022,valid,invalid,fail,
+QT3 fn:matches,cbcl-matches-023,valid,invalid,fail,
+QT3 fn:matches,cbcl-matches-024,valid,invalid,fail,
+QT3 fn:matches,cbcl-matches-025,valid,invalid,fail,
+QT3 fn:matches,cbcl-matches-026,valid,invalid,fail,
+QT3 fn:matches,cbcl-matches-027,valid,invalid,fail,
+QT3 fn:matches,cbcl-matches-028,valid,invalid,fail,
+QT3 fn:matches,cbcl-matches-029,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,cbcl-matches-030,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,cbcl-matches-031,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,cbcl-matches-032,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,cbcl-matches-033,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,cbcl-matches-034,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,cbcl-matches-035,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,cbcl-matches-036,invalid,invalid,pass,
+QT3 fn:matches,cbcl-matches-037,valid,valid,pass,
+QT3 fn:matches,cbcl-matches-038,invalid,unresolved,unresolved,Schematron compile error: T: matches(a{2147483647}): Unsupported repeat range 
+QT3 fn:matches,cbcl-matches-039,valid,invalid,fail,
+QT3 fn:matches,cbcl-matches-040,valid,valid,pass,
+QT3 fn:matches,cbcl-matches-041,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,cbcl-matches-041b,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,cbcl-matches-042,valid,invalid,fail,
+QT3 fn:matches,cbcl-matches-043,invalid,invalid,pass,
+QT3 fn:matches,cbcl-matches-044,valid,invalid,fail,
+QT3 fn:matches,cbcl-matches-045,invalid,invalid,pass,
+QT3 fn:matches,cbcl-matches-046,valid,valid,pass,
+QT3 fn:matches,cbcl-matches-047,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,cbcl-matches-047b,,skipped,skipped,Outside direct boolean subset
+QT3 fn:matches,cbcl-matches-048,valid,invalid,fail,
+QT3 fn:matches,cbcl-matches-049,invalid,invalid,pass,
+QT3 fn:matches,cbcl-matches-050,valid,invalid,fail,
+QT3 fn:matches,cbcl-matches-051,valid,invalid,fail,
+QT3 fn:matches,cbcl-matches-052,invalid,invalid,pass,
+QT3 fn:matches,cbcl-matches-053,invalid,invalid,pass,
+QT3 fn:empty,fn-emptyint1args-1,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:int#1 
+QT3 fn:empty,fn-emptyint1args-2,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:int#1 
+QT3 fn:empty,fn-emptyint1args-3,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:int#1 
+QT3 fn:empty,fn-emptyintg1args-1,invalid,invalid,pass,
+QT3 fn:empty,fn-emptyintg1args-2,invalid,invalid,pass,
+QT3 fn:empty,fn-emptyintg1args-3,invalid,invalid,pass,
+QT3 fn:empty,fn-emptydec1args-1,invalid,invalid,pass,
+QT3 fn:empty,fn-emptydec1args-2,invalid,invalid,pass,
+QT3 fn:empty,fn-emptydec1args-3,invalid,invalid,pass,
+QT3 fn:empty,fn-emptydbl1args-1,invalid,invalid,pass,
+QT3 fn:empty,fn-emptydbl1args-2,invalid,invalid,pass,
+QT3 fn:empty,fn-emptydbl1args-3,invalid,invalid,pass,
+QT3 fn:empty,fn-emptyflt1args-1,invalid,invalid,pass,
+QT3 fn:empty,fn-emptyflt1args-2,invalid,invalid,pass,
+QT3 fn:empty,fn-emptyflt1args-3,invalid,invalid,pass,
+QT3 fn:empty,fn-emptylng1args-1,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:long#1 
+QT3 fn:empty,fn-emptylng1args-2,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:long#1 
+QT3 fn:empty,fn-emptylng1args-3,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:long#1 
+QT3 fn:empty,fn-emptyusht1args-1,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:unsignedShort#1 
+QT3 fn:empty,fn-emptyusht1args-2,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:unsignedShort#1 
+QT3 fn:empty,fn-emptyusht1args-3,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:unsignedShort#1 
+QT3 fn:empty,fn-emptynint1args-1,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:negativeInteger#1 
+QT3 fn:empty,fn-emptynint1args-2,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:negativeInteger#1 
+QT3 fn:empty,fn-emptynint1args-3,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:negativeInteger#1 
+QT3 fn:empty,fn-emptypint1args-1,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:positiveInteger#1 
+QT3 fn:empty,fn-emptypint1args-2,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:positiveInteger#1 
+QT3 fn:empty,fn-emptypint1args-3,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:positiveInteger#1 
+QT3 fn:empty,fn-emptyulng1args-1,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:unsignedLong#1 
+QT3 fn:empty,fn-emptyulng1args-2,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:unsignedLong#1 
+QT3 fn:empty,fn-emptyulng1args-3,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:unsignedLong#1 
+QT3 fn:empty,fn-emptynpi1args-1,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:nonPositiveInteger#1 
+QT3 fn:empty,fn-emptynpi1args-2,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:nonPositiveInteger#1 
+QT3 fn:empty,fn-emptynpi1args-3,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:nonPositiveInteger#1 
+QT3 fn:empty,fn-emptynni1args-1,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:nonNegativeInteger#1 
+QT3 fn:empty,fn-emptynni1args-2,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:nonNegativeInteger#1 
+QT3 fn:empty,fn-emptynni1args-3,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:nonNegativeInteger#1 
+QT3 fn:empty,fn-emptysht1args-1,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:short#1 
+QT3 fn:empty,fn-emptysht1args-2,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:short#1 
+QT3 fn:empty,fn-emptysht1args-3,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:short#1 
+QT3 fn:empty,K-SeqEmptyFunc-1,,skipped,skipped,Outside direct boolean subset
+QT3 fn:empty,K-SeqEmptyFunc-2,,skipped,skipped,Outside direct boolean subset
+QT3 fn:empty,K-SeqEmptyFunc-3,valid,valid,pass,
+QT3 fn:empty,K-SeqEmptyFunc-4,valid,valid,pass,
+QT3 fn:empty,K-SeqEmptyFunc-5,valid,valid,pass,
+QT3 fn:empty,K-SeqEmptyFunc-6,valid,valid,pass,
+QT3 fn:empty,K-SeqEmptyFunc-7,valid,valid,pass,
+QT3 fn:empty,K-SeqEmptyFunc-8,valid,valid,pass,
+QT3 fn:empty,K-SeqEmptyFunc-9,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function current-time#0 
+QT3 fn:empty,cbcl-empty-func-001,,skipped,skipped,Outside direct boolean subset
+QT3 fn:empty,cbcl-empty-func-002,,skipped,skipped,Outside direct boolean subset
+QT3 fn:empty,cbcl-empty-func-003,,skipped,skipped,Outside direct boolean subset
+QT3 fn:empty,cbcl-empty-func-004,,skipped,skipped,Outside direct boolean subset
+QT3 fn:empty,cbcl-empty-func-005,,skipped,skipped,Outside direct boolean subset
+QT3 fn:empty,cbcl-empty-func-006,,skipped,skipped,Outside direct boolean subset
+QT3 fn:exists,fn-existsint1args-1,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:int#1 
+QT3 fn:exists,fn-existsint1args-2,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:int#1 
+QT3 fn:exists,fn-existsint1args-3,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:int#1 
+QT3 fn:exists,fn-existsintg1args-1,valid,valid,pass,
+QT3 fn:exists,fn-existsintg1args-2,valid,valid,pass,
+QT3 fn:exists,fn-existsintg1args-3,valid,valid,pass,
+QT3 fn:exists,fn-existsdec1args-1,valid,valid,pass,
+QT3 fn:exists,fn-existsdec1args-2,valid,valid,pass,
+QT3 fn:exists,fn-existsdec1args-3,valid,valid,pass,
+QT3 fn:exists,fn-existsdbl1args-1,valid,valid,pass,
+QT3 fn:exists,fn-existsdbl1args-2,valid,valid,pass,
+QT3 fn:exists,fn-existsdbl1args-3,valid,valid,pass,
+QT3 fn:exists,fn-existsflt1args-1,valid,valid,pass,
+QT3 fn:exists,fn-existsflt1args-2,valid,valid,pass,
+QT3 fn:exists,fn-existsflt1args-3,valid,valid,pass,
+QT3 fn:exists,fn-existslng1args-1,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:long#1 
+QT3 fn:exists,fn-existslng1args-2,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:long#1 
+QT3 fn:exists,fn-existslng1args-3,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:long#1 
+QT3 fn:exists,fn-existsusht1args-1,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:unsignedShort#1 
+QT3 fn:exists,fn-existsusht1args-2,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:unsignedShort#1 
+QT3 fn:exists,fn-existsusht1args-3,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:unsignedShort#1 
+QT3 fn:exists,fn-existsnint1args-1,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:negativeInteger#1 
+QT3 fn:exists,fn-existsnint1args-2,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:negativeInteger#1 
+QT3 fn:exists,fn-existsnint1args-3,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:negativeInteger#1 
+QT3 fn:exists,fn-existspint1args-1,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:positiveInteger#1 
+QT3 fn:exists,fn-existspint1args-2,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:positiveInteger#1 
+QT3 fn:exists,fn-existspint1args-3,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:positiveInteger#1 
+QT3 fn:exists,fn-existsulng1args-1,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:unsignedLong#1 
+QT3 fn:exists,fn-existsulng1args-2,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:unsignedLong#1 
+QT3 fn:exists,fn-existsulng1args-3,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:unsignedLong#1 
+QT3 fn:exists,fn-existsnpi1args-1,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:nonPositiveInteger#1 
+QT3 fn:exists,fn-existsnpi1args-2,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:nonPositiveInteger#1 
+QT3 fn:exists,fn-existsnpi1args-3,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:nonPositiveInteger#1 
+QT3 fn:exists,fn-existsnni1args-1,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:nonNegativeInteger#1 
+QT3 fn:exists,fn-existsnni1args-2,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:nonNegativeInteger#1 
+QT3 fn:exists,fn-existsnni1args-3,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:nonNegativeInteger#1 
+QT3 fn:exists,fn-existssht1args-1,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:short#1 
+QT3 fn:exists,fn-existssht1args-2,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:short#1 
+QT3 fn:exists,fn-existssht1args-3,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:short#1 
+QT3 fn:exists,K-SeqExistsFunc-1,,skipped,skipped,Outside direct boolean subset
+QT3 fn:exists,K-SeqExistsFunc-2,,skipped,skipped,Outside direct boolean subset
+QT3 fn:exists,K-SeqExistsFunc-3,valid,valid,pass,
+QT3 fn:exists,K-SeqExistsFunc-4,valid,valid,pass,
+QT3 fn:exists,K-SeqExistsFunc-5,valid,valid,pass,
+QT3 fn:exists,K-SeqExistsFunc-6,valid,valid,pass,
+QT3 fn:exists,K-SeqExistsFunc-7,valid,valid,pass,
+QT3 fn:exists,K-SeqExistsFunc-8,valid,valid,pass,
+QT3 fn:exists,K-SeqExistsFunc-9,valid,valid,pass,
+QT3 fn:exists,K-SeqExistsFunc-10,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function timezone-from-dateTime#1 
+QT3 fn:exists,K-SeqExistsFunc-11,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function timezone-from-date#1 
+QT3 fn:exists,K-SeqExistsFunc-12,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function current-time#0 
+QT3 fn:exists,K-SeqExistsFunc-13,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function current-time#0 
+QT3 fn:exists,K-SeqExistsFunc-14,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function current-time#0 
+QT3 fn:exists,cbcl-exists-001,,skipped,skipped,Outside direct boolean subset
+QT3 fn:exists,cbcl-exists-002,,skipped,skipped,Outside direct boolean subset
+QT3 fn:exists,cbcl-exists-003,,skipped,skipped,Outside direct boolean subset
+QT3 fn:exists,cbcl-exists-004,,skipped,skipped,Outside direct boolean subset
+QT3 fn:exists,cbcl-exists-005,,skipped,skipped,Outside direct boolean subset
+QT3 fn:boolean,fn-booleanint1args-1,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:int#1 
+QT3 fn:boolean,fn-booleanint1args-2,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:int#1 
+QT3 fn:boolean,fn-booleanint1args-3,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:int#1 
+QT3 fn:boolean,fn-booleanintg1args-1,valid,valid,pass,
+QT3 fn:boolean,fn-booleanintg1args-2,valid,valid,pass,
+QT3 fn:boolean,fn-booleanintg1args-3,valid,valid,pass,
+QT3 fn:boolean,fn-booleandec1args-1,valid,valid,pass,
+QT3 fn:boolean,fn-booleandec1args-2,valid,valid,pass,
+QT3 fn:boolean,fn-booleandec1args-3,valid,valid,pass,
+QT3 fn:boolean,fn-booleandbl1args-1,valid,valid,pass,
+QT3 fn:boolean,fn-booleandbl1args-2,invalid,invalid,pass,
+QT3 fn:boolean,fn-booleandbl1args-3,valid,valid,pass,
+QT3 fn:boolean,fn-booleanflt1args-1,valid,valid,pass,
+QT3 fn:boolean,fn-booleanflt1args-2,invalid,invalid,pass,
+QT3 fn:boolean,fn-booleanflt1args-3,valid,valid,pass,
+QT3 fn:boolean,fn-booleanlng1args-1,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:long#1 
+QT3 fn:boolean,fn-booleanlng1args-2,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:long#1 
+QT3 fn:boolean,fn-booleanlng1args-3,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:long#1 
+QT3 fn:boolean,fn-booleanusht1args-1,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:unsignedShort#1 
+QT3 fn:boolean,fn-booleanusht1args-2,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:unsignedShort#1 
+QT3 fn:boolean,fn-booleanusht1args-3,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:unsignedShort#1 
+QT3 fn:boolean,fn-booleannint1args-1,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:negativeInteger#1 
+QT3 fn:boolean,fn-booleannint1args-2,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:negativeInteger#1 
+QT3 fn:boolean,fn-booleannint1args-3,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:negativeInteger#1 
+QT3 fn:boolean,fn-booleanpint1args-1,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:positiveInteger#1 
+QT3 fn:boolean,fn-booleanpint1args-2,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:positiveInteger#1 
+QT3 fn:boolean,fn-booleanpint1args-3,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:positiveInteger#1 
+QT3 fn:boolean,fn-booleanulng1args-1,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:unsignedLong#1 
+QT3 fn:boolean,fn-booleanulng1args-2,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:unsignedLong#1 
+QT3 fn:boolean,fn-booleanulng1args-3,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:unsignedLong#1 
+QT3 fn:boolean,fn-booleannpi1args-1,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:nonPositiveInteger#1 
+QT3 fn:boolean,fn-booleannpi1args-2,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:nonPositiveInteger#1 
+QT3 fn:boolean,fn-booleannpi1args-3,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:nonPositiveInteger#1 
+QT3 fn:boolean,fn-booleannni1args-1,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:nonNegativeInteger#1 
+QT3 fn:boolean,fn-booleannni1args-2,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:nonNegativeInteger#1 
+QT3 fn:boolean,fn-booleannni1args-3,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:nonNegativeInteger#1 
+QT3 fn:boolean,fn-booleansht1args-1,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:short#1 
+QT3 fn:boolean,fn-booleansht1args-2,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:short#1 
+QT3 fn:boolean,fn-booleansht1args-3,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:short#1 
+QT3 fn:boolean,fn-boolean-mixed-args-001,invalid,invalid,pass,
+QT3 fn:boolean,fn-boolean-mixed-args-002,invalid,invalid,pass,
+QT3 fn:boolean,fn-boolean-mixed-args-003,invalid,invalid,pass,
+QT3 fn:boolean,fn-boolean-mixed-args-004,valid,valid,pass,
+QT3 fn:boolean,fn-boolean-mixed-args-005,invalid,invalid,pass,
+QT3 fn:boolean,fn-boolean-mixed-args-006,valid,valid,pass,
+QT3 fn:boolean,fn-boolean-mixed-args-007,valid,valid,pass,
+QT3 fn:boolean,fn-boolean-mixed-args-008,invalid,invalid,pass,
+QT3 fn:boolean,fn-boolean-mixed-args-009,valid,valid,pass,
+QT3 fn:boolean,fn-boolean-mixed-args-010,valid,valid,pass,
+QT3 fn:boolean,fn-boolean-mixed-args-011,invalid,invalid,pass,
+QT3 fn:boolean,fn-boolean-mixed-args-012,valid,valid,pass,
+QT3 fn:boolean,fn-boolean-mixed-args-013,valid,valid,pass,
+QT3 fn:boolean,fn-boolean-mixed-args-014,invalid,invalid,pass,
+QT3 fn:boolean,fn-boolean-mixed-args-015,valid,valid,pass,
+QT3 fn:boolean,fn-boolean-mixed-args-016,valid,valid,pass,
+QT3 fn:boolean,fn-boolean-mixed-args-017,invalid,invalid,pass,
+QT3 fn:boolean,fn-boolean-mixed-args-018,valid,valid,pass,
+QT3 fn:boolean,fn-boolean-mixed-args-019,valid,valid,pass,
+QT3 fn:boolean,fn-boolean-mixed-args-020,invalid,invalid,pass,
+QT3 fn:boolean,fn-boolean-mixed-args-021,valid,valid,pass,
+QT3 fn:boolean,fn-boolean-mixed-args-022,valid,valid,pass,
+QT3 fn:boolean,fn-boolean-mixed-args-023,invalid,invalid,pass,
+QT3 fn:boolean,fn-boolean-mixed-args-024,valid,valid,pass,
+QT3 fn:boolean,fn-boolean-mixed-args-025,valid,valid,pass,
+QT3 fn:boolean,fn-boolean-mixed-args-026,invalid,invalid,pass,
+QT3 fn:boolean,fn-boolean-mixed-args-027,valid,valid,pass,
+QT3 fn:boolean,fn-boolean-mixed-args-028,valid,valid,pass,
+QT3 fn:boolean,fn-boolean-mixed-args-029,invalid,invalid,pass,
+QT3 fn:boolean,fn-boolean-mixed-args-030,valid,valid,pass,
+QT3 fn:boolean,fn-boolean-mixed-args-031,valid,valid,pass,
+QT3 fn:boolean,fn-boolean-mixed-args-032,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:nonPositiveInteger#1 
+QT3 fn:boolean,fn-boolean-mixed-args-033,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:nonPositiveInteger#1 
+QT3 fn:boolean,fn-boolean-mixed-args-034,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:nonPositiveInteger#1 
+QT3 fn:boolean,fn-boolean-mixed-args-035,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:negativeInteger#1 
+QT3 fn:boolean,fn-boolean-mixed-args-036,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:negativeInteger#1 
+QT3 fn:boolean,fn-boolean-mixed-args-037,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:positiveInteger#1 
+QT3 fn:boolean,fn-boolean-mixed-args-038,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:positiveInteger#1 
+QT3 fn:boolean,fn-boolean-mixed-args-039,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:long#1 
+QT3 fn:boolean,fn-boolean-mixed-args-040,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:long#1 
+QT3 fn:boolean,fn-boolean-mixed-args-041,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:long#1 
+QT3 fn:boolean,fn-boolean-mixed-args-042,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:long#1 
+QT3 fn:boolean,fn-boolean-mixed-args-043,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:long#1 
+QT3 fn:boolean,fn-boolean-mixed-args-044,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:int#1 
+QT3 fn:boolean,fn-boolean-mixed-args-045,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:int#1 
+QT3 fn:boolean,fn-boolean-mixed-args-046,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:int#1 
+QT3 fn:boolean,fn-boolean-mixed-args-047,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:int#1 
+QT3 fn:boolean,fn-boolean-mixed-args-048,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:int#1 
+QT3 fn:boolean,fn-boolean-mixed-args-049,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:anyURI#1 
+QT3 fn:boolean,fn-boolean-050,,skipped,skipped,Outside direct boolean subset
+QT3 fn:boolean,context-item-1,,skipped,skipped,Outside direct boolean subset
+QT3 fn:boolean,K-SeqBooleanFunc-1,,skipped,skipped,Outside direct boolean subset
+QT3 fn:boolean,K-SeqBooleanFunc-2,,skipped,skipped,Outside direct boolean subset
+QT3 fn:boolean,K-SeqBooleanFunc-3,,skipped,skipped,Outside direct boolean subset
+QT3 fn:boolean,K-SeqBooleanFunc-4,,skipped,skipped,Outside direct boolean subset
+QT3 fn:boolean,K-SeqBooleanFunc-5,,skipped,skipped,Outside direct boolean subset
+QT3 fn:boolean,K-SeqBooleanFunc-6,,skipped,skipped,Outside direct boolean subset
+QT3 fn:boolean,K-SeqBooleanFunc-7,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:anyURI#1 
+QT3 fn:boolean,K-SeqBooleanFunc-8,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:anyURI#1 
+QT3 fn:boolean,K-SeqBooleanFunc-9,valid,valid,pass,
+QT3 fn:boolean,K-SeqBooleanFunc-10,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:untypedAtomic#1 
+QT3 fn:boolean,K-SeqBooleanFunc-11,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:untypedAtomic#1 
+QT3 fn:boolean,K-SeqBooleanFunc-12,valid,valid,pass,
+QT3 fn:boolean,K-SeqBooleanFunc-13,valid,valid,pass,
+QT3 fn:boolean,K-SeqBooleanFunc-14,valid,valid,pass,
+QT3 fn:boolean,K-SeqBooleanFunc-15,valid,valid,pass,
+QT3 fn:boolean,K-SeqBooleanFunc-16,valid,unresolved,unresolved,"Schematron compile error: Rule 'T' test XPath error in `true() eq boolean(remove((xs:hexBinary(""FF""), 1), 1) treat as xs:integer)`: Missing XPath clos"
+QT3 fn:boolean,K-SeqBooleanFunc-17,valid,valid,pass,
+QT3 fn:boolean,K-SeqBooleanFunc-18,valid,valid,pass,
+QT3 fn:boolean,K-SeqBooleanFunc-19,valid,valid,pass,
+QT3 fn:boolean,K-SeqBooleanFunc-20,valid,valid,pass,
+QT3 fn:boolean,K-SeqBooleanFunc-21,valid,valid,pass,
+QT3 fn:boolean,K-SeqBooleanFunc-22,valid,valid,pass,
+QT3 fn:boolean,K-SeqBooleanFunc-23,valid,valid,pass,
+QT3 fn:boolean,K-SeqBooleanFunc-24,valid,valid,pass,
+QT3 fn:boolean,K-SeqBooleanFunc-25,valid,valid,pass,
+QT3 fn:boolean,K-SeqBooleanFunc-26,valid,valid,pass,
+QT3 fn:boolean,K-SeqBooleanFunc-27,valid,valid,pass,
+QT3 fn:boolean,K-SeqBooleanFunc-28,valid,valid,pass,
+QT3 fn:boolean,K-SeqBooleanFunc-29,valid,valid,pass,
+QT3 fn:boolean,K-SeqBooleanFunc-30,valid,valid,pass,
+QT3 fn:boolean,K-SeqBooleanFunc-31,valid,valid,pass,
+QT3 fn:boolean,K-SeqBooleanFunc-32,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function current-time#0 
+QT3 fn:boolean,boolean-001,,skipped,skipped,Outside direct boolean subset
+QT3 fn:boolean,boolean-002,,skipped,skipped,Outside direct boolean subset
+QT3 fn:boolean,boolean-003,,skipped,skipped,Outside direct boolean subset
+QT3 fn:boolean,boolean-004,,skipped,skipped,Outside direct boolean subset
+QT3 fn:boolean,boolean-005,,skipped,skipped,Outside direct boolean subset
+QT3 fn:boolean,boolean-006,,skipped,skipped,Outside direct boolean subset
+QT3 fn:boolean,boolean-007,,skipped,skipped,Outside direct boolean subset
+QT3 fn:boolean,boolean-008,,skipped,skipped,Outside direct boolean subset
+QT3 fn:boolean,boolean-009,,skipped,skipped,Outside direct boolean subset
+QT3 fn:boolean,boolean-010,,skipped,skipped,Outside direct boolean subset
+QT3 fn:boolean,boolean-010b,,skipped,skipped,Outside direct boolean subset
+QT3 fn:boolean,boolean-011,,skipped,skipped,Outside direct boolean subset
+QT3 fn:boolean,boolean-012,,skipped,skipped,Outside direct boolean subset
+QT3 fn:boolean,boolean-013,,skipped,skipped,Outside direct boolean subset
+QT3 fn:boolean,boolean-014,,skipped,skipped,Outside direct boolean subset
+QT3 fn:boolean,cbcl-boolean-001,,skipped,skipped,Outside direct boolean subset
+QT3 fn:boolean,cbcl-boolean-002,,skipped,skipped,Outside direct boolean subset
+QT3 fn:boolean,cbcl-boolean-003,,skipped,skipped,Outside direct boolean subset
+QT3 fn:boolean,cbcl-boolean-004,,skipped,skipped,Outside direct boolean subset
+QT3 fn:boolean,cbcl-boolean-005,,skipped,skipped,Outside direct boolean subset
+QT3 fn:boolean,cbcl-boolean-006,,skipped,skipped,Outside direct boolean subset
+QT3 fn:not,fn-notint1args-1,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:int#1 
+QT3 fn:not,fn-notint1args-2,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:int#1 
+QT3 fn:not,fn-notint1args-3,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:int#1 
+QT3 fn:not,fn-notintg1args-1,invalid,invalid,pass,
+QT3 fn:not,fn-notintg1args-2,invalid,invalid,pass,
+QT3 fn:not,fn-notintg1args-3,invalid,invalid,pass,
+QT3 fn:not,fn-notdec1args-1,invalid,invalid,pass,
+QT3 fn:not,fn-notdec1args-2,invalid,invalid,pass,
+QT3 fn:not,fn-notdec1args-3,invalid,invalid,pass,
+QT3 fn:not,fn-notdbl1args-1,invalid,invalid,pass,
+QT3 fn:not,fn-notdbl1args-2,valid,valid,pass,
+QT3 fn:not,fn-notdbl1args-3,invalid,invalid,pass,
+QT3 fn:not,fn-notflt1args-1,invalid,invalid,pass,
+QT3 fn:not,fn-notflt1args-2,valid,valid,pass,
+QT3 fn:not,fn-notflt1args-3,invalid,invalid,pass,
+QT3 fn:not,fn-notlng1args-1,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:long#1 
+QT3 fn:not,fn-notlng1args-2,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:long#1 
+QT3 fn:not,fn-notlng1args-3,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:long#1 
+QT3 fn:not,fn-notusht1args-1,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:unsignedShort#1 
+QT3 fn:not,fn-notusht1args-2,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:unsignedShort#1 
+QT3 fn:not,fn-notusht1args-3,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:unsignedShort#1 
+QT3 fn:not,fn-notnint1args-1,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:negativeInteger#1 
+QT3 fn:not,fn-notnint1args-2,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:negativeInteger#1 
+QT3 fn:not,fn-notnint1args-3,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:negativeInteger#1 
+QT3 fn:not,fn-notpint1args-1,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:positiveInteger#1 
+QT3 fn:not,fn-notpint1args-2,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:positiveInteger#1 
+QT3 fn:not,fn-notpint1args-3,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:positiveInteger#1 
+QT3 fn:not,fn-notulng1args-1,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:unsignedLong#1 
+QT3 fn:not,fn-notulng1args-2,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:unsignedLong#1 
+QT3 fn:not,fn-notulng1args-3,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:unsignedLong#1 
+QT3 fn:not,fn-notnpi1args-1,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:nonPositiveInteger#1 
+QT3 fn:not,fn-notnpi1args-2,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:nonPositiveInteger#1 
+QT3 fn:not,fn-notnpi1args-3,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:nonPositiveInteger#1 
+QT3 fn:not,fn-notnni1args-1,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:nonNegativeInteger#1 
+QT3 fn:not,fn-notnni1args-2,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:nonNegativeInteger#1 
+QT3 fn:not,fn-notnni1args-3,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:nonNegativeInteger#1 
+QT3 fn:not,fn-notsht1args-1,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:short#1 
+QT3 fn:not,fn-notsht1args-2,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:short#1 
+QT3 fn:not,fn-notsht1args-3,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:short#1 
+QT3 fn:not,fn-not-1,invalid,invalid,pass,
+QT3 fn:not,fn-not-2,invalid,invalid,pass,
+QT3 fn:not,fn-not-3,invalid,invalid,pass,
+QT3 fn:not,fn-not-4,invalid,invalid,pass,
+QT3 fn:not,fn-not-5,valid,valid,pass,
+QT3 fn:not,fn-not-6,invalid,invalid,pass,
+QT3 fn:not,fn-not-7,invalid,invalid,pass,
+QT3 fn:not,fn-not-8,valid,invalid,fail,
+QT3 fn:not,fn-not-9,invalid,invalid,pass,
+QT3 fn:not,fn-not-10,valid,invalid,fail,
+QT3 fn:not,fn-not-11,valid,valid,pass,
+QT3 fn:not,fn-not-12,invalid,invalid,pass,
+QT3 fn:not,fn-not-13,invalid,invalid,pass,
+QT3 fn:not,fn-not-14,valid,invalid,fail,
+QT3 fn:not,fn-not-15,invalid,invalid,pass,
+QT3 fn:not,fn-not-16,valid,invalid,fail,
+QT3 fn:not,fn-not-17,invalid,invalid,pass,
+QT3 fn:not,fn-not-18,,skipped,skipped,Outside direct boolean subset
+QT3 fn:not,fn-not-19,,skipped,skipped,Outside direct boolean subset
+QT3 fn:not,fn-not-20,valid,valid,pass,
+QT3 fn:not,fn-not-21,,skipped,skipped,Outside direct boolean subset
+QT3 fn:not,fn-not-22,,skipped,skipped,Outside direct boolean subset
+QT3 fn:not,fn-not-23,,skipped,skipped,Outside direct boolean subset
+QT3 fn:not,fn-not-24,,skipped,skipped,Outside direct boolean subset
+QT3 fn:not,fn-not-25,valid,valid,pass,
+QT3 fn:not,fn-not-26,valid,valid,pass,
+QT3 fn:not,fn-not-27,,skipped,skipped,Outside direct boolean subset
+QT3 fn:not,fn-not-28,,skipped,skipped,Outside direct boolean subset
+QT3 fn:not,fn-not-29,,skipped,skipped,Outside direct boolean subset
+QT3 fn:not,K-NotFunc-1,,skipped,skipped,Outside direct boolean subset
+QT3 fn:not,K-NotFunc-2,,skipped,skipped,Outside direct boolean subset
+QT3 fn:not,K-NotFunc-3,valid,valid,pass,
+QT3 fn:not,K-NotFunc-4,valid,valid,pass,
+QT3 fn:not,K-NotFunc-5,valid,valid,pass,
+QT3 fn:not,K-NotFunc-6,valid,valid,pass,
+QT3 fn:not,K-NotFunc-7,valid,valid,pass,
+QT3 fn:not,K-NotFunc-8,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:anyURI#1 
+QT3 fn:not,K-NotFunc-9,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:anyURI#1 
+QT3 fn:not,K-NotFunc-10,valid,unresolved,unresolved,"Schematron compile error: Rule 'T' test XPath error in `not(fn:boolean((1, 2, 3, current-time())[1] treat as xs:integer)) eq false()`: Missing XPath c"
+QT3 fn:not,cbcl-not-001,,skipped,skipped,Outside direct boolean subset
+QT3 fn:not,cbcl-not-002,valid,valid,pass,
+QT3 fn:not,cbcl-not-003,invalid,invalid,pass,
+QT3 fn:not,cbcl-not-004,,skipped,skipped,Outside direct boolean subset
+QT3 fn:not,cbcl-not-005,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equalint2args-1,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:int#1 
+QT3 fn:deep-equal,fn-deep-equalint2args-2,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:int#1 
+QT3 fn:deep-equal,fn-deep-equalint2args-3,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:int#1 
+QT3 fn:deep-equal,fn-deep-equalint2args-4,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:int#1 
+QT3 fn:deep-equal,fn-deep-equalint2args-5,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:int#1 
+QT3 fn:deep-equal,fn-deep-equalintg2args-1,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equalintg2args-2,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equalintg2args-3,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equalintg2args-4,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equalintg2args-5,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equaldec2args-1,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equaldec2args-2,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equaldec2args-3,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equaldec2args-4,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equaldec2args-5,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equaldbl2args-1,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equaldbl2args-2,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equaldbl2args-3,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equaldbl2args-4,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equaldbl2args-5,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equalflt2args-1,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equalflt2args-2,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equalflt2args-3,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equalflt2args-4,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equalflt2args-5,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equallng2args-1,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:long#1 
+QT3 fn:deep-equal,fn-deep-equallng2args-2,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:long#1 
+QT3 fn:deep-equal,fn-deep-equallng2args-3,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:long#1 
+QT3 fn:deep-equal,fn-deep-equallng2args-4,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:long#1 
+QT3 fn:deep-equal,fn-deep-equallng2args-5,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:long#1 
+QT3 fn:deep-equal,fn-deep-equalusht2args-1,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:unsignedShort#1 
+QT3 fn:deep-equal,fn-deep-equalusht2args-2,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:unsignedShort#1 
+QT3 fn:deep-equal,fn-deep-equalusht2args-3,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:unsignedShort#1 
+QT3 fn:deep-equal,fn-deep-equalusht2args-4,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:unsignedShort#1 
+QT3 fn:deep-equal,fn-deep-equalusht2args-5,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:unsignedShort#1 
+QT3 fn:deep-equal,fn-deep-equalnint2args-1,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:negativeInteger#1 
+QT3 fn:deep-equal,fn-deep-equalnint2args-2,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:negativeInteger#1 
+QT3 fn:deep-equal,fn-deep-equalnint2args-3,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:negativeInteger#1 
+QT3 fn:deep-equal,fn-deep-equalnint2args-4,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:negativeInteger#1 
+QT3 fn:deep-equal,fn-deep-equalnint2args-5,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:negativeInteger#1 
+QT3 fn:deep-equal,fn-deep-equalpint2args-1,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:positiveInteger#1 
+QT3 fn:deep-equal,fn-deep-equalpint2args-2,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:positiveInteger#1 
+QT3 fn:deep-equal,fn-deep-equalpint2args-3,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:positiveInteger#1 
+QT3 fn:deep-equal,fn-deep-equalpint2args-4,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:positiveInteger#1 
+QT3 fn:deep-equal,fn-deep-equalpint2args-5,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:positiveInteger#1 
+QT3 fn:deep-equal,fn-deep-equalulng2args-1,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:unsignedLong#1 
+QT3 fn:deep-equal,fn-deep-equalulng2args-2,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:unsignedLong#1 
+QT3 fn:deep-equal,fn-deep-equalulng2args-3,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:unsignedLong#1 
+QT3 fn:deep-equal,fn-deep-equalulng2args-4,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:unsignedLong#1 
+QT3 fn:deep-equal,fn-deep-equalulng2args-5,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:unsignedLong#1 
+QT3 fn:deep-equal,fn-deep-equalnpi2args-1,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:nonPositiveInteger#1 
+QT3 fn:deep-equal,fn-deep-equalnpi2args-2,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:nonPositiveInteger#1 
+QT3 fn:deep-equal,fn-deep-equalnpi2args-3,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:nonPositiveInteger#1 
+QT3 fn:deep-equal,fn-deep-equalnpi2args-4,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:nonPositiveInteger#1 
+QT3 fn:deep-equal,fn-deep-equalnpi2args-5,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:nonPositiveInteger#1 
+QT3 fn:deep-equal,fn-deep-equalnni2args-1,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:nonNegativeInteger#1 
+QT3 fn:deep-equal,fn-deep-equalnni2args-2,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:nonNegativeInteger#1 
+QT3 fn:deep-equal,fn-deep-equalnni2args-3,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:nonNegativeInteger#1 
+QT3 fn:deep-equal,fn-deep-equalnni2args-4,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:nonNegativeInteger#1 
+QT3 fn:deep-equal,fn-deep-equalnni2args-5,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:nonNegativeInteger#1 
+QT3 fn:deep-equal,fn-deep-equalsht2args-1,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:short#1 
+QT3 fn:deep-equal,fn-deep-equalsht2args-2,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:short#1 
+QT3 fn:deep-equal,fn-deep-equalsht2args-3,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:short#1 
+QT3 fn:deep-equal,fn-deep-equalsht2args-4,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:short#1 
+QT3 fn:deep-equal,fn-deep-equalsht2args-5,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:short#1 
+QT3 fn:deep-equal,fn-deep-equal-mix-args-001,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equal-mix-args-002,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equal-mix-args-003,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equal-mix-args-004,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equal-mix-args-005,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equal-mix-args-006,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equal-mix-args-007,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equal-mix-args-008,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equal-mix-args-009,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equal-mix-args-010,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equal-mix-args-011,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:anyURI#1 
+QT3 fn:deep-equal,fn-deep-equal-mix-args-012,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:anyURI#1 
+QT3 fn:deep-equal,fn-deep-equal-mix-args-013,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equal-mix-args-014,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equal-mix-args-015,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equal-mix-args-016,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equal-mix-args-017,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equal-mix-args-018,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equal-mix-args-019,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equal-mix-args-020,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equal-mix-args-021,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equal-mix-args-022,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equal-mix-args-023,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equal-mix-args-024,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equal-mix-args-025,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equal-mix-args-026,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equal-mix-args-027,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equal-mix-args-028,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equal-mix-args-029,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equal-mix-args-030,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function fn:deep-equal#2 
+QT3 fn:deep-equal,fn-deep-equal-mix-args-031,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:time#1 
+QT3 fn:deep-equal,fn-deep-equal-node-args-1,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-node-args-2,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-arrays-1,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-arrays-2,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-arrays-3,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-arrays-4,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-arrays-5,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-arrays-6,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-arrays-7,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-arrays-8,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-arrays-9,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-arrays-10,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-arrays-11,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-arrays-12,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-arrays-13,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-arrays-14,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-arrays-15,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-arrays-16,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-arrays-17,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-arrays-18,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-maps-1,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-maps-2,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-maps-3,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-maps-4,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-maps-5,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-maps-6,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-maps-7,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-maps-8,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-maps-9,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-maps-10,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-maps-11,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-maps-12,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-maps-13,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-maps-14,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-maps-15,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-maps-16,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-maps-17,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-maps-18,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-maps-19,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-maps-20,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-node-args-3,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-node-args-4,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,fn-deep-equal-node-args-5,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-1,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-2,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-3,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-4,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-5,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-6,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function deep-equal#3 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-7,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function deep-equal#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-8,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function deep-equal#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-9,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function deep-equal#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-10,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function deep-equal#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-11,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function deep-equal#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-12,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function deep-equal#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-13,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function deep-equal#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-14,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function deep-equal#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-15,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function deep-equal#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-16,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:anyURI#1 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-17,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function QName#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-18,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:anyURI#1 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-19,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function deep-equal#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-20,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function deep-equal#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-21,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function QName#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-22,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:hexBinary#1 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-23,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:base64Binary#1 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-24,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:base64Binary#1 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-25,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function deep-equal#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-26,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function deep-equal#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-27,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function deep-equal#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-28,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function deep-equal#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-29,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function deep-equal#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-30,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function deep-equal#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-31,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function deep-equal#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-32,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function index-of#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-33,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function index-of#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-34,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function index-of#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-35,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function index-of#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-36,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function deep-equal#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-37,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function deep-equal#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-38,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function deep-equal#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-39,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function deep-equal#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-40,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function deep-equal#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-41,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function deep-equal#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-42,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function deep-equal#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-43,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function deep-equal#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-44,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function deep-equal#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-45,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function deep-equal#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-46,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function deep-equal#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-47,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function deep-equal#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-48,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function deep-equal#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-49,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function deep-equal#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-50,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function deep-equal#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-51,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function deep-equal#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-52,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function deep-equal#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-53,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function deep-equal#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-54,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function deep-equal#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-55,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function deep-equal#2 
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-56,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-57,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-58,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-59,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-60,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-61,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-62,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-63,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-64,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-65,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-66,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-67,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-68,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-69,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-70,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K-SeqDeepEqualFunc-71,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-1,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function current-time#0 
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-2,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-3,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-4,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function current-time#0 
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-5,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-6,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-7,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-8,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-9,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-10,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-11,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-12,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-13,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-14,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-15,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-16,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-17,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-18,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-19,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-20,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-21,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-22,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-23,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-24,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-25,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-26,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-27,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-28,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-29,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-30,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-31,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-32,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-33,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-34,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-35,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:NCName#1 
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-36,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-37,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-38,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-39,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-40,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function implicit-timezone#0 
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-41,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-42,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,K2-SeqDeepEqualFunc-43,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,cbcl-deep-equal-001,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,cbcl-deep-equal-002,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,cbcl-deep-equal-003,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,cbcl-deep-equal-004,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,cbcl-deep-equal-005,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,cbcl-deep-equal-006,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,cbcl-deep-equal-007,valid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function implicit-timezone#0 
+QT3 fn:deep-equal,cbcl-deep-equal-008,invalid,unresolved,unresolved,Schematron compile error: T: XPST0017: unsupported XPath function xs:untypedAtomic#1 
+QT3 fn:deep-equal,cbcl-deep-equal-009,,skipped,skipped,Outside direct boolean subset
+QT3 fn:deep-equal,cbcl-deep-equal-010,,skipped,skipped,Outside direct boolean subset
+XSTS DataTypes,string_length001_1020.i,invalid,invalid,pass,
+XSTS DataTypes,string_length002_1021.v,valid,valid,pass,
+XSTS DataTypes,string_length003_1022.i,invalid,invalid,pass,
+XSTS DataTypes,string_minLength001_1023.v,valid,valid,pass,
+XSTS DataTypes,string_minLength002_1024.v,valid,valid,pass,
+XSTS DataTypes,string_minLength003_1025.i,invalid,invalid,pass,
+XSTS DataTypes,string_minLength004_1026.v,valid,valid,pass,
+XSTS DataTypes,string_maxLength001_1027.i,invalid,invalid,pass,
+XSTS DataTypes,string_maxLength002_1028.v,valid,valid,pass,
+XSTS DataTypes,string_maxLength003_1029.v,valid,valid,pass,
+XSTS DataTypes,string_pattern001_1030.v,valid,valid,pass,
+XSTS DataTypes,string_pattern002_1031.i,invalid,unresolved,unresolved,XSD compile error: Unsupported XSD construct xs:list in TEMP/schema.xsd 
+XSTS DataTypes,string_enumeration001_1032.i,invalid,invalid,pass,
+XSTS DataTypes,string_enumeration002_1033.v,valid,valid,pass,
+XSTS DataTypes,string_enumeration003_1034.i,invalid,invalid,pass,
+XSTS DataTypes,string_enumeration004_1035.v,valid,valid,pass,
+XSTS DataTypes,decimal_pattern001_1036.v,valid,valid,pass,
+XSTS DataTypes,decimal_enumeration001_1037.i,invalid,invalid,pass,
+XSTS DataTypes,decimal_enumeration002_1038.v,valid,valid,pass,
+XSTS DataTypes,decimal_enumeration003_1039.i,invalid,invalid,pass,
+XSTS DataTypes,decimal_enumeration004_1040.v,valid,valid,pass,
+XSTS DataTypes,decimal_maxInclusive001_1041.v,valid,valid,pass,
+XSTS DataTypes,decimal_maxInclusive002_1042.i,invalid,invalid,pass,
+XSTS DataTypes,decimal_maxInclusive003_1043.v,valid,valid,pass,
+XSTS DataTypes,decimal_maxExclusive001_1044.i,invalid,invalid,pass,
+XSTS DataTypes,decimal_maxExclusive002_1045.i,invalid,invalid,pass,
+XSTS DataTypes,decimal_maxExclusive003_1046.v,valid,valid,pass,
+XSTS DataTypes,decimal_minInclusive001_1047.v,valid,valid,pass,
+XSTS DataTypes,decimal_minInclusive002_1048.i,invalid,invalid,pass,
+XSTS DataTypes,decimal_minInclusive003_1049.v,valid,valid,pass,
+XSTS DataTypes,decimal_minInclusive004_1050.v,valid,valid,pass,
+XSTS DataTypes,decimal_minInclusive005_1051.v,valid,valid,pass,
+XSTS DataTypes,decimal_minExclusive001_1052.i,invalid,invalid,pass,
+XSTS DataTypes,decimal_minExclusive002_1053.i,invalid,invalid,pass,
+XSTS DataTypes,decimal_minExclusive003_1054.v,valid,valid,pass,
+XSTS DataTypes,decimal_minExclusive004_1055.v,valid,valid,pass,
+XSTS DataTypes,decimal_minExclusive005_1056.v,valid,valid,pass,
+XSTS DataTypes,decimal_totalDigits001_1057.i,invalid,invalid,pass,
+XSTS DataTypes,decimal_totalDigits002_1058.v,valid,valid,pass,
+XSTS DataTypes,decimal_totalDigits003_1059.v,valid,valid,pass,
+XSTS DataTypes,decimal_totalDigits004_1060.v,valid,valid,pass,
+XSTS DataTypes,float_pattern001_1061.v,valid,valid,pass,
+XSTS DataTypes,float_enumeration001_1062.i,invalid,invalid,pass,
+XSTS DataTypes,float_enumeration002_1063.v,valid,valid,pass,
+XSTS DataTypes,float_enumeration003_1064.i,invalid,invalid,pass,
+XSTS DataTypes,float_enumeration004_1065.v,valid,valid,pass,
+XSTS DataTypes,float_maxInclusive001_1066.v,valid,valid,pass,
+XSTS DataTypes,float_maxInclusive002_1067.i,invalid,invalid,pass,
+XSTS DataTypes,float_maxInclusive003_1068.v,valid,valid,pass,
+XSTS DataTypes,float_maxExclusive001_1069.i,invalid,invalid,pass,
+XSTS DataTypes,float_maxExclusive002_1070.i,invalid,invalid,pass,
+XSTS DataTypes,float_maxExclusive003_1071.v,valid,valid,pass,
+XSTS DataTypes,float_minInclusive001_1072.v,valid,valid,pass,
+XSTS DataTypes,float_minInclusive002_1073.i,invalid,invalid,pass,
+XSTS DataTypes,float_minInclusive003_1074.v,valid,valid,pass,
+XSTS DataTypes,float_minInclusive004_1075.v,valid,valid,pass,
+XSTS DataTypes,float_minInclusive005_1076.v,valid,valid,pass,
+XSTS DataTypes,float_minExclusive001_1077.i,invalid,invalid,pass,
+XSTS DataTypes,float_minExclusive002_1078.i,invalid,invalid,pass,
+XSTS DataTypes,float_minExclusive003_1079.v,valid,valid,pass,
+XSTS DataTypes,float_minExclusive004_1080.v,valid,valid,pass,
+XSTS DataTypes,float_minExclusive005_1081.v,valid,valid,pass,
+XSTS DataTypes,double_pattern001_1082.v,valid,valid,pass,
+XSTS DataTypes,double_enumeration001_1083.i,invalid,invalid,pass,
+XSTS DataTypes,double_enumeration002_1084.v,valid,valid,pass,
+XSTS DataTypes,double_enumeration003_1085.i,invalid,invalid,pass,
+XSTS DataTypes,double_enumeration004_1086.v,valid,valid,pass,
+XSTS DataTypes,double_maxInclusive001_1087.v,valid,valid,pass,
+XSTS DataTypes,double_maxInclusive002_1088.i,invalid,invalid,pass,
+XSTS DataTypes,double_maxInclusive003_1089.v,valid,valid,pass,
+XSTS DataTypes,double_maxExclusive001_1090.i,invalid,invalid,pass,
+XSTS DataTypes,double_maxExclusive002_1091.i,invalid,invalid,pass,
+XSTS DataTypes,double_maxExclusive003_1092.v,valid,valid,pass,
+XSTS DataTypes,double_minInclusive001_1093.v,valid,valid,pass,
+XSTS DataTypes,double_minInclusive002_1094.i,invalid,invalid,pass,
+XSTS DataTypes,double_minInclusive003_1095.v,valid,valid,pass,
+XSTS DataTypes,double_minInclusive004_1096.v,valid,valid,pass,
+XSTS DataTypes,double_minInclusive005_1097.v,valid,valid,pass,
+XSTS DataTypes,double_minExclusive001_1098.i,invalid,invalid,pass,
+XSTS DataTypes,double_minExclusive002_1099.i,invalid,invalid,pass,
+XSTS DataTypes,double_minExclusive003_1100.v,valid,valid,pass,
+XSTS DataTypes,double_minExclusive004_1101.v,valid,valid,pass,
+XSTS DataTypes,double_minExclusive005_1102.v,valid,valid,pass,
+XSTS DataTypes,duration_pattern001_1103.v,valid,unresolved,unresolved,XSD compile error: Unsupported or unresolved XSD type {http://www.w3.org/2001/XMLSchema}duration 
+XSTS DataTypes,duration_enumeration001_1104.i,invalid,unresolved,unresolved,XSD compile error: Unsupported or unresolved XSD type {http://www.w3.org/2001/XMLSchema}duration 
+XSTS DataTypes,duration_enumeration002_1105.v,valid,unresolved,unresolved,XSD compile error: Unsupported or unresolved XSD type {http://www.w3.org/2001/XMLSchema}duration 
+XSTS DataTypes,duration_enumeration003_1106.i,invalid,unresolved,unresolved,XSD compile error: Unsupported or unresolved XSD type {http://www.w3.org/2001/XMLSchema}duration 
+XSTS DataTypes,duration_enumeration004_1107.v,valid,unresolved,unresolved,XSD compile error: Unsupported or unresolved XSD type {http://www.w3.org/2001/XMLSchema}duration 
+XSTS DataTypes,duration_maxInclusive001_1108.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound P1Y1MT1H 
+XSTS DataTypes,duration_maxInclusive002_1109.i,invalid,unresolved,unresolved,XSD compile error: Unsupported XSD bound P1Y1MT1H 
+XSTS DataTypes,duration_maxInclusive003_1110.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound P2Y3MT2H 
+XSTS DataTypes,duration_maxExclusive001_1111.i,invalid,unresolved,unresolved,XSD compile error: Unsupported XSD bound P1Y1MT1H 
+XSTS DataTypes,duration_maxExclusive002_1112.i,invalid,unresolved,unresolved,XSD compile error: Unsupported XSD bound P1Y1MT1H 
+XSTS DataTypes,duration_maxExclusive003_1113.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound P2Y3MT2H 
+XSTS DataTypes,duration_minInclusive001_1114.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound P1Y1MT1H 
+XSTS DataTypes,duration_minInclusive002_1115.i,invalid,unresolved,unresolved,XSD compile error: Unsupported XSD bound P1Y2MT2H 
+XSTS DataTypes,duration_minInclusive003_1116.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound P1Y1MT1H 
+XSTS DataTypes,duration_minInclusive004_1117.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound P1Y1MT1H 
+XSTS DataTypes,duration_minInclusive005_1118.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound P1Y1MT1H 
+XSTS DataTypes,duration_minExclusive001_1119.i,invalid,unresolved,unresolved,XSD compile error: Unsupported XSD bound P1Y1MT1H 
+XSTS DataTypes,duration_minExclusive002_1120.i,invalid,unresolved,unresolved,XSD compile error: Unsupported XSD bound P1Y2MT2H 
+XSTS DataTypes,duration_minExclusive003_1121.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound P1Y1MT1H 
+XSTS DataTypes,duration_minExclusive004_1122.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound P1Y1MT1H 
+XSTS DataTypes,duration_minExclusive005_1123.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound P1Y1MT1H 
+XSTS DataTypes,dateTime_pattern001_1124.v,valid,valid,pass,
+XSTS DataTypes,dateTime_enumeration001_1125.i,invalid,invalid,pass,
+XSTS DataTypes,dateTime_enumeration002_1126.v,valid,valid,pass,
+XSTS DataTypes,dateTime_enumeration003_1127.i,invalid,invalid,pass,
+XSTS DataTypes,dateTime_enumeration004_1128.v,valid,valid,pass,
+XSTS DataTypes,dateTime_enumeration005a_1129.v,valid,invalid,fail,
+XSTS DataTypes,dateTime_enumeration005b_1130.v,valid,invalid,fail,
+XSTS DataTypes,dateTime_maxInclusive001_1131.v,valid,valid,pass,
+XSTS DataTypes,dateTime_maxInclusive002_1132.i,invalid,invalid,pass,
+XSTS DataTypes,dateTime_maxInclusive003_1133.v,valid,valid,pass,
+XSTS DataTypes,dateTime_maxExclusive001_1134.i,invalid,invalid,pass,
+XSTS DataTypes,dateTime_maxExclusive002_1135.i,invalid,invalid,pass,
+XSTS DataTypes,dateTime_maxExclusive003_1136.v,valid,valid,pass,
+XSTS DataTypes,dateTime_minInclusive001_1137.v,valid,valid,pass,
+XSTS DataTypes,dateTime_minInclusive002_1138.i,invalid,invalid,pass,
+XSTS DataTypes,dateTime_minInclusive003_1139.v,valid,valid,pass,
+XSTS DataTypes,dateTime_minInclusive004_1140.v,valid,valid,pass,
+XSTS DataTypes,dateTime_minInclusive005_1141.v,valid,valid,pass,
+XSTS DataTypes,dateTime_minExclusive001_1142.i,invalid,invalid,pass,
+XSTS DataTypes,dateTime_minExclusive002_1143.i,invalid,invalid,pass,
+XSTS DataTypes,dateTime_minExclusive003_1144.v,valid,valid,pass,
+XSTS DataTypes,dateTime_minExclusive004_1145.v,valid,valid,pass,
+XSTS DataTypes,dateTime_minExclusive005_1146.v,valid,valid,pass,
+XSTS DataTypes,time_pattern001_1147.v,valid,valid,pass,
+XSTS DataTypes,time_enumeration001_1148.i,invalid,invalid,pass,
+XSTS DataTypes,time_enumeration002_1149.v,valid,valid,pass,
+XSTS DataTypes,time_enumeration003_1150.i,invalid,invalid,pass,
+XSTS DataTypes,time_enumeration004_1151.v,valid,valid,pass,
+XSTS DataTypes,time_maxInclusive001_1152.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound 10:21:00-05:00 
+XSTS DataTypes,time_maxInclusive002_1153.i,invalid,unresolved,unresolved,XSD compile error: Unsupported XSD bound 10:21:00-05:00 
+XSTS DataTypes,time_maxInclusive003_1154.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound 13:20:00-04:00 
+XSTS DataTypes,time_maxExclusive001_1155.i,invalid,unresolved,unresolved,XSD compile error: Unsupported XSD bound 10:21:00-05:00 
+XSTS DataTypes,time_maxExclusive002_1156.i,invalid,unresolved,unresolved,XSD compile error: Unsupported XSD bound 10:21:00-05:00 
+XSTS DataTypes,time_maxExclusive003_1157.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound 13:20:00-04:00 
+XSTS DataTypes,time_minInclusive001_1158.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound 10:21:00-05:00 
+XSTS DataTypes,time_minInclusive002_1159.i,invalid,unresolved,unresolved,XSD compile error: Unsupported XSD bound 13:20:00-05:00 
+XSTS DataTypes,time_minInclusive003_1160.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound 10:21:00-05:00 
+XSTS DataTypes,time_minInclusive004_1161.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound 10:21:00-05:00 
+XSTS DataTypes,time_minInclusive005_1162.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound 10:21:00-05:00 
+XSTS DataTypes,time_minInclusive006_1163.i,invalid,unresolved,unresolved,XSD compile error: Unsupported XSD bound 10:21:00-07:00 
+XSTS DataTypes,time_minExclusive001_1164.i,invalid,unresolved,unresolved,XSD compile error: Unsupported XSD bound 10:21:00-05:00 
+XSTS DataTypes,time_minExclusive002_1165.i,invalid,unresolved,unresolved,XSD compile error: Unsupported XSD bound 13:20:00-05:00 
+XSTS DataTypes,time_minExclusive003_1166.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound 10:21:00-05:00 
+XSTS DataTypes,time_minExclusive004_1167.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound 10:21:00-05:00 
+XSTS DataTypes,time_minExclusive005_1168.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound 10:21:00-05:00 
+XSTS DataTypes,date_pattern001_1169.v,valid,valid,pass,
+XSTS DataTypes,date_enumeration001_1170.i,invalid,invalid,pass,
+XSTS DataTypes,date_enumeration002_1171.v,valid,valid,pass,
+XSTS DataTypes,date_enumeration003_1172.i,invalid,invalid,pass,
+XSTS DataTypes,date_enumeration004_1173.v,valid,valid,pass,
+XSTS DataTypes,date_maxInclusive001_1174.v,valid,valid,pass,
+XSTS DataTypes,date_maxInclusive002_1175.i,invalid,invalid,pass,
+XSTS DataTypes,date_maxInclusive003_1176.v,valid,valid,pass,
+XSTS DataTypes,date_maxExclusive001_1177.i,invalid,invalid,pass,
+XSTS DataTypes,date_maxExclusive002_1178.i,invalid,invalid,pass,
+XSTS DataTypes,date_maxExclusive003_1179.v,valid,valid,pass,
+XSTS DataTypes,date_minInclusive001_1180.v,valid,valid,pass,
+XSTS DataTypes,date_minInclusive002_1181.i,invalid,invalid,pass,
+XSTS DataTypes,date_minInclusive003_1182.v,valid,valid,pass,
+XSTS DataTypes,date_minInclusive004_1183.v,valid,valid,pass,
+XSTS DataTypes,date_minInclusive005_1184.v,valid,valid,pass,
+XSTS DataTypes,date_minExclusive001_1185.i,invalid,invalid,pass,
+XSTS DataTypes,date_minExclusive002_1186.i,invalid,invalid,pass,
+XSTS DataTypes,date_minExclusive003_1187.v,valid,valid,pass,
+XSTS DataTypes,date_minExclusive004_1188.v,valid,valid,pass,
+XSTS DataTypes,date_minExclusive005_1189.v,valid,valid,pass,
+XSTS DataTypes,gYearMonth_pattern001_1190.v,valid,unresolved,unresolved,XSD compile error: Unsupported or unresolved XSD type {http://www.w3.org/2001/XMLSchema}gYearMonth 
+XSTS DataTypes,gYearMonth_enumeration001_1191.i,invalid,unresolved,unresolved,XSD compile error: Unsupported or unresolved XSD type {http://www.w3.org/2001/XMLSchema}gYearMonth 
+XSTS DataTypes,gYearMonth_enumeration002_1192.v,valid,unresolved,unresolved,XSD compile error: Unsupported or unresolved XSD type {http://www.w3.org/2001/XMLSchema}gYearMonth 
+XSTS DataTypes,gYearMonth_enumeration003_1193.i,invalid,unresolved,unresolved,XSD compile error: Unsupported or unresolved XSD type {http://www.w3.org/2001/XMLSchema}gYearMonth 
+XSTS DataTypes,gYearMonth_enumeration004_1194.v,valid,unresolved,unresolved,XSD compile error: Unsupported or unresolved XSD type {http://www.w3.org/2001/XMLSchema}gYearMonth 
+XSTS DataTypes,gYearMonth_maxInclusive001_1195.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound 2000-12 
+XSTS DataTypes,gYearMonth_maxInclusive002_1196.i,invalid,unresolved,unresolved,XSD compile error: Unsupported XSD bound 2000-12 
+XSTS DataTypes,gYearMonth_maxInclusive003_1197.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound 2001-12 
+XSTS DataTypes,gYearMonth_maxExclusive001_1198.i,invalid,unresolved,unresolved,XSD compile error: Unsupported XSD bound 2000-12 
+XSTS DataTypes,gYearMonth_maxExclusive002_1199.i,invalid,unresolved,unresolved,XSD compile error: Unsupported XSD bound 2000-12 
+XSTS DataTypes,gYearMonth_maxExclusive003_1200.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound 2001-12 
+XSTS DataTypes,gYearMonth_minInclusive001_1201.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound 2000-12 
+XSTS DataTypes,gYearMonth_minInclusive002_1202.i,invalid,unresolved,unresolved,XSD compile error: Unsupported XSD bound 2001-03 
+XSTS DataTypes,gYearMonth_minInclusive003_1203.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound 2000-12 
+XSTS DataTypes,gYearMonth_minInclusive004_1204.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound 2000-12 
+XSTS DataTypes,gYearMonth_minInclusive005_1205.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound 2000-12 
+XSTS DataTypes,gYearMonth_minExclusive001_1206.i,invalid,unresolved,unresolved,XSD compile error: Unsupported XSD bound 2000-12 
+XSTS DataTypes,gYearMonth_minExclusive002_1207.i,invalid,unresolved,unresolved,XSD compile error: Unsupported XSD bound 2001-03 
+XSTS DataTypes,gYearMonth_minExclusive003_1208.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound 2000-12 
+XSTS DataTypes,gYearMonth_minExclusive004_1209.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound 2000-12 
+XSTS DataTypes,gYearMonth_minExclusive005_1210.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound 2000-12 
+XSTS DataTypes,gYear_pattern001_1211.v,valid,valid,pass,
+XSTS DataTypes,gYear_enumeration001_1212.i,invalid,invalid,pass,
+XSTS DataTypes,gYear_enumeration002_1213.v,valid,valid,pass,
+XSTS DataTypes,gYear_enumeration003_1214.i,invalid,invalid,pass,
+XSTS DataTypes,gYear_enumeration004_1215.v,valid,valid,pass,
+XSTS DataTypes,gYear_maxInclusive001_1216.v,valid,valid,pass,
+XSTS DataTypes,gYear_maxInclusive002_1217.i,invalid,invalid,pass,
+XSTS DataTypes,gYear_maxInclusive003_1218.v,valid,valid,pass,
+XSTS DataTypes,gYear_maxExclusive001_1219.i,invalid,invalid,pass,
+XSTS DataTypes,gYear_maxExclusive002_1220.i,invalid,invalid,pass,
+XSTS DataTypes,gYear_maxExclusive003_1221.v,valid,valid,pass,
+XSTS DataTypes,gYear_minInclusive001_1222.v,valid,valid,pass,
+XSTS DataTypes,gYear_minInclusive002_1223.i,invalid,invalid,pass,
+XSTS DataTypes,gYear_minInclusive003_1224.v,valid,valid,pass,
+XSTS DataTypes,gYear_minInclusive004_1225.v,valid,valid,pass,
+XSTS DataTypes,gYear_minInclusive005_1226.v,valid,valid,pass,
+XSTS DataTypes,gYear_minExclusive001_1227.i,invalid,invalid,pass,
+XSTS DataTypes,gYear_minExclusive002_1228.i,invalid,invalid,pass,
+XSTS DataTypes,gYear_minExclusive003_1229.v,valid,valid,pass,
+XSTS DataTypes,gYear_minExclusive004_1230.v,valid,valid,pass,
+XSTS DataTypes,gYear_minExclusive005_1231.v,valid,valid,pass,
+XSTS DataTypes,gMonthDay_pattern001_1232.v,valid,unresolved,unresolved,XSD compile error: Unsupported or unresolved XSD type {http://www.w3.org/2001/XMLSchema}gMonthDay 
+XSTS DataTypes,gMonthDay_enumeration001_1233.i,invalid,unresolved,unresolved,XSD compile error: Unsupported or unresolved XSD type {http://www.w3.org/2001/XMLSchema}gMonthDay 
+XSTS DataTypes,gMonthDay_enumeration002_1234.v,valid,unresolved,unresolved,XSD compile error: Unsupported or unresolved XSD type {http://www.w3.org/2001/XMLSchema}gMonthDay 
+XSTS DataTypes,gMonthDay_enumeration003_1235.i,invalid,unresolved,unresolved,XSD compile error: Unsupported or unresolved XSD type {http://www.w3.org/2001/XMLSchema}gMonthDay 
+XSTS DataTypes,gMonthDay_enumeration004_1236.v,valid,unresolved,unresolved,XSD compile error: Unsupported or unresolved XSD type {http://www.w3.org/2001/XMLSchema}gMonthDay 
+XSTS DataTypes,gMonthDay_maxInclusive001_1237.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound --01-01 
+XSTS DataTypes,gMonthDay_maxInclusive002_1238.i,invalid,unresolved,unresolved,XSD compile error: Unsupported XSD bound --01-01 
+XSTS DataTypes,gMonthDay_maxInclusive003_1239.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound --10-01 
+XSTS DataTypes,gMonthDay_maxExclusive001_1240.i,invalid,unresolved,unresolved,XSD compile error: Unsupported XSD bound --01-01 
+XSTS DataTypes,gMonthDay_maxExclusive002_1241.i,invalid,unresolved,unresolved,XSD compile error: Unsupported XSD bound --01-01 
+XSTS DataTypes,gMonthDay_maxExclusive003_1242.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound --10-01 
+XSTS DataTypes,gMonthDay_minInclusive001_1243.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound --01-01 
+XSTS DataTypes,gMonthDay_minInclusive002_1244.i,invalid,unresolved,unresolved,XSD compile error: Unsupported XSD bound --03-15 
+XSTS DataTypes,gMonthDay_minInclusive003_1245.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound --01-01 
+XSTS DataTypes,gMonthDay_minInclusive004_1246.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound --01-01 
+XSTS DataTypes,gMonthDay_minInclusive005_1247.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound --01-01 
+XSTS DataTypes,gMonthDay_minExclusive001_1248.i,invalid,unresolved,unresolved,XSD compile error: Unsupported XSD bound --01-01 
+XSTS DataTypes,gMonthDay_minExclusive002_1249.i,invalid,unresolved,unresolved,XSD compile error: Unsupported XSD bound --03-15 
+XSTS DataTypes,gMonthDay_minExclusive003_1250.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound --01-01 
+XSTS DataTypes,gMonthDay_minExclusive004_1251.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound --01-01 
+XSTS DataTypes,gMonthDay_minExclusive005_1252.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound --01-01 
+XSTS DataTypes,gDay_pattern001_1253.v,valid,unresolved,unresolved,XSD compile error: Unsupported or unresolved XSD type {http://www.w3.org/2001/XMLSchema}gDay 
+XSTS DataTypes,gDay_enumeration001_1254.i,invalid,unresolved,unresolved,XSD compile error: Unsupported or unresolved XSD type {http://www.w3.org/2001/XMLSchema}gDay 
+XSTS DataTypes,gDay_enumeration002_1255.v,valid,unresolved,unresolved,XSD compile error: Unsupported or unresolved XSD type {http://www.w3.org/2001/XMLSchema}gDay 
+XSTS DataTypes,gDay_enumeration003_1256.i,invalid,unresolved,unresolved,XSD compile error: Unsupported or unresolved XSD type {http://www.w3.org/2001/XMLSchema}gDay 
+XSTS DataTypes,gDay_enumeration004_1257.v,valid,unresolved,unresolved,XSD compile error: Unsupported or unresolved XSD type {http://www.w3.org/2001/XMLSchema}gDay 
+XSTS DataTypes,gDay_maxInclusive001_1258.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound ---01 
+XSTS DataTypes,gDay_maxInclusive002_1259.i,invalid,unresolved,unresolved,XSD compile error: Unsupported XSD bound ---01 
+XSTS DataTypes,gDay_maxInclusive003_1260.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound ---30 
+XSTS DataTypes,gDay_maxExclusive001_1261.i,invalid,unresolved,unresolved,XSD compile error: Unsupported XSD bound ---01 
+XSTS DataTypes,gDay_maxExclusive002_1262.i,invalid,unresolved,unresolved,XSD compile error: Unsupported XSD bound ---01 
+XSTS DataTypes,gDay_maxExclusive003_1263.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound ---30 
+XSTS DataTypes,gDay_minInclusive001_1264.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound ---01 
+XSTS DataTypes,gDay_minInclusive002_1265.i,invalid,unresolved,unresolved,XSD compile error: Unsupported XSD bound ---15 
+XSTS DataTypes,gDay_minInclusive003_1266.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound ---01 
+XSTS DataTypes,gDay_minInclusive004_1267.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound ---01 
+XSTS DataTypes,gDay_minInclusive005_1268.v,valid,unresolved,unresolved,XSD compile error: Unsupported XSD bound ---01 
+XSTS DataTypes,gDay_minExclusive001_1269.i,invalid,unresolved,unresolved,XSD compile error: Unsupported XSD bound ---01 
+XSTS Regex,reA1.v,valid,valid,pass,
+XSTS Regex,reA2.i,invalid,invalid,pass,
+XSTS Regex,reA3.i,invalid,invalid,pass,
+XSTS Regex,reA4.i,invalid,invalid,pass,
+XSTS Regex,reA5.i,invalid,invalid,pass,
+XSTS Regex,reA6.i,invalid,invalid,pass,
+XSTS Regex,reA7.v,valid,valid,pass,
+XSTS Regex,reA8.v,valid,valid,pass,
+XSTS Regex,reA9.i,invalid,invalid,pass,
+XSTS Regex,reA10.i,invalid,invalid,pass,
+XSTS Regex,reA11.i,invalid,invalid,pass,
+XSTS Regex,reA12.v,valid,valid,pass,
+XSTS Regex,reA13.i,invalid,invalid,pass,
+XSTS Regex,reA14.i,invalid,invalid,pass,
+XSTS Regex,reA15.i,invalid,invalid,pass,
+XSTS Regex,reA16.v,valid,valid,pass,
+XSTS Regex,reA17.v,valid,valid,pass,
+XSTS Regex,reA18.i,invalid,invalid,pass,
+XSTS Regex,reA19.i,invalid,invalid,pass,
+XSTS Regex,reA20.i,invalid,invalid,pass,
+XSTS Regex,reA21.i,invalid,invalid,pass,
+XSTS Regex,reA22.i,invalid,invalid,pass,
+XSTS Regex,reA23.i,invalid,invalid,pass,
+XSTS Regex,reA24.v,valid,valid,pass,
+XSTS Regex,reA25.i,invalid,invalid,pass,
+XSTS Regex,reA26.i,invalid,invalid,pass,
+XSTS Regex,reA27.i,invalid,invalid,pass,
+XSTS Regex,reA28.v,valid,valid,pass,
+XSTS Regex,reA29.v,valid,valid,pass,
+XSTS Regex,reA30.v,valid,valid,pass,
+XSTS Regex,reA31.v,valid,valid,pass,
+XSTS Regex,reA32.i,invalid,invalid,pass,
+XSTS Regex,reA33.i,invalid,invalid,pass,
+XSTS Regex,reA34.i,invalid,invalid,pass,
+XSTS Regex,reA45.v,valid,valid,pass,
+XSTS Regex,reB1.v,valid,valid,pass,
+XSTS Regex,reB2.v,valid,valid,pass,
+XSTS Regex,reB3.i,invalid,invalid,pass,
+XSTS Regex,reB4.i,invalid,invalid,pass,
+XSTS Regex,reB5.i,invalid,invalid,pass,
+XSTS Regex,reB10.i,invalid,invalid,pass,
+XSTS Regex,reB11.v,valid,valid,pass,
+XSTS Regex,reB12.v,valid,valid,pass,
+XSTS Regex,reB13.i,invalid,invalid,pass,
+XSTS Regex,reB14.i,invalid,invalid,pass,
+XSTS Regex,reB15.i,invalid,invalid,pass,
+XSTS Regex,reB16.i,invalid,invalid,pass,
+XSTS Regex,reB17.v,valid,valid,pass,
+XSTS Regex,reB18.v,valid,valid,pass,
+XSTS Regex,reB19.i,invalid,invalid,pass,
+XSTS Regex,reB20.i,invalid,invalid,pass,
+XSTS Regex,reB21.i,invalid,invalid,pass,
+XSTS Regex,reB22.i,invalid,invalid,pass,
+XSTS Regex,reB23.v,valid,valid,pass,
+XSTS Regex,reB24.v,valid,valid,pass,
+XSTS Regex,reB25.i,invalid,invalid,pass,
+XSTS Regex,reB26.i,invalid,invalid,pass,
+XSTS Regex,reB27.i,invalid,invalid,pass,
+XSTS Regex,reB28.v,valid,valid,pass,
+XSTS Regex,reB29.v,valid,valid,pass,
+XSTS Regex,reB30.v,valid,valid,pass,
+XSTS Regex,reB31.i,invalid,invalid,pass,
+XSTS Regex,reB32.i,invalid,invalid,pass,
+XSTS Regex,reB33.i,invalid,invalid,pass,
+XSTS Regex,reB34.i,invalid,invalid,pass,
+XSTS Regex,reB35.i,invalid,invalid,pass,
+XSTS Regex,reB36.i,invalid,invalid,pass,
+XSTS Regex,reB37.v,valid,valid,pass,
+XSTS Regex,reB38.v,valid,valid,pass,
+XSTS Regex,reB39.v,valid,valid,pass,
+XSTS Regex,reB40.i,invalid,invalid,pass,
+XSTS Regex,reB41.i,invalid,invalid,pass,
+XSTS Regex,reB42.i,invalid,invalid,pass,
+XSTS Regex,reB43.i,invalid,invalid,pass,
+XSTS Regex,reB44.v,valid,valid,pass,
+XSTS Regex,reB45.v,valid,valid,pass,
+XSTS Regex,reB46.v,valid,valid,pass,
+XSTS Regex,reB47.v,valid,valid,pass,
+XSTS Regex,reB48.v,valid,valid,pass,
+XSTS Regex,reB49.i,invalid,invalid,pass,
+XSTS Regex,reB50.i,invalid,invalid,pass,
+XSTS Regex,reB51.i,invalid,invalid,pass,
+XSTS Regex,reB52.i,invalid,invalid,pass,
+XSTS Regex,reB53.i,invalid,invalid,pass,
+XSTS Regex,reB54.v,valid,valid,pass,
+XSTS Regex,reB55.v,valid,valid,pass,
+XSTS Regex,reB56.v,valid,valid,pass,
+XSTS Regex,reB57.v,valid,valid,pass,
+XSTS Regex,reB58.i,invalid,invalid,pass,
+XSTS Regex,reB59.i,invalid,invalid,pass,
+XSTS Regex,reB60.i,invalid,invalid,pass,
+XSTS Regex,reB61.i,invalid,invalid,pass,
+XSTS Regex,reB78.v,valid,valid,pass,
+XSTS Regex,reC1.i,invalid,invalid,pass,
+XSTS Regex,reC2.v,valid,valid,pass,
+XSTS Regex,reC3.v,valid,valid,pass,
+XSTS Regex,reC4.v,valid,valid,pass,
+XSTS Regex,reC5.i,invalid,invalid,pass,
+XSTS Regex,reC6.i,invalid,invalid,pass,
+XSTS Regex,reC7.i,invalid,invalid,pass,
+XSTS Regex,reC8.i,invalid,invalid,pass,
+XSTS Regex,reC9.v,valid,valid,pass,
+XSTS Regex,reC10.v,valid,valid,pass,
+XSTS Regex,reC11.v,valid,valid,pass,
+XSTS Regex,reC12.i,invalid,invalid,pass,
+XSTS Regex,reC13.i,invalid,invalid,pass,
+XSTS Regex,reC14.i,invalid,invalid,pass,
+XSTS Regex,reC15.i,invalid,invalid,pass,
+XSTS Regex,reC16.v,valid,valid,pass,
+XSTS Regex,reC17.v,valid,valid,pass,
+XSTS Regex,reC18.v,valid,valid,pass,
+XSTS Regex,reC19.i,invalid,invalid,pass,
+XSTS Regex,reC20.i,invalid,invalid,pass,
+XSTS Regex,reC21.i,invalid,invalid,pass,
+XSTS Regex,reC22.v,valid,valid,pass,
+XSTS Regex,reC23.i,invalid,invalid,pass,
+XSTS Regex,reC24.i,invalid,invalid,pass,
+XSTS Regex,reC25.i,invalid,invalid,pass,
+XSTS Regex,reC26.i,invalid,invalid,pass,
+XSTS Regex,reC27.i,invalid,invalid,pass,
+XSTS Regex,reC28.v,valid,valid,pass,
+XSTS Regex,reC29.i,invalid,invalid,pass,
+XSTS Regex,reC30.i,invalid,invalid,pass,
+XSTS Regex,reC31.i,invalid,invalid,pass,
+XSTS Regex,reC32.v,valid,valid,pass,
+XSTS Regex,reC33.v,valid,valid,pass,
+XSTS Regex,reC34.v,valid,valid,pass,
+XSTS Regex,reC35.v,valid,valid,pass,
+XSTS Regex,reC36.i,invalid,invalid,pass,
+XSTS Regex,reC37.i,invalid,invalid,pass,
+XSTS Regex,reC38.i,invalid,invalid,pass,
+XSTS Regex,reC39.i,invalid,invalid,pass,
+XSTS Regex,reC40.i,invalid,invalid,pass,
+XSTS Regex,reC41.v,valid,valid,pass,
+XSTS Regex,reC42.v,valid,valid,pass,
+XSTS Regex,reC43.v,valid,valid,pass,
+XSTS Regex,reC44.i,invalid,invalid,pass,
+XSTS Regex,reC45.i,invalid,invalid,pass,
+XSTS Regex,reC46.i,invalid,invalid,pass,
+XSTS Regex,reC47.i,invalid,invalid,pass,
+XSTS Regex,reC48.i,invalid,invalid,pass,
+XSTS Regex,reC49.v,valid,valid,pass,
+XSTS Regex,reC50.v,valid,valid,pass,
+XSTS Regex,reC51.v,valid,valid,pass,
+XSTS Regex,reC52.i,invalid,invalid,pass,
+XSTS Regex,reC53.i,invalid,invalid,pass,
+XSTS Regex,reC54.i,invalid,invalid,pass,
+XSTS Regex,reC55.i,invalid,invalid,pass,
+XSTS Regex,reC56.v,valid,valid,pass,
+XSTS Regex,reC57.v,valid,valid,pass,
+XSTS Regex,reC58.v,valid,valid,pass,
+XSTS Regex,reC59.i,invalid,invalid,pass,
+XSTS Regex,reC60.i,invalid,invalid,pass,
+XSTS Regex,reC61.i,invalid,invalid,pass,
+XSTS Regex,reC62.i,invalid,invalid,pass,
+XSTS Regex,reC63.i,invalid,invalid,pass,
+XSTS Regex,reC64.i,invalid,invalid,pass,
+XSTS Regex,reC70.v,valid,valid,pass,
+XSTS Regex,reC71.i,invalid,invalid,pass,
+XSTS Regex,reC72.i,invalid,invalid,pass,
+XSTS Regex,reC73.v,valid,valid,pass,
+XSTS Regex,reC74.v,valid,valid,pass,
+XSTS Regex,reC75.v,valid,valid,pass,
+XSTS Regex,reC76.v,valid,valid,pass,
+XSTS Regex,reC77.v,valid,valid,pass,
+XSTS Regex,reC78.v,valid,valid,pass,
+XSTS Regex,reC79.i,invalid,invalid,pass,
+XSTS Regex,reC80.i,invalid,invalid,pass,
+XSTS Regex,reC81.i,invalid,invalid,pass,
+XSTS Regex,reC82.i,invalid,invalid,pass,
+XSTS Regex,reC83.i,invalid,invalid,pass,
+XSTS Regex,reC84.i,invalid,invalid,pass,
+XSTS Regex,reD1.v,valid,valid,pass,
+XSTS Regex,reD2.v,valid,valid,pass,
+XSTS Regex,reD3.v,valid,valid,pass,
+XSTS Regex,reD4.v,valid,valid,pass,
+XSTS Regex,reD5.v,valid,valid,pass,
+XSTS Regex,reD6.v,valid,valid,pass,
+XSTS Regex,reD7.i,invalid,invalid,pass,
+XSTS Regex,reD8.i,invalid,invalid,pass,
+XSTS Regex,reE10.v,valid,valid,pass,
+XSTS Regex,reE13.v,valid,valid,pass,
+XSTS Regex,reE14.v,valid,valid,pass,
+XSTS Regex,reF4.v,valid,valid,pass,
+XSTS Regex,reF6.i,invalid,invalid,pass,
+XSTS Regex,reF7.v,valid,valid,pass,
+XSTS Regex,reF8.i,invalid,invalid,pass,
+XSTS Regex,reF9.v,valid,valid,pass,
+XSTS Regex,reF10.v,valid,valid,pass,
+XSTS Regex,reF11.v,valid,valid,pass,
+XSTS Regex,reF12.v,valid,valid,pass,
+XSTS Regex,reF13.i,invalid,invalid,pass,
+XSTS Regex,reF14.i,invalid,invalid,pass,
+XSTS Regex,reF15.i,invalid,invalid,pass,
+XSTS Regex,reF17.i,invalid,invalid,pass,
+XSTS Regex,reF18.i,invalid,invalid,pass,
+XSTS Regex,reF32.v,valid,invalid,fail,
+XSTS Regex,reF34.i,invalid,invalid,pass,
+XSTS Regex,reF36.i,invalid,invalid,pass,
+XSTS Regex,reF39.i,invalid,invalid,pass,
+XSTS Regex,reF40.v,valid,valid,pass,
+XSTS Regex,reF41.i,invalid,invalid,pass,
+XSTS Regex,reF42.i,invalid,valid,fail,
+XSTS Regex,reF43.v,valid,invalid,fail,
+XSTS Regex,reF44.i,invalid,invalid,pass,
+XSTS Regex,reF45.v,valid,valid,pass,
+XSTS Regex,reF46.v,valid,invalid,fail,
+XSTS Regex,reF47.i,invalid,invalid,pass,
+XSTS Regex,reF48.i,invalid,invalid,pass,
+XSTS Regex,reF49.i,invalid,invalid,pass,
+XSTS Regex,reF50.i,invalid,invalid,pass,
+XSTS Regex,reF51.i,invalid,invalid,pass,
+XSTS Regex,reF52.i,invalid,invalid,pass,
+XSTS Regex,reF53.i,invalid,invalid,pass,
+XSTS Regex,reF54.v,valid,valid,pass,
+XSTS Regex,reF55.v,valid,valid,pass,
+XSTS Regex,reG2.i,invalid,invalid,pass,
+XSTS Regex,reG3.i,invalid,invalid,pass,
+XSTS Regex,reG4.v,valid,valid,pass,
+XSTS Regex,reG6.v,valid,valid,pass,
+XSTS Regex,reG7.i,invalid,invalid,pass,
+XSTS Regex,reG8.v,valid,valid,pass,
+XSTS Regex,reG9.i,invalid,invalid,pass,
+XSTS Regex,reG10.i,invalid,invalid,pass,
+XSTS Regex,reG11.v,valid,valid,pass,
+XSTS Regex,reG13.v,valid,valid,pass,
+XSTS Regex,reG14.v,valid,valid,pass,
+XSTS Regex,reG16.i,invalid,invalid,pass,
+XSTS Regex,reG17.i,invalid,invalid,pass,
+XSTS Regex,reG18.v,valid,valid,pass,
+XSTS Regex,reG19.v,valid,valid,pass,
+XSTS Regex,reG20.v,valid,valid,pass,
+XSTS Regex,reG21.i,invalid,invalid,pass,
+XSTS Regex,reG22.v,valid,valid,pass,
+XSTS Regex,reG23.i,invalid,invalid,pass,
+XSTS Regex,reG24.i,invalid,invalid,pass,
+XSTS Regex,reG25.i,invalid,invalid,pass,
+XSTS Regex,reG36.v,valid,valid,pass,
+XSTS Regex,reG38.v,valid,valid,pass,
+XSTS Regex,reG39.i,invalid,invalid,pass,
+XSTS Regex,reG40.i,invalid,invalid,pass,
+XSTS Regex,reG43.v,valid,valid,pass,
+XSTS Regex,reG44.v,valid,valid,pass,
+XSTS Regex,reG45.i,invalid,invalid,pass,
+XSTS Regex,reG47.v,valid,valid,pass,
+XSTS Regex,reG48.i,invalid,invalid,pass,
+XSTS Regex,reG49.v,valid,valid,pass,
+XSTS Regex,reG51.i,invalid,invalid,pass,
+XSTS Regex,reH4.v,valid,valid,pass,
+XSTS Regex,reH5.v,valid,valid,pass,

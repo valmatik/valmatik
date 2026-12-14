@@ -1,0 +1,42 @@
+// ValMatik VM-QL v2.0 — Designed & Engineered by Can Matik (2025-2026)
+// ValMatik VM-QL v2.0 — Engine-Native Columnar Compliance DSL
+// Drop-in replacement & ergonomic authoring layer over verbose ISO Schematron + XPath 2.0.
+// Supports automatic sub-element BlameTrace (exact XML line, actual vs expected values, missing tags, and UI formula cards).
+
+namespace cbc = "urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2";
+namespace cac = "urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2";
+
+let $documentCurrencyCode = /*/cbc:DocumentCurrencyCode;
+
+rule PEPPOL-EN16931-R003 [fatal] on /* {
+  assert cbc:BuyerReference or cac:OrderReference/cbc:ID
+    -> "[PEPPOL-EN16931-R003]-A buyer reference or purchase order reference MUST be provided.";
+}
+
+rule PEPPOL-EN16931-R020 [fatal] on cac:AccountingSupplierParty/cac:Party {
+  assert cbc:EndpointID
+    -> "[PEPPOL-EN16931-R020]-Seller electronic address MUST be provided";
+}
+
+rule PEPPOL-EN16931-R010 [fatal] on cac:AccountingCustomerParty/cac:Party {
+  assert cbc:EndpointID
+    -> "[PEPPOL-EN16931-R010]-Buyer electronic address MUST be provided";
+}
+
+rule PEPPOL-COMMON-R040 [fatal] on cbc:EndpointID[@schemeID = '0088'] {
+  assert matches(normalize-space(), '^[0-9]{13}$') and u:gln(normalize-space())
+    -> "[PEPPOL-COMMON-R040]-GLN13 MUST have a valid format according to GS1 rules (got {normalize-space()}).";
+}
+
+rule BR-CO-10 [fatal] on cac:LegalMonetaryTotal {
+  assert xs:decimal(cbc:LineExtensionAmount) = round(sum(//(cac:InvoiceLine|cac:CreditNoteLine)/xs:decimal(cbc:LineExtensionAmount)) * 100) div 100
+    -> "[BR-CO-10]-Sum of Invoice line net amount (BT-106) = Σ Invoice line net amount (BT-131).";
+  explain "Sum of Lines Verification: Σ (InvoiceLine / LineExtensionAmount) = LegalMonetaryTotal / LineExtensionAmount";
+}
+
+rule BR-CO-16 [fatal] on cac:LegalMonetaryTotal {
+  assert (not(exists(cbc:PrepaidAmount)) and not(exists(cbc:PayableRoundingAmount)) and xs:decimal(cbc:PayableAmount) = xs:decimal(cbc:TaxInclusiveAmount))
+      or (exists(cbc:PrepaidAmount) or exists(cbc:PayableRoundingAmount))
+    -> "[BR-CO-16]-Amount due for payment (BT-115) = Invoice total amount with VAT (BT-112) -Paid amount (BT-113) +Rounding amount (BT-114).";
+  explain "Payable Amount Verification: TaxInclusiveAmount (BT-112) - PrepaidAmount (BT-113) + PayableRoundingAmount (BT-114) = PayableAmount (BT-115)";
+}

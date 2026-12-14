@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  verify:
+    name: Rust 2024 Release, Safe-Only & WASM32
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust stable toolchain and wasm32 target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Run release test suite
+        run: cargo test --locked --release
+
+      - name: Run zero-unsafe (#![forbid(unsafe_code)]) test suite
+        run: cargo test --locked --release --no-default-features --features safe-only
+
+      - name: Verify wasm32-unknown-unknown compilation
+        run: cargo build --locked --release --lib --target wasm32-unknown-unknown --no-default-features --features safe-only
+
+      - name: Verify LSP, X-Ray CLI, rule prover, and artifact digests
+        run: |
+          cargo build --locked --release --bin valmatik
+          python3 tools/protocol_check.py target/release/valmatik
+          ./target/release/valmatik prove rules/CEN-EN16931-UBL.sch
+          python3 tools/verify_public_artifacts.py
+          python3 bench/competitors/phase2.py --verify --out bench/competitors/data/phase2

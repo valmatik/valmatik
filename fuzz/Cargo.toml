@@ -1,0 +1,37 @@
+[package]
+name = "valmatik-fuzz"
+version = "1.0.0"
+authors = ["Can Matik"]
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+valmatik = { path = "../crates/valmatik" }
+valmatik-tape = { path = "../crates/valmatik-tape" }
+
+[workspace]
+
+[[bin]]
+name = "fuzz_xml_tape_and_rules"
+path = "fuzz_targets/fuzz_xml_tape_and_rules.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "fuzz_xsd_and_regex"
+path = "fuzz_targets/fuzz_xsd_and_regex.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "fuzz_vmt_and_flate"
+path = "fuzz_targets/fuzz_vmt_and_flate.rs"
+test = false
+doc = false
+bench = false

@@ -1,0 +1,10 @@
+[package]
+name = "valmatik-xsd"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+description = "ValMatik v1.0.0 (by Can Matik): 100% safe Rust (#![forbid(unsafe_code)]) zero-ReDoS Thompson NFA & multi-file W3C XSD 1.0 validator"
+
+[dependencies]
+valmatik-tape = { path = "../valmatik-tape" }

@@ -1,0 +1,12 @@
+group,passed,failed,unresolved,skipped
+QT3 fn:contains,27,0,3,45
+QT3 fn:starts-with,27,0,2,35
+QT3 fn:ends-with,26,0,2,27
+QT3 fn:matches,59,29,1,77
+QT3 fn:empty,18,0,28,8
+QT3 fn:exists,19,0,32,7
+QT3 fn:boolean,63,0,51,29
+QT3 fn:not,35,4,30,14
+QT3 fn:deep-equal,0,0,152,111
+XSTS DataTypes,150,2,98,0
+XSTS Regex,246,4,0,0

@@ -1,0 +1,37 @@
+{"renderedPdfFields":[{"node_id":1,"term":"BT-1","page":1,"x_pt":328,"y_pt":801,"w_pt":172,"h_pt":17},{"node_id":2,"term":"BT-2","page":1,"x_pt":350,"y_pt":784,"w_pt":150,"h_pt":13},{"node_id":3,"term":"BT-5","page":1,"x_pt":350,"y_pt":768,"w_pt":150,"h_pt":13},{"node_id":6,"term":"BT-131","page":1,"x_pt":485,"y_pt":549,"w_pt":71,"h_pt":20},{"node_id":9,"term":"BT-131","page":1,"x_pt":485,"y_pt":529,"w_pt":71,"h_pt":20},{"node_id":11,"term":"BT-106","page":1,"x_pt":432,"y_pt":264,"w_pt":120,"h_pt":14}],"layers":1,"engineVersion":"5.1.0","sourceKind":"XML","report":{
+  "isValid": false,
+  "rulesetLabel": "ValMatik v5.1.0 (by Can Matik)",
+  "engine": "valmatik v5.1.0 (by Can Matik)",
+  "author": "Can Matik",
+  "elapsedMicros": 31.55,
+  "nodeCount": 12,
+  "summary": { "fatal": 1, "warning": 0, "info": 0 },
+  "breakdown": { "rules": { "fatal": 1, "warning": 0, "info": 0 } },
+  "errors": {
+    "fatal": [
+      {
+"node_id":11,"span":{"byte_start":768,"byte_end":774,"line":17,"column":47,"utf8_col":47,"lsp_utf16_col":47,"end_line":17,"end_column":53,"end_utf8_col":53,"end_lsp_utf16_col":53},"value_span":{"byte_start":768,"byte_end":774,"line":17,"column":47,"utf8_col":47,"lsp_utf16_col":47,"end_line":17,"end_column":53,"end_utf8_col":53,"end_lsp_utf16_col":53},"attr_span":null,"suggested_insert_line":null,"related_spans":[{"node_id":6,"span":{"byte_start":500,"byte_end":505,"line":10,"column":47,"utf8_col":47,"lsp_utf16_col":47,"end_line":10,"end_column":52,"end_utf8_col":52,"end_lsp_utf16_col":52},"decimal":"60"},{"node_id":9,"span":{"byte_start":642,"byte_end":647,"line":14,"column":47,"utf8_col":47,"lsp_utf16_col":47,"end_line":14,"end_column":52,"end_utf8_col":52,"end_lsp_utf16_col":52},"decimal":"40"}],
+        "source": "Schematron",
+        "id": "BR-CO-10",
+        "flag": "fatal",
+        "location": "/*:Invoice[namespace-uri()='urn:oasis:names:specification:ubl:schema:xsd:Invoice-2'][1]/*:LegalMonetaryTotal[namespace-uri()='urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2'][1]",
+        "prettyXpath": "/Invoice[1]/cac:LegalMonetaryTotal[1]",
+        "focalXpath": "/Invoice[1]/cac:LegalMonetaryTotal[1]/cbc:LineExtensionAmount[1]",
+        "test": "xs:decimal(cbc:LineExtensionAmount) = sum(//cac:InvoiceLine/cbc:LineExtensionAmount)",
+        "message": "Net total must equal the sum of the invoice lines.",
+        "line": 17,
+        "endLine": 17,
+        "column": 47,
+        "matchedTag": "cbc:LineExtensionAmount",
+        "xmlSnippet": "<cbc:LineExtensionAmount currencyID=\"EUR\">150.00</cbc:LineExtensionAmount>",
+        "actualValue": "150.00",
+        "expectedValue": "100.00",
+        "formulaHint": "BT-106 = Σ BT-131",
+        "missingElements": []
+      }
+    ],
+    "warning": [],
+    "info": []
+  }
+}
+,"cells":[{"node":1,"label":"BT-1 · Invoice number","value":"INV-2048","span":{"byte_start":290,"byte_end":298,"line":5,"column":11,"utf8_col":11,"lsp_utf16_col":11,"end_line":5,"end_column":19,"end_utf8_col":19,"end_lsp_utf16_col":19},"page":1,"x":22,"y":116,"w":436,"h":32},{"node":2,"label":"BT-2 · Issue date","value":"2026-12-15","span":{"byte_start":325,"byte_end":335,"line":6,"column":18,"utf8_col":18,"lsp_utf16_col":18,"end_line":6,"end_column":28,"end_utf8_col":28,"end_lsp_utf16_col":28},"page":1,"x":22,"y":150,"w":436,"h":32},{"node":3,"label":"BT-5 · Currency code","value":"EUR","span":{"byte_start":380,"byte_end":383,"line":7,"column":29,"utf8_col":29,"lsp_utf16_col":29,"end_line":7,"end_column":32,"end_utf8_col":32,"end_lsp_utf16_col":32},"page":1,"x":22,"y":184,"w":436,"h":32},{"node":6,"label":"BT-131 · Invoice line net amount","value":"60.00","span":{"byte_start":500,"byte_end":505,"line":10,"column":47,"utf8_col":47,"lsp_utf16_col":47,"end_line":10,"end_column":52,"end_utf8_col":52,"end_lsp_utf16_col":52},"page":1,"x":22,"y":218,"w":436,"h":32},{"node":9,"label":"BT-131 · Invoice line net amount","value":"40.00","span":{"byte_start":642,"byte_end":647,"line":14,"column":47,"utf8_col":47,"lsp_utf16_col":47,"end_line":14,"end_column":52,"end_utf8_col":52,"end_lsp_utf16_col":52},"page":1,"x":22,"y":252,"w":436,"h":32},{"node":11,"label":"BT-106 · Sum of line net amounts","value":"150.00","span":{"byte_start":768,"byte_end":774,"line":17,"column":47,"utf8_col":47,"lsp_utf16_col":47,"end_line":17,"end_column":53,"end_utf8_col":53,"end_lsp_utf16_col":53},"page":1,"x":22,"y":286,"w":436,"h":32}],"patch":{"span":{"byte_start":768,"byte_end":774,"line":17,"column":47,"utf8_col":47,"lsp_utf16_col":47,"end_line":17,"end_column":53,"end_utf8_col":53,"end_lsp_utf16_col":53},"replacement":"100.00"}}

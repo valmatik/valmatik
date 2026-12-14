@@ -1,0 +1,50 @@
+// Copyright (c) 2025-2026 Can Matik
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+//! The browser owns a private instance. It copies a rule pack followed by UTF-8 source
+//! into this instance's Vec and reads the response before the next call.
+#![forbid(unsafe_code)]
+use crate::{ValMatikPipeline, xray};
+use std::cell::RefCell;
+thread_local! {static BUFFER:RefCell<Vec<u8>>=const {RefCell::new(Vec::new())};}
+#[used]
+static RESERVE: extern "C" fn(usize) -> usize = vm_inspect_reserve;
+#[used]
+static RUN: extern "C" fn(usize) -> usize = vm_inspect_run;
+#[used]
+static SIZE: extern "C" fn() -> usize = vm_inspect_size;
+#[inline(never)]
+pub extern "C" fn vm_inspect_reserve(size: usize) -> usize {
+    BUFFER.with(|v| {
+        let mut buf = v.borrow_mut();
+        buf.clear();
+        if size > 32 * 1024 * 1024 || buf.try_reserve(size).is_err() {
+            return 0;
+        }
+        buf.resize(size, 0);
+        buf.as_mut_ptr() as usize
+    })
+}
+#[inline(never)]
+pub extern "C" fn vm_inspect_run(split: usize) -> usize {
+    BUFFER.with(|v| {
+        let mut buf = v.borrow_mut();
+        let result = (|| -> Result<String, String> {
+            let (pack, raw) = buf.split_at_checked(split).ok_or("Invalid input length")?;
+            let mut pipe = ValMatikPipeline::new("Offline");
+            pipe.add_vmpack_bytes(pack)?;
+            if pipe.layers.is_empty() {
+                return Err("No loaded rules".into());
+            }
+            let view = xray::inspect(&pipe, raw)?;
+            Ok(view.states())
+        })();
+        *buf = result
+            .unwrap_or_else(|e| format!(r#"{{"error":{}}}"#, xray::q(&e)))
+            .into_bytes();
+        buf.as_ptr() as usize
+    })
+}
+#[inline(never)]
+pub extern "C" fn vm_inspect_size() -> usize {
+    BUFFER.with(|v| v.borrow().len())
+}

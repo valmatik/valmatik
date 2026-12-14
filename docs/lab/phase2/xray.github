@@ -1,0 +1,2 @@
+::error file=examples/xray/invoice.xml,line=17,col=47,endLine=17,endColumn=53,title=BR-CO-10::Net total must equal the sum of the invoice lines.
+

@@ -1,0 +1,223 @@
+{
+  "schema_version": "1.0.0",
+  "edition": "ValMatik Community Edition",
+  "artifacts": [
+    {
+      "path": "rules/CEN-EN16931-UBL.sch",
+      "category": "rule",
+      "license": "EUPL-1.2 / OpenPeppol",
+      "bytes": 311637,
+      "sha256": "a292cf3f33688432e37aa66da1d03aaacb4eaecbdd8ad6040f30e6310d4634d5"
+    },
+    {
+      "path": "rules/en16931/EN16931-CII-validation-preprocessed.sch",
+      "category": "rule",
+      "license": "EUPL-1.2 / OpenPeppol",
+      "bytes": 241696,
+      "sha256": "74fa94df0513881b9c8e369650bb2282f9c8a30bb52ce4ce43d1219e88ccedc2"
+    },
+    {
+      "path": "rules/en16931/EN16931-UBL-validation-preprocessed.sch",
+      "category": "rule",
+      "license": "EUPL-1.2 / OpenPeppol",
+      "bytes": 311147,
+      "sha256": "eb27995ba7bace330475a0afd54a21bb0ebb050d55774949d5e10f65ecef7b95"
+    },
+    {
+      "path": "rules/PEPPOL-EN16931-UBL-2026-05.sch",
+      "category": "rule",
+      "license": "EUPL-1.2 / OpenPeppol",
+      "bytes": 89639,
+      "sha256": "5ddf3a2f6633147b20b7805df9902d825af1a984f10014fcee186d4170364b1d"
+    },
+    {
+      "path": "rules/PEPPOL-EN16931-UBL.sch",
+      "category": "rule",
+      "license": "EUPL-1.2 / OpenPeppol",
+      "bytes": 139117,
+      "sha256": "6436303f7a2c1a4bf5eddd5c89fb0c60e2d563cd725f2ab12b2fd5ad98680ad6"
+    },
+    {
+      "path": "examples/xray/invoice.xml",
+      "category": "example",
+      "license": "Apache-2.0 OR MIT",
+      "bytes": 840,
+      "sha256": "5738ff5c108d4f8c2504e1c86e34466ceb89ecf243d408a13aa506a32a674172"
+    },
+    {
+      "path": "examples/xray/total.sch",
+      "category": "example",
+      "license": "Apache-2.0 OR MIT",
+      "bytes": 775,
+      "sha256": "d4fac7d4ce2f870594f6c34dc0c296672e9fc9242d3bd3c1c3c4c859128be78e"
+    },
+    {
+      "path": "fixtures/official/Allowance-example.xml",
+      "category": "fixture_official",
+      "license": "OpenPeppol / EUPL-1.2",
+      "bytes": 16136,
+      "sha256": "aa3df18eb8c634624637eb229891d989c5cfb7cd0d08894ff8e58c58f247ea5b"
+    },
+    {
+      "path": "fixtures/official/base-creditnote-correction.xml",
+      "category": "fixture_official",
+      "license": "OpenPeppol / EUPL-1.2",
+      "bytes": 9462,
+      "sha256": "08e0ad82e0dbe7e16d7533c01761843343a56954ea24881d0f7f1cce06f8879e"
+    },
+    {
+      "path": "fixtures/official/base-example.xml",
+      "category": "fixture_official",
+      "license": "OpenPeppol / EUPL-1.2",
+      "bytes": 9228,
+      "sha256": "1b7cc3ff1834c8963f2c93f30f171b58002cbf0b2c52dc8765e7e83aebb9f7c9"
+    },
+    {
+      "path": "fixtures/official/peppol.xml",
+      "category": "fixture_official",
+      "license": "OpenPeppol / EUPL-1.2",
+      "bytes": 20150,
+      "sha256": "68f575cb51f44aa11d51137d2d58b7ff0cdbbfa8e2ce26a764981545520b2626"
+    },
+    {
+      "path": "fixtures/official/SB-Allowance-example.xml",
+      "category": "fixture_official",
+      "license": "OpenPeppol / EUPL-1.2",
+      "bytes": 16149,
+      "sha256": "92bbf1c7b235b490dd4e7a28994b612f59f573be10c694d9c5172be4749950b3"
+    },
+    {
+      "path": "fixtures/official/vat-category-E.xml",
+      "category": "fixture_official",
+      "license": "OpenPeppol / EUPL-1.2",
+      "bytes": 5176,
+      "sha256": "4f2f20de65a8c088bba6c43177c75b5066bf30f54b996bc1729a82097a6591db"
+    },
+    {
+      "path": "fixtures/official/Vat-category-S.xml",
+      "category": "fixture_official",
+      "license": "OpenPeppol / EUPL-1.2",
+      "bytes": 12456,
+      "sha256": "59f96ae9a77ed3eda4ac17f499994fbd1b050432edf3bb8c117d7f3bca8d5f95"
+    },
+    {
+      "path": "fixtures/torture/peppol_broken_math.xml",
+      "category": "fixture_synthetic",
+      "license": "CC0-1.0",
+      "bytes": 9183,
+      "sha256": "d308304a9f6f3fd63230f23618d4d792a2d8cb86d9a13b89836f558e1e39ffeb"
+    },
+    {
+      "path": "fixtures/torture/peppol_broken_vat_gln.xml",
+      "category": "fixture_synthetic",
+      "license": "CC0-1.0",
+      "bytes": 9222,
+      "sha256": "102df6817359b712f9f8e846fd53087641c676ddc018a832f82c67c97bd58d4f"
+    },
+    {
+      "path": "fixtures/torture/peppol_err1_math_mismatch.xml",
+      "category": "fixture_synthetic",
+      "license": "CC0-1.0",
+      "bytes": 4666,
+      "sha256": "e62cf47fb83febd7f6b6abbcaef6dff37faab6ecc6a88417547bf192443c74d9"
+    },
+    {
+      "path": "fixtures/torture/peppol_err2_missing_ref_and_endpoint.xml",
+      "category": "fixture_synthetic",
+      "license": "CC0-1.0",
+      "bytes": 4656,
+      "sha256": "5b09a6ec6e1174befab2b55de15cd47d67c25d5304e59e5c21709320316f01c2"
+    },
+    {
+      "path": "fixtures/torture/peppol_err3_vat_category_mismatch.xml",
+      "category": "fixture_synthetic",
+      "license": "CC0-1.0",
+      "bytes": 5864,
+      "sha256": "c40e6f8ad7be32181f58ce079fe84f43a1b423fe2d0d3d894ee48b8b328f289e"
+    },
+    {
+      "path": "fixtures/torture/peppol_err4_negative_price_and_currency.xml",
+      "category": "fixture_synthetic",
+      "license": "CC0-1.0",
+      "bytes": 4713,
+      "sha256": "e29e56be459fc616a815393afb891d13fee2a5f50891bdcbd97ba020b2dc8dd3"
+    },
+    {
+      "path": "corpus/synthetic/syn_adversarial_malformed.xml",
+      "category": "corpus_synthetic",
+      "license": "CC0-1.0",
+      "bytes": 25,
+      "sha256": "1e3b8f8355c6cdfbd9801930d884d6271f81c900721e4be2ac72aa0d0673bc8d"
+    },
+    {
+      "path": "corpus/synthetic/syn_peppol_invalid_BR-27.xml",
+      "category": "corpus_synthetic",
+      "license": "CC0-1.0",
+      "bytes": 5039,
+      "sha256": "5fd1deeb34c9cd32fd3d4de5223ce805aad729635e358934cbc7543d4a55e9a0"
+    },
+    {
+      "path": "corpus/synthetic/syn_peppol_invalid_BR-CO-10.xml",
+      "category": "corpus_synthetic",
+      "license": "CC0-1.0",
+      "bytes": 5040,
+      "sha256": "a699703e954e7e97a7b72aedef20cb31c982b5924a49c6fa0bf7b15e2e25f241"
+    },
+    {
+      "path": "corpus/synthetic/syn_peppol_invalid_BR-CO-15.xml",
+      "category": "corpus_synthetic",
+      "license": "CC0-1.0",
+      "bytes": 5046,
+      "sha256": "2fbad767f8add5bf7d451e2732345570423863c004e0a04974945bd84c266380"
+    },
+    {
+      "path": "corpus/synthetic/syn_peppol_invalid_R051_currency.xml",
+      "category": "corpus_synthetic",
+      "license": "CC0-1.0",
+      "bytes": 5041,
+      "sha256": "531ab3bdec51e69107450fde7f91392cbcd74d9372af748147333867b21350d8"
+    },
+    {
+      "path": "corpus/synthetic/syn_peppol_valid_creditnote.xml",
+      "category": "corpus_synthetic",
+      "license": "CC0-1.0",
+      "bytes": 5078,
+      "sha256": "4e579ef93901c7ccabb9f2cea176eb2e19954e02528558b078368f1a96c32f55"
+    },
+    {
+      "path": "corpus/synthetic/syn_peppol_valid_large_100lines.xml",
+      "category": "corpus_synthetic",
+      "license": "CC0-1.0",
+      "bytes": 62084,
+      "sha256": "5d7f5255bb23a5ff059e5acd0be13ea913d22edafdf87b083f862525b4e8711b"
+    },
+    {
+      "path": "corpus/synthetic/syn_peppol_valid_multicurrency_gbp.xml",
+      "category": "corpus_synthetic",
+      "license": "CC0-1.0",
+      "bytes": 5046,
+      "sha256": "ea65c5e13dff03135ec30a4f9652e1717ff0f7954aab3d3ebfed91d0b96a60c1"
+    },
+    {
+      "path": "corpus/synthetic/syn_peppol_valid_reverse_charge.xml",
+      "category": "corpus_synthetic",
+      "license": "CC0-1.0",
+      "bytes": 5206,
+      "sha256": "22ecce1e63e5c3f470b1d722768227073742bdc5ae19382ca1bb6f3b32f47cca"
+    },
+    {
+      "path": "corpus/synthetic/syn_peppol_valid_standard.xml",
+      "category": "corpus_synthetic",
+      "license": "CC0-1.0",
+      "bytes": 5043,
+      "sha256": "0380860e6392818dd16ec52dbb643ce20706b14e6f96132ff3c1d102d0528808"
+    },
+    {
+      "path": "corpus/synthetic/syn_turkiye_ubltr12_valid.xml",
+      "category": "corpus_synthetic",
+      "license": "CC0-1.0",
+      "bytes": 3201,
+      "sha256": "dfe7ac76c9ec6ad1f0b5b093a02e25579e6b2c1ca5e1161738f6ef8d0ca9a440"
+    }
+  ]
+}

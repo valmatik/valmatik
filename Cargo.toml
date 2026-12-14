@@ -1,0 +1,24 @@
+# ============================================================================
+# ValMatik v1.0.0 Open-Core Community Edition
+# Created, Architected & Engineered by Can Matik (2025-2026)
+# ============================================================================
+[workspace]
+resolver = "3"
+members = [
+    "crates/valmatik-tape",
+    "crates/valmatik-xsd",
+    "crates/valmatik-rules",
+    "crates/valmatik",
+]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2024"
+authors = ["Can Matik <can@valmatik.dev>"]
+license = "Apache-2.0 OR MIT"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"

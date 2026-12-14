@@ -1,0 +1,416 @@
+// Copyright (c) 2025-2026 Can Matik
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+//! Link XPath calls after parsing all declarations, including forward references.
+use crate::{
+    schematron::{CompiledLayer, ContextBranch, MsgSegment},
+    vm_expr::{Axis, CastTarget, UserFunction, VmExpr as E},
+};
+use std::collections::HashMap;
+
+pub fn walk<'a>(root: &'a E, mut visit: impl FnMut(&'a E)) {
+    let mut stack = vec![root];
+    while let Some(e) = stack.pop() {
+        visit(e);
+        match e {
+            E::Seq(items) | E::FuncCall { args: items, .. } => stack.extend(items.iter().rev()),
+            E::NodeIs(a, b)
+            | E::Range(a, b)
+            | E::And(a, b)
+            | E::Or(a, b)
+            | E::Union(a, b)
+            | E::MapSlash { left: a, right: b }
+            | E::Arith {
+                left: a, right: b, ..
+            }
+            | E::Cmp {
+                left: a, right: b, ..
+            }
+            | E::Quantified {
+                domain: a, body: b, ..
+            }
+            | E::ForExpr {
+                domain: a, body: b, ..
+            } => {
+                stack.push(b);
+                stack.push(a)
+            }
+            E::Filter { base, predicates } => {
+                stack.extend(predicates.iter().rev());
+                stack.push(base)
+            }
+            E::UnaryNeg(a) | E::Castable { expr: a, .. } | E::Cast { expr: a, .. } => stack.push(a),
+            E::IfThenElse {
+                cond,
+                then_br,
+                else_br,
+            } => {
+                stack.push(else_br);
+                stack.push(then_br);
+                stack.push(cond)
+            }
+            E::EmptySeq
+            | E::ContextItem
+            | E::Root
+            | E::LiteralDec(_)
+            | E::LiteralNum(_)
+            | E::LiteralStr(_)
+            | E::Var(_)
+            | E::AxisStep { .. } => {}
+        }
+    }
+}
+fn builtin(name: &str, n: usize) -> bool {
+    if let Some(local) = name.strip_prefix("u:") {
+        return match local {
+            "slack" => n == 3,
+            "round" | "hasAllowedDecimals" => n == 2,
+            "gln" | "abn" | "mod11" | "mod97-0208" | "iban" | "nip" | "checkSEOrgnr"
+            | "checkPIVA" | "checkPIVAseIT" | "checkCodiceIPA" | "checkCF" | "checkCF16"
+            | "currencyDecimals" | "currencyScale" => n == 1,
+            _ => false,
+        };
+    }
+    if let Some(local) = name
+        .strip_prefix("xs:")
+        .or_else(|| name.strip_prefix("xsd:"))
+    {
+        return n == 1
+            && matches!(
+                local,
+                "decimal"
+                    | "integer"
+                    | "double"
+                    | "float"
+                    | "string"
+                    | "dateTime"
+                    | "date"
+                    | "boolean"
+                    | "dayTimeDuration"
+                    | "yearMonthDuration"
+            );
+    }
+    match name.strip_prefix("fn:").unwrap_or(name) {
+        "true" | "false" | "position" | "last" | "current" | "current-dateTime"
+        | "current-date" => n == 0,
+        "local-name" | "name" | "namespace-uri" | "normalize-space" | "string-length"
+        | "string" | "data" | "number" => n <= 1,
+        "boolean"
+        | "not"
+        | "exists"
+        | "empty"
+        | "count"
+        | "abs"
+        | "floor"
+        | "ceiling"
+        | "upper-case"
+        | "lower-case"
+        | "string-to-codepoints"
+        | "codepoints-to-string"
+        | "distinct-values"
+        | "reverse"
+        | "document"
+        | "sum" => n == 1,
+        "format-number" => n == 2,
+        "round"
+        | "adjust-date-to-timezone"
+        | "adjust-dateTime-to-timezone"
+        | "round-half-to-even"
+        | "string-join" => (1..=2).contains(&n),
+        "contains" | "starts-with" | "ends-with" | "substring-after" | "substring-before"
+        | "format-integer" => n == 2,
+        "substring" | "matches" | "tokenize" => (2..=3).contains(&n),
+        "replace" => (3..=4).contains(&n),
+        "translate" => n == 3,
+        "concat" => n >= 2,
+        _ => false,
+    }
+}
+pub(crate) fn link(root: &E, defs: &HashMap<String, UserFunction>) -> Result<(), String> {
+    let mut error = None;
+    walk(root, |e| {
+        if let E::FuncCall { name, args } = e {
+            if !builtin(name, args.len())
+                && !defs.get(name).is_some_and(|f| f.params.len() == args.len())
+            {
+                error = Some(format!(
+                    "XPST0017: unsupported XPath function {name}#{}",
+                    args.len()
+                ))
+            }
+            let local = name.strip_prefix("fn:").unwrap_or(name);
+            if matches!(local, "replace" | "tokenize" | "matches")
+                && let Some(E::LiteralStr(pattern)) = args.get(1)
+            {
+                let flags = match args.get(if local == "replace" { 3 } else { 2 }) {
+                    Some(E::LiteralStr(flags)) => flags,
+                    None => "",
+                    _ => return,
+                };
+                let result = valmatik_xsd::xsd_regex::CompiledRegex::compile(pattern, flags)
+                    .and_then(|rx| {
+                        if local != "matches" {
+                            rx.check_separator()?
+                        }
+                        if local == "replace"
+                            && let Some(E::LiteralStr(replacement)) = args.get(2)
+                        {
+                            rx.replace("", replacement)?;
+                        }
+                        Ok(())
+                    });
+                if let Err(e) = result {
+                    error = Some(format!("{local}({pattern}): {e}"))
+                }
+            }
+            if local == "format-number"
+                && !matches!(args.get(1),Some(E::LiteralStr(s)) if s=="#.00")
+            {
+                error = Some("Unsupported format-number picture".into());
+            }
+            if name.trim_start_matches("fn:") == "format-integer"
+                && !matches!(args.get(1),Some(E::LiteralStr(s)) if !s.is_empty()&&s.len()<=64&&s.bytes().all(|b|b==b'0'||b==b'1'))
+            {
+                error = Some("Unsupported format-integer picture".into())
+            }
+        }
+    });
+    error.map_or(Ok(()), Err)
+}
+impl CompiledLayer {
+    pub(crate) fn link_calls(&self) -> Result<(), String> {
+        let check = |e: &E| {
+            link(e, &self.user_funcs)?;
+            let mut error = None;
+            walk(e, |expr| {
+                if let E::FuncCall { name, args } = expr
+                    && name == "document"
+                {
+                    match args.first() {
+                        Some(E::LiteralStr(s))
+                            if self
+                                .ext_docs
+                                .contains_key(s.rsplit('/').next().unwrap_or(s)) => {}
+                        Some(E::LiteralStr(s)) => {
+                            error = Some(format!("FODC0002: unresolved document {s}"))
+                        }
+                        _ => error = Some("Unsupported dynamic document URI".to_owned()),
+                    }
+                }
+            });
+            error.map_or(Ok(()), Err)
+        };
+        for (_, _, e) in &self.global_lets {
+            check(e)?
+        }
+        for f in self.user_funcs.values() {
+            for (_, e) in &f.lets {
+                check(e)?
+            }
+            check(&f.body)?
+        }
+        for p in &self.patterns {
+            for (_, _, e) in &p.lets {
+                check(e)?
+            }
+            for r in &p.rules {
+                for b in &r.branches {
+                    if let ContextBranch::Expr { expr, .. } = b {
+                        check(expr)?
+                    }
+                }
+                for (_, _, e) in &r.lets {
+                    check(e)?
+                }
+                for c in &r.checks {
+                    check(&c.test_expr).map_err(|e| format!("{}: {e}", c.id))?;
+                    for m in &c.message_tpl {
+                        if let MsgSegment::ValueOf(e) | MsgSegment::NodeName(Some(e)) = m {
+                            check(e)?
+                        }
+                    }
+                }
+            }
+        }
+        Ok(())
+    }
+}
+#[derive(Debug)]
+pub struct Finding {
+    pub pattern: usize,
+    pub rule: usize,
+    pub id: String,
+    pub kind: &'static str,
+    pub context: String,
+    pub evidence: String,
+}
+fn raw(b: &ContextBranch) -> &str {
+    match b {
+        ContextBranch::DocRootOnly => "/",
+        ContextBranch::Expr { raw, .. } => raw,
+    }
+}
+fn covers(a: &str, b: &str) -> bool {
+    if a == b {
+        return true;
+    }
+    // Only prove suffix containment for uncomplicated element paths.
+    let plain = |s: &str| {
+        !s.is_empty()
+            && s.split('/').all(|t| {
+                !t.is_empty()
+                    && t.bytes()
+                        .all(|c| c.is_ascii_alphanumeric() || b"_.:-".contains(&c))
+            })
+    };
+    let tail = b.strip_prefix('/').unwrap_or(b);
+    plain(a) && plain(tail) && (tail == a || tail.strip_suffix(a).is_some_and(|s| s.ends_with('/')))
+}
+fn decimal(e: &E) -> bool {
+    matches!(
+        e,
+        E::Cast {
+            target: CastTarget::Decimal,
+            ..
+        }
+    ) || matches!(e,E::FuncCall{name,..} if name=="xs:decimal"||name=="xsd:decimal")
+}
+fn node(e: &E) -> bool {
+    matches!(
+        e,
+        E::AxisStep { .. } | E::MapSlash { .. } | E::ContextItem | E::Filter { .. }
+    )
+}
+/// Evidence refers to the compiled layer. Risk signals are not proof of a wrong invoice decision.
+pub fn prove(layer: &CompiledLayer) -> Vec<Finding> {
+    let mut out = vec![];
+    for (pi, p) in layer.patterns.iter().enumerate() {
+        for (ri, r) in p.rules.iter().enumerate() {
+            let mut emit = |kind, id: String, evidence: String| {
+                out.push(Finding {
+                    pattern: pi + 1,
+                    rule: ri + 1,
+                    kind,
+                    id,
+                    context: r.context_raw.clone(),
+                    evidence,
+                })
+            };
+            if !r.branches.is_empty() {
+                let witnesses: Option<Vec<_>> = r
+                    .branches
+                    .iter()
+                    .map(|b| {
+                        p.rules[..ri]
+                            .iter()
+                            .position(|prev| prev.branches.iter().any(|a| covers(raw(a), raw(b))))
+                            .map(|n| n + 1)
+                    })
+                    .collect();
+                if let Some(w) = witnesses {
+                    emit(
+                        "covered-context",
+                        r.checks
+                            .iter()
+                            .map(|c| c.id.as_str())
+                            .collect::<Vec<_>>()
+                            .join(","),
+                        format!("Earlier rules by branch {w:?}"),
+                    )
+                }
+            }
+            for (id, src, e) in r
+                .checks
+                .iter()
+                .map(|c| (&c.id, &c.test_raw, &c.test_expr))
+                .chain(r.lets.iter().map(|(n, s, e)| (n, s, e)))
+            {
+                let (mut numeric, mut scan) = (false, false);
+                walk(e, |term| match term {
+                    E::Arith {
+                        left: a, right: b, ..
+                    }
+                    | E::Cmp {
+                        left: a, right: b, ..
+                    } if decimal(a) && node(b) || node(a) && decimal(b) => numeric = true,
+                    E::AxisStep {
+                        axis:
+                            Axis::FollowingSibling
+                            | Axis::PrecedingSibling
+                            | Axis::DescendantOrSelf
+                            | Axis::Descendant,
+                        ..
+                    } => scan = true,
+                    _ => {}
+                });
+                if numeric {
+                    emit("promotion-risk", id.clone(), src.clone())
+                }
+                if scan && r.context_raw.to_ascii_lowercase().contains("line") {
+                    emit("repeated-scan-risk", id.clone(), src.clone())
+                }
+            }
+        }
+    }
+    out
+}
+
+/// None means the pattern may read arbitrary text. Names are over-approximated
+/// without namespaces, so collisions only increase the number of rechecks.
+pub fn text_dependencies(layer: &CompiledLayer) -> Vec<Option<Vec<u64>>> {
+    use crate::vm_expr::NameTest;
+    layer
+        .patterns
+        .iter()
+        .map(|p| {
+            let mut keys = Vec::new();
+            let mut unknown = false;
+            let mut scan = |e: &E| {
+                walk(e, |term| match term {
+                    E::AxisStep {
+                        axis: Axis::Child | Axis::Descendant,
+                        test: NameTest::LocalOnly(h, _) | NameTest::QName(_, h, _),
+                    } => keys.push(*h),
+                    E::AxisStep {
+                        axis: Axis::Attribute,
+                        ..
+                    } => {}
+                    E::AxisStep { .. } | E::Var(_) | E::ContextItem | E::Root => unknown = true,
+                    E::FuncCall { name, args }
+                        if layer.user_funcs.contains_key(name)
+                            || args.is_empty()
+                                && !matches!(
+                                    name.as_str(),
+                                    "true" | "false" | "last" | "position"
+                                ) =>
+                    {
+                        unknown = true
+                    }
+                    _ => {}
+                })
+            };
+            for (_, _, e) in layer.global_lets.iter().chain(&p.lets) {
+                scan(e)
+            }
+            for r in &p.rules {
+                // All contexts must be direct pure paths. Predicates may read any text.
+                if r.branches.iter().any(|b| {
+                    !matches!(
+                        b,
+                        ContextBranch::Expr { slot: Some(_), .. } | ContextBranch::DocRootOnly
+                    )
+                }) {
+                    return None;
+                }
+                for (_, _, e) in &r.lets {
+                    scan(e)
+                }
+                for c in &r.checks {
+                    scan(&c.test_expr)
+                }
+            }
+            keys.sort_unstable();
+            keys.dedup();
+            (!unknown).then_some(keys)
+        })
+        .collect()
+}

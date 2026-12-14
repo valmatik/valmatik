@@ -1,0 +1,4 @@
+5.0.0
+100_EU_OK: xml_B=690473 vmt4_B=237868 vmtd_raw_B=1355433 vmtd_zlib_B=539546 raw_open_p50_ns=3697 zlib_unpack_open_p50_ns=95939
+5.1.0
+100_EU_OK: xml_B=690473 vmt4_B=237868 vmtd_raw_B=1355433 vmtd_zlib_B=539546 raw_open_p50_ns=3617 zlib_unpack_open_p50_ns=95650

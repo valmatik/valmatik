@@ -1,0 +1,12 @@
+error[BR-CO-10] Net total must equal the sum of the invoice lines.
+  --> examples/xray/invoice.xml:17:47
+   17 |     <cbc:LineExtensionAmount currencyID="EUR">150.00</cbc:LineExtensionAmount>
+      |                                               ^^^^^^
+   10 |     <cbc:LineExtensionAmount currencyID="EUR">60.00</cbc:LineExtensionAmount>
+      |                                               -----
+   14 |     <cbc:LineExtensionAmount currencyID="EUR">40.00</cbc:LineExtensionAmount>
+      |                                               -----
+      = BT-106 = Σ BT-131
+      = verified edit  -150.00  +100.00
+ValMatik 5.1.0 · FAIL · 1 finding(s)
+

@@ -1,0 +1,2137 @@
+//! ============================================================================
+//! ValMatik v4.0.0 — Created & Architected by Can Matik
+//! Copyright (c) 2025-2026 Can Matik. All rights reserved (MIT / Apache-2.0).
+//! ============================================================================
+//! `schematron.rs` — Multi-Layer ISO Schematron (`.sch` & `.xsl`) + Native **`VM-QL` (`.vmql`)**
+//! Columnar Rule Compiler, Transpiler, and Provenance-Aware Diagnostic Runner.
+//!
+//! Capabilities:
+//! 1. Compiles official unabridged ISO Schematron `.sch` files (including `<include href="..."/>`,
+//!    `<let>`, `<xsl:function>`, `<value-of select="..."/>`, `<name/>`, `document('..._codedb.xml')`,
+//!    and first-matching-rule-per-pattern semantics) directly to `VmExpr` graphs.
+//! 2. Compiles pre-transformed XSLT Schematron `.xsl` / `.xslt` files (e.g. Saudi ZATCA 3.4.6).
+//! 3. Compiles & transpiles ValMatik's engine-native **`VM-QL` (`.vmql`)** DSL — a compact,
+//!    type-checked, namespace-boilerplate-free rule language designed specifically for ValMatik Studio
+//!    and enterprise ERP/SAP customization, with automatic `.sch -> .vmql` conversion!
+//! 4. Produces `ValidationReportV2` & `RichViolation` JSON 100% compatible with `valmatik.dev` UI
+//!    (Screenshots 1–3) PLUS sub-element `BlameTrace` (`line`, `end_line`, `column`, `focal_xpath`,
+//!    `matched_tag`, `xml_snippet`, `actual_value`, `expected_value`, `missing_elements`, `formula_hint`).
+
+use std::collections::{HashMap, HashSet};
+use std::path::Path;
+use std::sync::Arc;
+
+use super::vm_expr::{
+    BlameTrace, EvalEnv, ExternalDoc, FocusCtx, ItemNode, NumericMode, UserFunction, VmExpr, XItem,
+    parse_xpath as compile_xpath_to_vm_expr,
+};
+use valmatik_tape::hash::fnv1a_64;
+use valmatik_tape::simd_indexer::{TagBucketIndex, index_xml_into_tape};
+use valmatik_tape::tape::{DocumentTape, NO_NODE};
+pub use valmatik_xsd::RichViolation;
+use valmatik_xsd::xsd_regex::CompiledRegex;
+
+#[derive(Debug, Clone)]
+pub enum MsgSegment {
+    Lit(String),
+    ValueOf(VmExpr),
+    NodeName(Option<VmExpr>),
+}
+
+#[derive(Debug, Clone)]
+pub struct CompiledCheck {
+    program: Option<crate::cpu::Program>,
+    pub is_report: bool, // false = `<assert>` (fires when false), true = `<report>` (fires when true)
+    pub id: String,
+    pub flag: String, // "fatal" | "warning" | "info"
+    pub test_raw: String,
+    pub test_expr: VmExpr,
+    pub message_tpl: Vec<MsgSegment>,
+    pub custom_formula: Option<String>,
+}
+
+#[derive(Debug, Clone)]
+pub enum ContextBranch {
+    DocRootOnly,
+    Expr {
+        raw: String,
+        expr: VmExpr,
+        /// Optional anchor local-name hash of the target element for O(1) `TagBucketIndex` rule skipping!
+        leaf_local_hash: Option<u64>,
+        slot: Option<usize>,
+    },
+}
+
+#[derive(Debug, Clone)]
+pub struct CompiledRule {
+    pub context_raw: String,
+    pub branches: Vec<ContextBranch>,
+    pub lets: Vec<(String, String, VmExpr)>,
+    pub checks: Vec<CompiledCheck>,
+}
+
+#[derive(Debug, Clone)]
+pub struct CompiledPattern {
+    pub id: String,
+    pub lets: Vec<(String, String, VmExpr)>,
+    pub rules: Vec<CompiledRule>,
+}
+
+#[derive(Debug, Clone)]
+pub struct CompiledLayer {
+    path_vm: crate::path_vm::PathVm,
+    pub(crate) includes: std::collections::BTreeMap<String, Vec<u8>>,
+    pub source_label: String, // e.g. "CEN (EN16931 1.3.16)"
+    pub layer_key: String,    // e.g. "cen", "peppol", "national"
+    pub ns_map: HashMap<String, u64>,
+    pub global_lets: Vec<(String, String, VmExpr)>,
+    pub user_funcs: HashMap<String, UserFunction>,
+    pub patterns: Vec<CompiledPattern>,
+    pub ext_docs: HashMap<String, (u16, Arc<ExternalDoc>)>,
+    pub ext_by_id: Vec<Arc<ExternalDoc>>,
+}
+
+#[derive(Debug, Clone, Default)]
+pub struct SeverityCounts {
+    pub fatal: usize,
+    pub warning: usize,
+    pub info: usize,
+}
+
+#[derive(Debug, Clone)]
+pub struct ValidationReportV2 {
+    pub is_valid: bool,
+    pub ruleset_label: String,
+    pub elapsed_us: f64,
+    pub node_count: usize,
+    pub summary: SeverityCounts,
+    pub breakdown: Vec<(String, SeverityCounts)>,
+    pub violations: Vec<RichViolation>,
+}
+
+impl ValidationReportV2 {
+    pub fn from_violations(
+        ruleset_label: impl Into<String>,
+        layer_keys: &[String],
+        violations: Vec<RichViolation>,
+        node_count: usize,
+        elapsed_us: f64,
+    ) -> Self {
+        let mut summary = SeverityCounts::default();
+        let mut bmap: Vec<(String, SeverityCounts)> = layer_keys
+            .iter()
+            .map(|k| (k.clone(), SeverityCounts::default()))
+            .collect();
+
+        for v in &violations {
+            match v.flag.as_str() {
+                "warning" => summary.warning += 1,
+                "info" => summary.info += 1,
+                _ => summary.fatal += 1,
+            }
+            if let Some((_, sc)) = bmap.iter_mut().find(|(k, _)| k == &v.layer_key) {
+                match v.flag.as_str() {
+                    "warning" => sc.warning += 1,
+                    "info" => sc.info += 1,
+                    _ => sc.fatal += 1,
+                }
+            } else {
+                let mut sc = SeverityCounts::default();
+                match v.flag.as_str() {
+                    "warning" => sc.warning += 1,
+                    "info" => sc.info += 1,
+                    _ => sc.fatal += 1,
+                }
+                bmap.push((v.layer_key.clone(), sc));
+            }
+        }
+
+        Self {
+            is_valid: summary.fatal == 0,
+            ruleset_label: ruleset_label.into(),
+            elapsed_us,
+            node_count,
+            summary,
+            breakdown: bmap,
+            violations,
+        }
+    }
+
+    /// Serializes directly to ValMatik Studio-compatible JSON (`isValid`, `summary`, `breakdown`, `errors` with `BlameTrace` fields!).
+    pub fn to_valmatik_json(&self) -> String {
+        let mut out = String::with_capacity(1024 + self.violations.len() * 512);
+        out.push_str("{\n");
+        out.push_str(&format!("  \"isValid\": {},\n", self.is_valid));
+        out.push_str(&format!(
+            "  \"rulesetLabel\": \"{}\",\n",
+            json_escape(&self.ruleset_label)
+        ));
+        out.push_str(&format!(
+            "  \"engine\": \"valmatik v{} (by Can Matik)\",\n  \"author\": \"Can Matik\",\n",env!("CARGO_PKG_VERSION")
+        ));
+        out.push_str(&format!("  \"elapsedMicros\": {:.2},\n", self.elapsed_us));
+        out.push_str(&format!("  \"nodeCount\": {},\n", self.node_count));
+        out.push_str(&format!(
+            "  \"summary\": {{ \"fatal\": {}, \"warning\": {}, \"info\": {} }},\n",
+            self.summary.fatal, self.summary.warning, self.summary.info
+        ));
+
+        out.push_str("  \"breakdown\": {");
+        for (i, (k, sc)) in self.breakdown.iter().enumerate() {
+            if i > 0 {
+                out.push(',');
+            }
+            out.push_str(&format!(
+                " \"{}\": {{ \"fatal\": {}, \"warning\": {}, \"info\": {} }}",
+                json_escape(k),
+                sc.fatal,
+                sc.warning,
+                sc.info
+            ));
+        }
+        out.push_str(" },\n");
+
+        out.push_str("  \"errors\": {\n");
+        for (g_idx, group_flag) in ["fatal", "warning", "info"].iter().enumerate() {
+            out.push_str(&format!("    \"{}\": [", group_flag));
+            let items: Vec<&RichViolation> = self
+                .violations
+                .iter()
+                .filter(|v| v.flag == *group_flag)
+                .collect();
+            for (vi, v) in items.iter().enumerate() {
+                if vi > 0 {
+                    out.push(',');
+                }
+                out.push_str("\n      {\n");
+                out.push_str(&v.spans.fields_json()); out.push_str(",\n");
+                out.push_str(&format!(
+                    "        \"source\": \"{}\",\n",
+                    json_escape(&v.source)
+                ));
+                out.push_str(&format!("        \"id\": \"{}\",\n", json_escape(&v.id)));
+                out.push_str(&format!(
+                    "        \"flag\": \"{}\",\n",
+                    json_escape(&v.flag)
+                ));
+                out.push_str(&format!(
+                    "        \"location\": \"{}\",\n",
+                    json_escape(&v.location)
+                ));
+                out.push_str(&format!(
+                    "        \"prettyXpath\": \"{}\",\n",
+                    json_escape(&v.pretty_xpath)
+                ));
+                out.push_str(&format!(
+                    "        \"focalXpath\": \"{}\",\n",
+                    json_escape(&v.focal_xpath)
+                ));
+                out.push_str(&format!(
+                    "        \"test\": \"{}\",\n",
+                    json_escape(&v.test)
+                ));
+                out.push_str(&format!(
+                    "        \"message\": \"{}\",\n",
+                    json_escape(&v.message)
+                ));
+                out.push_str(&format!("        \"line\": {},\n", v.line));
+                out.push_str(&format!("        \"endLine\": {},\n", v.end_line));
+                out.push_str(&format!("        \"column\": {},\n", v.column));
+                out.push_str(&format!(
+                    "        \"matchedTag\": \"{}\",\n",
+                    json_escape(&v.matched_tag)
+                ));
+                out.push_str(&format!(
+                    "        \"xmlSnippet\": \"{}\",\n",
+                    json_escape(&v.xml_snippet)
+                ));
+                out.push_str(&format!(
+                    "        \"actualValue\": {},\n",
+                    opt_json_str(&v.actual_value)
+                ));
+                out.push_str(&format!(
+                    "        \"expectedValue\": {},\n",
+                    opt_json_str(&v.expected_value)
+                ));
+                out.push_str(&format!(
+                    "        \"formulaHint\": {},\n",
+                    opt_json_str(&v.formula_hint)
+                ));
+                out.push_str("        \"missingElements\": [");
+                for (mi, me) in v.missing_elements.iter().enumerate() {
+                    if mi > 0 {
+                        out.push_str(", ");
+                    }
+                    out.push_str(&format!("\"{}\"", json_escape(me)));
+                }
+                out.push_str("]\n      }");
+            }
+            if !items.is_empty() {
+                out.push_str("\n    ");
+            }
+            out.push(']');
+            if g_idx < 2 {
+                out.push(',');
+            }
+            out.push('\n');
+        }
+        out.push_str("  }\n}\n");
+        out
+    }
+}
+
+pub fn json_escape(s: &str) -> String {
+    let mut o = String::with_capacity(s.len() + 8);
+    for c in s.chars() {
+        match c {
+            '"' => o.push_str("\\\""),
+            '\\' => o.push_str("\\\\"),
+            '\n' => o.push_str("\\n"),
+            '\r' => o.push_str("\\r"),
+            '\t' => o.push_str("\\t"),
+            c if (c as u32) < 0x20 => o.push_str(&format!("\\u{:04x}", c as u32)),
+            c => o.push(c),
+        }
+    }
+    o
+}
+
+fn opt_json_str(opt: &Option<String>) -> String {
+    match opt {
+        Some(s) => format!("\"{}\"", json_escape(s)),
+        None => String::from("null"),
+    }
+}
+
+impl CompiledLayer {
+    pub fn compiled_test_count(&self) -> usize {
+        self.patterns
+            .iter()
+            .flat_map(|p| &p.rules)
+            .flat_map(|r| &r.checks)
+            .filter(|c| c.program.is_some())
+            .count()
+    }
+
+    fn prepare_paths(&mut self) {
+        for check in self
+            .patterns
+            .iter_mut()
+            .flat_map(|p| &mut p.rules)
+            .flat_map(|r| &mut r.checks)
+        {
+            if !crate::cpu::expr_calls_user_func(&check.test_expr, &self.user_funcs) {
+                check.program = crate::cpu::Program::compile(&check.test_expr);
+            }
+        }
+        for branch in self
+            .patterns
+            .iter_mut()
+            .flat_map(|p| &mut p.rules)
+            .flat_map(|r| &mut r.branches)
+        {
+            if let ContextBranch::Expr { expr, slot, .. } = branch {
+                *slot = self.path_vm.intern(expr);
+            }
+        }
+    }
+
+    /// Compiles an official ISO Schematron `.sch` file (including `<include>` and external `codedb.xml` dictionaries).
+    pub fn compile_sch_file(
+        path: &Path,
+        source_label: impl Into<String>,
+        layer_key: impl Into<String>,
+    ) -> Result<Self, String> {
+        let raw = std::fs::read(path)
+            .map_err(|e| format!("Failed reading Schematron '{}': {}", path.display(), e))?;
+        let base_dir = path.parent().unwrap_or_else(|| Path::new("."));
+        Self::compile_sch_bytes(&raw, Some(base_dir), source_label, layer_key)
+    }
+
+    pub fn compile_sch_bytes(
+        raw: &[u8],
+        base_dir: Option<&Path>,
+        source_label: impl Into<String>,
+        layer_key: impl Into<String>,
+    ) -> Result<Self, String> {
+        Self::compile_resources(
+            raw,
+            base_dir,
+            source_label.into(),
+            layer_key.into(),
+            Default::default(),
+            vec![],
+        )
+    }
+
+    pub(crate) fn compile_resources(
+        raw: &[u8],
+        base_dir: Option<&Path>,
+        source_label: String,
+        layer_key: String,
+        includes: std::collections::BTreeMap<String, Vec<u8>>,
+        docs: Vec<(String, Vec<u8>)>,
+    ) -> Result<Self, String> {
+        let mut tape = DocumentTape::with_capacity(raw.len() / 36 + 64);
+        index_xml_into_tape(raw, &mut tape)
+            .map_err(|e| format!("Schematron XML syntax error: {}", e.message))?;
+        if tape.is_empty() {
+            return Err("Empty Schematron document".into());
+        }
+
+        let mut layer = CompiledLayer {
+            path_vm: Default::default(),
+            includes: Default::default(),
+            source_label: source_label.into(),
+            layer_key: layer_key.into(),
+            ns_map: HashMap::new(),
+            global_lets: Vec::new(),
+            user_funcs: HashMap::new(),
+            patterns: Vec::new(),
+            ext_docs: HashMap::new(),
+            ext_by_id: Vec::new(),
+        };
+
+        layer.includes = includes;
+        for (name, bytes) in docs {
+            let mut data = DocumentTape::with_capacity(bytes.len() / 36 + 32);
+            index_xml_into_tape(&bytes, &mut data)
+                .map_err(|e| format!("Code list {name}: {}", e.message))?;
+            let id = u16::try_from(layer.ext_by_id.len() + 1).map_err(|_| "Too many code lists")?;
+            let shared = Arc::new(ExternalDoc::index(bytes, data));
+            layer.ext_by_id.push(shared.clone());
+            layer.ext_docs.insert(name, (id, shared));
+        }
+        // Pre-seed standard XPath/XSD prefixes
+        layer
+            .ns_map
+            .insert("xs".into(), fnv1a_64(b"http://www.w3.org/2001/XMLSchema"));
+        layer
+            .ns_map
+            .insert("xsd".into(), fnv1a_64(b"http://www.w3.org/2001/XMLSchema"));
+        layer.ns_map.insert(
+            "fn".into(),
+            fnv1a_64(b"http://www.w3.org/2005/xpath-functions"),
+        );
+
+        // 1. Collect xmlns attributes on root element AND `<ns prefix="..." uri="..."/>` children first
+        collect_ns_declarations(raw, &tape, 0, &mut layer.ns_map);
+
+        // 2. Scan raw text for `document('...xml')` references and pre-index external code databases!
+        if let Some(dir) = base_dir {
+            preload_external_documents(raw, dir, &mut layer);
+        }
+
+        // 3. Parse top-level children of `<schema>` (or `<xsl:stylesheet>`)
+        let root_local = String::from_utf8_lossy(tape.local_name_slice(raw, 0)).into_owned();
+        if root_local == "stylesheet" || root_local == "transform" {
+            parse_xslt_stylesheet_node(raw, &tape, 0, &mut layer)?;
+        } else {
+            parse_schema_children(raw, &tape, 0, base_dir, &mut layer, 0)?;
+        }
+
+        layer.link_calls()?;
+        layer.prepare_paths();
+        Ok(layer)
+    }
+
+    /// Compiles ValMatik's engine-native **`VM-QL` (`.vmql`)** DSL directly into a `CompiledLayer`!
+    ///
+    /// Syntax example:
+    /// ```text
+    /// namespace cbc = "urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2";
+    /// namespace cac = "urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2";
+    /// let $currency = /*/cbc:DocumentCurrencyCode;
+    ///
+    /// rule BR-CO-10 [fatal] on cac:LegalMonetaryTotal {
+    ///   assert xs:decimal(cbc:LineExtensionAmount) = round(sum(//(cac:InvoiceLine|cac:CreditNoteLine)/xs:decimal(cbc:LineExtensionAmount)) * 100) div 100
+    ///     -> "[BR-CO-10]-Sum of Invoice line net amount (BT-106) = Σ Invoice line net amount (BT-131).";
+    ///   explain "Σ (InvoiceLine / LineExtensionAmount) = LegalMonetaryTotal / LineExtensionAmount";
+    /// }
+    /// ```
+    pub fn compile_vmql_str(
+        src: &str,
+        source_label: impl Into<String>,
+        layer_key: impl Into<String>,
+    ) -> Result<Self, String> {
+        let mut layer = CompiledLayer {
+            path_vm: Default::default(),
+            includes: Default::default(),
+            source_label: source_label.into(),
+            layer_key: layer_key.into(),
+            ns_map: HashMap::new(),
+            global_lets: Vec::new(),
+            user_funcs: HashMap::new(),
+            patterns: Vec::new(),
+            ext_docs: HashMap::new(),
+            ext_by_id: Vec::new(),
+        };
+        layer
+            .ns_map
+            .insert("xs".into(), fnv1a_64(b"http://www.w3.org/2001/XMLSchema"));
+        parse_vmql_into_layer(src, &mut layer)?;
+        layer.link_calls()?;
+        layer.prepare_paths();
+        Ok(layer)
+    }
+
+    /// Transpiles any compiled `.sch` layer into clean, readable **ValMatik `VM-QL` (`.vmql`)** source code!
+    pub fn transpile_to_vmql(&self, raw_ns_uris: &[(String, String)]) -> String {
+        let mut out = String::with_capacity(8192);
+        out.push_str(&format!(
+            "// Auto-transpiled to ValMatik VM-QL v3.0 (Engine & DSL by Can Matik) from: {}\n",
+            self.source_label
+        ));
+        out.push_str(&format!("// Layer key: {}\n\n", self.layer_key));
+        for (pfx, uri) in raw_ns_uris {
+            out.push_str(&format!("namespace {} = \"{}\";\n", pfx, uri));
+        }
+        if !raw_ns_uris.is_empty() {
+            out.push('\n');
+        }
+        for (gname, graw, _) in &self.global_lets {
+            out.push_str(&format!("let ${} = {};\n", gname, normalize_ws(graw)));
+        }
+        if !self.global_lets.is_empty() {
+            out.push('\n');
+        }
+        for (pat_idx, pat) in self.patterns.iter().enumerate() {
+            out.push_str(&format!(
+                "// === Pattern {}: {} ===\n",
+                pat_idx + 1,
+                if pat.id.is_empty() {
+                    "default"
+                } else {
+                    &pat.id
+                }
+            ));
+            for (r_idx, rule) in pat.rules.iter().enumerate() {
+                for (c_idx, chk) in rule.checks.iter().enumerate() {
+                    let rid = if chk.id.is_empty() {
+                        format!("RULE_{}_{}_{}", pat_idx + 1, r_idx + 1, c_idx + 1)
+                    } else {
+                        chk.id.clone()
+                    };
+                    out.push_str(&format!(
+                        "rule {} [{}] on {} {{\n",
+                        rid,
+                        chk.flag,
+                        rule.context_raw.trim()
+                    ));
+                    for (pname, praw, _) in &pat.lets {
+                        out.push_str(&format!("  let ${} = {};\n", pname, normalize_ws(praw)));
+                    }
+                    for (rname, rraw, _) in &rule.lets {
+                        out.push_str(&format!("  let ${} = {};\n", rname, normalize_ws(rraw)));
+                    }
+                    let kw = if chk.is_report { "forbid" } else { "assert" };
+                    let msg_preview: String = chk
+                        .message_tpl
+                        .iter()
+                        .map(|seg| match seg {
+                            MsgSegment::Lit(s) => s.clone(),
+                            MsgSegment::ValueOf(_) => String::from("{value}"),
+                            MsgSegment::NodeName(_) => String::from("{name}"),
+                        })
+                        .collect();
+                    out.push_str(&format!(
+                        "  {} {}\n    -> \"{}\";\n",
+                        kw,
+                        chk.test_raw.trim(),
+                        json_escape(msg_preview.trim())
+                    ));
+                    if let Some(fh) = infer_formula_hint(&rid, &chk.test_raw, &chk.custom_formula) {
+                        out.push_str(&format!("  explain \"{}\";\n", json_escape(&fh)));
+                    }
+                    out.push_str("}\n\n");
+                }
+            }
+        }
+        out
+    }
+
+    /// Evaluates this compiled layer against an already-indexed `DocumentTape` + `TagBucketIndex`,
+    /// appending rich root-cause violations into `out_violations`.
+    pub fn evaluate_into(
+        &self,
+        raw: &[u8],
+        tape: &DocumentTape,
+        buckets: &TagBucketIndex,
+        regex_cache: &mut HashMap<String, CompiledRegex>,
+        out_violations: &mut Vec<RichViolation>,
+    ) {
+        self.evaluate_into_with_mode(
+            raw,
+            tape,
+            buckets,
+            regex_cache,
+            NumericMode::ExactDecimal,
+            out_violations,
+        );
+    }
+
+    pub fn evaluate_into_with_mode(
+        &self,
+        raw: &[u8],
+        tape: &DocumentTape,
+        buckets: &TagBucketIndex,
+        regex_cache: &mut HashMap<String, CompiledRegex>,
+        numeric_mode: NumericMode,
+        out_violations: &mut Vec<RichViolation>,
+    ) {
+        self.evaluate_patterns(
+            raw,
+            tape,
+            buckets,
+            regex_cache,
+            numeric_mode,
+            out_violations,
+            None,
+        );
+    }
+
+    /// Evaluate selected patterns when an incremental session has already proven
+    /// all skipped patterns clean. The mask must correspond to this exact layer.
+    pub fn evaluate_patterns(
+        &self,
+        raw: &[u8],
+        tape: &DocumentTape,
+        buckets: &TagBucketIndex,
+        regex_cache: &mut HashMap<String, CompiledRegex>,
+        numeric_mode: NumericMode,
+        out_violations: &mut Vec<RichViolation>,
+        enabled: Option<&[bool]>,
+    ) {
+        if tape.is_empty() {
+            return;
+        }
+
+        #[cfg(not(target_arch = "wasm32"))]
+        let epoch = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .ok()
+            .map(|d| d.as_secs() as i64);
+        #[cfg(target_arch = "wasm32")]
+        let epoch = None;
+        let mut diagnostic = None;
+        // 1. Evaluate global `<let>` variables sequentially against `DocRoot`
+        let mut global_lets_map: HashMap<String, Vec<XItem>> =
+            HashMap::with_capacity(self.global_lets.len());
+        let root_focus = FocusCtx {
+            doc_id: 0,
+            item: ItemNode::DocRoot,
+            pos: 1,
+            size: 1,
+            has_atomic_dot: false,
+        };
+
+        for (gname, _, gexpr) in &self.global_lets {
+            let mut empty_locals = Vec::new();
+            let val = {
+                let mut env = EvalEnv {
+                    buckets,
+                    epoch,
+                    diagnostic: &mut diagnostic,
+                    main_raw: raw,
+                    main_tape: tape,
+                    ext_docs: &self.ext_docs,
+                    ext_by_id: &self.ext_by_id,
+                    user_funcs: &self.user_funcs,
+                    global_lets: &global_lets_map,
+                    rule_context_root: ItemNode::DocRoot,
+                    regex_cache,
+                    numeric_mode,
+                };
+                env.eval(gexpr, root_focus, &mut empty_locals, None)
+            };
+            global_lets_map.insert(gname.clone(), val);
+        }
+
+        // 2. Execute each `<pattern>` with ISO/IEC 19757-3 first-matching-rule-per-pattern semantics!
+        let mut scratch = crate::cpu::Scratch::default();
+        let path_hits = self.path_vm.run(tape);
+        let mut matched_elems = vec![false; tape.len() + 1]; // `0..tape.len()` = Elem, `tape.len()` = DocRoot
+        let mut matched_attrs: HashSet<(u32, u32)> = HashSet::new();
+
+        for (index, pat) in self.patterns.iter().enumerate() {
+            if enabled.is_some_and(|mask| mask.get(index) == Some(&false)) {
+                continue;
+            }
+            matched_elems.fill(false);
+            matched_attrs.clear();
+
+            // Pattern-level `<let>` bindings
+            let mut pat_locals: Vec<(String, Vec<XItem>)> = Vec::with_capacity(pat.lets.len() + 8);
+            for (pname, _, pexpr) in &pat.lets {
+                let mut env = EvalEnv {
+                    buckets,
+                    epoch,
+                    diagnostic: &mut diagnostic,
+                    main_raw: raw,
+                    main_tape: tape,
+                    ext_docs: &self.ext_docs,
+                    ext_by_id: &self.ext_by_id,
+                    user_funcs: &self.user_funcs,
+                    global_lets: &global_lets_map,
+                    rule_context_root: ItemNode::DocRoot,
+                    regex_cache,
+                    numeric_mode,
+                };
+                let v = env.eval(pexpr, root_focus, &mut pat_locals, None);
+                pat_locals.push((pname.clone(), v));
+            }
+            let pat_locals_base_len = pat_locals.len();
+
+            for rule in &pat.rules {
+                // Quick O(1) TagBucket pre-check across branches!
+                let mut candidate_nodes: Vec<ItemNode> = Vec::new();
+                for br in &rule.branches {
+                    match br {
+                        ContextBranch::DocRootOnly => {
+                            candidate_nodes.push(ItemNode::DocRoot);
+                        }
+                        ContextBranch::Expr {
+                            slot: Some(slot), ..
+                        } => path_hits.append(*slot, &mut candidate_nodes),
+                        ContextBranch::Expr {
+                            expr,
+                            leaf_local_hash,
+                            ..
+                        } => {
+                            if let Some(lh) = leaf_local_hash {
+                                if buckets.get(*lh).is_empty() {
+                                    // O(1) instant skip: zero elements with this local tag exist in the XML!
+                                    continue;
+                                }
+                            }
+                            let mut env = EvalEnv {
+                                buckets,
+                                epoch,
+                                diagnostic: &mut diagnostic,
+                                main_raw: raw,
+                                main_tape: tape,
+                                ext_docs: &self.ext_docs,
+                                ext_by_id: &self.ext_by_id,
+                                user_funcs: &self.user_funcs,
+                                global_lets: &global_lets_map,
+                                rule_context_root: ItemNode::DocRoot,
+                                regex_cache,
+                                numeric_mode,
+                            };
+                            pat_locals.truncate(pat_locals_base_len);
+                            let seq = env.eval(expr, root_focus, &mut pat_locals, None);
+                            for it in seq {
+                                if let XItem::Node { doc_id: 0, node } = it {
+                                    candidate_nodes.push(node);
+                                }
+                            }
+                        }
+                    }
+                }
+
+                if candidate_nodes.is_empty() {
+                    continue;
+                }
+                if rule.branches.len() > 1 {
+                    candidate_nodes.sort();
+                    candidate_nodes.dedup();
+                }
+
+                let total_candidates = candidate_nodes.len();
+                for (c_pos, ctx_node) in candidate_nodes.into_iter().enumerate() {
+                    // Enforce ISO Schematron first-matching-rule-per-pattern!
+                    let already_claimed = match ctx_node {
+                        ItemNode::Elem(e) => {
+                            let prev = matched_elems[e as usize];
+                            matched_elems[e as usize] = true;
+                            prev
+                        }
+                        ItemNode::DocRoot => {
+                            let idx = tape.len();
+                            let prev = matched_elems[idx];
+                            matched_elems[idx] = true;
+                            prev
+                        }
+                        ItemNode::Attr { elem, attr_idx } => {
+                            !matched_attrs.insert((elem, attr_idx))
+                        }
+                    };
+                    if already_claimed {
+                        continue;
+                    }
+
+                    pat_locals.truncate(pat_locals_base_len);
+                    let ctx_focus = FocusCtx {
+                        doc_id: 0,
+                        item: ctx_node,
+                        pos: c_pos + 1,
+                        size: total_candidates,
+                        has_atomic_dot: false,
+                    };
+
+                    // Evaluate rule-level `<let>` bindings at `ctx_focus`
+                    for (rname, _, rexpr) in &rule.lets {
+                        let mut env = EvalEnv {
+                            buckets,
+                            epoch,
+                            diagnostic: &mut diagnostic,
+                            main_raw: raw,
+                            main_tape: tape,
+                            ext_docs: &self.ext_docs,
+                            ext_by_id: &self.ext_by_id,
+                            user_funcs: &self.user_funcs,
+                            global_lets: &global_lets_map,
+                            rule_context_root: ctx_node,
+                            regex_cache,
+                            numeric_mode,
+                        };
+                        let v = env.eval(rexpr, ctx_focus, &mut pat_locals, None);
+                        pat_locals.push((rname.clone(), v));
+                    }
+
+                    // Run all `<assert>` and `<report>` checks on `ctx_node`
+                    for chk in &rule.checks {
+                        // Fast path: evaluate WITHOUT `BlameTrace` allocation first!
+                        let passed_ebv = if let Some(fast) = chk.program.as_ref().and_then(|program| {
+                            program.run(
+                                raw,
+                                tape,
+                                buckets,
+                                ctx_node,
+                                numeric_mode,
+                                &pat_locals,
+                                &global_lets_map,
+                                &mut scratch,
+                            )
+                        }) {
+                            fast
+                        } else {
+                            let mut env = EvalEnv {
+                                buckets,
+                                epoch,
+                                diagnostic: &mut diagnostic,
+                                main_raw: raw,
+                                main_tape: tape,
+                                ext_docs: &self.ext_docs,
+                                ext_by_id: &self.ext_by_id,
+                                user_funcs: &self.user_funcs,
+                                global_lets: &global_lets_map,
+                                rule_context_root: ctx_node,
+                                regex_cache,
+                                numeric_mode,
+                            };
+                            let res = env.eval(&chk.test_expr, ctx_focus, &mut pat_locals, None);
+                            env.ebv(&res)
+                        };
+
+                        let triggered = if chk.is_report {
+                            passed_ebv
+                        } else {
+                            !passed_ebv
+                        };
+                        if !triggered {
+                            continue;
+                        }
+
+                        // Violation triggered! Re-evaluate ONLY this failing expression with `BlameTrace` enabled
+                        // to extract exact root-cause sub-element, actual vs expected values, and missing tags!
+                        let mut trace = BlameTrace::default();
+                        let rendered_msg = {
+                            let mut env = EvalEnv {
+                                buckets,
+                                epoch,
+                                diagnostic: &mut diagnostic,
+                                main_raw: raw,
+                                main_tape: tape,
+                                ext_docs: &self.ext_docs,
+                                ext_by_id: &self.ext_by_id,
+                                user_funcs: &self.user_funcs,
+                                global_lets: &global_lets_map,
+                                rule_context_root: ctx_node,
+                                regex_cache,
+                                numeric_mode,
+                            };
+                            let _ = env.eval(
+                                &chk.test_expr,
+                                ctx_focus,
+                                &mut pat_locals,
+                                Some(&mut trace),
+                            );
+                            render_message_tpl(
+                                &mut env,
+                                &chk.message_tpl,
+                                ctx_focus,
+                                &mut pat_locals,
+                            )
+                        };
+
+                        let ctx_elem_idx = ctx_node.elem_idx();
+                        let (svrl_loc, pretty_loc) =
+                            tape.build_svrl_and_pretty_xpath(raw, ctx_elem_idx);
+
+                        // Only origins on the primary tape qualify, including ancestors and sibling branches.
+                        let focal_idx = trace.focal_elem.map(|f|f as usize).filter(|&i|i<tape.len()).unwrap_or(ctx_elem_idx);
+                        let (_, focal_pretty) = tape.build_svrl_and_pretty_xpath(raw, focal_idx);
+                        let (line, end_line, column, snippet) =
+                            tape.locate_span_details(raw, focal_idx);
+                        let mut matched_tag =
+                            String::from_utf8_lossy(tape.qname_slice(raw, focal_idx)).into_owned();
+                        if let ItemNode::Attr { attr_idx, .. } = ctx_node {
+                            let aname =
+                                String::from_utf8_lossy(tape.attr_qname(raw, attr_idx as usize));
+                            matched_tag = format!("{} @{}", matched_tag, aname);
+                        } else if let Some(ref ma) = trace.matched_attr {
+                            matched_tag = format!("{} @{}", matched_tag, ma);
+                        }
+
+                        trace.missing_paths.dedup();
+                        let formula_hint =
+                            infer_formula_hint(&chk.id, &chk.test_raw, &chk.custom_formula);
+
+                        let spans=valmatik_xsd::Locations::capture(raw,tape,focal_idx,matched_tag.split_once(" @").map(|p|p.1),&trace.contributors,!trace.missing_paths.is_empty());
+                        out_violations.push(RichViolation {
+                            spans,
+                            source: self.source_label.clone(),
+                            layer_key: self.layer_key.clone(),
+                            id: chk.id.clone(),
+                            flag: chk.flag.clone(),
+                            location: svrl_loc,
+                            pretty_xpath: pretty_loc,
+                            focal_xpath: focal_pretty,
+                            test: normalize_ws(&chk.test_raw),
+                            message: rendered_msg,
+                            line,
+                            end_line,
+                            column,
+                            matched_tag,
+                            xml_snippet: snippet,
+                            actual_value: trace.actual_value,
+                            expected_value: trace.expected_value,
+                            missing_elements: trace.missing_paths,
+                            formula_hint,
+                        });
+                    }
+                }
+            }
+        }
+        if let Some(message) = diagnostic {
+            out_violations.push(RichViolation {
+                spans:Default::default(),
+                source: self.source_label.clone(),
+                layer_key: self.layer_key.clone(),
+                id: message.split(':').next().unwrap_or("XPATH").into(),
+                flag: "fatal".into(),
+                location: "/".into(),
+                pretty_xpath: "/".into(),
+                focal_xpath: "/".into(),
+                test: "XPath evaluation".into(),
+                message,
+                line: 1,
+                end_line: 1,
+                column: 1,
+                matched_tag: String::new(),
+                xml_snippet: String::new(),
+                actual_value: None,
+                expected_value: None,
+                missing_elements: vec![],
+                formula_hint: None,
+            });
+        }
+    }
+}
+
+fn infer_formula_hint(id: &str, test_raw: &str, custom: &Option<String>) -> Option<String> {
+    if let Some(c) = custom {
+        return Some(c.clone());
+    }
+    let up = id.to_ascii_uppercase();
+    if up.contains("BR-CO-10") || up.contains("IBR-CO-10") {
+        Some("Sum of Lines Verification: Σ (InvoiceLine / LineExtensionAmount) = LegalMonetaryTotal / LineExtensionAmount".into())
+    } else if up.contains("BR-CO-11") || up.contains("IBR-CO-11") {
+        Some("Allowances Verification: Σ (Document-level Allowance / Amount) = LegalMonetaryTotal / AllowanceTotalAmount".into())
+    } else if up.contains("BR-CO-12") || up.contains("IBR-CO-12") {
+        Some("Charges Verification: Σ (Document-level Charge / Amount) = LegalMonetaryTotal / ChargeTotalAmount".into())
+    } else if up.contains("BR-CO-13") || up.contains("IBR-CO-13") {
+        Some("Tax Exclusive Total Verification: LineExtensionAmount - AllowanceTotalAmount + ChargeTotalAmount = TaxExclusiveAmount".into())
+    } else if up.contains("BR-CO-14") || up.contains("IBR-CO-14") {
+        Some(
+            "VAT Breakdown Sum Verification: Σ (TaxSubtotal / TaxAmount) = TaxTotal / TaxAmount"
+                .into(),
+        )
+    } else if up.contains("BR-CO-15") || up.contains("IBR-CO-15") {
+        Some("Tax Inclusive Total Verification: TaxExclusiveAmount (BT-109) + TaxAmount (BT-110) = TaxInclusiveAmount (BT-112)".into())
+    } else if up.contains("BR-CO-16") || up.contains("IBR-CO-16") {
+        Some("Payable Amount Verification: TaxInclusiveAmount (BT-112) - PrepaidAmount (BT-113) + PayableRoundingAmount (BT-114) = PayableAmount (BT-115)".into())
+    } else if test_raw.contains("sum(") {
+        Some(format!(
+            "Columnar Aggregation Check: {}",
+            normalize_ws(test_raw)
+        ))
+    } else {
+        None
+    }
+}
+
+fn render_message_tpl(
+    env: &mut EvalEnv<'_>,
+    tpl: &[MsgSegment],
+    focus: FocusCtx,
+    locals: &mut Vec<(String, Vec<XItem>)>,
+) -> String {
+    let mut raw_msg = String::new();
+    for seg in tpl {
+        match seg {
+            MsgSegment::Lit(s) => raw_msg.push_str(s),
+            MsgSegment::ValueOf(expr) => {
+                let seq = env.eval(expr, focus, locals, None);
+                for (i, it) in seq.iter().enumerate() {
+                    if i > 0 {
+                        raw_msg.push(' ');
+                    }
+                    raw_msg.push_str(&env.item_to_string(it));
+                }
+            }
+            MsgSegment::NodeName(opt_path) => {
+                let target = if let Some(pexpr) = opt_path {
+                    env.eval(pexpr, focus, locals, None)
+                        .first()
+                        .and_then(|x| match *x {
+                            XItem::Node { doc_id, node } => Some((doc_id, node)),
+                            _ => None,
+                        })
+                } else {
+                    Some((focus.doc_id, focus.item))
+                };
+                if let Some((0, ItemNode::Elem(e))) = target {
+                    raw_msg.push_str(&String::from_utf8_lossy(
+                        env.main_tape.qname_slice(env.main_raw, e as usize),
+                    ));
+                }
+            }
+        }
+    }
+    normalize_ws(&raw_msg)
+}
+
+fn normalize_ws(s: &str) -> String {
+    s.split_whitespace().collect::<Vec<_>>().join(" ")
+}
+
+fn collect_ns_declarations(
+    raw: &[u8],
+    tape: &DocumentTape,
+    root_idx: usize,
+    ns_map: &mut HashMap<String, u64>,
+) {
+    let sp = &tape.spans[root_idx];
+    let mut end = raw.len();
+    let mut idx = sp.byte_pos as usize;
+    let mut in_q = 0u8;
+    while idx < raw.len() {
+        let b = raw[idx];
+        if in_q != 0 {
+            if b == in_q {
+                in_q = 0;
+            }
+        } else if b == b'"' || b == b'\'' {
+            in_q = b;
+        } else if b == b'>' {
+            end = idx;
+            break;
+        }
+        idx += 1;
+    }
+    let tag_s = String::from_utf8_lossy(&raw[sp.byte_pos as usize..end]);
+    for tok in tag_s.split_whitespace().skip(1) {
+        if let Some(rest) = tok.strip_prefix("xmlns:") {
+            if let Some((pfx, qv)) = rest.split_once('=') {
+                let uri = qv.trim_matches(|c| c == '"' || c == '\'' || c == '/');
+                ns_map.insert(pfx.to_string(), fnv1a_64(uri.as_bytes()));
+            }
+        }
+    }
+    let mut c = tape.spans[root_idx].first_child;
+    while c != NO_NODE {
+        let ci = c as usize;
+        if tape.local_name_slice(raw, ci) == b"ns" {
+            let pfx = get_attr(raw, tape, ci, "prefix").unwrap_or_default();
+            let uri = get_attr(raw, tape, ci, "uri").unwrap_or_default();
+            if !pfx.is_empty() && !uri.is_empty() {
+                ns_map.insert(pfx, fnv1a_64(uri.as_bytes()));
+            }
+        }
+        c = tape.spans[ci].next_sibling;
+    }
+}
+
+fn preload_external_documents(raw: &[u8], base_dir: &Path, layer: &mut CompiledLayer) {
+    let text = valmatik_tape::tape::decode_xml_entities(raw);
+    let mut pos = 0;
+    while let Some(idx) = text[pos..].find("document(") {
+        let start = pos + idx + "document(".len();
+        pos = start;
+        let rest = text[start..].trim_start();
+        let quote = match rest.chars().next() {
+            Some(q @ ('\'' | '"')) => q,
+            _ => continue,
+        };
+        if let Some(end_q) = rest[1..].find(quote) {
+            let rel = &rest[1..1 + end_q];
+            let base_name = rel.rsplit('/').next().unwrap_or(rel).to_string();
+            if !base_name.is_empty() && !layer.ext_docs.contains_key(&base_name) {
+                let candidate1 = base_dir.join(rel);
+                let candidate2 = base_dir.join(&base_name);
+                let found = if candidate1.exists() {
+                    Some(candidate1)
+                } else if candidate2.exists() {
+                    Some(candidate2)
+                } else {
+                    // Fuzzy profile-aware codedb lookup (e.g. `Factur-X_1.09_EN16931_codedb.xml` -> `FACTUR-X_EN16931_codedb.xml`)
+                    let up = base_name.to_ascii_uppercase();
+                    let prof = ["BASIC-WL", "EXTENDED", "EN16931", "MINIMUM", "BASIC"]
+                        .iter()
+                        .find(|&&kw| up.contains(kw))
+                        .copied();
+                    let mut matched_p = None;
+                    if let (true, Some(kw)) = (up.contains("CODEDB"), prof) {
+                        if let Ok(rd) = std::fs::read_dir(base_dir) {
+                            for ent in rd.flatten() {
+                                let nm = ent.file_name().to_string_lossy().to_ascii_uppercase();
+                                if nm.contains("CODEDB") && nm.contains(kw) {
+                                    matched_p = Some(ent.path());
+                                    break;
+                                }
+                            }
+                        }
+                    }
+                    matched_p
+                };
+                if let Some(fp) = found {
+                    if let Ok(eraw) = std::fs::read(&fp) {
+                        let mut etape = DocumentTape::with_capacity(eraw.len() / 36 + 32);
+                        if index_xml_into_tape(&eraw, &mut etape).is_ok() {
+                            let doc_id = (layer.ext_by_id.len() + 1) as u16;
+                            let rc = Arc::new(ExternalDoc::index(eraw, etape));
+                            layer.ext_by_id.push(rc.clone());
+                            layer.ext_docs.insert(base_name, (doc_id, rc));
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+fn get_attr(raw: &[u8], tape: &DocumentTape, elem_idx: usize, attr_local: &str) -> Option<String> {
+    tape.get_attr_by_local_hash(elem_idx, fnv1a_64(attr_local.as_bytes()))
+        .map(|ai| tape.attr_string_value(raw, ai).into_owned())
+}
+
+fn parse_schema_children(
+    raw: &[u8],
+    tape: &DocumentTape,
+    parent_idx: usize,
+    base_dir: Option<&Path>,
+    layer: &mut CompiledLayer,
+    depth: usize,
+) -> Result<(), String> {
+    if depth > 48 {
+        return Err("Schematron include depth exceeded".into());
+    }
+    collect_ns_declarations(raw, tape, parent_idx, &mut layer.ns_map);
+
+    let mut c = tape.spans[parent_idx].first_child;
+    while c != NO_NODE {
+        let ci = c as usize;
+        let tag = String::from_utf8_lossy(tape.local_name_slice(raw, ci)).into_owned();
+        match tag.as_str() {
+            "include" => {
+                let href = get_attr(raw, tape, ci, "href").ok_or("Missing include href")?;
+                let fname = href.rsplit('/').next().unwrap_or(&href);
+                let (inc_raw, next_dir) = if let Some(dir) = base_dir {
+                    let path = [
+                        dir.join(&href),
+                        dir.join(fname),
+                        dir.parent().unwrap_or(dir).join(fname),
+                    ]
+                    .into_iter()
+                    .find(|p| p.is_file())
+                    .ok_or_else(|| format!("Unresolved Schematron include {href}"))?;
+                    let data = std::fs::read(&path).map_err(|e| e.to_string())?;
+                    preload_external_documents(&data, path.parent().unwrap_or(dir), layer);
+                    if layer
+                        .includes
+                        .insert(href.clone(), data.clone())
+                        .is_some_and(|prev| prev != data)
+                    {
+                        return Err(format!("Ambiguous include {href}"));
+                    }
+                    (data, path.parent().map(Path::to_owned))
+                } else {
+                    (
+                        layer
+                            .includes
+                            .get(&href)
+                            .cloned()
+                            .ok_or_else(|| format!("Unresolved embedded include {href}"))?,
+                        None,
+                    )
+                };
+                let mut inc_tape = DocumentTape::with_capacity(inc_raw.len() / 36 + 32);
+                index_xml_into_tape(&inc_raw, &mut inc_tape)
+                    .map_err(|e| format!("Included Schematron parse error: {}", e.message))?;
+                if !inc_tape.is_empty() {
+                    let inc_root = String::from_utf8_lossy(inc_tape.local_name_slice(&inc_raw, 0))
+                        .into_owned();
+                    if inc_root == "pattern" {
+                        let mut pat = parse_pattern_node(&inc_raw, &inc_tape, 0, &layer.ns_map)?;
+                        if pat.rules.is_empty() && !pat.lets.is_empty() {
+                            layer.global_lets.extend(std::mem::take(&mut pat.lets));
+                        }
+                        layer.patterns.push(pat);
+                    } else if inc_root == "rule" {
+                        let rule = parse_rule_node(&inc_raw, &inc_tape, 0, &layer.ns_map)?;
+                        layer.patterns.push(CompiledPattern {
+                            id: fname.to_string(),
+                            lets: Vec::new(),
+                            rules: vec![rule],
+                        });
+                    } else {
+                        parse_schema_children(
+                            &inc_raw,
+                            &inc_tape,
+                            0,
+                            next_dir.as_deref(),
+                            layer,
+                            depth + 1,
+                        )?;
+                    }
+                }
+            }
+            "let" => {
+                if let (Some(name), Some(val_str)) = (
+                    get_attr(raw, tape, ci, "name"),
+                    get_attr(raw, tape, ci, "value"),
+                ) {
+                    {
+                        let expr = compile_xpath_to_vm_expr(&val_str, &layer.ns_map)?;
+                        layer.global_lets.push((name, val_str, expr));
+                    }
+                }
+            }
+            "variable" => {
+                if let (Some(name), Some(sel_str)) = (
+                    get_attr(raw, tape, ci, "name"),
+                    get_attr(raw, tape, ci, "select"),
+                ) {
+                    {
+                        let expr = compile_xpath_to_vm_expr(&sel_str, &layer.ns_map)?;
+                        let local_n = name.split(':').next_back().unwrap_or(&name).to_string();
+                        layer.global_lets.push((local_n, sel_str, expr));
+                    }
+                }
+            }
+            "function" => {
+                parse_xsl_function(raw, tape, ci, &layer.ns_map, &mut layer.user_funcs)?;
+            }
+            "pattern" => {
+                let mut pat = parse_pattern_node(raw, tape, ci, &layer.ns_map)?;
+                if pat.rules.is_empty() && !pat.lets.is_empty() {
+                    layer.global_lets.extend(std::mem::take(&mut pat.lets));
+                }
+                layer.patterns.push(pat);
+            }
+            _ => {}
+        }
+        c = tape.spans[ci].next_sibling;
+    }
+    Ok(())
+}
+
+fn parse_xsl_function(
+    raw: &[u8],
+    tape: &DocumentTape,
+    fn_idx: usize,
+    ns_map: &HashMap<String, u64>,
+    user_funcs: &mut HashMap<String, UserFunction>,
+) -> Result<(), String> {
+    let fname = match get_attr(raw, tape, fn_idx, "name") {
+        Some(n) => n,
+        None => return Err("Missing xsl:function name".into()),
+    };
+    let mut params = Vec::new();
+    let mut lets = Vec::new();
+    let mut body_expr: Option<VmExpr> = None;
+
+    let mut c = tape.spans[fn_idx].first_child;
+    while c != NO_NODE {
+        let ci = c as usize;
+        let tag = String::from_utf8_lossy(tape.local_name_slice(raw, ci));
+        match tag.as_ref() {
+            "param" => {
+                if let Some(pn) = get_attr(raw, tape, ci, "name") {
+                    params.push(pn.split(':').next_back().unwrap_or(&pn).to_string());
+                }
+            }
+            "variable" => {
+                if let (Some(vn), Some(sel)) = (
+                    get_attr(raw, tape, ci, "name"),
+                    get_attr(raw, tape, ci, "select"),
+                ) {
+                    {
+                        let ex = compile_xpath_to_vm_expr(&sel, ns_map)?;
+                        lets.push((vn.split(':').next_back().unwrap_or(&vn).to_string(), ex));
+                    }
+                }
+            }
+            "sequence" | "value-of" => {
+                if let Some(sel) = get_attr(raw, tape, ci, "select") {
+                    {
+                        let ex = compile_xpath_to_vm_expr(&sel, ns_map)?;
+                        body_expr = Some(ex);
+                    }
+                }
+            }
+            "choose" => {
+                if let Some(ex) = parse_xsl_choose_as_expr(raw, tape, ci, ns_map)? {
+                    body_expr = Some(ex);
+                }
+            }
+            _ => {}
+        }
+        c = tape.spans[ci].next_sibling;
+    }
+
+    if let Some(body) = body_expr {
+        let local = fname.split(':').next_back().unwrap_or(&fname).to_string();
+        let uf = UserFunction { params, lets, body };
+        user_funcs.insert(fname, uf.clone());
+        user_funcs.insert(local, uf);
+    }
+    Ok(())
+}
+
+fn parse_xsl_choose_as_expr(
+    raw: &[u8],
+    tape: &DocumentTape,
+    choose_idx: usize,
+    ns_map: &HashMap<String, u64>,
+) -> Result<Option<VmExpr>, String> {
+    let mut branches: Vec<(VmExpr, VmExpr)> = Vec::new();
+    let mut otherwise = VmExpr::EmptySeq;
+    let mut c = tape.spans[choose_idx].first_child;
+    while c != NO_NODE {
+        let ci = c as usize;
+        let tag = String::from_utf8_lossy(tape.local_name_slice(raw, ci));
+        if tag == "when" {
+            if let Some(tstr) = get_attr(raw, tape, ci, "test") {
+                {
+                    let cond = compile_xpath_to_vm_expr(&tstr, ns_map)?;
+                    if let Some(val) = extract_first_select_in_block(raw, tape, ci, ns_map)? {
+                        branches.push((cond, val));
+                    }
+                }
+            }
+        } else if tag == "otherwise" {
+            if let Some(val) = extract_first_select_in_block(raw, tape, ci, ns_map)? {
+                otherwise = val;
+            }
+        }
+        c = tape.spans[ci].next_sibling;
+    }
+    let mut acc = otherwise;
+    for (cond, then_br) in branches.into_iter().rev() {
+        acc = VmExpr::IfThenElse {
+            cond: Box::new(cond),
+            then_br: Box::new(then_br),
+            else_br: Box::new(acc),
+        };
+    }
+    Ok(Some(acc))
+}
+
+fn extract_first_select_in_block(
+    raw: &[u8],
+    tape: &DocumentTape,
+    block_idx: usize,
+    ns_map: &HashMap<String, u64>,
+) -> Result<Option<VmExpr>, String> {
+    let mut c = tape.spans[block_idx].first_child;
+    while c != NO_NODE {
+        let ci = c as usize;
+        let tag = String::from_utf8_lossy(tape.local_name_slice(raw, ci));
+        if matches!(tag.as_ref(), "sequence" | "value-of") {
+            if let Some(sel) = get_attr(raw, tape, ci, "select") {
+                {
+                    let ex = compile_xpath_to_vm_expr(&sel, ns_map)?;
+                    return Ok(Some(ex));
+                }
+            }
+        } else if tag == "choose" {
+            return parse_xsl_choose_as_expr(raw, tape, ci, ns_map);
+        }
+        c = tape.spans[ci].next_sibling;
+    }
+    Ok(None)
+}
+
+fn parse_pattern_node(
+    raw: &[u8],
+    tape: &DocumentTape,
+    pat_idx: usize,
+    ns_map: &HashMap<String, u64>,
+) -> Result<CompiledPattern, String> {
+    let id = get_attr(raw, tape, pat_idx, "id").unwrap_or_default();
+    let mut lets = Vec::new();
+    let mut rules = Vec::new();
+
+    let mut c = tape.spans[pat_idx].first_child;
+    while c != NO_NODE {
+        let ci = c as usize;
+        let tag = String::from_utf8_lossy(tape.local_name_slice(raw, ci));
+        match tag.as_ref() {
+            "let" => {
+                if let (Some(n), Some(v)) = (
+                    get_attr(raw, tape, ci, "name"),
+                    get_attr(raw, tape, ci, "value"),
+                ) {
+                    {
+                        let ex = compile_xpath_to_vm_expr(&v, ns_map)?;
+                        lets.push((n, v, ex));
+                    }
+                }
+            }
+            "rule" => {
+                if get_attr(raw, tape, ci, "abstract").as_deref() == Some("true") {
+                    c = tape.spans[ci].next_sibling;
+                    continue;
+                }
+                rules.push(parse_rule_node(raw, tape, ci, ns_map)?);
+            }
+            _ => {}
+        }
+        c = tape.spans[ci].next_sibling;
+    }
+
+    Ok(CompiledPattern { id, lets, rules })
+}
+
+fn parse_rule_node(
+    raw: &[u8],
+    tape: &DocumentTape,
+    rule_idx: usize,
+    ns_map: &HashMap<String, u64>,
+) -> Result<CompiledRule, String> {
+    let context_raw = get_attr(raw, tape, rule_idx, "context").unwrap_or_else(|| "/".into());
+    let branches = parse_context_pattern(&context_raw, ns_map)?;
+    let mut lets = Vec::new();
+    let mut checks = Vec::new();
+
+    let mut c = tape.spans[rule_idx].first_child;
+    while c != NO_NODE {
+        let ci = c as usize;
+        let tag = String::from_utf8_lossy(tape.local_name_slice(raw, ci));
+        match tag.as_ref() {
+            "let" => {
+                if let (Some(n), Some(v)) = (
+                    get_attr(raw, tape, ci, "name"),
+                    get_attr(raw, tape, ci, "value"),
+                ) {
+                    {
+                        let ex = compile_xpath_to_vm_expr(&v, ns_map)?;
+                        lets.push((n, v, ex));
+                    }
+                }
+            }
+            "assert" | "report" => {
+                let is_report = tag == "report";
+                let id = get_attr(raw, tape, ci, "id").unwrap_or_default();
+                let raw_flag = get_attr(raw, tape, ci, "flag")
+                    .or_else(|| get_attr(raw, tape, ci, "role"))
+                    .unwrap_or_else(|| "fatal".into());
+                let flag = normalize_severity_flag(&raw_flag);
+                let test_raw = get_attr(raw, tape, ci, "test")
+                    .ok_or_else(|| format!("Missing test for {id}"))?;
+                let test_expr = compile_xpath_to_vm_expr(&test_raw, ns_map).map_err(|e| {
+                    format!("Rule '{}' test XPath error in `{}`: {}", id, test_raw, e)
+                })?;
+                let message_tpl = extract_mixed_message_tpl(raw, tape, ci, ns_map)?;
+                checks.push(CompiledCheck {
+                    program: None,
+                    is_report,
+                    id,
+                    flag,
+                    test_raw,
+                    test_expr,
+                    message_tpl,
+                    custom_formula: None,
+                });
+            }
+            _ => {}
+        }
+        c = tape.spans[ci].next_sibling;
+    }
+
+    Ok(CompiledRule {
+        context_raw,
+        branches,
+        lets,
+        checks,
+    })
+}
+
+fn normalize_severity_flag(raw: &str) -> String {
+    let low = raw.trim().to_ascii_lowercase();
+    if low.contains("warn") {
+        String::from("warning")
+    } else if low.contains("info") || low.contains("information") || low.contains("notice") {
+        String::from("info")
+    } else {
+        String::from("fatal")
+    }
+}
+
+/// Extracts mixed text + `<value-of select="..."/>` + `<name path="..."/>` from raw XML slice of `<assert>`/`<report>`.
+fn extract_mixed_message_tpl(
+    raw: &[u8],
+    tape: &DocumentTape,
+    check_idx: usize,
+    ns_map: &HashMap<String, u64>,
+) -> Result<Vec<MsgSegment>, String> {
+    let sp = &tape.spans[check_idx];
+    if sp.first_child == NO_NODE {
+        return Ok(vec![MsgSegment::Lit(
+            tape.element_string_value(raw, check_idx).into_owned(),
+        )]);
+    }
+
+    // Find end `>` of opening `<assert ...>` tag
+    let mut p = sp.byte_pos as usize;
+    let mut in_q: u8 = 0;
+    while p < raw.len() {
+        let b = raw[p];
+        if in_q != 0 {
+            if b == in_q {
+                in_q = 0;
+            }
+        } else if b == b'"' || b == b'\'' {
+            in_q = b;
+        } else if b == b'>' {
+            p += 1;
+            break;
+        }
+        p += 1;
+    }
+
+    // Walk direct children (`<value-of>`, `<name>`, `<emph>`, etc.) interleaved with raw text
+    let mut segs = Vec::new();
+    let mut cursor = p;
+    let mut c = sp.first_child;
+    while c != NO_NODE {
+        let ci = c as usize;
+        let csp = &tape.spans[ci];
+        let cstart = csp.byte_pos as usize;
+        if cstart > cursor && cstart <= raw.len() {
+            let txt = valmatik_tape::tape::decode_xml_entities(&raw[cursor..cstart]).into_owned();
+            if !txt.is_empty() {
+                segs.push(MsgSegment::Lit(txt));
+            }
+        }
+        let ctag = String::from_utf8_lossy(tape.local_name_slice(raw, ci));
+        if ctag == "value-of" {
+            if let Some(sel) = get_attr(raw, tape, ci, "select") {
+                {
+                    let ex = compile_xpath_to_vm_expr(&sel, ns_map)?;
+                    segs.push(MsgSegment::ValueOf(ex));
+                }
+            }
+        } else if ctag == "name" {
+            let pexpr = get_attr(raw, tape, ci, "path")
+                .map(|ps| compile_xpath_to_vm_expr(&ps, ns_map))
+                .transpose()?;
+            segs.push(MsgSegment::NodeName(pexpr));
+        } else {
+            let inner = tape.element_string_value(raw, ci).into_owned();
+            if !inner.is_empty() {
+                segs.push(MsgSegment::Lit(inner));
+            }
+        }
+        cursor = (csp.close_end_pos as usize).max(cstart);
+        c = csp.next_sibling;
+    }
+
+    // Trailing text before `</assert>` / `</report>`
+    let close_limit = (sp.close_end_pos as usize).min(raw.len());
+    if cursor < close_limit {
+        if let Some(rel_lt) = raw[cursor..close_limit].iter().rposition(|&b| b == b'<') {
+            let end_txt = cursor + rel_lt;
+            if end_txt > cursor {
+                let txt =
+                    valmatik_tape::tape::decode_xml_entities(&raw[cursor..end_txt]).into_owned();
+                if !txt.is_empty() {
+                    segs.push(MsgSegment::Lit(txt));
+                }
+            }
+        }
+    }
+
+    Ok(segs)
+}
+
+/// Splits top-level `|` union branches in `<rule context="...">` and compiles each XSLT pattern branch.
+pub fn compile_context_pattern(
+    ctx: &str,
+    ns: &HashMap<String, u64>,
+) -> Result<Vec<ContextBranch>, String> {
+    let branches = parse_context_pattern(ctx, ns)?;
+    for br in &branches {
+        if let ContextBranch::Expr { expr, .. } = br {
+            crate::analysis::link(expr, &HashMap::new())?
+        }
+    }
+    Ok(branches)
+}
+fn parse_context_pattern(
+    ctx_str: &str,
+    ns_map: &HashMap<String, u64>,
+) -> Result<Vec<ContextBranch>, String> {
+    let parts = split_top_level_pipe(ctx_str);
+    let mut out = Vec::with_capacity(parts.len());
+    for part in parts {
+        let t = part.trim();
+        if t.is_empty() {
+            continue;
+        }
+        if t == "/" {
+            out.push(ContextBranch::DocRootOnly);
+            continue;
+        }
+        let xpath_src = if t.starts_with('/') {
+            t.to_string()
+        } else {
+            format!("//{}", t)
+        };
+        let expr = compile_xpath_to_vm_expr(&xpath_src, ns_map)
+            .map_err(|e| format!("Context pattern compile error in `{}`: {}", t, e))?;
+        let leaf_local_hash = extract_anchor_leaf_local_hash(&expr);
+        out.push(ContextBranch::Expr {
+            raw: t.to_string(),
+            expr,
+            leaf_local_hash,
+            slot: None,
+        });
+    }
+    Ok(out)
+}
+
+fn split_top_level_pipe(s: &str) -> Vec<&str> {
+    let mut res = Vec::new();
+    let bytes = s.as_bytes();
+    let mut p_depth = 0i32;
+    let mut b_depth = 0i32;
+    let mut in_q: u8 = 0;
+    let mut last = 0usize;
+    let mut i = 0usize;
+    while i < bytes.len() {
+        let c = bytes[i];
+        if in_q != 0 {
+            if c == in_q {
+                in_q = 0;
+            }
+        } else {
+            match c {
+                b'\'' | b'"' => in_q = c,
+                b'(' => p_depth += 1,
+                b')' => p_depth -= 1,
+                b'[' => b_depth += 1,
+                b']' => b_depth -= 1,
+                b'|' if p_depth == 0 && b_depth == 0 => {
+                    res.push(&s[last..i]);
+                    last = i + 1;
+                }
+                _ => {}
+            }
+        }
+        i += 1;
+    }
+    res.push(&s[last..]);
+    res
+}
+
+fn extract_anchor_leaf_local_hash(expr: &VmExpr) -> Option<u64> {
+    match expr {
+        VmExpr::AxisStep {
+            axis:
+                super::vm_expr::Axis::Child
+                | super::vm_expr::Axis::Descendant
+                | super::vm_expr::Axis::SelfAxis,
+            test,
+        } => match test {
+            super::vm_expr::NameTest::LocalOnly(lh, _)
+            | super::vm_expr::NameTest::QName(_, lh, _) => Some(*lh),
+            _ => None,
+        },
+        VmExpr::Filter { base, .. } => extract_anchor_leaf_local_hash(base),
+        VmExpr::MapSlash { right, .. } => extract_anchor_leaf_local_hash(right),
+        _ => None,
+    }
+}
+
+/// Parses pre-compiled XSLT Schematron `.xsl` / `.xslt` stylesheets (such as Saudi ZATCA 3.4.6).
+fn parse_xslt_stylesheet_node(
+    raw: &[u8],
+    tape: &DocumentTape,
+    root_idx: usize,
+    layer: &mut CompiledLayer,
+) -> Result<(), String> {
+    let mut rules = Vec::new();
+    let mut c = tape.spans[root_idx].first_child;
+    while c != NO_NODE {
+        let ci = c as usize;
+        let tag = String::from_utf8_lossy(tape.local_name_slice(raw, ci));
+        if tag == "variable" {
+            if let (Some(n), Some(sel)) = (
+                get_attr(raw, tape, ci, "name"),
+                get_attr(raw, tape, ci, "select"),
+            ) {
+                {
+                    let ex = compile_xpath_to_vm_expr(&sel, &layer.ns_map)?;
+                    let local_n = n.split(':').next_back().unwrap_or(&n).to_string();
+                    layer.global_lets.push((local_n, sel, ex));
+                }
+            }
+        } else if tag == "function" {
+            parse_xsl_function(raw, tape, ci, &layer.ns_map, &mut layer.user_funcs)?;
+        } else if tag == "template" {
+            if let Some(m) = get_attr(raw, tape, ci, "match") {
+                let mut checks = Vec::new();
+                collect_xslt_svrl_asserts(raw, tape, ci, &layer.ns_map, &mut checks)?;
+                if !checks.is_empty() {
+                    {
+                        let branches = parse_context_pattern(&m, &layer.ns_map)?;
+                        let mut lets = Vec::new();
+                        for j in ci + 1..tape.spans[ci].subtree_end as usize {
+                            if tape.local_name_slice(raw, j) == b"variable"
+                                && tape.local_name_slice(raw, tape.parents[j] as usize) == b"rule"
+                            {
+                                let n = get_attr(raw, tape, j, "name")
+                                    .ok_or("Missing variable name")?;
+                                let select = get_attr(raw, tape, j, "select")
+                                    .ok_or("Missing variable expression")?;
+                                let expr = compile_xpath_to_vm_expr(&select, &layer.ns_map)?;
+                                lets.push((n, select, expr));
+                            }
+                        }
+                        rules.push(CompiledRule {
+                            context_raw: m,
+                            branches,
+                            lets,
+                            checks,
+                        });
+                    }
+                }
+            }
+        }
+        c = tape.spans[ci].next_sibling;
+    }
+    if !rules.is_empty() {
+        layer.patterns.push(CompiledPattern {
+            id: "xslt-compiled".into(),
+            lets: Vec::new(),
+            rules,
+        });
+    }
+    Ok(())
+}
+
+// Compile the conditions that lead to each emitted SVRL diagnostic. Wrapping
+// inner guards before outer selects preserves the focus for nested for-each.
+fn collect_xslt_svrl_asserts(
+    raw: &[u8],
+    tape: &DocumentTape,
+    template: usize,
+    ns: &HashMap<String, u64>,
+    checks: &mut Vec<CompiledCheck>,
+) -> Result<(), String> {
+    for i in template + 1..tape.spans[template].subtree_end as usize {
+        let kind = tape.local_name_slice(raw, i);
+        if !matches!(kind, b"failed-assert" | b"successful-report") {
+            continue;
+        }
+        let id = get_attr(raw, tape, i, "id").unwrap_or_default();
+        let flag = normalize_severity_flag(
+            &get_attr(raw, tape, i, "flag").unwrap_or_else(|| "fatal".into()),
+        );
+        let mut expr = String::from("true()");
+        let mut parent = tape.parents[i] as usize;
+        while parent != template {
+            let tag = tape.local_name_slice(raw, parent);
+            if matches!(tag, b"when" | b"otherwise") {
+                let choose = tape.parents[parent] as usize;
+                let mut prior = tape.spans[choose].first_child;
+                while prior != NO_NODE && prior as usize != parent {
+                    let j = prior as usize;
+                    if tape.local_name_slice(raw, j) == b"when" {
+                        let condition =
+                            get_attr(raw, tape, j, "test").ok_or("Missing xsl:when test")?;
+                        // The per-pattern claim bitmap implements the wrapper
+                        // inserted by SchXslt for its next-match dispatch.
+                        if !condition.starts_with("$schxslt:patterns-matched[") {
+                            expr = format!("not({condition}) and ({expr})");
+                        }
+                    }
+                    prior = tape.spans[j].next_sibling;
+                }
+            }
+            if matches!(tag, b"when" | b"if") {
+                let test = get_attr(raw, tape, parent, "test").ok_or("Missing XSLT condition")?;
+                expr = format!("({test}) and ({expr})");
+            } else if tag == b"for-each" {
+                let select =
+                    get_attr(raw, tape, parent, "select").ok_or("Missing xsl:for-each select")?;
+                expr = format!("exists(({select})[boolean({expr})])");
+            }
+            parent = tape.parents[parent] as usize;
+        }
+        let test_expr = compile_xpath_to_vm_expr(&expr, ns).map_err(|e| format!("{id}: {e}"))?;
+        checks.push(CompiledCheck {
+            program: None,
+            is_report: true,
+            id,
+            flag,
+            test_raw: expr,
+            test_expr,
+            message_tpl: vec![MsgSegment::Lit(extract_svrl_text(raw, tape, i))],
+            custom_formula: None,
+        });
+    }
+    Ok(())
+}
+
+fn extract_svrl_text(raw: &[u8], tape: &DocumentTape, svrl_idx: usize) -> String {
+    let mut c = tape.spans[svrl_idx].first_child;
+    while c != NO_NODE {
+        let ci = c as usize;
+        if tape.local_name_slice(raw, ci) == b"text" {
+            return normalize_ws(&tape.element_string_value(raw, ci));
+        }
+        c = tape.spans[ci].next_sibling;
+    }
+    normalize_ws(&tape.element_string_value(raw, svrl_idx))
+}
+
+/// Parses ValMatik's native **`VM-QL` (`.vmql`)** DSL!
+fn parse_vmql_into_layer(src: &str, layer: &mut CompiledLayer) -> Result<(), String> {
+    // Strip `//` line comments
+    let mut cleaned = String::with_capacity(src.len());
+    for line in src.lines() {
+        let mut in_q = false;
+        let bytes = line.as_bytes();
+        let mut cut = line.len();
+        let mut i = 0;
+        while i < bytes.len() {
+            if bytes[i] == b'"' && (i == 0 || bytes[i - 1] != b'\\') {
+                in_q = !in_q;
+            } else if !in_q && i + 1 < bytes.len() && bytes[i] == b'/' && bytes[i + 1] == b'/' {
+                // Only treat `//` as comment at start of line or after whitespace/semicolon/brace, NOT inside XPath paths like `sum(//cac:InvoiceLine)`!
+                let prev = if i == 0 { b'\n' } else { bytes[i - 1] };
+                if matches!(prev, b'\n' | b';' | b'{') || line[..i].trim().is_empty() {
+                    cut = i;
+                    break;
+                }
+            }
+            i += 1;
+        }
+        cleaned.push_str(&line[..cut]);
+        cleaned.push('\n');
+    }
+
+    let s = cleaned.as_str();
+    let mut pos = 0usize;
+    let mut rules: Vec<CompiledRule> = Vec::new();
+
+    while pos < s.len() {
+        pos += s[pos..].len() - s[pos..].trim_start().len();
+        if pos >= s.len() {
+            break;
+        }
+        let rest = &s[pos..];
+        if let Some(after_ns) = rest.strip_prefix("namespace ") {
+            let semi = after_ns
+                .find(';')
+                .ok_or_else(|| "VM-QL: missing ';' after namespace declaration".to_string())?;
+            let stmt = &after_ns[..semi];
+            let (pfx, rhs) = stmt
+                .split_once('=')
+                .ok_or_else(|| "VM-QL: expected `namespace pfx = \"uri\";`".to_string())?;
+            let uri = unquote_vmql_str(rhs.trim())?;
+            layer
+                .ns_map
+                .insert(pfx.trim().to_string(), fnv1a_64(uri.as_bytes()));
+            pos += "namespace ".len() + semi + 1;
+        } else if let Some(after_let) = rest.strip_prefix("let ") {
+            let semi = find_unquoted_char(after_let, ';')
+                .ok_or_else(|| "VM-QL: missing ';' after top-level let".to_string())?;
+            let stmt = &after_let[..semi];
+            let (vname, expr_str) = stmt
+                .split_once('=')
+                .ok_or_else(|| "VM-QL: expected `let $var = expr;`".to_string())?;
+            let clean_var = vname.trim().trim_start_matches('$').to_string();
+            let ex = compile_xpath_to_vm_expr(expr_str.trim(), &layer.ns_map)?;
+            layer
+                .global_lets
+                .push((clean_var, expr_str.trim().to_string(), ex));
+            pos += "let ".len() + semi + 1;
+        } else if let Some(after_rule) = rest.strip_prefix("rule ") {
+            let brace_open = find_unquoted_char(after_rule, '{')
+                .ok_or_else(|| "VM-QL: missing '{' in rule block".to_string())?;
+            let header = after_rule[..brace_open].trim();
+            let body_start = pos + "rule ".len() + brace_open + 1;
+            let brace_close = find_matching_brace(&s[body_start..])
+                .ok_or_else(|| "VM-QL: unclosed '{' in rule block".to_string())?;
+            let body = &s[body_start..body_start + brace_close];
+            pos = body_start + brace_close + 1;
+
+            // Parse header: `<ID> [fatal|warning|info] on <Context>`
+            let (left_hdr, ctx_str) = header.split_once(" on ").ok_or_else(|| {
+                format!(
+                    "VM-QL: expected `rule <ID> [severity] on <Context>` in `{}`",
+                    header
+                )
+            })?;
+            let (rule_id, sev_flag) = if let Some((id_p, sev_p)) = left_hdr.split_once('[') {
+                let f = sev_p.trim().trim_end_matches(']');
+                (id_p.trim().to_string(), normalize_severity_flag(f))
+            } else {
+                (left_hdr.trim().to_string(), String::from("fatal"))
+            };
+
+            let branches = parse_context_pattern(ctx_str.trim(), &layer.ns_map)?;
+            let mut r_lets = Vec::new();
+            let mut r_checks = Vec::new();
+            let mut pending_formula: Option<String> = None;
+
+            for stmt_raw in split_unquoted_semicolons(body) {
+                let st = stmt_raw.trim();
+                if st.is_empty() {
+                    continue;
+                }
+                if let Some(lbody) = st.strip_prefix("let ") {
+                    let (vn, ex_s) = lbody
+                        .split_once('=')
+                        .ok_or_else(|| format!("VM-QL: invalid let `{}`", st))?;
+                    let ex = compile_xpath_to_vm_expr(ex_s.trim(), &layer.ns_map)?;
+                    r_lets.push((
+                        vn.trim().trim_start_matches('$').to_string(),
+                        ex_s.trim().to_string(),
+                        ex,
+                    ));
+                } else if let Some(ebody) = st.strip_prefix("explain ") {
+                    let fstr = unquote_vmql_str(ebody.trim())?;
+                    if let Some(last_chk) = r_checks.last_mut() {
+                        let chk_ref: &mut CompiledCheck = last_chk;
+                        chk_ref.custom_formula = Some(fstr);
+                    } else {
+                        pending_formula = Some(fstr);
+                    }
+                } else if st.starts_with("assert ") || st.starts_with("forbid ") {
+                    let is_report = st.starts_with("forbid ");
+                    let kw_len = if is_report {
+                        "forbid ".len()
+                    } else {
+                        "assert ".len()
+                    };
+                    let rem = &st[kw_len..];
+                    let arrow = find_unquoted_arrow(rem)
+                        .ok_or_else(|| format!("VM-QL: expected `-> \"message\"` in `{}`", st))?;
+                    let test_raw = rem[..arrow].trim().to_string();
+                    let msg_lit = unquote_vmql_str(rem[arrow + 2..].trim())?;
+                    let test_expr = compile_xpath_to_vm_expr(&test_raw, &layer.ns_map)?;
+                    let cid = if r_checks.is_empty() {
+                        rule_id.clone()
+                    } else {
+                        format!("{}-{}", rule_id, r_checks.len() + 1)
+                    };
+                    r_checks.push(CompiledCheck {
+                        program: None,
+                        is_report,
+                        id: cid,
+                        flag: sev_flag.clone(),
+                        test_raw,
+                        test_expr,
+                        message_tpl: parse_vmql_interpolated_msg(&msg_lit, &layer.ns_map)?,
+                        custom_formula: pending_formula.take(),
+                    });
+                } else {
+                    return Err(format!("VM-QL: unrecognized statement `{}`", st));
+                }
+            }
+
+            // Note: in VM-QL, each `rule` block is independent (no hidden Schematron shadow suppression unless grouped!)
+            rules.push(CompiledRule {
+                context_raw: ctx_str.trim().to_string(),
+                branches,
+                lets: r_lets,
+                checks: r_checks,
+            });
+        } else {
+            return Err(format!(
+                "VM-QL syntax error near `{}`",
+                &rest[..rest.len().min(48)]
+            ));
+        }
+    }
+
+    // Put each VM-QL rule in its own pattern so independent rules on the same context (e.g. `cac:LegalMonetaryTotal`) ALL evaluate without shadowing each other!
+    for (idx, r) in rules.into_iter().enumerate() {
+        layer.patterns.push(CompiledPattern {
+            id: format!("vmql_{}", idx + 1),
+            lets: Vec::new(),
+            rules: vec![r],
+        });
+    }
+    Ok(())
+}
+
+/// Supports `{expr}` inline value interpolation inside VM-QL error strings (e.g. `"Expected {sum(//cbc:LineExtensionAmount)}, got {cbc:LineExtensionAmount}"`)!
+fn parse_vmql_interpolated_msg(
+    msg: &str,
+    ns_map: &HashMap<String, u64>,
+) -> Result<Vec<MsgSegment>, String> {
+    let mut out = Vec::new();
+    let mut cur = 0usize;
+    while let Some(open_rel) = msg[cur..].find('{') {
+        let open = cur + open_rel;
+        if let Some(close_rel) = msg[open + 1..].find('}') {
+            let close = open + 1 + close_rel;
+            let inner = msg[open + 1..close].trim();
+            if !inner.is_empty() {
+                {
+                    let ex = compile_xpath_to_vm_expr(inner, ns_map)?;
+                    if open > cur {
+                        out.push(MsgSegment::Lit(msg[cur..open].to_string()));
+                    }
+                    out.push(MsgSegment::ValueOf(ex));
+                    cur = close + 1;
+                    continue;
+                }
+            }
+        }
+        break;
+    }
+    if cur < msg.len() || out.is_empty() {
+        out.push(MsgSegment::Lit(msg[cur..].to_string()));
+    }
+    Ok(out)
+}
+
+fn unquote_vmql_str(s: &str) -> Result<String, String> {
+    let bytes = s.as_bytes();
+    if bytes.len() < 2 || bytes[0] != b'"' || bytes[bytes.len() - 1] != b'"' {
+        return Err(format!("VM-QL: expected double-quoted string, got `{}`", s));
+    }
+    let inner = &s[1..s.len() - 1];
+    let mut out = String::with_capacity(inner.len());
+    let mut chars = inner.chars();
+    while let Some(c) = chars.next() {
+        if c == '\\' {
+            match chars.next() {
+                Some('"') => out.push('"'),
+                Some('\\') => out.push('\\'),
+                Some('n') => out.push('\n'),
+                Some(other) => {
+                    out.push('\\');
+                    out.push(other);
+                }
+                None => out.push('\\'),
+            }
+        } else {
+            out.push(c);
+        }
+    }
+    Ok(out)
+}
+
+fn find_unquoted_char(s: &str, target: char) -> Option<usize> {
+    let mut in_dq = false;
+    let mut in_sq = false;
+    let mut prev = '\0';
+    for (i, c) in s.char_indices() {
+        if c == '"' && !in_sq && prev != '\\' {
+            in_dq = !in_dq;
+        } else if c == '\'' && !in_dq {
+            in_sq = !in_sq;
+        } else if !in_dq && !in_sq && c == target {
+            return Some(i);
+        }
+        prev = c;
+    }
+    None
+}
+
+fn find_matching_brace(s: &str) -> Option<usize> {
+    let mut depth = 1i32;
+    let mut in_dq = false;
+    let mut in_sq = false;
+    let mut prev = '\0';
+    for (i, c) in s.char_indices() {
+        if c == '"' && !in_sq && prev != '\\' {
+            in_dq = !in_dq;
+        } else if c == '\'' && !in_dq {
+            in_sq = !in_sq;
+        } else if !in_dq && !in_sq {
+            if c == '{' {
+                depth += 1;
+            } else if c == '}' {
+                depth -= 1;
+                if depth == 0 {
+                    return Some(i);
+                }
+            }
+        }
+        prev = c;
+    }
+    None
+}
+
+fn split_unquoted_semicolons(s: &str) -> Vec<&str> {
+    let mut out = Vec::new();
+    let mut in_dq = false;
+    let mut in_sq = false;
+    let mut prev = '\0';
+    let mut last = 0usize;
+    for (i, c) in s.char_indices() {
+        if c == '"' && !in_sq && prev != '\\' {
+            in_dq = !in_dq;
+        } else if c == '\'' && !in_dq {
+            in_sq = !in_sq;
+        } else if !in_dq && !in_sq && c == ';' {
+            out.push(&s[last..i]);
+            last = i + 1;
+        }
+        prev = c;
+    }
+    if last < s.len() {
+        out.push(&s[last..]);
+    }
+    out
+}
+
+fn find_unquoted_arrow(s: &str) -> Option<usize> {
+    let bytes = s.as_bytes();
+    let mut in_dq = false;
+    let mut in_sq = false;
+    let mut i = 0usize;
+    while i + 1 < bytes.len() {
+        let c = bytes[i];
+        if c == b'"' && !in_sq && (i == 0 || bytes[i - 1] != b'\\') {
+            in_dq = !in_dq;
+        } else if c == b'\'' && !in_dq {
+            in_sq = !in_sq;
+        } else if !in_dq && !in_sq && c == b'-' && bytes[i + 1] == b'>' {
+            return Some(i);
+        }
+        i += 1;
+    }
+    None
+}

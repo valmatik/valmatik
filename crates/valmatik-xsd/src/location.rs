@@ -1,0 +1,227 @@
+// Copyright (c) 2025-2026 Can Matik
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+//! Byte ranges are half-open. Line, Unicode scalar, byte and UTF-16 columns are one-based.
+use valmatik_tape::{
+    decimal::VmDecimal,
+    tape::{DocumentTape, SyntaxKind},
+};
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct SourceSpan {
+    pub byte_start: usize,
+    pub byte_end: usize,
+    pub line: u32,
+    pub column: u32,
+    pub utf8_col: u32,
+    pub lsp_utf16_col: u32,
+    pub end_line: u32,
+    pub end_column: u32,
+    pub end_utf8_col: u32,
+    pub end_lsp_utf16_col: u32,
+}
+impl SourceSpan {
+    pub fn at(raw: &[u8], start: usize, end: usize) -> Self {
+        fn point(raw: &[u8], pos: usize) -> (u32, u32, u32, u32) {
+            let p = &raw[..pos];
+            let mut n = 1;
+            let mut at = 0;
+            for (i, c) in p.iter().enumerate() {
+                if *c == b'\n' || (*c == b'\r' && raw.get(i + 1) != Some(&b'\n')) {
+                    n += 1;
+                    at = i + 1
+                }
+            }
+            let col = String::from_utf8_lossy(&p[at..]);
+            (
+                n,
+                col.chars().count() as u32 + 1,
+                (pos - at) as u32 + 1,
+                col.encode_utf16().count() as u32 + 1,
+            )
+        }
+        let byte_start = start.min(raw.len());
+        let byte_end = end.clamp(byte_start, raw.len());
+        let (line, column, utf8_col, lsp_utf16_col) = point(raw, byte_start);
+        let (end_line, end_column, end_utf8_col, end_lsp_utf16_col) = point(raw, byte_end);
+        Self {
+            byte_start,
+            byte_end,
+            line,
+            column,
+            utf8_col,
+            lsp_utf16_col,
+            end_line,
+            end_column,
+            end_utf8_col,
+            end_lsp_utf16_col,
+        }
+    }
+    pub fn json(self) -> String {
+        format!(
+            r#"{{"byte_start":{},"byte_end":{},"line":{},"column":{},"utf8_col":{},"lsp_utf16_col":{},"end_line":{},"end_column":{},"end_utf8_col":{},"end_lsp_utf16_col":{}}}"#,
+            self.byte_start,
+            self.byte_end,
+            self.line,
+            self.column,
+            self.utf8_col,
+            self.lsp_utf16_col,
+            self.end_line,
+            self.end_column,
+            self.end_utf8_col,
+            self.end_lsp_utf16_col
+        )
+    }
+}
+#[derive(Clone, Debug)]
+pub struct RelatedSpan {
+    pub node_id: Option<u32>,
+    pub span: SourceSpan,
+    pub value: Option<VmDecimal>,
+}
+#[derive(Clone, Debug, Default)]
+pub struct Locations {
+    pub node_id: Option<u32>,
+    pub primary: SourceSpan,
+    pub value_span: Option<SourceSpan>,
+    pub attr_span: Option<SourceSpan>,
+    pub related_spans: Vec<RelatedSpan>,
+    pub suggested_insert_line: Option<u32>,
+}
+impl std::ops::Deref for Locations {
+    type Target = SourceSpan;
+    fn deref(&self) -> &Self::Target {
+        &self.primary
+    }
+}
+impl std::ops::Deref for crate::RichViolation {
+    type Target = Locations;
+    fn deref(&self) -> &Self::Target {
+        &self.spans
+    }
+}
+pub fn node_span(raw: &[u8], t: &DocumentTape, i: usize) -> (SourceSpan, Option<SourceSpan>) {
+    let m = t.spans[i];
+    let mut s = m.text_start as usize;
+    let mut e = s + m.text_len as usize;
+    let value = if e > s && e <= raw.len() {
+        if t.syntax == SyntaxKind::Xml {
+            while s < e && raw[s].is_ascii_whitespace() {
+                s += 1
+            }
+            while e > s && raw[e - 1].is_ascii_whitespace() {
+                e -= 1
+            }
+            if e >= s + 12 && raw[s..e].starts_with(b"<![CDATA[") && raw[s..e].ends_with(b"]]>") {
+                s += 9;
+                e -= 3
+            }
+        }
+        (s < e).then(|| SourceSpan::at(raw, s, e))
+    } else {
+        None
+    };
+    let first = value.unwrap_or_else(|| {
+        SourceSpan::at(
+            raw,
+            m.qname_start as usize,
+            m.qname_start as usize + m.qname_len as usize,
+        )
+    });
+    (first, value)
+}
+impl Locations {
+    pub fn capture(
+        raw: &[u8],
+        t: &DocumentTape,
+        i: usize,
+        attr: Option<&str>,
+        related: &[u32],
+        missing: bool,
+    ) -> Box<Self> {
+        let Some(m) = t.spans.get(i) else {
+            return Box::default();
+        };
+        let (mut primary, mut value_span) = node_span(raw, t, i);
+        let mut attr_span = None;
+        if let Some(name) = attr {
+            for j in m.attr_first as usize..m.attr_first as usize + m.attr_count as usize {
+                if t.attr_qname(raw, j) == name.as_bytes()
+                    || t.attr_local_name(raw, j) == name.as_bytes()
+                {
+                    let a = t.attrs[j];
+                    let v = a.val_start as usize;
+                    let e = v + a.val_len as usize;
+                    let start = if t.syntax == SyntaxKind::Json {
+                        (a.name_start as usize).saturating_sub(2)
+                    } else {
+                        a.name_start as usize
+                    };
+                    let end = e + usize::from(matches!(raw.get(e), Some(b'"' | b'\'')));
+                    primary = SourceSpan::at(raw, start, end);
+                    attr_span = Some(primary);
+                    value_span = Some(SourceSpan::at(raw, v, e));
+                    break;
+                }
+            }
+        }
+        let mut seen = std::collections::BTreeSet::new();
+        let related_spans = related
+            .iter()
+            .filter_map(|&idx| {
+                let j = idx as usize;
+                if j == i || j >= t.len() || !seen.insert(idx) {
+                    return None;
+                }
+                let (span, value) = node_span(raw, t, j);
+                Some(RelatedSpan {
+                    node_id: Some(idx),
+                    span,
+                    value: value
+                        .and_then(|_| VmDecimal::parse_str(t.element_string_value(raw, j).trim())),
+                })
+            })
+            .collect();
+        let suggested_insert_line = missing
+            .then(|| SourceSpan::at(raw, m.close_end_pos as usize, m.close_end_pos as usize).line);
+        Box::new(Self {
+            node_id: Some(i as u32),
+            primary,
+            value_span,
+            attr_span,
+            related_spans,
+            suggested_insert_line,
+        })
+    }
+    pub fn fields_json(&self) -> String {
+        let opt = |s: Option<SourceSpan>| s.map(SourceSpan::json).unwrap_or_else(|| "null".into());
+        let number = |s: Option<u32>| s.map(|n| n.to_string()).unwrap_or_else(|| "null".into());
+        let rel = self
+            .related_spans
+            .iter()
+            .map(|r| {
+                format!(
+                    r#"{{"node_id":{},"span":{},"decimal":{}}}"#,
+                    number(r.node_id),
+                    r.span.json(),
+                    r.value
+                        .map(|v| format!("\"{v}\""))
+                        .unwrap_or_else(|| "null".into())
+                )
+            })
+            .collect::<Vec<_>>()
+            .join(",");
+        format!(
+            r#""node_id":{},"span":{},"value_span":{},"attr_span":{},"suggested_insert_line":{},"related_spans":[{}]"#,
+            number(self.node_id),
+            if self.primary.line == 0 {
+                "null".into()
+            } else {
+                self.primary.json()
+            },
+            opt(self.value_span),
+            opt(self.attr_span),
+            number(self.suggested_insert_line),
+            rel
+        )
+    }
+}

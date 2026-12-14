@@ -1,0 +1,2 @@
+DE-UBL-XRechnung {'total': 2511, 'status': 2176, 'exact': 284, 'OK_errors': 333} [('BR-DE-18', 333)] [('BR-DE-26', 1)]
+DE-CII-XRECHNUNG_30 {'total': 2312, 'status': 1310, 'exact': 284, 'OK_errors': 1000} [('BR-DE-18', 1000)] []

@@ -1,0 +1,66 @@
+{
+  "name": "valmatik",
+  "displayName": "ValMatik",
+  "description": "Local XML validation, related source locations, and inline Schematron diagnostics.",
+  "version": "1.0.0",
+  "publisher": "CanMatik",
+  "author": "Can Matik",
+  "license": "(Apache-2.0 OR MIT)",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:xml"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "configuration": {
+      "title": "ValMatik",
+      "properties": {
+        "valmatik.executable": {
+          "type": "string",
+          "scope": "machine",
+          "default": "valmatik",
+          "description": "Path to the local CLI. Reload after changing."
+        },
+        "valmatik.schematron": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Schematron files relative to the workspace root. Reload after changing."
+        },
+        "valmatik.xsd": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "XSD files relative to the workspace root. Reload after changing."
+        }
+      }
+    }
+  },
+  "icon": "icon.png",
+  "categories": [
+    "Linters",
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "xml",
+    "schematron",
+    "xsd",
+    "einvoicing",
+    "peppol",
+    "en16931",
+    "ubl",
+    "valmatik"
+  ]
+}
