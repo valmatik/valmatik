@@ -809,6 +809,7 @@ async function loadFile(f, rev) {
   const initialPack = $('pack').value;
   const result = await inspectFile(f, initialPack);
   if (rev !== state.revision) return;
+  f.packId = $('pack').value;
   state.file = f;
   editor.setState(createState(f.current ?? f.original));
   if (!text().trim()) return invalidate('empty');
@@ -906,21 +907,46 @@ function showDocumentName(name) {
   if (name) selector.value = '';
 }
 
+let sampleRequest = 0;
+
 async function loadSample() {
   const sample = SAMPLES.find((s) => s.id === $('sample').value);
   if (!sample) return;
-  showDocumentName('');
-  $('pack').value = sample.defaultPack;
-  clearBatch();
-  const rev = startLoad();
+  const request = ++sampleRequest;
+  const current = state.file;
+  // Keep the active document and its controls together until inspection succeeds.
+  if (current) {
+    $('sample').value = current.sampleId || '';
+    if (current.packId) $('pack').value = current.packId;
+  } else {
+    $('pack').value = sample.defaultPack;
+  }
+  const rev = current ? state.revision : startLoad();
+  const stale = () => request !== sampleRequest || rev !== state.revision;
   try {
     const r = await fetch(sample.url);
+    if (stale()) return;
     if (!r.ok) throw Error('HTTP ' + r.status);
     const f = await readFile(new File([await r.blob()], sample.fileName));
-    if (rev !== state.revision) return;
-    await loadFile(f, rev);
+    if (stale()) return;
+    const result = await inspectFile(f, sample.defaultPack);
+    if (stale()) return;
+    clearBatch();
+    showDocumentName('');
+    $('sample').value = f.sampleId = sample.id;
+    $('pack').value = f.packId = sample.defaultPack;
+    const next = current ? startLoad() : rev;
+    state.file = f;
+    editor.setState(createState(f.original));
+    receive(result, next, true);
   } catch (e) {
-    loadError(rev, e);
+    if (stale()) return;
+    if (current) alertUser(tLabel('load_error') + ' · ' + e.message);
+    else loadError(rev, e);
+    $('alert').append(button('pg-btn', '↻ ' + sample.label, () => {
+      $('sample').value = sample.id;
+      loadSample();
+    }));
   }
 }
 
@@ -1663,8 +1689,17 @@ async function openFiles(files) {
   await openItem(state.files[0]);
   if (id === state.batchId && files.length > 1) processBatch(id);
 }
-async function dropped(items, files) {
+let queuedOpen;
+function requestOpen(files, items = []) {
+  // DataTransfer is only readable during the drop event.
   const entries = items.map((i) => i.webkitGetAsEntry?.()).filter(Boolean);
+  if (!$('pack').value) {
+    queuedOpen = () => dropped(entries, files);
+    return;
+  }
+  return dropped(entries, files);
+}
+async function dropped(entries, files) {
   if (!entries.some((e) => e.isDirectory)) return openFiles(files);
   const rev = startLoad();
   clearBatch();
@@ -1695,7 +1730,7 @@ $('open-file').onclick = () => $('file-input').click();
 $('file-input').onchange = (e) => {
   const files = [...e.target.files];
   e.target.value = '';
-  openFiles(files);
+  requestOpen(files);
 };
 $('root').addEventListener(
   'dragover',
@@ -1710,7 +1745,7 @@ $('root').addEventListener(
     if (!e.dataTransfer.files.length) return;
     e.preventDefault();
     e.stopPropagation();
-    dropped([...e.dataTransfer.items], [...e.dataTransfer.files]);
+    requestOpen([...e.dataTransfer.files], [...e.dataTransfer.items]);
   },
   true,
 );
@@ -1723,12 +1758,14 @@ $('pack').onchange = () => {
       return loadSample();
     }
     // Keep work on an edited sample as a local copy.
+    state.file.sampleId = null;
     showDocumentName(state.file.name);
   }
   recheckDocument();
 };
 $('policy').onchange = recheckDocument;
 function recheckDocument() {
+  if (state.file) state.file.packId = $('pack').value;
   recheck();
   if (state.files.length > 1) {
     for (const item of state.files) item.phase = 'validating';
@@ -1871,7 +1908,11 @@ async function init() {
   $('pack').add(new Option(tLabel('preview'), 'preview'));
   $('sample').add(Object.assign(new Option('—', ''), { disabled: true, hidden: true }));
   for (const s of SAMPLES) $('sample').add(new Option(s.label, s.id));
-  if (!state.file && !state.files.length) {
+  if (queuedOpen) {
+    const open = queuedOpen;
+    queuedOpen = null;
+    await open();
+  } else if (!state.file && !state.files.length) {
     $('sample').value = SAMPLES[0].id;
     await loadSample();
   } else {

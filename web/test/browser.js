@@ -120,6 +120,28 @@ try {
   assert.equal(catalogAttempts, 2);
   await retry.close();
 
+  const early = await browser.newPage();
+  early.setDefaultTimeout(7000);
+  let releaseManifest;
+  const gate = new Promise((resolve) => { releaseManifest = resolve; });
+  await early.route('**/packs/ui_manifest.json*', async (route) => {
+    await gate;
+    await route.continue();
+  });
+  const manifest = early.waitForRequest('**/packs/ui_manifest.json*');
+  await early.goto(url + '/#playground', { waitUntil: 'domcontentloaded' });
+  await manifest;
+  await early.locator('#pg-root').evaluate((root, data) => {
+    const dt = new DataTransfer();
+    dt.items.add(new File([data], 'pending.xml', { type: 'application/xml' }));
+    root.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: dt }));
+  }, readFileSync(resolve(dir, 'samples/peppol-math-mismatch.xml'), 'utf8'));
+  releaseManifest();
+  await early.waitForSelector('#pg-status[data-state=invalid]');
+  assert.equal(await early.inputValue('#pg-pack'), 'peppol-bis-3-0');
+  assert.equal(await early.textContent('#pg-sample option:checked'), 'pending.xml');
+  await early.close();
+
   await p.goto(url + '/#playground', { waitUntil: 'domcontentloaded' });
   await phase('invalid');
   for (const [packId, sampleId] of [
@@ -146,6 +168,22 @@ try {
   await loc('#pg-pack').selectOption('uae-pint-ae-2026-11');
   await loc('#pg-drift button').waitFor();
   assert.equal(await txt('#pg-sample option:checked'), customName);
+  await edit('<Invoice>unsaved draft</Invoice>');
+  await p.waitForTimeout(450);
+  let failedExamples = 0;
+  await p.route('**/samples/preview-invoice.json', (route) =>
+    ++failedExamples === 1 ? route.abort() : route.fulfill({ status: 503, body: '' }),
+  );
+  await loc('#pg-sample').selectOption('preview-invoice');
+  await loc('#pg-alert button').waitFor();
+  await loc('#pg-alert button').click();
+  await loc('#pg-alert').filter({ hasText: '503' }).waitFor();
+  assert.equal(await loc('#pg-pack').inputValue(), 'uae-pint-ae-2026-11');
+  assert.equal(await txt('#pg-sample option:checked'), customName);
+  assert.ok((await txt('.cm-content')).includes('unsaved draft'));
+  await p.unroute('**/samples/preview-invoice.json');
+  await loc('#pg-alert button').click();
+  await loc('#pg-file-badge').filter({ hasText: 'preview-invoice.json' }).waitFor();
   await loc('#pg-sample').selectOption('peppol-math-mismatch');
   await phase('invalid');
   assert.equal(await txt('label[for=pg-sample]'), 'Sample');

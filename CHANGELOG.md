@@ -11,6 +11,7 @@ All notable changes to the ValMatik Open-Core Community Edition are documented i
 - **X-Ray dialog**: Open a local inspector from the playground, follow a root cause to its XML lines, and compare signed terms with the invoice total. The new language picker starts with the first supported browser language.
 
 ### Changed
+- Keep the active document when an example fails to load and queue files dropped before the rule packs are ready.
 - Updated the 90-second launch film, captions and transcript with local processing, benchmark scope, X-Ray file handling and the PINT-SG rule ordering example.
 - X-Ray selects a matching example when switching rule packs. Local files display their own names and stay open across pack changes.
 - Aligned the homepage heading, browser title and social previews with the ValMatik slogan.
