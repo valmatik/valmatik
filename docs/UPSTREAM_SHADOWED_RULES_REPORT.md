@@ -1,6 +1,6 @@
 # Upstream Advisory: Shadowed (Unreachable) ISO Schematron Rules Across Official E-Invoicing Schemas
 
-**Discovered via:** `valmatik prove` (ValMatik Static Schematron Analyzer `v5.1.0`)  
+**Discovered via:** `valmatik prove` (ValMatik Static Schematron Analyzer `v1.0.0`)  
 **Author:** Can Matik · **License:** `Apache-2.0 OR MIT`
 
 ## Technical Background (`ISO/IEC 19757-3 §6.5`)
@@ -15,11 +15,11 @@ cargo run --release --bin valmatik -- prove rules/en16931/EN16931-CII-validation
 
 ## Summary of Affected Official Rulesets
 
-| # | Standards Body & Specification | Upstream Repository / Authority | Unreachable Rule IDs | Impact |
-| :--- | :--- | :--- | :--- | :--- |
-| **1** | **European Commission - CEN EN 16931 (CII)** | `ConnectingEurope/eInvoicing-EN16931` | `CII-SR-039`, `CII-SR-040`, `CII-SR-041`, `CII-SR-042`, `CII-SR-043`, `CII-SR-044` | 6 syntax constraints inside `EN16931-CII-Syntax` never fire due to duplicate `<rule context>` |
-| **2** | **France DGFiP / FNFE-MPE - CTC & Factur-X `V1.4.0.04`** | FNFE-MPE / AFNOR `XP Z12-012` | `BR-FR-CDV-07_MDT-38_no`, `BR-FR-DEC-01_BT-111` (CII & UBL), `BR-FR-16_BT-103` | **`fatal`** national decimal/currency & lifecycle assertions shadowed by earlier identical contexts |
-| **3** | **OpenPeppol / Singapore IMDA - `PINT-SG 1.5.0`** | `OpenPEPPOL/peppol-bis-invoice-3` & IMDA | `BR-DEC-19-SG`, `BR-DEC-20-SG` | **`fatal`** GST tax rounding precision checks shadowed inside the same `<pattern>` |
+| # | Standards Body & Specification | Upstream Repository / Authority | Unreachable Rule IDs | Upstream Submission | Impact |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **1** | **European Commission - CEN EN 16931 (CII)** | `ConnectingEurope/eInvoicing-EN16931` | `CII-SR-039`..`CII-SR-044` (plus `CII-DT-010`..`012`) | [PR #559](https://github.com/ConnectingEurope/eInvoicing-EN16931/pull/559) | Shadowed syntax and date rules never fire due to duplicate `<rule context>` |
+| **2** | **France DGFiP / FNFE-MPE - CTC & Factur-X `V1.4.0.04`** | `fnfempe/France_RFE` / AFNOR `XP Z12-012` | `BR-FR-CDV-07_MDT-38_no`, `BR-FR-DEC-01_BT-111` (CII & UBL), `BR-FR-16_BT-103` | [Issue #130](https://github.com/fnfempe/France_RFE/issues/130) & [PR #131](https://github.com/fnfempe/France_RFE/pull/131) | **`fatal`** national decimal/currency & lifecycle assertions shadowed by earlier identical contexts |
+| **3** | **OpenPeppol / Singapore IMDA - `PINT-SG 1.5.0`** | `OpenPEPPOL` / `phax/phive-rules` & IMDA | `BR-DEC-19-SG`, `BR-DEC-20-SG` | [phive-rules#117](https://github.com/phax/phive-rules/issues/117) | **`fatal`** GST tax rounding precision checks shadowed inside the same `<pattern>` |
 
 ## Recommended Upstream Fix
 

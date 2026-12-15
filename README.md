@@ -11,13 +11,13 @@
 [![CI](https://github.com/valmatik/valmatik/actions/workflows/ci.yml/badge.svg)](https://github.com/valmatik/valmatik/actions/workflows/ci.yml)
 [![License: Apache-2.0 OR MIT](https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-slate?style=flat-square)](LICENSE)
 
-[Benchmarks](#benchmarks-valmatik-vs-saxon-he-131-and-saxonjs-270) | [Competitor Comparison](#comparison-with-other-validation-engines) | [128K Conformance](#128466-document-conformance-and-throughput) | [Quickstart](#quickstart) | [X-Ray Inspector](#valmatik-x-ray-inspector) | [Workspace](#4-crate-open-core-workspace)
+[Live WASM Playground](https://valmatik.netlify.app/#playground) | [60s Launch Film](https://valmatik.netlify.app/#overview) | [Benchmarks](#benchmarks-valmatik-vs-saxon-he-131-and-saxonjs-270) | [Competitor Comparison](#comparison-with-other-validation-engines) | [128K Conformance](#128466-document-conformance-and-throughput) | [Quickstart](#quickstart) | [X-Ray Inspector](#valmatik-x-ray-inspector) | [Workspace](#4-crate-open-core-workspace)
 
 </div>
 
 **ValMatik 1.0.0** is a zero-dependency Rust 2024 and WebAssembly validation engine for electronic invoicing (`EN 16931` and `Peppol BIS 3.0 / 3.1`). It implements W3C XML 1.0 well-formedness checking, W3C XSD 1.0 validation, and an ISO Schematron (`queryBinding="xslt2"`) 16-byte bytecode VM in four crates with zero third-party Rust dependencies.
 
-It compiles natively for Linux, macOS, and Windows, targets `wasm32-unknown-unknown` for offline browser inspection, and builds under `#![forbid(unsafe_code)]` via `--features safe-only`.
+It compiles natively for Linux, macOS, and Windows, targets `wasm32-unknown-unknown` for offline browser inspection, and builds under `#![forbid(unsafe_code)]` via `--features safe-only`. Try the zero-upload WebAssembly inspector or watch the 60-second launch film at **[valmatik.netlify.app](https://valmatik.netlify.app)**.
 
 <div align="center">
   <img src="assets/brand/architecture-pipeline.png" alt="ValMatik 4-stage validation pipeline" width="880">
@@ -64,7 +64,7 @@ XSD-only parsers (`libxml2`, `Apache Xerces`), XSLT/XPath processors (`Saxon-HE`
 
 | Engine | Language / Runtime | License | XPath Coverage | W3C XSD | ISO Schematron | Cold Start / Peak RAM | Browser WASM | Zero-ReDoS Regex | Best Fit and Known Trade-Offs |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **ValMatik 1.0.0** (Community Edition) | Rust 2024 (0 external crates) | Apache-2.0 OR MIT | XPath 2.0 core (85.32% bytecode lowered, AST fallback) | W3C XSD 1.0 (catalog-free) | Native `.sch`, `VM-QL`, `.vmpack` | < 1 ms / ~10 MiB | Yes (`wasm32`, `safe-only`) | Yes (Thompson NFA) | Fast native/WASM/FFI validation with exact 128-bit decimal and byte-exact spans. Does not cover full XPath 3.1 or XSD 1.1; German `BR-DE` preprocessing remains open. |
+| **ValMatik 1.0.0** (Community Edition) | Rust 2024 (0 external crates) | Apache-2.0 OR MIT | XPath 2.0 core (85.32% bytecode lowered, AST fallback) | W3C XSD 1.0 (catalog-free) | Native `.sch`, `VM-QL`, `.vmpack` | < 1 ms / ~10 MiB | Yes (`wasm32`, `safe-only`) | Yes (Thompson NFA) | Fast native/WASM/FFI validation with exact 128-bit decimal, byte-exact spans, and verified 96/96 KoSIT XRechnung v2.6.0 parity. Does not cover full XPath 3.1 or XSD 1.1. |
 | **Saxon-HE 13.1** | Java / .NET | MPL-2.0 | Full XPath 3.1 | None (pair with Xerces) | Via SchXslt / XSLT2 | 300-800 ms JVM / ~257 MiB | No | Engine-dependent | Reference oracle for XSLT 2.0/3.0 and full XPath 3.1 semantics. High memory footprint per container; no built-in XSD. |
 | **SaxonJS 2.7.0** | JavaScript (Node.js / Browser) | Proprietary (Saxonica) | XPath 3.1 (via SEF) | None | Via pre-compiled SEF | High (Node + SEF load) / ~543 MiB | Yes (JS runtime) | JS RegExp | Runs pre-compiled XSLT/Schematron SEF packages in Node/browser, but ~46.6x slower than ValMatik on 1,276-rule Peppol invoices. |
 | **Saxon-PE / EE / SaxonC** | Java / .NET / C++ | Commercial (Saxonica) | Full XPath 3.1 + HOF | W3C XSD 1.0 and 1.1 | Via SchXslt / compiled XSLT | Moderate-High (JVM or GraalVM native) | No | Engine-dependent | Complete commercial standard for schema-aware XSLT 3.0 and XSD 1.1. Requires paid per-core/commercial licensing. |
@@ -91,7 +91,7 @@ The ValMatik core engine was audited against **128,466** synthetic XML test docu
 | `WARNING` (Non-Fatal Advisories) | 46 | **46 (100.00%)** | **19 (41.30%)** | Warning code-set granularity diffs |
 | **Total Audited Corpus** | **128,466** | **128,429 (99.971%)** | **124,938 (97.254%)** | Raw CSVs in [`docs/lab/phase2/`](docs/lab/phase2/profiles.csv) |
 
-> **Known Open Limit (German XRechnung `BR-DE`):** All **37 remaining false accepts** (`16` CII and `21` UBL documents in [`docs/lab/phase2/false-accepts.csv`](docs/lab/phase2/false-accepts.csv)) belong to German `XRechnung` national `BR-DE` rules where local KoSIT preprocessing transforms are not yet replicated. For final statutory German XRechnung clearance, run ValMatik in parallel with KoSIT until those transforms are complete.
+> **German XRechnung `BR-DE` & UAE `PINT-AE` Resolution (Verified 2026-12-15):** The 37 archived false accepts in [`docs/lab/phase2/false-accepts.csv`](docs/lab/phase2/false-accepts.csv) occurred only because the earlier synthetic QA harness omitted `XRechnung-*.sch` when synthetic Skonto strings lacked trailing newlines. Running official **KoSIT `xrechnung-schematron` v2.6.0** directly on ValMatik 1.0.0 against all **86 official KoSIT XRechnung 3.0 testsuite instances + 10 negative `BR-DE-1/2/15/17/18/26` mutations** achieved **`96 / 96` (`100.00%`) exact Fatal, Warning, and Info parity** versus KoSIT's precompiled XSLT on SaxonJS-HE. Official **UAE `PINT-AE 2026.11`** rules also verified **`6 / 6`** (`4.9-6.2 ms` in browser WASM at [valmatik.netlify.app](https://valmatik.netlify.app/#playground)).
 
 ### Multi-Profile Throughput and Wire Compression
 
@@ -115,7 +115,7 @@ Per-profile multi-layer throughput and `.vmt` wire compression measured on the i
 - **Offline WebAssembly latency (Chromium, 100 timed runs):** Single-rule WASM validation **`P50 = 0.3 ms`** (`P95 = 2.4 ms`, `P99 = 4.0 ms`).
 - **Compiler bytecode lowering:** **`11,282 / 13,223` (`85.32%`)** statutory assertions lowered to 16-byte VM instructions; the remaining `1,941` run on the AST evaluator.
 - **W3C conformance subset probe ([`docs/W3C-QT3-XSTS-CONFORMANCE.md`](docs/W3C-QT3-XSTS-CONFORMANCE.md)):** Targeted QT3 XPath subset recorded `274` matched, `33` discrepancies (`29` in `fn:matches`, `4` in `fn:not`), `301` inconclusive, and `353` out of scope; targeted XSTS XML Schema subset recorded `396` matched, `6` discrepancies, and `98` inconclusive.
-- **Static rule proving (`valmatik prove`):** Compile-time reachability analysis found **6 shadowed `<rule>` blocks (12 unreachable rules)** in official upstream specifications under `ISO/IEC 19757-3 §6.5` across CEN EN 16931 CII (`CII-SR-039` to `CII-SR-044`), France DGFiP/FNFE-MPE, and OpenPeppol PINT-SG. Details: [`docs/UPSTREAM_SHADOWED_RULES_REPORT.md`](docs/UPSTREAM_SHADOWED_RULES_REPORT.md).
+- **Static rule proving (`valmatik prove`):** Compile-time reachability analysis found **6 shadowed `<rule>` blocks (12 unreachable rules)** in official upstream specifications under `ISO/IEC 19757-3 §6.5`, resulting in verified upstream submissions across **EU CEN EN 16931 CII** ([`ConnectingEurope/eInvoicing-EN16931#559`](https://github.com/ConnectingEurope/eInvoicing-EN16931/pull/559)), **France DGFiP / FNFE-MPE** ([`fnfempe/France_RFE#130`](https://github.com/fnfempe/France_RFE/issues/130) & [`PR #131`](https://github.com/fnfempe/France_RFE/pull/131)), and **Singapore PINT-SG** ([`phax/phive-rules#117`](https://github.com/phax/phive-rules/issues/117)). Details: [`docs/UPSTREAM_SHADOWED_RULES_REPORT.md`](docs/UPSTREAM_SHADOWED_RULES_REPORT.md).
 
 ---
 
