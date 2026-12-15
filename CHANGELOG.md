@@ -5,6 +5,8 @@ All notable changes to the ValMatik Open-Core Community Edition are documented i
 ## [Unreleased]
 
 ### Added
+- **Scalable X-Ray Proofs for Large Invoices (`crates/valmatik/src/xray_math.rs`, `crates/valmatik-xsd/src/location.rs`, `web/playground.js`)**: Invoices with more than 8 lines collapse `BR-CO-10` into a pinned summary (`Σ N lines`, expected, invoice total, signed delta) paired with deterministic Rust suspect detection (`line_fault` cross-linked from `PEPPOL-EN16931-R120`, `exact_delta`, `negative_line`, and `rounding_drift`), VAT category/rate subtotal buckets, a windowed 50-row searchable/sortable line explorer, capped editor/field DOM budgets, and `O(B + N log L)` `LineIndex` span resolution.
+- Added crates.io package metadata (`repository`, `readme`, `keywords`, `categories`) and pinned internal workspace dependency versions across all four crates, verified by `cargo package --workspace --locked --no-verify` in CI.
 - Added CPU instructions for node-bound quantifiers, string and sum projections, relative unions, indexed code lists, dates, positions and mapped predicates. The 43-schema audit now lowers 12,722 of 13,223 checks (96.21%). Unsupported expressions retain interpreter fallback.
 - Compare severity-specific rule IDs with matching distributed EU and PHIVE Peppol stylesheets using `python tools/transpiler_parity.py --distributed target/distributed.json`. This is a correctness check separate from throughput measurements.
 - Added keyboard-accessible film chapters and direct timestamp links.
@@ -17,6 +19,7 @@ All notable changes to the ValMatik Open-Core Community Edition are documented i
 - **X-Ray dialog**: Open a local inspector from the playground, follow a root cause to its XML lines, and compare signed terms with the invoice total. The new language picker starts with the first supported browser language.
 
 ### Changed
+- Updated CI to build the `wasm32` target with `--profile browser` and cache `target/parity-tools` with `actions/cache@v6`.
 - Keep the active document when an example fails to load and queue files dropped before the rule packs are ready.
 - Updated the 90-second launch film, captions and transcript with local processing, benchmark scope, X-Ray file handling and the PINT-SG rule ordering example.
 - X-Ray selects a matching example when switching rule packs. Local files display their own names and stay open across pack changes.
@@ -27,6 +30,8 @@ All notable changes to the ValMatik Open-Core Community Edition are documented i
 - Updated CI and release workflows to Node 24 actions.
 
 ### Fixed
+- Avoided wrapping already root-anchored parenthesized union Schematron contexts (such as `(/Invoice | /CreditNote)[$flag]`) with a redundant `//` descendant scan in `crates/valmatik-rules/src/schematron.rs`, eliminating `O(N²)` re-evaluation on large invoices (e.g., 2,000-line Peppol BIS 3.0 validation dropped from ~1.58 s to ~157 ms).
+- Fixed bytecode VM edge cases in `crates/valmatik-rules/src/cpu.rs`: excluded positional predicates (`//tag[1]` and unions `a/(b[1] | c)`) from global bucket/single-pick fast paths, fixed `Op::IsNan` boolean coercion so `number(true())` evaluates to `1` instead of `NaN`, and intercepted `u:checkSEOrgnr` before user-defined function fallback.
 - Honor type families in `index-of`, XML whitespace in token functions, negative infinity in `subsequence`, and atomic focus in `has-children()`. The tolerant evaluator returns false for atomic focus where Saxon raises XPTY0004.
 - Apply declared abstract pattern defaults, reject missing parameters, preserve literals, nested comments and qualified names, and prefer explicit severity. Track local variable scope and map focus during incremental analysis.
 - Version the playground launcher from its SHA-256 digest on both publish paths. Exclude desktop QA, RPC, anonymization and standalone HTML rendering from the size-optimized browser build.

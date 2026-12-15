@@ -431,6 +431,54 @@ try {
     '<Invoice><AdditionalDocumentReference><ID>QR</ID><Attachment><EmbeddedDocumentBinaryObject>AQRTSE9Q</EmbeddedDocumentBinaryObject></Attachment></AdditionalDocumentReference></Invoice>',
   );
   await loc('#pg-panel-security').filter({ hasText: 'SHOP' }).waitFor();
+
+  // 2,000-line invoice X-Ray math proof scaling, suspect spotlight, VAT buckets & windowed explorer
+  await loc('#pg-pack').selectOption('peppol-bis-3-0');
+  {
+    const base = readFileSync(resolve(dir, 'samples/peppol-math-mismatch.xml'), 'utf8');
+    const firstLineIdx = base.indexOf('<cac:InvoiceLine>');
+    const lastLineEnd = base.lastIndexOf('</cac:InvoiceLine>') + '</cac:InvoiceLine>'.length;
+    const prefix = base
+      .slice(0, firstLineIdx)
+      .replace('<cbc:LineExtensionAmount currencyID="EUR">150.00</cbc:LineExtensionAmount>', '<cbc:LineExtensionAmount currencyID="EUR">20175.00</cbc:LineExtensionAmount>')
+      .replace('<cbc:TaxExclusiveAmount currencyID="EUR">150.00</cbc:TaxExclusiveAmount>', '<cbc:TaxExclusiveAmount currencyID="EUR">20175.00</cbc:TaxExclusiveAmount>');
+    const suffix = base.slice(lastLineEnd);
+    const lines = [];
+    for (let i = 1; i <= 2000; i++) {
+      const qty = i === 1450 ? '2' : i === 400 ? '-1' : '1';
+      const price = i === 1450 ? '25.00' : i === 1000 ? '50.00' : i === 400 ? '15.00' : '10.00';
+      const net = i === 1450 ? '120.00' : i === 1000 ? '50.00' : i === 400 ? '-15.00' : '10.00';
+      const pct = i % 2 === 0 ? '20.00' : '10.00';
+      const name = i === 1450 ? 'Broken Bundle' : i === 1000 ? 'Delta Match Fee' : `Line Item ${i}`;
+      lines.push(
+        `<cac:InvoiceLine><cbc:ID>${i}</cbc:ID><cbc:InvoicedQuantity unitCode="C62">${qty}</cbc:InvoicedQuantity><cbc:LineExtensionAmount currencyID="EUR">${net}</cbc:LineExtensionAmount><cac:Item><cbc:Name>${name}</cbc:Name><cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>${pct}</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory></cac:Item><cac:Price><cbc:PriceAmount currencyID="EUR">${price}</cbc:PriceAmount></cac:Price></cac:InvoiceLine>`,
+      );
+    }
+    const bigXml = prefix + lines.join('\n') + suffix;
+    await upload('big-2000-lines.xml', bigXml);
+    await phase('invalid');
+    assert.match(await note(), /PEPPOL-EN16931-R120/);
+    await loc('.pg-rule-id').filter({ hasText: 'BR-CO-10' }).first().click();
+    await loc('.pg-eq-card.is-summary').waitFor();
+    assert.match(await txt('.pg-eq-card.is-summary'), /2,000/);
+    assert.equal(await loc('.pg-eq-flow .pg-eq-card').count(), 3);
+    assert((await loc('.pg-suspect-row').count()) >= 2);
+    assert.equal(await loc('.pg-vat-chip').count(), 2);
+    assert((await loc('#pg-panel-cells .pg-cell-row').count()) <= 300);
+    await loc('.pg-suspect-row').first().click();
+    assert.match(await note(), /BT-131.*Line/);
+    await loc('.pg-eq-card.is-summary').click();
+    await loc('.pg-line-explorer').waitFor();
+    assert.equal(await loc('.pg-line-row').count(), 50);
+    assert.match(await txt('.pg-pager-range'), /1–50 \/ 2,000/);
+    await loc('.pg-pager-btn').last().click();
+    assert.match(await txt('.pg-pager-range'), /51–100 \/ 2,000/);
+    await loc('.pg-line-search').fill('Broken Bundle');
+    assert.equal(await loc('.pg-line-row').count(), 1);
+    assert.match(await txt('.pg-line-row'), /Broken Bundle/);
+    await loc('.pg-line-search').fill('');
+    await audit('#pg-root');
+  }
   if (existsSync('../target/signed.xml')) {
     const xml = readFileSync('../target/signed.xml', 'utf8');
     await upload('signed.xml', xml);

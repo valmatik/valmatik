@@ -72,6 +72,86 @@ impl SourceSpan {
         )
     }
 }
+/// Precomputed line-start byte offsets for O(log L) SourceSpan lookups on large documents.
+pub struct LineIndex {
+    starts: Vec<usize>,
+}
+impl LineIndex {
+    pub fn build(raw: &[u8]) -> Self {
+        let mut starts = vec![0usize];
+        let mut i = 0;
+        while i < raw.len() {
+            let b = raw[i];
+            if b == b'\n' || (b == b'\r' && raw.get(i + 1) != Some(&b'\n')) {
+                starts.push(i + 1);
+            }
+            i += 1;
+        }
+        Self { starts }
+    }
+    pub fn point(&self, raw: &[u8], pos: usize) -> (u32, u32, u32, u32) {
+        let idx = self.starts.partition_point(|&s| s <= pos).saturating_sub(1);
+        let at = self.starts[idx];
+        let col = String::from_utf8_lossy(&raw[at..pos]);
+        (
+            (idx + 1) as u32,
+            col.chars().count() as u32 + 1,
+            (pos - at) as u32 + 1,
+            col.encode_utf16().count() as u32 + 1,
+        )
+    }
+    pub fn span(&self, raw: &[u8], start: usize, end: usize) -> SourceSpan {
+        let byte_start = start.min(raw.len());
+        let byte_end = end.clamp(byte_start, raw.len());
+        let (line, column, utf8_col, lsp_utf16_col) = self.point(raw, byte_start);
+        let (end_line, end_column, end_utf8_col, end_lsp_utf16_col) = self.point(raw, byte_end);
+        SourceSpan {
+            byte_start,
+            byte_end,
+            line,
+            column,
+            utf8_col,
+            lsp_utf16_col,
+            end_line,
+            end_column,
+            end_utf8_col,
+            end_lsp_utf16_col,
+        }
+    }
+    pub fn line_at(&self, pos: usize) -> u32 {
+        (self.starts.partition_point(|&s| s <= pos).saturating_sub(1) + 1) as u32
+    }
+    pub fn node_span(&self, raw: &[u8], t: &DocumentTape, i: usize) -> (SourceSpan, Option<SourceSpan>) {
+        let m = t.spans[i];
+        let mut s = m.text_start as usize;
+        let mut e = s + m.text_len as usize;
+        let value = if e > s && e <= raw.len() {
+            if t.syntax == SyntaxKind::Xml {
+                while s < e && raw[s].is_ascii_whitespace() {
+                    s += 1
+                }
+                while e > s && raw[e - 1].is_ascii_whitespace() {
+                    e -= 1
+                }
+                if e >= s + 12 && raw[s..e].starts_with(b"<![CDATA[") && raw[s..e].ends_with(b"]]>") {
+                    s += 9;
+                    e -= 3
+                }
+            }
+            (s < e).then(|| self.span(raw, s, e))
+        } else {
+            None
+        };
+        let first = value.unwrap_or_else(|| {
+            self.span(
+                raw,
+                m.qname_start as usize,
+                m.qname_start as usize + m.qname_len as usize,
+            )
+        });
+        (first, value)
+    }
+}
 #[derive(Clone, Debug)]
 pub struct RelatedSpan {
     pub node_id: Option<u32>,
@@ -138,10 +218,44 @@ impl Locations {
         related: &[u32],
         missing: bool,
     ) -> Box<Self> {
+        if related.len() >= 4 {
+            let idx = LineIndex::build(raw);
+            return Self::capture_with_index(raw, t, i, attr, related, missing, &idx);
+        }
+        Self::capture_impl(raw, t, i, attr, related, missing, None)
+    }
+    pub fn capture_with_index(
+        raw: &[u8],
+        t: &DocumentTape,
+        i: usize,
+        attr: Option<&str>,
+        related: &[u32],
+        missing: bool,
+        index: &LineIndex,
+    ) -> Box<Self> {
+        Self::capture_impl(raw, t, i, attr, related, missing, Some(index))
+    }
+    fn capture_impl(
+        raw: &[u8],
+        t: &DocumentTape,
+        i: usize,
+        attr: Option<&str>,
+        related: &[u32],
+        missing: bool,
+        index: Option<&LineIndex>,
+    ) -> Box<Self> {
         let Some(m) = t.spans.get(i) else {
             return Box::default();
         };
-        let (mut primary, mut value_span) = node_span(raw, t, i);
+        let make_span = |s: usize, e: usize| match index {
+            Some(idx) => idx.span(raw, s, e),
+            None => SourceSpan::at(raw, s, e),
+        };
+        let make_node_span = |n: usize| match index {
+            Some(idx) => idx.node_span(raw, t, n),
+            None => node_span(raw, t, n),
+        };
+        let (mut primary, mut value_span) = make_node_span(i);
         let mut attr_span = None;
         if let Some(name) = attr {
             for j in m.attr_first as usize..m.attr_first as usize + m.attr_count as usize {
@@ -157,9 +271,9 @@ impl Locations {
                         a.name_start as usize
                     };
                     let end = e + usize::from(matches!(raw.get(e), Some(b'"' | b'\'')));
-                    primary = SourceSpan::at(raw, start, end);
+                    primary = make_span(start, end);
                     attr_span = Some(primary);
-                    value_span = Some(SourceSpan::at(raw, v, e));
+                    value_span = Some(make_span(v, e));
                     break;
                 }
             }
@@ -172,7 +286,7 @@ impl Locations {
                 if j == i || j >= t.len() || !seen.insert(idx) {
                     return None;
                 }
-                let (span, value) = node_span(raw, t, j);
+                let (span, value) = make_node_span(j);
                 Some(RelatedSpan {
                     node_id: Some(idx),
                     span,
@@ -182,7 +296,10 @@ impl Locations {
             })
             .collect();
         let suggested_insert_line = missing
-            .then(|| SourceSpan::at(raw, m.close_end_pos as usize, m.close_end_pos as usize).line);
+            .then(|| match index {
+                Some(idx) => idx.line_at((m.close_end_pos as usize).min(raw.len())),
+                None => SourceSpan::at(raw, m.close_end_pos as usize, m.close_end_pos as usize).line,
+            });
         Box::new(Self {
             node_id: Some(i as u32),
             primary,

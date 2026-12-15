@@ -1142,5 +1142,141 @@
     "fr": "JSON : aperçu de facture",
     "pl": "JSON: podgląd faktury",
     "ar": "معاينة فاتورة JSON"
+  },
+  "linesTotal": {
+    "en": "invoice lines",
+    "tr": "fatura kalemi",
+    "de": "Rechnungspositionen",
+    "fr": "lignes de facture",
+    "pl": "pozycji faktury",
+    "ar": "بنود الفاتورة"
+  },
+  "inspectLines": {
+    "en": "Inspect lines",
+    "tr": "Kalemleri incele",
+    "de": "Positionen prüfen",
+    "fr": "Inspecter les lignes",
+    "pl": "Sprawdź pozycje",
+    "ar": "فحص البنود"
+  },
+  "hideLines": {
+    "en": "Hide lines",
+    "tr": "Kalemleri gizle",
+    "de": "Positionen ausblenden",
+    "fr": "Masquer les lignes",
+    "pl": "Ukryj pozycje",
+    "ar": "إخفاء البنود"
+  },
+  "suspectsTitle": {
+    "en": "Likely causes",
+    "tr": "Olası kaynaklar",
+    "de": "Wahrscheinliche Ursachen",
+    "fr": "Causes probables",
+    "pl": "Prawdopodobne przyczyny",
+    "ar": "الأسباب المحتملة"
+  },
+  "suspectLineFault": {
+    "en": "Line math error",
+    "tr": "Satır hesap hatası",
+    "de": "Rechenfehler in Zeile",
+    "fr": "Erreur de calcul ligne",
+    "pl": "Błąd obliczeń pozycji",
+    "ar": "خطأ حسابي في البند"
+  },
+  "suspectExactDelta": {
+    "en": "Matches difference",
+    "tr": "Farkla birebir eşleşiyor",
+    "de": "Entspricht der Differenz",
+    "fr": "Correspond à l’écart",
+    "pl": "Równe różnicy",
+    "ar": "يطابق الفرق تماماً"
+  },
+  "suspectNegative": {
+    "en": "Negative amount",
+    "tr": "Negatif tutar",
+    "de": "Negativer Betrag",
+    "fr": "Montant négatif",
+    "pl": "Kwota ujemna",
+    "ar": "مبلغ سالب"
+  },
+  "roundingDrift": {
+    "en": "Small difference across many lines — check per-line rounding",
+    "tr": "Çok sayıda satırda küçük fark — satır başı yuvarlamayı kontrol edin",
+    "de": "Kleine Abweichung über viele Positionen — Zeilenrundung prüfen",
+    "fr": "Faible écart sur de nombreuses lignes — vérifiez l’arrondi par ligne",
+    "pl": "Niewielka różnica przy wielu pozycjach — sprawdź zaokrąglenia wierszy",
+    "ar": "فرق طفيف عبر بنود كثيرة — تحقق من تقريب كل بند"
+  },
+  "vatGroups": {
+    "en": "By VAT category",
+    "tr": "KDV grubuna göre",
+    "de": "Nach USt.-Kategorie",
+    "fr": "Par catégorie de TVA",
+    "pl": "Wg kategorii VAT",
+    "ar": "حسب فئة الضريبة"
+  },
+  "searchLines": {
+    "en": "Filter by line, item, or amount…",
+    "tr": "Satır, ürün veya tutar filtrele…",
+    "de": "Nach Zeile, Artikel oder Betrag filtern…",
+    "fr": "Filtrer par ligne, article ou montant…",
+    "pl": "Filtruj wg pozycji, nazwy lub kwoty…",
+    "ar": "تصفية حسب البند أو الصنف أو المبلغ…"
+  },
+  "sortSuspects": {
+    "en": "Suspects first",
+    "tr": "Şüpheliler üstte",
+    "de": "Auffällige zuerst",
+    "fr": "Suspects en premier",
+    "pl": "Podejrzane najpierw",
+    "ar": "المشتبه بها أولاً"
+  },
+  "sortXml": {
+    "en": "XML order",
+    "tr": "XML sırası",
+    "de": "XML-Reihenfolge",
+    "fr": "Ordre XML",
+    "pl": "Kolejność XML",
+    "ar": "ترتيب XML"
+  },
+  "sortAmount": {
+    "en": "Largest amount",
+    "tr": "En büyük tutar",
+    "de": "Größter Betrag",
+    "fr": "Montant le plus élevé",
+    "pl": "Najwyższa kwota",
+    "ar": "الأكبر مبلغاً"
+  },
+  "sortClosest": {
+    "en": "Closest to difference",
+    "tr": "Farka en yakın",
+    "de": "Nächstes zur Differenz",
+    "fr": "Plus proche de l’écart",
+    "pl": "Najbliżej różnicy",
+    "ar": "الأقرب للفرق"
+  },
+  "prevPage": {
+    "en": "Previous",
+    "tr": "Önceki",
+    "de": "Zurück",
+    "fr": "Précédent",
+    "pl": "Poprzednia",
+    "ar": "السابق"
+  },
+  "nextPage": {
+    "en": "Next",
+    "tr": "Sonraki",
+    "de": "Weiter",
+    "fr": "Suivant",
+    "pl": "Następna",
+    "ar": "التالي"
+  },
+  "noMatchingLines": {
+    "en": "No matching lines",
+    "tr": "Eşleşen kalem yok",
+    "de": "Keine passenden Positionen",
+    "fr": "Aucune ligne correspondante",
+    "pl": "Brak pasujących pozycji",
+    "ar": "لا توجد بنود مطابقة"
   }
 }

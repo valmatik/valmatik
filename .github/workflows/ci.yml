@@ -26,8 +26,11 @@ jobs:
       - name: Run zero-unsafe (#![forbid(unsafe_code)]) test suite
         run: cargo test --locked --release --no-default-features --features safe-only
 
-      - name: Verify wasm32-unknown-unknown compilation
-        run: cargo build --locked --release --lib --target wasm32-unknown-unknown --no-default-features --features safe-only
+      - name: Verify wasm32-unknown-unknown browser profile compilation
+        run: cargo build --locked --profile browser --lib --target wasm32-unknown-unknown --no-default-features --features safe-only
+
+      - name: Verify crates.io package dry-run
+        run: cargo package --workspace --locked --no-verify --allow-dirty
 
       - name: Verify Open-Core boundary, i18n rule catalogs, LSP, X-Ray CLI, rule prover, and artifact digests
         run: |
@@ -39,5 +42,11 @@ jobs:
           python3 tools/verify_public_artifacts.py
           python3 bench/competitors/phase2.py --verify --out bench/competitors/data/phase2
 
+      - name: Cache SchXslt2 parity tools
+        uses: actions/cache@v6
+        with:
+          path: target/parity-tools
+          key: parity-tools-${{ hashFiles('tools/transpiler_parity.py') }}
+
       - name: Check SchXslt2 XPath and severity parity
-        run: python3 tools/transpiler_parity.py --xslt3-only
+        run: python3 tools/transpiler_parity.py --xslt3-only --cache target/parity-tools

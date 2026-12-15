@@ -426,6 +426,7 @@ const state = {
   xmlOrigin: null,
   files: [],
   batchId: 0,
+  proofUI: new Map(),
   fieldQuery: '',
   showMissingFields: false,
 };
@@ -848,6 +849,7 @@ function receive(result, rev, scroll) {
   const parse = !result.data.profile || view.issues.some((v) => v.source === 'Parser');
   state.lastResult = result;
   state.view = view;
+  state.proofUI.clear();
   const root = view.equations.findIndex((eq) => eq.proof?.rootCause && eq.proof.cascadesTo?.length);
   state.activeIndex = root >= 0 ? root : view.issues.length ? 0 : -1;
   state.activeRuleId = issue()?.id || null;
@@ -1117,37 +1119,73 @@ function redrawEquation() {
   const children = [];
   if (exp.hint) children.push(el('p', 'pg-proof-hint', exp.hint));
 
-  // Signed Arithmetic Proof Flow (shows exact BT terms, missing 0.00 terms, '=', '≠', and delta!)
+  // Signed Arithmetic Proof Flow (shows exact BT terms for <= 8 lines; scales cleanly for 2,000+ lines!)
+  const COLLAPSE_TERMS = 8;
+  const PAGE_SIZE = 50;
   if (proof && proof.terms?.length) {
-    const flow = el('div', 'pg-eq-flow');
-    proof.terms.forEach((tm, idx) => {
-      if (idx > 0 || tm.op === '-') {
-        flow.append(el('span', 'pg-eq-sign', opSymbol(tm.op)));
+    const contribByNode = new Map();
+    eq.contributors.forEach((c, idx) => {
+      if (c.node_id !== null && c.node_id !== undefined && !contribByNode.has(c.node_id)) {
+        contribByNode.set(c.node_id, idx);
       }
-      const termLabel = btLabelsByCode.get(tm.bt) || tm.label;
-      const contribIdx = tm.nodeId !== null ? eq.contributors.findIndex((c) => c.node_id === tm.nodeId) : -1;
-      const isFocused = contribIdx >= 0 && contribIdx === j;
-      const cardTag = tm.present && contribIdx >= 0 ? 'button' : 'div';
-      const card = el(
-        cardTag,
-        'pg-eq-card' + (!tm.present ? ' is-absent' : '') + (isFocused ? ' is-focused' : ''),
-      );
-      if (cardTag === 'button') {
-        card.type = 'button';
-        card.onclick = () => activate(i, contribIdx, true);
-      }
-      const kicker = el('span', 'pg-eq-kicker');
-      kicker.append(el('code', '', tm.bt), document.createTextNode(termLabel));
-      const valText =
-        tm.bt === 'BT-119' || tm.bt === 'BT-129' || tm.bt === 'BT-149'
-          ? tm.value
-          : display(tm.value, 'money', lang);
-      const footText = tm.present
-        ? `${tLabel('line')} ${tm.line}${tm.detail ? ` · ${tm.detail}` : ''}`
-        : tLabel('notPresent');
-      card.append(kicker, el('span', 'pg-eq-val', valText), el('span', 'pg-eq-foot', footText));
-      flow.append(card);
     });
+    const flow = el('div', 'pg-eq-flow');
+    const isLarge = proof.terms.length > COLLAPSE_TERMS;
+    const uiKey = `${i}:${proof.ruleId}`;
+    let pui = state.proofUI.get(uiKey);
+    if (!pui) {
+      pui = { open: false, query: '', sort: proof.suspects?.length ? 'suspects' : 'xml', page: 0 };
+      state.proofUI.set(uiKey, pui);
+    }
+
+    if (!isLarge) {
+      proof.terms.forEach((tm, idx) => {
+        if (idx > 0 || tm.op === '-') {
+          flow.append(el('span', 'pg-eq-sign', opSymbol(tm.op)));
+        }
+        const termLabel = btLabelsByCode.get(tm.bt) || tm.label;
+        const contribIdx = tm.nodeId !== null ? (contribByNode.get(tm.nodeId) ?? -1) : -1;
+        const isFocused = contribIdx >= 0 && contribIdx === j;
+        const cardTag = tm.present && contribIdx >= 0 ? 'button' : 'div';
+        const card = el(
+          cardTag,
+          'pg-eq-card' + (!tm.present ? ' is-absent' : '') + (isFocused ? ' is-focused' : ''),
+        );
+        if (cardTag === 'button') {
+          card.type = 'button';
+          card.onclick = () => activate(i, contribIdx, true);
+        }
+        const kicker = el('span', 'pg-eq-kicker');
+        kicker.append(el('code', '', tm.bt), document.createTextNode(termLabel));
+        const valText =
+          tm.bt === 'BT-119' || tm.bt === 'BT-129' || tm.bt === 'BT-149'
+            ? tm.value
+            : display(tm.value, 'money', lang);
+        const footText = tm.present
+          ? `${tLabel('line')} ${tm.line}${tm.detail ? ` · ${tm.detail}` : ''}`
+          : tLabel('notPresent');
+        card.append(kicker, el('span', 'pg-eq-val', valText), el('span', 'pg-eq-foot', footText));
+        flow.append(card);
+      });
+    } else {
+      flow.append(el('span', 'pg-eq-sign', 'Σ'));
+      const sumBtn = el('button', 'pg-eq-card is-summary');
+      sumBtn.type = 'button';
+      sumBtn.setAttribute('aria-expanded', String(pui.open));
+      sumBtn.onclick = () => {
+        pui.open = !pui.open;
+        redrawEquation();
+      };
+      const countText = new Intl.NumberFormat(lang).format(proof.terms.length);
+      const kicker = el('span', 'pg-eq-kicker');
+      kicker.append(el('code', '', proof.terms[0].bt), document.createTextNode(`${countText} ${tLabel('linesTotal')}`));
+      sumBtn.append(
+        kicker,
+        el('span', 'pg-eq-val', moneyFmt(proof.computed, proof.currency)),
+        el('span', 'pg-eq-foot', pui.open ? `${tLabel('hideLines')} ▴` : `${tLabel('inspectLines')} ▾`),
+      );
+      flow.append(sumBtn);
+    }
 
     flow.append(el('span', 'pg-eq-sign', '='));
 
@@ -1175,24 +1213,202 @@ function redrawEquation() {
       flow.append(el('span', 'pg-eq-delta', `${tLabel('diff')} \u2066${proof.delta} ${proof.currency}\u2069`.trim()));
     }
     children.push(flow);
+
+    // Large-invoice deterministic Suspect Spotlight, VAT Category Breakdown & Windowed 50-Row Explorer
+    if (isLarge) {
+      const suspectByTerm = new Map();
+      for (const s of proof.suspects || []) {
+        if (!suspectByTerm.has(s.termIndex)) suspectByTerm.set(s.termIndex, s.kind);
+      }
+      const suspectBadgeText = (kind) =>
+        kind === 'line_fault'
+          ? tLabel('suspectLineFault')
+          : kind === 'exact_delta'
+            ? tLabel('suspectExactDelta')
+            : tLabel('suspectNegative');
+
+      if ((proof.suspects && proof.suspects.length) || proof.roundingDrift) {
+        const box = el('div', 'pg-suspects');
+        box.append(el('div', 'pg-section-kicker', tLabel('suspectsTitle')));
+        if (proof.roundingDrift) {
+          box.append(el('p', 'pg-rounding-hint', tLabel('roundingDrift')));
+        }
+        for (const s of proof.suspects || []) {
+          const cIdx = s.nodeId !== null ? (contribByNode.get(s.nodeId) ?? -1) : -1;
+          const rowTag = cIdx >= 0 ? 'button' : 'div';
+          const row = el(rowTag, 'pg-suspect-row' + (cIdx >= 0 && cIdx === j ? ' is-focused' : ''));
+          if (rowTag === 'button') {
+            row.type = 'button';
+            row.onclick = () => activate(i, cIdx, true);
+          }
+          const meta = el('span', 'pg-suspect-meta');
+          meta.append(
+            el('span', 'pg-suspect-badge is-' + s.kind, suspectBadgeText(s.kind)),
+            el('span', 'pg-suspect-label', `${s.label}${s.detail ? ` · ${s.detail}` : ''}`),
+          );
+          const right = el('span', 'pg-suspect-val', moneyFmt(s.value, proof.currency));
+          const foot = el('span', 'pg-eq-foot', s.line ? `${tLabel('line')} ${s.line}` : '');
+          row.append(meta, right, foot);
+          box.append(row);
+        }
+        children.push(box);
+      }
+
+      if (proof.groups && proof.groups.length) {
+        const gbox = el('div', 'pg-vat-groups');
+        gbox.append(el('div', 'pg-section-kicker', tLabel('vatGroups')));
+        const grid = el('div', 'pg-vat-grid');
+        for (const g of proof.groups) {
+          const chip = el('div', 'pg-vat-chip');
+          chip.append(
+            el('span', 'pg-vat-key', `${g.key} (${new Intl.NumberFormat(lang).format(g.count)})`),
+            el('span', 'pg-vat-sum', moneyFmt(g.sum, proof.currency)),
+          );
+          grid.append(chip);
+        }
+        gbox.append(grid);
+        children.push(gbox);
+      }
+
+      if (pui.open) {
+        const explorer = el('div', 'pg-line-explorer');
+        const tools = el('div', 'pg-line-tools');
+        const search = el('input', 'pg-line-search');
+        search.type = 'search';
+        search.value = pui.query;
+        search.placeholder = tLabel('searchLines');
+        search.setAttribute('aria-label', tLabel('searchLines'));
+
+        const sortSel = el('select', 'pg-line-sort');
+        sortSel.setAttribute('aria-label', tLabel('sortXml'));
+        const sortOpts = [
+          ...(suspectByTerm.size ? [['suspects', tLabel('sortSuspects')]] : []),
+          ['xml', tLabel('sortXml')],
+          ['amount', tLabel('sortAmount')],
+          ['closest', tLabel('sortClosest')],
+        ];
+        for (const [val, lbl] of sortOpts) {
+          const opt = el('option', '', lbl);
+          opt.value = val;
+          if (val === pui.sort) opt.selected = true;
+          sortSel.append(opt);
+        }
+        tools.append(search, sortSel);
+
+        const listBox = el('div', 'pg-line-list');
+        const pager = el('div', 'pg-line-pager');
+        const absDelta = Math.abs(parseFloat(String(proof.delta || '0').replace(/[^\d.-]/g, '')) || 0);
+        const indexed = proof.terms.map((tm, idx) => ({
+          tm,
+          idx,
+          num: parseFloat(tm.value) || 0,
+          suspect: suspectByTerm.get(idx) || null,
+          hay: `${tm.label} ${tm.detail || ''} ${tm.value} ${tm.line || ''} ${tm.bt}`.toLowerCase(),
+        }));
+
+        const renderWindow = () => {
+          const qStr = pui.query.trim().toLowerCase();
+          let rows = qStr ? indexed.filter((r) => r.hay.includes(qStr)) : indexed.slice();
+          if (pui.sort === 'suspects') {
+            const rank = (k) => (k === 'line_fault' ? 0 : k === 'exact_delta' ? 1 : k === 'negative_line' ? 2 : 3);
+            rows.sort((a, b) => rank(a.suspect) - rank(b.suspect) || a.idx - b.idx);
+          } else if (pui.sort === 'amount') {
+            rows.sort((a, b) => Math.abs(b.num) - Math.abs(a.num) || a.idx - b.idx);
+          } else if (pui.sort === 'closest') {
+            rows.sort((a, b) => Math.abs(Math.abs(a.num) - absDelta) - Math.abs(Math.abs(b.num) - absDelta) || a.idx - b.idx);
+          }
+          const total = rows.length;
+          const maxPage = Math.max(0, Math.ceil(total / PAGE_SIZE) - 1);
+          if (pui.page > maxPage) pui.page = maxPage;
+          const start = pui.page * PAGE_SIZE;
+          const slice = rows.slice(start, start + PAGE_SIZE);
+
+          const frag = document.createDocumentFragment();
+          if (!slice.length) {
+            frag.append(el('div', 'pg-line-empty', tLabel('noMatchingLines')));
+          } else {
+            for (const r of slice) {
+              const cIdx = r.tm.nodeId !== null ? (contribByNode.get(r.tm.nodeId) ?? -1) : -1;
+              const tagName = cIdx >= 0 ? 'button' : 'div';
+              const item = el(tagName, 'pg-line-row' + (cIdx >= 0 && cIdx === j ? ' is-focused' : ''));
+              if (tagName === 'button') {
+                item.type = 'button';
+                item.onclick = () => activate(i, cIdx, true);
+              }
+              const left = el('span', 'pg-line-meta');
+              if (r.suspect) left.append(el('span', 'pg-suspect-badge is-' + r.suspect, suspectBadgeText(r.suspect)));
+              left.append(document.createTextNode(`${r.tm.label}${r.tm.detail ? ` · ${r.tm.detail}` : ''}`));
+              const valEl = el('span', 'pg-line-val', display(r.tm.value, 'money', lang));
+              const lnEl = el('span', 'pg-eq-foot', r.tm.line ? `${tLabel('line')} ${r.tm.line}` : '');
+              item.append(left, valEl, lnEl);
+              frag.append(item);
+            }
+          }
+          listBox.replaceChildren(frag);
+
+          const prevBtn = button('pg-pager-btn', tLabel('prevPage'), () => {
+            if (pui.page > 0) {
+              pui.page -= 1;
+              renderWindow();
+            }
+          });
+          prevBtn.disabled = pui.page === 0;
+          const nextBtn = button('pg-pager-btn', tLabel('nextPage'), () => {
+            if (pui.page < maxPage) {
+              pui.page += 1;
+              renderWindow();
+            }
+          });
+          nextBtn.disabled = pui.page >= maxPage;
+          const nf = new Intl.NumberFormat(lang);
+          const rangeText = total ? `${nf.format(start + 1)}–${nf.format(start + slice.length)} / ${nf.format(total)}` : '0 / 0';
+          pager.replaceChildren(prevBtn, el('span', 'pg-pager-range', rangeText), nextBtn);
+        };
+
+        search.oninput = () => {
+          pui.query = search.value;
+          pui.page = 0;
+          renderWindow();
+        };
+        sortSel.onchange = () => {
+          pui.sort = sortSel.value;
+          pui.page = 0;
+          renderWindow();
+        };
+        renderWindow();
+        explorer.append(tools, listBox, pager);
+        children.push(explorer);
+      }
+    }
   } else if (decimal.test(eq.expectedValue) && eq.lhs) {
     // Fallback arithmetic bar for custom/unknown math rules outside EN 16931
     const flow = el('div', 'pg-eq-flow');
-    eq.contributors.forEach((r, k) => {
-      if (k > 0) flow.append(el('span', 'pg-eq-sign', eq.operator || '+'));
-      const btn = el('button', 'pg-eq-card' + (k === j ? ' is-focused' : ''));
-      btn.type = 'button';
-      btn.onclick = () => activate(i, k, true);
-      const kicker = el('span', 'pg-eq-kicker');
-      if (r.bt) kicker.append(el('code', '', r.bt), document.createTextNode(btLabelsByCode.get(r.bt) || ''));
-      else kicker.textContent = tLabel('contributor');
-      btn.append(
-        kicker,
-        el('span', 'pg-eq-val', moneyFmt(r.value, eq.unit)),
-        el('span', 'pg-eq-foot', r.span ? `${tLabel('line')} ${r.span.line}` : ''),
+    if (eq.contributors.length > COLLAPSE_TERMS) {
+      flow.append(el('span', 'pg-eq-sign', 'Σ'));
+      const sumCard = el('div', 'pg-eq-card is-summary');
+      const countText = new Intl.NumberFormat(lang).format(eq.contributors.length);
+      sumCard.append(
+        el('span', 'pg-eq-kicker', `${countText} ${tLabel('linesTotal')}`),
+        el('span', 'pg-eq-val', moneyFmt(eq.expectedValue, eq.unit)),
       );
-      flow.append(btn);
-    });
+      flow.append(sumCard);
+    } else {
+      eq.contributors.forEach((r, k) => {
+        if (k > 0) flow.append(el('span', 'pg-eq-sign', eq.operator || '+'));
+        const btn = el('button', 'pg-eq-card' + (k === j ? ' is-focused' : ''));
+        btn.type = 'button';
+        btn.onclick = () => activate(i, k, true);
+        const kicker = el('span', 'pg-eq-kicker');
+        if (r.bt) kicker.append(el('code', '', r.bt), document.createTextNode(btLabelsByCode.get(r.bt) || ''));
+        else kicker.textContent = tLabel('contributor');
+        btn.append(
+          kicker,
+          el('span', 'pg-eq-val', moneyFmt(r.value, eq.unit)),
+          el('span', 'pg-eq-foot', r.span ? `${tLabel('line')} ${r.span.line}` : ''),
+        );
+        flow.append(btn);
+      });
+    }
     if (eq.contributors.length) flow.append(el('span', 'pg-eq-sign', '='));
     const expCard = el('div', 'pg-eq-card is-expected');
     expCard.append(
@@ -1276,6 +1492,7 @@ function activate(i, j = -1, jump = false) {
   selectTab(small.matches && jump ? 'xml' : 'diagnostics');
   redrawEquation();
   if (fromProof && !small.matches) all('.pg-eq-card.is-focused')[0]?.focus({ preventScroll: true });
+  all('.pg-line-row.is-focused')[0]?.scrollIntoView({ block: 'nearest' });
   focusNote();
   decorate();
   highlightFields();
@@ -1355,7 +1572,23 @@ function decorate(field) {
     if (i !== state.activeIndex) mark(v.span, v.effectiveSeverity === 'fatal' ? 'cm-vm-fatal' : 'cm-vm-warn');
     else {
       mark(v.span, 'cm-vm-active-primary', -1);
-      v.related_spans?.forEach((r, j) => mark(r.span, 'cm-vm-active-related', j));
+      const rels = v.related_spans || [];
+      if (rels.length <= 24) {
+        rels.forEach((r, j) => mark(r.span, 'cm-vm-active-related', j));
+      } else {
+        const keep = new Set();
+        if (state.activeContributorIndex >= 0 && state.activeContributorIndex < rels.length) {
+          keep.add(state.activeContributorIndex);
+        }
+        const proof = state.view.equations[i]?.proof;
+        if (proof?.suspects?.length) {
+          const suspectNodes = new Set(proof.suspects.map((s) => s.nodeId).filter((n) => n !== null));
+          for (let j = 0; j < rels.length && keep.size < 9; j++) {
+            if (suspectNodes.has(rels[j].node_id)) keep.add(j);
+          }
+        }
+        for (const j of keep) mark(rels[j].span, 'cm-vm-active-related', j);
+      }
     }
   });
   if (field) mark(field.sourceSpan, 'cm-vm-active-cell');
@@ -1499,6 +1732,7 @@ function renderFieldGroups(host, view, signed) {
     }
   }
 
+  const FIELD_BUCKET_LIMIT = 200;
   let renderedCount = 0;
   for (const bucket of buckets.values()) {
     const totalInGroup = bucket.present.length + bucket.missing.length;
@@ -1506,10 +1740,13 @@ function renderFieldGroups(host, view, signed) {
     renderedCount += totalInGroup;
 
     const details = el('details', 'pg-bg-group');
-    const hasHighlight = bucket.present.some(
-      ({ field }) => field.node === v?.node_id || relatedNodes.has(field.node),
+    const isHugeBucket = bucket.present.length > FIELD_BUCKET_LIMIT;
+    const hasHighlight =
+      !isHugeBucket &&
+      bucket.present.some(({ field }) => field.node === v?.node_id || relatedNodes.has(field.node));
+    details.open = Boolean(
+      q || hasHighlight || ['document', 'totals', 'vat', 'seller', 'buyer'].includes(bucket.meta.id),
     );
-    details.open = Boolean(q || hasHighlight || ['document', 'totals', 'vat', 'seller', 'buyer'].includes(bucket.meta.id));
 
     const sum = el('summary', '');
     const left = el('span', 'pg-bg-head-left');
@@ -1521,7 +1758,8 @@ function renderFieldGroups(host, view, signed) {
     details.append(sum);
 
     const body = el('div', 'pg-bg-body');
-    for (const { field, label } of bucket.present) {
+    const visiblePresent = isHugeBucket ? bucket.present.slice(0, FIELD_BUCKET_LIMIT) : bucket.present;
+    for (const { field, label } of visiblePresent) {
       const { value, badge, kind, sourceSpan, node, bt, attrOnly } = field;
       const row = el('div', 'pg-cell-row');
       row.dataset.node = node;
@@ -1573,6 +1811,10 @@ function renderFieldGroups(host, view, signed) {
       }
       row.append(jump, input);
       body.append(row);
+    }
+    if (isHugeBucket) {
+      const more = new Intl.NumberFormat(lang).format(bucket.present.length - FIELD_BUCKET_LIMIT);
+      body.append(el('p', 'pg-empty', `+${more} · ${tLabel('searchFields')}`));
     }
 
     for (const { term, label } of bucket.missing) {

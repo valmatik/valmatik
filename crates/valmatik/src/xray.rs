@@ -13,7 +13,7 @@ pub use math::{MathProof, ProofTerm};
 pub use profile::detect_profile;
 use std::fmt::Write;
 use valmatik_rules::schematron::json_escape;
-use valmatik_xsd::location::node_span;
+use valmatik_xsd::location::LineIndex;
 
 pub fn q(s: &str) -> String {
     format!("\"{}\"", json_escape(s))
@@ -213,11 +213,12 @@ pub fn inspect(p: &ValMatikPipeline, input: &[u8]) -> Result<Inspection, String>
                     .chain(v.related_spans.iter().filter_map(|r| r.node_id))
             })
             .collect();
+        let line_index = LineIndex::build(b);
         for i in 0..t.len() {
             let text = label(b, &t, i);
             let (mut span, _) =
                 if text.starts_with("BT-") || text.starts_with("P_") || ids.contains(&(i as u32)) {
-                    node_span(b, &t, i)
+                    line_index.node_span(b, &t, i)
                 } else {
                     continue;
                 };

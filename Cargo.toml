@@ -16,7 +16,11 @@ version = "1.0.0"
 edition = "2024"
 authors = ["Can Matik"]
 homepage = "https://valmatik.com"
+repository = "https://github.com/valmatik/valmatik"
+readme = "README.md"
 license = "Apache-2.0 OR MIT"
+keywords = ["einvoice", "peppol", "schematron", "xsd", "wasm"]
+categories = ["encoding", "parser-implementations", "wasm"]
 
 [profile.release]
 opt-level = 3

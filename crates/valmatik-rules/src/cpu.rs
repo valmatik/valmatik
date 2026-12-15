@@ -274,6 +274,7 @@ pub(crate) fn expr_calls_user_func<V>(e: &E, user_funcs: &HashMap<String, V>) ->
                             | "mod11"
                             | "mod97-0208"
                             | "iban"
+                            | "checkSEOrgnr"
                             | "checkPIVA"
                             | "checkPIVAseIT"
                             | "checkCodiceIPA"
@@ -292,6 +293,20 @@ pub(crate) fn expr_calls_user_func<V>(e: &E, user_funcs: &HashMap<String, V>) ->
         }
     }
     walk(e, user_funcs)
+}
+
+#[inline]
+fn has_positional_predicate(e: &E) -> bool {
+    match e {
+        E::Filter { base, predicates } => {
+            predicates.iter().any(|p| matches!(p, E::LiteralDec(_)))
+                || has_positional_predicate(base)
+        }
+        E::Union(a, b) | E::MapSlash { left: a, right: b } => {
+            has_positional_predicate(a) || has_positional_predicate(b)
+        }
+        _ => false,
+    }
 }
 
 #[inline]
@@ -596,6 +611,7 @@ impl Program {
                 }
             )
             && let E::Filter { base, predicates } = right.as_ref()
+            && !predicates.iter().any(|p| matches!(p, E::LiteralDec(_)))
             && let E::AxisStep {
                 axis: Axis::Child,
                 test: NameTest::QName(_, lh, _) | NameTest::LocalOnly(lh, _),
@@ -729,10 +745,8 @@ impl Program {
                     return Some(());
                 }
                 self.path_rel(left)?;
-                // Positional steps apply separately to each left-hand node.
-                if let E::Filter { predicates, .. } = right.as_ref()
-                    && predicates.iter().any(|p| matches!(p, E::LiteralDec(_)))
-                {
+                // Positional steps apply separately to each left-hand node (including inside unions).
+                if has_positional_predicate(right) {
                     self.emit(Op::PickNode, 1, 0, 0, 0);
                 }
                 self.path_rel(right)?;
@@ -1277,9 +1291,21 @@ impl Program {
             && matches!(right, E::LiteralStr(s) if s == "NaN")
             && matches!(op, CmpOp::GenEq | CmpOp::GenNe | CmpOp::ValEq | CmpOp::ValNe)
         {
-            self.str_first(&args[0])?;
-            self.emit(Op::IsNan, encode_cmp(op), 0, 0, 0);
-            return Some(());
+            match &args[0] {
+                E::Var(v) => {
+                    let idx = self.intern_var(v);
+                    self.emit(Op::IsNan, encode_cmp(op), 1, idx, 0);
+                    return Some(());
+                }
+                E::FuncCall { name: inner, .. } if std_fn(inner) == Some("data") => {
+                    return None;
+                }
+                arg => {
+                    self.str_first(arg)?;
+                    self.emit(Op::IsNan, encode_cmp(op), 0, 0, 0);
+                    return Some(());
+                }
+            }
         }
         // 1. Fast path preserved from v4.1: `count(path) cmp INT` & `normalize-space(path) = '' / != ''`
         if let E::FuncCall { name, args } = left
@@ -2170,9 +2196,31 @@ impl Program {
                     scratch.dec_stack.push(Some(VmDecimal::parse_str(text.trim())?));
                 }
                 Op::IsNan => {
-                    let s = scratch.str_pool.pop()?;
-                    let nan = VmDecimal::parse_str(s.trim()).is_none()
-                        && s.trim().parse::<f64>().unwrap_or(f64::NAN).is_nan();
+                    let nan = if flags == 1 {
+                        let seq = lookup_var(operand, &scratch.bindings, &self.vars[operand as usize], locals, global_lets);
+                        match seq.first() {
+                            None => true,
+                            Some(XItem::Bool(..) | XItem::Dec(..)) => false,
+                            Some(XItem::Num(n, _)) => n.is_nan(),
+                            Some(XItem::Str(s, _)) => {
+                                let t = s.trim();
+                                VmDecimal::parse_str(t).is_none()
+                                    && t.parse::<f64>().unwrap_or(f64::NAN).is_nan()
+                            }
+                            Some(XItem::Node { doc_id: 0, node }) => {
+                                let cow = node_str_cow(raw, tape, *node);
+                                let t = cow.trim();
+                                VmDecimal::parse_str(t).is_none()
+                                    && t.parse::<f64>().unwrap_or(f64::NAN).is_nan()
+                            }
+                            _ => return None,
+                        }
+                    } else {
+                        let s = scratch.str_pool.pop()?;
+                        let t = s.trim();
+                        VmDecimal::parse_str(t).is_none()
+                            && t.parse::<f64>().unwrap_or(f64::NAN).is_nan()
+                    };
                     reg = matches!(decode_cmp(aux), CmpOp::GenEq | CmpOp::ValEq) == nan;
                 }
                 Op::CountDistinct => {

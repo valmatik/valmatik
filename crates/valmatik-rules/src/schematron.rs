@@ -1962,7 +1962,7 @@ fn parse_context_pattern(
             out.push(ContextBranch::DocRootOnly);
             continue;
         }
-        let xpath_src = if t.starts_with('/') {
+        let xpath_src = if is_root_anchored_context(t) {
             t.to_string()
         } else {
             format!("//{}", t)
@@ -1978,6 +1978,51 @@ fn parse_context_pattern(
         });
     }
     Ok(out)
+}
+
+/// Returns true when a Schematron context branch is already anchored at the document root,
+/// including parenthesized unions such as `(/a | /b)[$flag]` where every branch starts with `/`.
+fn is_root_anchored_context(s: &str) -> bool {
+    let t = s.trim();
+    if t.starts_with('/') {
+        return true;
+    }
+    if !t.starts_with('(') {
+        return false;
+    }
+    let bytes = t.as_bytes();
+    let mut depth = 0i32;
+    let mut in_q: u8 = 0;
+    let mut close = None;
+    for (i, &c) in bytes.iter().enumerate() {
+        if in_q != 0 {
+            if c == in_q {
+                in_q = 0;
+            }
+        } else {
+            match c {
+                b'\'' | b'"' => in_q = c,
+                b'(' => depth += 1,
+                b')' => {
+                    depth -= 1;
+                    if depth == 0 {
+                        close = Some(i);
+                        break;
+                    }
+                }
+                _ => {}
+            }
+        }
+    }
+    let Some(end) = close else {
+        return false;
+    };
+    let rest = t[end + 1..].trim_start();
+    if !rest.is_empty() && !rest.starts_with('[') && !rest.starts_with('/') {
+        return false;
+    }
+    let parts = split_top_level_pipe(&t[1..end]);
+    !parts.is_empty() && parts.iter().all(|p| is_root_anchored_context(p))
 }
 
 fn split_top_level_pipe(s: &str) -> Vec<&str> {
@@ -2517,5 +2562,29 @@ fn indexed_code_membership_checks_the_selected_list() {
         let mut out = vec![];
         layer.evaluate_into(raw, &tape, &TagBucketIndex::build(&tape), &mut HashMap::new(), &mut out);
         assert_eq!(out.len(), expected);
+    }
+}
+
+#[test]
+fn root_anchored_parenthesized_union_context_avoids_descendant_prefix() {
+    assert!(is_root_anchored_context("/a"));
+    assert!(is_root_anchored_context("(/a | /b)[$flag]"));
+    assert!(is_root_anchored_context("((/a/c[x = (1,2)] | /b/c[x = (1,2)]))[$x and $y]"));
+    assert!(is_root_anchored_context("(/a | /b)/c"));
+    assert!(!is_root_anchored_context("a/b"));
+    assert!(!is_root_anchored_context("(a | b)[$flag]"));
+    assert!(!is_root_anchored_context("(/a | b)[$flag]"));
+    assert!(!is_root_anchored_context("(/a) union b"));
+    let ns = HashMap::new();
+    let branches = parse_context_pattern("(/Invoice | /CreditNote)[1 = 1]", &ns).unwrap();
+    assert_eq!(branches.len(), 1);
+    match &branches[0] {
+        ContextBranch::Expr { expr, .. } => {
+            assert!(
+                !matches!(expr, VmExpr::MapSlash { left, .. } if matches!(left.as_ref(), VmExpr::MapSlash { left: r, .. } if matches!(r.as_ref(), VmExpr::Root))),
+                "root-anchored parenthesized union must not be wrapped in leading //"
+            );
+        }
+        other => panic!("expected Expr branch, got {:?}", other),
     }
 }

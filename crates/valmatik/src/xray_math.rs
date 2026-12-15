@@ -7,9 +7,9 @@
 
 use super::q;
 use crate::{DocumentTape, Locations, RichViolation, SourceSpan, VmDecimal};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use valmatik_tape::tape::SyntaxKind;
-use valmatik_xsd::location::node_span;
+use valmatik_xsd::location::{LineIndex, node_span};
 
 #[derive(Clone, Debug)]
 pub struct ProofTerm {
@@ -21,6 +21,25 @@ pub struct ProofTerm {
     pub line: Option<u32>,
     pub present: bool,
     pub detail: Option<String>,
+}
+
+#[derive(Clone, Debug)]
+pub struct ProofSuspect {
+    pub kind: &'static str, // "line_fault" | "exact_delta" | "negative_line"
+    pub term_index: usize,
+    pub bt: String,
+    pub label: String,
+    pub value: String,
+    pub node_id: Option<u32>,
+    pub line: Option<u32>,
+    pub detail: Option<String>,
+}
+
+#[derive(Clone, Debug)]
+pub struct ProofGroup {
+    pub key: String,
+    pub count: usize,
+    pub sum: String,
 }
 
 #[derive(Clone, Debug)]
@@ -41,6 +60,9 @@ pub struct MathProof {
     pub root_cause: bool,
     pub caused_by: Vec<String>,
     pub cascades_to: Vec<String>,
+    pub suspects: Vec<ProofSuspect>,
+    pub groups: Vec<ProofGroup>,
+    pub rounding_drift: bool,
 }
 
 impl MathProof {
@@ -65,6 +87,37 @@ impl MathProof {
             })
             .collect::<Vec<_>>()
             .join(",");
+        let suspects_json = self
+            .suspects
+            .iter()
+            .map(|s| {
+                format!(
+                    r#"{{"kind":{},"termIndex":{},"bt":{},"label":{},"value":{},"nodeId":{},"line":{},"detail":{}}}"#,
+                    q(s.kind),
+                    s.term_index,
+                    q(&s.bt),
+                    q(&s.label),
+                    q(&s.value),
+                    opt_u32(s.node_id),
+                    opt_u32(s.line),
+                    opt_str(&s.detail),
+                )
+            })
+            .collect::<Vec<_>>()
+            .join(",");
+        let groups_json = self
+            .groups
+            .iter()
+            .map(|g| {
+                format!(
+                    r#"{{"key":{},"count":{},"sum":{}}}"#,
+                    q(&g.key),
+                    g.count,
+                    q(&g.sum),
+                )
+            })
+            .collect::<Vec<_>>()
+            .join(",");
         let str_arr = |list: &[String]| {
             list.iter()
                 .map(|s| q(s))
@@ -72,7 +125,7 @@ impl MathProof {
                 .join(",")
         };
         format!(
-            r#"{{"violationIndex":{},"ruleId":{},"formula":{},"target":{{"bt":{},"label":{},"value":{},"nodeId":{},"line":{}}},"terms":[{}],"computed":{},"delta":{},"currency":{},"rootCause":{},"causedBy":[{}],"cascadesTo":[{}]}}"#,
+            r#"{{"violationIndex":{},"ruleId":{},"formula":{},"target":{{"bt":{},"label":{},"value":{},"nodeId":{},"line":{}}},"terms":[{}],"computed":{},"delta":{},"currency":{},"rootCause":{},"causedBy":[{}],"cascadesTo":[{}],"suspects":[{}],"groups":[{}],"roundingDrift":{}}}"#,
             self.violation_index,
             q(&self.violation_id),
             q(&self.formula),
@@ -88,6 +141,9 @@ impl MathProof {
             self.root_cause,
             str_arr(&self.caused_by),
             str_arr(&self.cascades_to),
+            suspects_json,
+            groups_json,
+            self.rounding_drift,
         )
     }
 }
@@ -308,7 +364,7 @@ fn make_term(
     }
 }
 
-fn build_br_co_10(raw: &[u8], t: &DocumentTape, syn: Syntax, v_idx: usize, vid: &str, cur: &str) -> Option<MathProof> {
+fn build_br_co_10(raw: &[u8], t: &DocumentTape, lines: &LineIndex, syn: Syntax, v_idx: usize, vid: &str, cur: &str) -> Option<MathProof> {
     let totals = find_header_totals_parent(raw, t, syn)?;
     let target_tag = if syn == Syntax::Ubl { b"LineExtensionAmount".as_slice() } else { b"LineTotalAmount".as_slice() };
     let target = find_direct_child(raw, t, totals, target_tag)?;
@@ -316,6 +372,8 @@ fn build_br_co_10(raw: &[u8], t: &DocumentTape, syn: Syntax, v_idx: usize, vid: 
     let target_unit = if syn == Syntax::Ubl { attr_of(raw, t, target, b"currencyID") } else { None };
 
     let mut terms = Vec::new();
+    let mut term_decs = Vec::new();
+    let mut vat_buckets: BTreeMap<String, (usize, VmDecimal)> = BTreeMap::new();
     let mut sum = VmDecimal::ZERO;
     let mut line_num = 0usize;
 
@@ -346,6 +404,31 @@ fn build_br_co_10(raw: &[u8], t: &DocumentTape, syn: Syntax, v_idx: usize, vid: 
             return None;
         }
         sum = sum.checked_add(d)?;
+        let vat_key = match syn {
+            Syntax::Ubl => find_direct_child(raw, t, i, b"Item")
+                .and_then(|it| find_direct_child(raw, t, it, b"ClassifiedTaxCategory"))
+                .and_then(|tc| {
+                    let cat = find_direct_child(raw, t, tc, b"ID").map(|n| text_trimmed(raw, t, n)).unwrap_or_default();
+                    if cat.is_empty() { return None; }
+                    let pct = find_direct_child(raw, t, tc, b"Percent").map(|n| text_trimmed(raw, t, n)).filter(|s| !s.is_empty());
+                    Some(match pct { Some(p) => format!("{cat} {p}%"), None => cat })
+                }),
+            Syntax::Cii => find_first_descendant(raw, t, i, b"ApplicableTradeTax")
+                .and_then(|tc| {
+                    let cat = find_direct_child(raw, t, tc, b"CategoryCode").map(|n| text_trimmed(raw, t, n)).unwrap_or_default();
+                    if cat.is_empty() { return None; }
+                    let pct = find_direct_child(raw, t, tc, b"RateApplicablePercent").map(|n| text_trimmed(raw, t, n)).filter(|s| !s.is_empty());
+                    Some(match pct { Some(p) => format!("{cat} {p}%"), None => cat })
+                }),
+            Syntax::Other => None,
+        };
+        if let Some(key) = vat_key {
+            let entry = vat_buckets.entry(key).or_insert((0, VmDecimal::ZERO));
+            entry.0 += 1;
+            if let Some(next_sum) = entry.1.checked_add(d) {
+                entry.1 = next_sum;
+            }
+        }
         let item_name = match syn {
             Syntax::Ubl => find_direct_child(raw, t, i, b"Item")
                 .and_then(|it| find_direct_child(raw, t, it, b"Name"))
@@ -365,16 +448,69 @@ fn build_br_co_10(raw: &[u8], t: &DocumentTape, syn: Syntax, v_idx: usize, vid: 
             label: format!("Line {line_id} net amount"),
             value: d.format_fixed_2(),
             node_id: Some(amt as u32),
-            line: Some(line_of(raw, t, amt)),
+            line: Some(lines.node_span(raw, t, amt).0.line),
             present: true,
             detail: item_name.filter(|s| !s.is_empty()),
         });
+        term_decs.push(d);
     }
     if terms.is_empty() {
         return None;
     }
 
-    let (span, val_span) = node_span(raw, t, target);
+    let abs_diff = target_dec.checked_sub(sum).map(|d| d.abs()).unwrap_or(VmDecimal::ZERO);
+    let mut suspects = Vec::new();
+    let mut flagged = BTreeSet::new();
+    if !abs_diff.is_zero() {
+        for (ti, &d) in term_decs.iter().enumerate() {
+            if d.abs() == abs_diff && suspects.len() < 5 {
+                flagged.insert(ti);
+                let tm = &terms[ti];
+                suspects.push(ProofSuspect {
+                    kind: "exact_delta",
+                    term_index: ti,
+                    bt: tm.bt.clone(),
+                    label: tm.label.clone(),
+                    value: tm.value.clone(),
+                    node_id: tm.node_id,
+                    line: tm.line,
+                    detail: tm.detail.clone(),
+                });
+            }
+        }
+    }
+    let mut neg_added = 0usize;
+    for (ti, &d) in term_decs.iter().enumerate() {
+        if d.mantissa < 0 && !flagged.contains(&ti) && neg_added < 3 {
+            flagged.insert(ti);
+            neg_added += 1;
+            let tm = &terms[ti];
+            suspects.push(ProofSuspect {
+                kind: "negative_line",
+                term_index: ti,
+                bt: tm.bt.clone(),
+                label: tm.label.clone(),
+                value: tm.value.clone(),
+                node_id: tm.node_id,
+                line: tm.line,
+                detail: tm.detail.clone(),
+            });
+        }
+    }
+    let rounding_drift = terms.len() > 8
+        && !abs_diff.is_zero()
+        && abs_diff <= VmDecimal { mantissa: terms.len() as i128, scale: 2 }
+        && abs_diff <= VmDecimal { mantissa: 500, scale: 2 };
+    let groups: Vec<ProofGroup> = vat_buckets
+        .into_iter()
+        .map(|(key, (count, gsum))| ProofGroup {
+            key,
+            count,
+            sum: gsum.format_fixed_2(),
+        })
+        .collect();
+
+    let (span, val_span) = lines.node_span(raw, t, target);
     Some(MathProof {
         violation_id: vid.into(),
         violation_index: v_idx,
@@ -392,12 +528,16 @@ fn build_br_co_10(raw: &[u8], t: &DocumentTape, syn: Syntax, v_idx: usize, vid: 
         root_cause: true,
         caused_by: vec![],
         cascades_to: vec![],
+        suspects,
+        groups,
+        rounding_drift,
     })
 }
 
 fn build_br_co_11_12(
     raw: &[u8],
     t: &DocumentTape,
+    lines: &LineIndex,
     syn: Syntax,
     v_idx: usize,
     vid: &str,
@@ -452,13 +592,13 @@ fn build_br_co_11_12(
             label: format!("Document {} #{idx_no}", if is_charge { "charge" } else { "allowance" }),
             value: d.format_fixed_2(),
             node_id: Some(amt as u32),
-            line: Some(line_of(raw, t, amt)),
+            line: Some(lines.node_span(raw, t, amt).0.line),
             present: true,
             detail: reason,
         });
     }
 
-    let (span, val_span) = node_span(raw, t, target);
+    let (span, val_span) = lines.node_span(raw, t, target);
     Some(MathProof {
         violation_id: vid.into(),
         violation_index: v_idx,
@@ -476,6 +616,9 @@ fn build_br_co_11_12(
         root_cause: true,
         caused_by: vec![],
         cascades_to: vec![],
+        suspects: vec![],
+        groups: vec![],
+        rounding_drift: false,
     })
 }
 
@@ -518,6 +661,9 @@ fn build_br_co_13(raw: &[u8], t: &DocumentTape, syn: Syntax, v_idx: usize, vid: 
         root_cause: true,
         caused_by: vec![],
         cascades_to: vec![],
+        suspects: vec![],
+        groups: vec![],
+        rounding_drift: false,
     })
 }
 
@@ -561,7 +707,7 @@ fn find_header_vat_total(raw: &[u8], t: &DocumentTape, syn: Syntax, cur: &str) -
     }
 }
 
-fn build_br_co_14(raw: &[u8], t: &DocumentTape, syn: Syntax, v_idx: usize, vid: &str, cur: &str) -> Option<MathProof> {
+fn build_br_co_14(raw: &[u8], t: &DocumentTape, lines: &LineIndex, syn: Syntax, v_idx: usize, vid: &str, cur: &str) -> Option<MathProof> {
     let target = find_header_vat_total(raw, t, syn, cur)?;
     let target_dec = dec_of(raw, t, target)?;
     let mut terms = Vec::new();
@@ -604,7 +750,7 @@ fn build_br_co_14(raw: &[u8], t: &DocumentTape, syn: Syntax, v_idx: usize, vid: 
             label: "Category VAT amount".into(),
             value: d.format_fixed_2(),
             node_id: Some(amt as u32),
-            line: Some(line_of(raw, t, amt)),
+            line: Some(lines.node_span(raw, t, amt).0.line),
             present: true,
             detail,
         });
@@ -613,7 +759,7 @@ fn build_br_co_14(raw: &[u8], t: &DocumentTape, syn: Syntax, v_idx: usize, vid: 
         return None;
     }
 
-    let (span, val_span) = node_span(raw, t, target);
+    let (span, val_span) = lines.node_span(raw, t, target);
     Some(MathProof {
         violation_id: vid.into(),
         violation_index: v_idx,
@@ -631,6 +777,9 @@ fn build_br_co_14(raw: &[u8], t: &DocumentTape, syn: Syntax, v_idx: usize, vid: 
         root_cause: true,
         caused_by: vec![],
         cascades_to: vec![],
+        suspects: vec![],
+        groups: vec![],
+        rounding_drift: false,
     })
 }
 
@@ -671,6 +820,9 @@ fn build_br_co_15(raw: &[u8], t: &DocumentTape, syn: Syntax, v_idx: usize, vid: 
         root_cause: true,
         caused_by: vec![],
         cascades_to: vec![],
+        suspects: vec![],
+        groups: vec![],
+        rounding_drift: false,
     })
 }
 
@@ -723,6 +875,9 @@ fn build_br_co_16(raw: &[u8], t: &DocumentTape, syn: Syntax, v_idx: usize, vid: 
         root_cause: true,
         caused_by: vec![],
         cascades_to: vec![],
+        suspects: vec![],
+        groups: vec![],
+        rounding_drift: false,
     })
 }
 
@@ -801,6 +956,9 @@ fn build_br_co_17(
         root_cause: true,
         caused_by: vec![],
         cascades_to: vec![],
+        suspects: vec![],
+        groups: vec![],
+        rounding_drift: false,
     })
 }
 
@@ -918,6 +1076,9 @@ fn build_line_calc_r120(
         root_cause: true,
         caused_by: vec![],
         cascades_to: vec![],
+        suspects: vec![],
+        groups: vec![],
+        rounding_drift: false,
     })
 }
 
@@ -933,6 +1094,7 @@ pub fn analyze_math_proofs(
         return Vec::new();
     }
     let cur = doc_currency(raw, t, syn);
+    let line_index = LineIndex::build(raw);
 
     // Map canonical math keys present in current failing violations -> actual violation IDs
     let mut present_keys: Vec<(&'static str, String)> = Vec::new();
@@ -948,11 +1110,11 @@ pub fn analyze_math_proofs(
     for (idx, v) in violations.iter_mut().enumerate() {
         let key = canonical_math_key(&v.id);
         let maybe = match key {
-            "BR-CO-10" => build_br_co_10(raw, t, syn, idx, &v.id, &cur),
-            "BR-CO-11" => build_br_co_11_12(raw, t, syn, idx, &v.id, &cur, false),
-            "BR-CO-12" => build_br_co_11_12(raw, t, syn, idx, &v.id, &cur, true),
+            "BR-CO-10" => build_br_co_10(raw, t, &line_index, syn, idx, &v.id, &cur),
+            "BR-CO-11" => build_br_co_11_12(raw, t, &line_index, syn, idx, &v.id, &cur, false),
+            "BR-CO-12" => build_br_co_11_12(raw, t, &line_index, syn, idx, &v.id, &cur, true),
             "BR-CO-13" => build_br_co_13(raw, t, syn, idx, &v.id, &cur),
-            "BR-CO-14" => build_br_co_14(raw, t, syn, idx, &v.id, &cur),
+            "BR-CO-14" => build_br_co_14(raw, t, &line_index, syn, idx, &v.id, &cur),
             "BR-CO-15" => build_br_co_15(raw, t, syn, idx, &v.id, &cur),
             "BR-CO-16" => build_br_co_16(raw, t, syn, idx, &v.id, &cur),
             "BR-CO-17" => build_br_co_17(raw, t, syn, v, idx, &cur),
@@ -1000,7 +1162,7 @@ pub fn analyze_math_proofs(
                 .iter()
                 .filter_map(|tm| tm.node_id)
                 .collect();
-            let captured = Locations::capture(raw, t, target_node as usize, None, &term_nodes, false);
+            let captured = Locations::capture_with_index(raw, t, target_node as usize, None, &term_nodes, false, &line_index);
             if let Some(vspan) = captured.value_span {
                 v.spans = captured;
                 v.line = vspan.line;
@@ -1014,6 +1176,44 @@ pub fn analyze_math_proofs(
         v.formula_hint = Some(proof.formula.clone());
 
         proofs.push(proof);
+    }
+
+    // Cross-link failing line-level R120 proofs directly onto BR-CO-10 suspects
+    let r120_nodes: BTreeSet<u32> = proofs
+        .iter()
+        .filter(|p| canonical_math_key(&p.violation_id) == "PEPPOL-EN16931-R120")
+        .filter_map(|p| p.target_node)
+        .collect();
+    if !r120_nodes.is_empty() {
+        for proof in &mut proofs {
+            if canonical_math_key(&proof.violation_id) != "BR-CO-10" {
+                continue;
+            }
+            let mut fault_suspects = Vec::new();
+            let mut fault_indices = BTreeSet::new();
+            for (ti, tm) in proof.terms.iter().enumerate() {
+                if let Some(nid) = tm.node_id {
+                    if r120_nodes.contains(&nid) && fault_suspects.len() < 5 {
+                        fault_indices.insert(ti);
+                        fault_suspects.push(ProofSuspect {
+                            kind: "line_fault",
+                            term_index: ti,
+                            bt: tm.bt.clone(),
+                            label: tm.label.clone(),
+                            value: tm.value.clone(),
+                            node_id: tm.node_id,
+                            line: tm.line,
+                            detail: tm.detail.clone(),
+                        });
+                    }
+                }
+            }
+            if !fault_suspects.is_empty() {
+                proof.suspects.retain(|s| !fault_indices.contains(&s.term_index));
+                fault_suspects.extend(proof.suspects.drain(..));
+                proof.suspects = fault_suspects;
+            }
+        }
     }
 
     proofs

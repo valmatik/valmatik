@@ -260,3 +260,41 @@ fn lowered_dates_positions_and_mapped_predicates() {
     let report = pipe.validate_bytes(b"<Root><Start>2026-01-01</Start><End>2026-02-01</End><Time>09:30:00</Time><A>A</A><A>B</A><A>A</A><Group><Key>X</Key></Group></Root>").unwrap();
     assert_eq!(report.violations.iter().map(|v| v.id.as_str()).collect::<Vec<_>>(), ["negative"]);
 }
+
+#[test]
+fn cpu_positional_bucket_union_isnan_bool_and_se_orgnr_parity() {
+    let schema = br#"<schema xmlns="http://purl.oclc.org/dsdl/schematron">
+      <ns prefix="u" uri="utils"/>
+      <pattern><rule context="Root">
+        <let name="flag" value="true()"/>
+        <let name="bad" value="'abc'"/>
+        <assert id="desc-first" test="count(//Item[1]) = 2">Each parent's first Item must match //Item[1]</assert>
+        <assert id="union-first" test="count(Group/(Item[1] | Extra)) = 3">Positional predicate inside union must apply per Group</assert>
+        <assert id="bool-nan" test="string(number($flag)) != 'NaN' and string(number($bad)) = 'NaN'">number(true()) is 1, not NaN</assert>
+      </rule></pattern>
+    </schema>"#;
+    let layer = CompiledLayer::compile_sch_bytes(schema, None, "aud040", "aud040").unwrap();
+    let mut pipe = ValMatikPipeline::new("aud040");
+    pipe.layers.push(layer);
+    let xml = b"<Root><Group><Item>a</Item><Item>b</Item><Extra>x</Extra></Group><Group><Item>c</Item><Item>d</Item></Group></Root>";
+    let rep = pipe.validate_bytes(xml).unwrap();
+    assert!(rep.is_valid && rep.violations.is_empty(), "violations: {:?}", rep.violations);
+
+    // Verify u:checkSEOrgnr lowers cleanly to bytecode even when <xsl:function name="u:checkSEOrgnr"> is declared.
+    let se_schema = br#"<schema xmlns="http://purl.oclc.org/dsdl/schematron" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+      <ns prefix="u" uri="utils"/>
+      <xsl:function name="u:checkSEOrgnr" as="xs:boolean">
+        <xsl:param name="number" as="xs:string"/>
+        <xsl:sequence select="false()"/>
+      </xsl:function>
+      <pattern><rule context="Root">
+        <assert id="PEPPOL-COMMON-R049" test="u:checkSEOrgnr(ID)">SE orgnr</assert>
+      </rule></pattern>
+    </schema>"#;
+    let se_layer = CompiledLayer::compile_sch_bytes(se_schema, None, "se", "se").unwrap();
+    assert_eq!(se_layer.compiled_test_count(), 1, "u:checkSEOrgnr must lower to bytecode");
+    let mut se_pipe = ValMatikPipeline::new("se");
+    se_pipe.layers.push(se_layer);
+    assert!(se_pipe.validate_bytes(b"<Root><ID>5560360793</ID></Root>").unwrap().is_valid);
+    assert!(!se_pipe.validate_bytes(b"<Root><ID>5560360794</ID></Root>").unwrap().is_valid);
+}

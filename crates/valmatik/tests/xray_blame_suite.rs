@@ -228,3 +228,114 @@ fn math_proof_tree_and_cascade_dag_for_ubl_and_cii() {
     assert!(res.json().contains("\"proofs\":["));
     assert!(res.json().contains("\"patch\":null"));
 }
+
+#[test]
+fn large_2000_line_math_proof_suspects_groups_and_line_index_parity() {
+    let sch = br#"<schema xmlns="http://purl.oclc.org/dsdl/schematron">
+      <ns prefix="cac" uri="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"/>
+      <ns prefix="cbc" uri="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"/>
+      <pattern>
+        <rule context="cac:LegalMonetaryTotal">
+          <assert id="BR-CO-10" flag="fatal" test="xs:decimal(cbc:LineExtensionAmount) = sum(../cac:InvoiceLine/xs:decimal(cbc:LineExtensionAmount))">BR-CO-10</assert>
+        </rule>
+        <rule context="cac:InvoiceLine">
+          <assert id="PEPPOL-EN16931-R120" flag="fatal" test="xs:decimal(cbc:LineExtensionAmount) = xs:decimal(cbc:InvoicedQuantity) * xs:decimal(cac:Price/cbc:PriceAmount)">R120</assert>
+        </rule>
+      </pattern>
+    </schema>"#;
+
+    let mut xml = String::with_capacity(700_000);
+    xml.push_str(
+        "<Invoice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:Invoice-2\" \
+xmlns:cac=\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\" \
+xmlns:cbc=\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\">\n\
+<cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>\n\
+<cac:LegalMonetaryTotal>\n\
+  <cbc:LineExtensionAmount currencyID=\"EUR\">20125.00</cbc:LineExtensionAmount>\n\
+</cac:LegalMonetaryTotal>\n",
+    );
+    // 2,000 lines:
+    // - 1,997 standard lines at 10.00 (even lines S 19%, odd lines S 7%)
+    // - Line 400: negative credit line -15.00 (S 19%)
+    // - Line 1000: 50.00 exact delta match (S 7%)
+    // - Line 1450: R120 line fault (qty 2 * 25.00 != 120.00) (S 19%)
+    // True sum = 1997*10 - 15 + 50 + 120 = 20,125.00 -> set header to 20,175.00 (+50.00 diff)
+    xml = xml.replace("20125.00", "20175.00");
+    for i in 1..=2000usize {
+        let (qty, price, net, name) = match i {
+            400 => ("-1", "15.00", "-15.00", "Credit adjustment"),
+            1000 => ("1", "50.00", "50.00", "Unmatched surcharge"),
+            1450 => ("2", "25.00", "120.00", "Miscalculated bundle"),
+            _ => ("1", "10.00", "10.00", "Standard widget"),
+        };
+        let pct = if i % 2 == 0 { "19" } else { "7" };
+        xml.push_str(&format!(
+            "<cac:InvoiceLine><cbc:ID>{i}</cbc:ID><cbc:InvoicedQuantity unitCode=\"C62\">{qty}</cbc:InvoicedQuantity>\
+<cbc:LineExtensionAmount currencyID=\"EUR\">{net}</cbc:LineExtensionAmount>\
+<cac:Item><cbc:Name>{name}</cbc:Name><cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>{pct}</cbc:Percent></cac:ClassifiedTaxCategory></cac:Item>\
+<cac:Price><cbc:PriceAmount currencyID=\"EUR\">{price}</cbc:PriceAmount></cac:Price></cac:InvoiceLine>\n"
+        ));
+    }
+    xml.push_str("</Invoice>\n");
+
+    let res = inspect(&pipeline(sch), xml.as_bytes()).unwrap();
+    let p10 = res
+        .proofs
+        .iter()
+        .find(|p| p.violation_id == "BR-CO-10")
+        .expect("BR-CO-10 proof");
+    assert_eq!(p10.terms.len(), 2000);
+    assert_eq!(p10.computed, "20125.00");
+    assert_eq!(p10.target_value, "20175.00");
+    assert_eq!(p10.delta, "+50.00");
+    assert!(!p10.rounding_drift);
+
+    // VAT groups: S 19% (1,000 even lines) and S 7% (1,000 odd lines)
+    assert_eq!(p10.groups.len(), 2);
+    let g19 = p10.groups.iter().find(|g| g.key == "S 19%").unwrap();
+    let g7 = p10.groups.iter().find(|g| g.key == "S 7%").unwrap();
+    assert_eq!(g19.count, 1000);
+    assert_eq!(g19.sum, "10125.00");
+    assert_eq!(g7.count, 1000);
+    assert_eq!(g7.sum, "10000.00");
+
+    // Suspects: line_fault (Line 1450) first, then exact_delta (Line 1000), then negative_line (Line 400)
+    assert_eq!(p10.suspects[0].kind, "line_fault");
+    assert_eq!(p10.suspects[0].term_index, 1449);
+    assert!(p10.suspects.iter().any(|s| s.kind == "exact_delta" && s.term_index == 999));
+    assert!(p10.suspects.iter().any(|s| s.kind == "negative_line" && s.term_index == 399));
+
+    // Verify LineIndex span matches SourceSpan::at exactly on the 2,000th contributor
+    let v10 = res.report.violations.iter().find(|v| v.id == "BR-CO-10").unwrap();
+    assert_eq!(v10.related_spans.len(), 2000);
+    let last_span = v10.related_spans[1999].span;
+    assert_eq!(
+        last_span,
+        SourceSpan::at(xml.as_bytes(), last_span.byte_start, last_span.byte_end)
+    );
+    let json = res.json();
+    assert!(json.contains("\"kind\":\"line_fault\""));
+    assert!(json.contains("\"key\":\"S 19%\""));
+    assert!(json.contains("\"roundingDrift\":false"));
+
+    // Rounding drift detection on > 8 lines with small <= N*0.01 diff
+    let mut drift = String::from(
+        "<Invoice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:Invoice-2\" \
+xmlns:cac=\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\" \
+xmlns:cbc=\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\">\n\
+<cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>\n\
+<cac:LegalMonetaryTotal><cbc:LineExtensionAmount currencyID=\"EUR\">100.03</cbc:LineExtensionAmount></cac:LegalMonetaryTotal>\n",
+    );
+    for i in 1..=10 {
+        drift.push_str(&format!(
+            "<cac:InvoiceLine><cbc:ID>{i}</cbc:ID><cbc:InvoicedQuantity unitCode=\"C62\">1</cbc:InvoicedQuantity>\
+<cbc:LineExtensionAmount currencyID=\"EUR\">10.00</cbc:LineExtensionAmount>\
+<cac:Item><cbc:Name>Item {i}</cbc:Name></cac:Item><cac:Price><cbc:PriceAmount currencyID=\"EUR\">10.00</cbc:PriceAmount></cac:Price></cac:InvoiceLine>\n"
+        ));
+    }
+    drift.push_str("</Invoice>\n");
+    let drift_res = inspect(&pipeline(sch), drift.as_bytes()).unwrap();
+    let dp = drift_res.proofs.iter().find(|p| p.violation_id == "BR-CO-10").unwrap();
+    assert!(dp.rounding_drift);
+    assert!(drift_res.json().contains("\"roundingDrift\":true"));
+}

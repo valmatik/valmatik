@@ -3,7 +3,12 @@ name = "valmatik-tape"
 version.workspace = true
 edition.workspace = true
 authors.workspace = true
+homepage.workspace = true
+repository.workspace = true
+readme.workspace = true
 license.workspace = true
+keywords.workspace = true
+categories.workspace = true
 description = "ValMatik v1.0.0 (by Can Matik): 4-tier SIMD (AVX-512BW/AVX2/NEON/WASM128) XML/JSON tape, .vmt binary wire format, 128-bit decimal & Factur-X PDF/A-3 extractor"
 
 [features]
