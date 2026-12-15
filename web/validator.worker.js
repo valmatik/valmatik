@@ -2,7 +2,7 @@
 // Runs #![forbid(unsafe_code)] valmatik.wasm inside an isolated Web Worker.
 'use strict';
 
-const WASM_URL = '/wasm/valmatik.wasm?v=7';
+const WASM_URL = '/wasm/valmatik.wasm?v=8';
 const MAX_COMBINED_BYTES = 32 * 1024 * 1024;
 let wasmExports = null;
 let wasmInitPromise = null;

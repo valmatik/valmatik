@@ -1,59 +1,64 @@
 <section id="playground" class="pg-section">
   <div class="wrap">
-    <div class="pg-head-intro">
+    <div class="pg-launch">
       <div>
+        <div class="pg-local"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9H3V6a2 2 0 0 1 2-2Zm-3 15h20M9 10l2 2 4-4"/></svg> Local processing</div>
         <h2>ValMatik X-Ray</h2>
-        <p class="pg-sub">Validate UBL and CII invoices locally in WebAssembly. Click any finding to trace exact totals and XML fields.</p>
+        <p>Find the invoice line behind a failed check. Try a sample or open a file on your device.</p>
+        <button id="pg-launch" type="button" class="btn btn-primary" aria-haspopup="dialog">Open X-Ray <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
       </div>
-      <span class="pg-local-pill">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-        </svg>
-        <span data-i="privacy"></span>
-      </span>
+      <div class="pg-example" aria-label="Example calculation">
+        <div><strong>BR-CO-10</strong> <span>Line net amounts</span></div>
+        <div><span>60.00 + 40.00</span><strong>100.00 EUR</strong></div>
+        <div><span>Invoice subtotal</span><s>150.00 EUR</s></div>
+      </div>
     </div>
+  </div>
 
-    <div id="pg-root" class="pg-workbench">
-      <!-- BAR 1: Calm Document & Rule Pack Toolbar -->
-      <div class="pg-toolbar" role="toolbar" aria-label="Invoice validation controls">
+  <dialog id="pg-root" class="pg-workbench" aria-labelledby="pg-title" closedby="any">
+    <div class="pg-titlebar">
+      <h1 id="pg-title" dir="ltr"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M3 12h18"/></svg> X-Ray</h1>
+      <div class="pg-local"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9H3V6a2 2 0 0 1 2-2Zm-3 15h20M9 10l2 2 4-4"/></svg><span data-i="privacy"></span></div>
+      <button id="pg-language" class="pg-btn" type="button" popovertarget="pg-languages"></button>
+      <div class="pg-pop" id="pg-languages" popover="auto" role="group" aria-label="Language">
+        <button type="button" class="pg-pop-item" data-lang="en" lang="en"><svg aria-hidden="true" viewBox="0 0 30 20" class="pg-flag"><path fill="#173676" d="M0 0h30v20H0z"/><path stroke="#fff" stroke-width="4" d="m0 0 30 20M30 0 0 20"/><path stroke="#cf1738" stroke-width="1.6" d="m0 0 30 20M30 0 0 20"/><path stroke="#fff" stroke-width="7" d="M15 0v20M0 10h30"/><path stroke="#cf1738" stroke-width="4" d="M15 0v20M0 10h30"/></svg><bdi>English</bdi></button>
+        <button type="button" class="pg-pop-item" data-lang="tr" lang="tr"><svg aria-hidden="true" viewBox="0 0 30 20" class="pg-flag"><path fill="#e30a17" d="M0 0h30v20H0z"/><circle fill="white" cx="11" cy="10" r="5.4"/><circle fill="#e30a17" cx="12.5" cy="10" r="4.3"/><path fill="white" d="m15 10 5.5-1.8-3.4 4.7V7.1l3.4 4.7Z"/></svg><bdi>Türkçe</bdi></button>
+        <button type="button" class="pg-pop-item" data-lang="de" lang="de"><svg aria-hidden="true" viewBox="0 0 30 20" class="pg-flag"><path d="M0 0h30v20H0z"/><path fill="#d00" d="M0 6.66h30V20H0z"/><path fill="#ffce00" d="M0 13.33h30V20H0z"/></svg><bdi>Deutsch</bdi></button>
+        <button type="button" class="pg-pop-item" data-lang="fr" lang="fr"><svg aria-hidden="true" viewBox="0 0 30 20" class="pg-flag"><path fill="#002395" d="M0 0h10v20H0z"/><path fill="#ed2939" d="M20 0h10v20H20z"/></svg><bdi>Français</bdi></button>
+        <button type="button" class="pg-pop-item" data-lang="pl" lang="pl"><svg aria-hidden="true" viewBox="0 0 30 20" class="pg-flag"><path fill="#dc143c" d="M0 10h30v10H0z"/></svg><bdi>Polski</bdi></button>
+        <button type="button" class="pg-pop-item" data-lang="ar" lang="ar"><svg aria-hidden="true" viewBox="0 0 30 20" class="pg-flag"><path fill="#009a49" d="M0 0h30v6.67H0z"/><path d="M0 13.33h30V20H0z"/><path fill="#e01832" d="M0 0h8v20H0z"/></svg><bdi>العربية</bdi></button>
+      </div>
+      <button type="button" id="pg-theme" class="pg-icon" aria-label="Toggle theme"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 0v18m3-16v14m3-13v12"/></svg></button>
+      <form method="dialog"><button type="submit" class="pg-icon" id="pg-close" aria-label="Close X-Ray" autofocus><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></form>
+    </div>
+    <div class="pg-toolbar">
         <div class="pg-controls" role="group" aria-label="Rule pack and sample">
           <div class="pg-field">
             <label for="pg-pack" data-i="pack"></label>
-            <select class="pg-select" id="pg-pack"></select>
+            <select class="pg-select" id="pg-pack" dir="ltr"></select>
           </div>
           <div class="pg-field">
             <label for="pg-sample" data-i="sample"></label>
-            <select class="pg-select" id="pg-sample"></select>
+            <select class="pg-select" id="pg-sample" dir="ltr"></select>
           </div>
         </div>
         <div class="pg-actions" role="group" aria-label="File and options">
-          <button type="button" id="pg-open-file" class="pg-btn pg-btn-accent" data-i="open"></button>
+          <button type="button" id="pg-open-file" class="pg-btn pg-btn-accent"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a1 1 0 0 1 1-1h6l2 3h8a1 1 0 0 1 1 1v2M3 7v12h16l3-9H6l-3 9"/></svg><span data-i="open"></span></button>
           <input type="file" multiple id="pg-file-input" accept=".xml,.pdf,.vmt,.json,.p7m" hidden />
-          <button type="button" id="pg-export-btn" class="pg-btn" popovertarget="pg-export-pop" aria-haspopup="menu" data-i="export"></button>
-          <button type="button" id="pg-options-btn" class="pg-btn" popovertarget="pg-options-pop" aria-haspopup="dialog" data-i="options"></button>
+          <button type="button" id="pg-export-btn" class="pg-btn" popovertarget="pg-export-pop" data-i="export"></button>
+          <button type="button" id="pg-options-btn" class="pg-btn" popovertarget="pg-options-pop" data-i="options"></button>
         </div>
       </div>
 
       <!-- Native Popover: Export Menu -->
-      <div id="pg-export-pop" popover="auto" class="pg-pop" role="menu">
-        <button type="button" class="pg-pop-item" id="pg-export-json" role="menuitem" disabled>JSON Report</button>
-        <button type="button" class="pg-pop-item" id="pg-export-sarif" role="menuitem" disabled>SARIF 2.1</button>
-        <button type="button" class="pg-pop-item" id="pg-download" role="menuitem" disabled></button>
+      <div id="pg-export-pop" popover="auto" class="pg-pop" role="group" aria-label="Export">
+        <button type="button" class="pg-pop-item" id="pg-export-json" disabled>JSON Report</button>
+        <button type="button" class="pg-pop-item" id="pg-export-sarif" disabled>SARIF 2.1</button>
+        <button type="button" class="pg-pop-item" id="pg-download" disabled></button>
       </div>
 
       <!-- Native Popover: Options, Language, Policy & Spec Info -->
       <div id="pg-options-pop" popover="auto" class="pg-pop pg-pop-options">
-        <label class="pg-pop-field">
-          <span data-i="language"></span>
-          <select id="pg-language" class="pg-select" aria-label="Language / Dil">
-            <option value="en">English</option>
-            <option value="tr">Türkçe</option>
-            <option value="de">Deutsch</option>
-            <option value="fr">Français</option>
-            <option value="pl">Polski</option>
-            <option value="ar">العربية</option>
-          </select>
-        </label>
         <label class="pg-pop-field">
           <span data-i="profile"></span>
           <select id="pg-policy" class="pg-select">
@@ -68,7 +73,7 @@
         </div>
       </div>
 
-      <!-- BAR 2: Unified Verdict + Workspace Mode Switcher -->
+
       <div id="pg-sticky" class="pg-bar2">
         <div id="pg-status" class="pg-status" role="status" aria-live="polite" data-state="idle">
           <span id="pg-verdict" class="pg-verdict"></span>
@@ -79,22 +84,18 @@
           <button type="button" class="pg-inline-action" id="pg-save" hidden></button>
           <span id="pg-metrics" class="pg-metrics-chip"></span>
         </div>
+        <div id="pg-mobile">
+        <button type="button" data-view="xml">XML</button>
+        <button type="button" id="pg-back" hidden></button>
+      </div>
         <div id="pg-modes" class="pg-modes" role="group" aria-label="View mode">
           <button type="button" data-mode="developer" aria-pressed="true" data-i="xrayTab"></button>
           <button type="button" data-mode="summary" aria-pressed="false" data-i="summary"></button>
         </div>
       </div>
 
-      <div id="pg-mobile">
-        <button type="button" data-view="diagnostics"></button>
-        <button type="button" data-view="cells" data-i="fields"></button>
-        <button type="button" data-view="xml">XML</button>
-        <button type="button" id="pg-back" hidden></button>
-      </div>
-
       <div id="pg-alert" role="alert" hidden></div>
       <div id="pg-drift" hidden></div>
-      <div id="pg-xray-bar" class="pg-xray-bar" hidden></div>
 
       <div id="pg-workspace">
         <aside id="pg-batch" hidden>
@@ -130,6 +131,5 @@
           </div>
         </div>
       </div>
-    </div>
-  </div>
+  </dialog>
 </section>

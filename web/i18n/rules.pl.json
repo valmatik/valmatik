@@ -194,6 +194,11 @@
     "t": "Brak wymaganego pola: BG-28, BT-141",
     "h": "Dodaj poprawną wartość w polu BG-28, BT-141."
   },
+  "BR-44": {
+    "c": "mandatory",
+    "t": "Obciążenie pozycji faktury musi zawierać przyczynę (BT-144) lub kod (BT-145)",
+    "h": "Podaj przyczynę obciążenia pozycji faktury (BT-144) albo kod przyczyny (BT-145) w każdym obciążeniu pozycji (BG-28)."
+  },
   "BR-45": {
     "c": "vat",
     "t": "Brak wymaganego pola: BG-23, BT-116",
@@ -333,6 +338,16 @@
     "c": "vat",
     "t": "Brak wymaganego pola: BG-23, BT-118",
     "h": "Dodaj poprawną wartość w polu BG-23, BT-118."
+  },
+  "BR-B-01": {
+    "c": "vat",
+    "t": "Kategoria VAT mechanizmu podzielonej płatności (B) dotyczy tylko krajowych faktur włoskich",
+    "h": "Stosuj kod kategorii VAT B (podzielona płatność) wyłącznie wtedy, gdy kody krajów sprzedawcy (BT-40) i nabywcy (BT-55) to IT."
+  },
+  "BR-B-02": {
+    "c": "vat",
+    "t": "Nie można łączyć podzielonej płatności (B) ze stawką podstawową VAT (S)",
+    "h": "Usuń kod podzielonej płatności (B) albo kod stawki podstawowej VAT (S), aby oba nie występowały jednocześnie na tej samej fakturze."
   },
   "BR-CO-03": {
     "c": "vat",
@@ -514,6 +529,11 @@
     "t": "Nieprawidłowy identyfikator specyfikacji XRechnung 3.0 (BT-24)",
     "h": "Użyj oficjalnego URN XRechnung 3.0 w BT-24."
   },
+  "BR-DE-22": {
+    "c": "format",
+    "t": "Nazwy plików osadzonych załączników (BT-125) muszą być unikalne",
+    "h": "Nadaj każdemu osadzonemu załącznikowi binarnemu (BT-125) niepowtarzalną nazwę pliku w odpowiednim atrybucie."
+  },
   "BR-DE-23-a": {
     "c": "payment",
     "t": "Przelew wymaga podania numeru IBAN (BT-84)",
@@ -643,6 +663,81 @@
     "c": "mandatory",
     "t": "Brak wymaganego pola: BG-14, BG-26",
     "h": "Dodaj poprawną wartość w polu BG-14, BG-26."
+  },
+  "BR-DEX-01": {
+    "c": "code",
+    "t": "Kod MIME załączonego dokumentu (BT-125) musi być dozwolony w XRechnung",
+    "h": "Ustaw kod MIME załączonego dokumentu (BT-125) na standardowy dozwolony typ binarny lub application/xml dla rozszerzenia XRechnung."
+  },
+  "BR-DEX-02": {
+    "c": "math",
+    "t": "Kwota netto pozycji (BT-131) musi być równa sumie kwot bezpośrednich podpozycji",
+    "h": "Ustaw kwotę netto (BT-131) nadrzędnej pozycji faktury (BG-25) lub podpozycji faktury (BG-DEX-01) jako sumę kwot netto jej bezpośrednich podpozycji."
+  },
+  "BR-DEX-03": {
+    "c": "vat",
+    "t": "Podpozycja faktury (BG-DEX-01) musi mieć jedną grupę VAT (BG-DEX-06)",
+    "h": "Dodaj dokładnie jedną grupę informacji o VAT dla podpozycji faktury (BG-DEX-06) w każdej podpozycji faktury (BG-DEX-01)."
+  },
+  "BR-DEX-04": {
+    "c": "code",
+    "t": "Identyfikator schematu ID podmiotu musi należeć do listy kodów ISO 6523 ICD",
+    "h": "Zaktualizuj identyfikator schematu w identyfikatorze podmiotu na prawidłowy kod z listy ISO 6523 ICD."
+  },
+  "BR-DEX-05": {
+    "c": "code",
+    "t": "Identyfikator schematu ID rejestrowego musi należeć do listy kodów ISO 6523 ICD",
+    "h": "Zaktualizuj identyfikator schematu w identyfikatorze rejestracji prawnej na prawidłowy kod z listy ISO 6523 ICD."
+  },
+  "BR-DEX-06": {
+    "c": "code",
+    "t": "Identyfikator schematu ID banku/towaru musi należeć do listy kodów ISO 6523 ICD",
+    "h": "Zaktualizuj identyfikator schematu na prawidłowy kod z listy ISO 6523 ICD."
+  },
+  "BR-DEX-07": {
+    "c": "code",
+    "t": "Identyfikator schematu adresu elektronicznego musi należeć do listy CEF EAS",
+    "h": "Ustaw atrybut schematu identyfikatora punktu końcowego adresu elektronicznego na prawidłowy kod z listy CEF EAS."
+  },
+  "BR-DEX-08": {
+    "c": "code",
+    "t": "Schemat ID miejsca dostawy musi należeć do listy kodów ISO 6523 ICD",
+    "h": "Ustaw atrybut schematu identyfikatora miejsca dostawy na prawidłowy kod z listy ISO 6523 ICD."
+  },
+  "BR-DEX-09": {
+    "c": "math",
+    "t": "Kwota do zapłaty (BT-115) musi uwzględniać płatności osób trzecich",
+    "h": "Oblicz kwotę do zapłaty (BT-115) jako sumę brutto z VAT (BT-112) minus kwota zapłacona (BT-113) plus zaokrąglenie (BT-114) plus suma kwot płatności osób trzecich (BT-DEX-002)."
+  },
+  "BR-DEX-10": {
+    "c": "mandatory",
+    "t": "Typ płatności osoby trzeciej (BT-DEX-001) jest wymagany przy użyciu BG-DEX-09",
+    "h": "Podaj typ płatności osoby trzeciej (BT-DEX-001), gdy na fakturze występuje grupa płatności osób trzecich (BG-DEX-09)."
+  },
+  "BR-DEX-11": {
+    "c": "mandatory",
+    "t": "Kwota płatności osoby trzeciej (BT-DEX-002) jest wymagana przy użyciu BG-DEX-09",
+    "h": "Podaj kwotę płatności osoby trzeciej (BT-DEX-002), gdy na fakturze występuje grupa płatności osób trzecich (BG-DEX-09)."
+  },
+  "BR-DEX-12": {
+    "c": "mandatory",
+    "t": "Opis płatności osoby trzeciej (BT-DEX-003) jest wymagany w BG-DEX-09",
+    "h": "Podaj opis płatności osoby trzeciej (BT-DEX-003), gdy na fakturze występuje grupa płatności osób trzecich (BG-DEX-09)."
+  },
+  "BR-DEX-13": {
+    "c": "format",
+    "t": "Kwota płatności osoby trzeciej (BT-DEX-002) może mieć maks. 2 miejsca po przecinku",
+    "h": "Zaokrąglij kwotę płatności osoby trzeciej (BT-DEX-002) do najwyżej dwóch miejsc po przecinku."
+  },
+  "BR-DEX-14": {
+    "c": "code",
+    "t": "Waluta płatności osoby trzeciej musi być zgodna z walutą faktury (BT-5)",
+    "h": "Ustaw atrybut waluty przy kwocie płatności osoby trzeciej (BT-DEX-002) na zgodny z kodem waluty faktury (BT-5)."
+  },
+  "BR-DEX-15": {
+    "c": "profile",
+    "t": "Standardowy profil XRechnung CII nie obsługuje podpozycji faktury",
+    "h": "Usuń podpozycje faktury w CII albo zweryfikuj dokument względem identyfikatora specyfikacji rozszerzenia XRechnung zamiast podstawowego XRechnung."
   },
   "BR-E-01": {
     "c": "vat",
@@ -804,6 +899,106 @@
     "t": "Wymagana korekta pola BG-23, BT-118",
     "h": "Sprawdź i popraw wartość BG-23, BT-118 zgodnie ze standardem."
   },
+  "BR-IG-01": {
+    "c": "vat",
+    "t": "Pozycje z IGIC wymagają co najmniej jednego podziału VAT dla IGIC (BG-23)",
+    "h": "Dodaj grupę podziału VAT (BG-23) z kodem kategorii VAT (BT-118) ustawionym na L, gdy jakakolwiek pozycja, rabat lub obciążenie używa IGIC (L)."
+  },
+  "BR-IG-02": {
+    "c": "vat",
+    "t": "Pozycja z IGIC wymaga identyfikatora VAT lub podatkowego sprzedawcy",
+    "h": "Podaj numer VAT sprzedawcy (BT-31), identyfikator rejestracji podatkowej sprzedawcy (BT-32) lub numer VAT przedstawiciela podatkowego sprzedawcy (BT-63)."
+  },
+  "BR-IG-03": {
+    "c": "vat",
+    "t": "Rabat na poziomie dokumentu z IGIC wymaga identyfikatora VAT lub podatkowego sprzedawcy",
+    "h": "Podaj numer VAT sprzedawcy (BT-31), identyfikator rejestracji podatkowej sprzedawcy (BT-32) lub numer VAT przedstawiciela podatkowego sprzedawcy (BT-63)."
+  },
+  "BR-IG-04": {
+    "c": "vat",
+    "t": "Obciążenie na poziomie dokumentu z IGIC wymaga identyfikatora VAT lub podatkowego sprzedawcy",
+    "h": "Podaj numer VAT sprzedawcy (BT-31), identyfikator rejestracji podatkowej sprzedawcy (BT-32) lub numer VAT przedstawiciela podatkowego sprzedawcy (BT-63)."
+  },
+  "BR-IG-05": {
+    "c": "vat",
+    "t": "Stawka VAT pozycji z IGIC (BT-152) musi być równa zero lub dodatnia",
+    "h": "Ustaw stawkę VAT fakturowanej pozycji (BT-152) na 0 lub wartość dodatnią dla pozycji z kodem kategorii VAT L."
+  },
+  "BR-IG-06": {
+    "c": "vat",
+    "t": "Stawka VAT rabatu dokumentu z IGIC (BT-96) musi być równa zero lub dodatnia",
+    "h": "Ustaw stawkę VAT rabatu na poziomie dokumentu (BT-96) na 0 lub wartość dodatnią dla rabatów z kodem kategorii VAT L."
+  },
+  "BR-IG-07": {
+    "c": "vat",
+    "t": "Stawka VAT obciążenia dokumentu z IGIC (BT-103) musi być równa zero lub dodatnia",
+    "h": "Ustaw stawkę VAT obciążenia na poziomie dokumentu (BT-103) na 0 lub wartość dodatnią dla obciążeń z kodem kategorii VAT L."
+  },
+  "BR-IG-08": {
+    "c": "math",
+    "t": "Podstawa opodatkowania IGIC (BT-116) musi zgadzać się z sumą netto dla stawki",
+    "h": "Przelicz podstawę opodatkowania IGIC (BT-116) dla każdej stawki VAT (BT-119) jako sumę kwot netto pozycji L (BT-131) plus obciążenia L (BT-99) minus rabaty L (BT-92)."
+  },
+  "BR-IG-09": {
+    "c": "math",
+    "t": "Kwota podatku IGIC (BT-117) musi być równa podstawie opodatkowania razy stawka",
+    "h": "Przelicz kwotę podatku kategorii VAT dla IGIC (BT-117) jako iloczyn podstawy opodatkowania (BT-116) i stawki VAT (BT-119)."
+  },
+  "BR-IG-10": {
+    "c": "vat",
+    "t": "Podział VAT dla IGIC nie może zawierać przyczyny zwolnienia (BT-120/BT-121)",
+    "h": "Usuń kod przyczyny zwolnienia z VAT (BT-121) oraz treść przyczyny zwolnienia (BT-120) z każdego podziału VAT dla IGIC (L)."
+  },
+  "BR-IP-01": {
+    "c": "vat",
+    "t": "Pozycje z IPSI wymagają co najmniej jednego podziału VAT dla IPSI (BG-23)",
+    "h": "Dodaj grupę podziału VAT (BG-23) z kodem kategorii VAT (BT-118) ustawionym na M, gdy jakakolwiek pozycja, rabat lub obciążenie używa IPSI (M)."
+  },
+  "BR-IP-02": {
+    "c": "vat",
+    "t": "Pozycja z IPSI wymaga identyfikatora VAT lub podatkowego sprzedawcy",
+    "h": "Podaj numer VAT sprzedawcy (BT-31), identyfikator rejestracji podatkowej sprzedawcy (BT-32) lub numer VAT przedstawiciela podatkowego sprzedawcy (BT-63)."
+  },
+  "BR-IP-03": {
+    "c": "vat",
+    "t": "Rabat na poziomie dokumentu z IPSI wymaga identyfikatora VAT lub podatkowego sprzedawcy",
+    "h": "Podaj numer VAT sprzedawcy (BT-31), identyfikator rejestracji podatkowej sprzedawcy (BT-32) lub numer VAT przedstawiciela podatkowego sprzedawcy (BT-63)."
+  },
+  "BR-IP-04": {
+    "c": "vat",
+    "t": "Obciążenie na poziomie dokumentu z IPSI wymaga identyfikatora VAT lub podatkowego sprzedawcy",
+    "h": "Podaj numer VAT sprzedawcy (BT-31), identyfikator rejestracji podatkowej sprzedawcy (BT-32) lub numer VAT przedstawiciela podatkowego sprzedawcy (BT-63)."
+  },
+  "BR-IP-05": {
+    "c": "vat",
+    "t": "Stawka VAT pozycji z IPSI (BT-152) musi być równa zero lub dodatnia",
+    "h": "Ustaw stawkę VAT fakturowanej pozycji (BT-152) na 0 lub wartość dodatnią dla pozycji z kodem kategorii VAT M."
+  },
+  "BR-IP-06": {
+    "c": "vat",
+    "t": "Stawka VAT rabatu dokumentu z IPSI (BT-96) musi być równa zero lub dodatnia",
+    "h": "Ustaw stawkę VAT rabatu na poziomie dokumentu (BT-96) na 0 lub wartość dodatnią dla rabatów z kodem kategorii VAT M."
+  },
+  "BR-IP-07": {
+    "c": "vat",
+    "t": "Stawka VAT obciążenia dokumentu z IPSI (BT-103) musi być równa zero lub dodatnia",
+    "h": "Ustaw stawkę VAT obciążenia na poziomie dokumentu (BT-103) na 0 lub wartość dodatnią dla obciążeń z kodem kategorii VAT M."
+  },
+  "BR-IP-08": {
+    "c": "math",
+    "t": "Podstawa opodatkowania IPSI (BT-116) musi zgadzać się z sumą netto dla stawki",
+    "h": "Przelicz podstawę opodatkowania IPSI (BT-116) dla każdej stawki VAT (BT-119) jako sumę kwot netto pozycji M (BT-131) plus obciążenia M (BT-99) minus rabaty M (BT-92)."
+  },
+  "BR-IP-09": {
+    "c": "math",
+    "t": "Kwota podatku IPSI (BT-117) musi być równa podstawie opodatkowania razy stawka",
+    "h": "Przelicz kwotę podatku kategorii VAT dla IPSI (BT-117) jako iloczyn podstawy opodatkowania (BT-116) i stawki VAT (BT-119)."
+  },
+  "BR-IP-10": {
+    "c": "vat",
+    "t": "Podział VAT dla IPSI nie może zawierać przyczyny zwolnienia (BT-120/BT-121)",
+    "h": "Usuń kod przyczyny zwolnienia z VAT (BT-121) oraz treść przyczyny zwolnienia (BT-120) z każdego podziału VAT dla IPSI (M)."
+  },
   "BR-O-01": {
     "c": "vat",
     "t": "Brak wymaganego pola: BG-20, BG-21",
@@ -924,6 +1119,41 @@
     "t": "Wymagana korekta pola BG-23, BT-118",
     "h": "Sprawdź i popraw wartość BG-23, BT-118 zgodnie ze standardem."
   },
+  "BR-TMP-2": {
+    "c": "format",
+    "t": "Lokalizacja dokumentu zewnętrznego (BT-124) musi być pełnym adresem URL z prawidłowym schematem",
+    "h": "Zaktualizuj lokalizację dokumentu zewnętrznego (BT-124) na pełny bezwzględny adres URL zawierający prawidłowy schemat, np. https://."
+  },
+  "BR-TMP-3": {
+    "c": "math",
+    "t": "Ilości bazowe ceny brutto i netto (BT-149) oraz jednostki (BT-150) muszą być zgodne",
+    "h": "Upewnij się, że ilość bazowa ceny pozycji (BT-149) oraz kod jednostki (BT-150) są identyczne w blokach ceny brutto i netto."
+  },
+  "BR-TMP-4": {
+    "c": "schema",
+    "t": "Opis dokumentu pomocniczego (BT-123) może wystąpić tylko raz na dokument (BG-24)",
+    "h": "Pozostaw najwyżej jeden opis dokumentu pomocniczego (BT-123) w każdej grupie dodatkowych dokumentów pomocniczych (BG-24)."
+  },
+  "BR-TMP-5": {
+    "c": "schema",
+    "t": "Załączony dokument binarny (BT-125) może wystąpić tylko raz na dokument pomocniczy (BG-24)",
+    "h": "Pozostaw najwyżej jeden załączony dokument (BT-125) w każdej grupie dodatkowych dokumentów pomocniczych (BG-24)."
+  },
+  "BR-TMP-6": {
+    "c": "format",
+    "t": "Daty na fakturze UBL muszą mieć format YYYY-MM-DD",
+    "h": "Sformatuj wszystkie pola dat w dokumencie UBL zgodnie z notacją ISO YYYY-MM-DD."
+  },
+  "BR-TMP-7": {
+    "c": "format",
+    "t": "Daty na fakturze CII muszą mieć format YYYYMMDD z atrybutem formatu \"102\"",
+    "h": "Sformatuj wszystkie ciągi dat w UN/CEFACT CII jako YYYYMMDD i ustaw ich atrybut formatu na \"102\"."
+  },
+  "BR-TMP-CVD-01": {
+    "c": "code",
+    "t": "Schemat klasyfikacji pozycji (BT-158) musi pochodzić z listy kodów UNTDID 7143",
+    "h": "Ustaw identyfikator schematu dla identyfikatora klasyfikacji pozycji (BT-158) na prawidłowy kod z listy UNTDID 7143."
+  },
   "BR-Z-01": {
     "c": "vat",
     "t": "Brak wymaganego pola: BG-20, BG-21",
@@ -974,15 +1204,625 @@
     "t": "Wymagana korekta pola BG-23, BT-118",
     "h": "Sprawdź i popraw wartość BG-23, BT-118 zgodnie ze standardem."
   },
+  "DE-R-001": {
+    "c": "mandatory",
+    "t": "Instrukcje płatności (BG-16) są obowiązkowe na fakturach niemieckich",
+    "h": "Dodaj grupę instrukcji płatności (BG-16) zawierającą formę płatności i szczegóły rozliczenia."
+  },
+  "DE-R-002": {
+    "c": "mandatory",
+    "t": "Grupa kontaktu sprzedawcy (BG-6) jest obowiązkowa na fakturach niemieckich",
+    "h": "Uzupełnij grupę kontaktu sprzedawcy (BG-6) o nazwę osoby lub działu kontaktowego, numer telefonu i adres e-mail."
+  },
+  "DE-R-003": {
+    "c": "mandatory",
+    "t": "Miasto sprzedawcy (BT-37) jest obowiązkowe na fakturach niemieckich",
+    "h": "Wpisz miasto sprzedawcy (BT-37) w adresie pocztowym sprzedawcy."
+  },
+  "DE-R-004": {
+    "c": "mandatory",
+    "t": "Kod pocztowy sprzedawcy (BT-38) jest obowiązkowy na fakturach niemieckich",
+    "h": "Wpisz kod pocztowy sprzedawcy (BT-38) w adresie pocztowym sprzedawcy."
+  },
+  "DE-R-005": {
+    "c": "mandatory",
+    "t": "Punkt kontaktowy sprzedawcy (BT-41) jest obowiązkowy na fakturach niemieckich",
+    "h": "Podaj nazwę osoby kontaktowej lub działu sprzedawcy (BT-41) w grupie kontaktu sprzedawcy (BG-6)."
+  },
+  "DE-R-006": {
+    "c": "mandatory",
+    "t": "Numer telefonu kontaktowego sprzedawcy (BT-42) jest obowiązkowy na fakturach niemieckich",
+    "h": "Podaj numer telefonu kontaktowego sprzedawcy (BT-42) w grupie kontaktu sprzedawcy (BG-6)."
+  },
+  "DE-R-007": {
+    "c": "mandatory",
+    "t": "Adres e-mail kontaktu sprzedawcy (BT-43) jest obowiązkowy na fakturach niemieckich",
+    "h": "Podaj adres e-mail kontaktu sprzedawcy (BT-43) w grupie kontaktu sprzedawcy (BG-6)."
+  },
+  "DE-R-008": {
+    "c": "mandatory",
+    "t": "Miasto nabywcy (BT-52) jest obowiązkowe na fakturach niemieckich",
+    "h": "Wpisz miasto nabywcy (BT-52) w adresie pocztowym nabywcy."
+  },
+  "DE-R-009": {
+    "c": "mandatory",
+    "t": "Kod pocztowy nabywcy (BT-53) jest obowiązkowy na fakturach niemieckich",
+    "h": "Wpisz kod pocztowy nabywcy (BT-53) w adresie pocztowym nabywcy."
+  },
+  "DE-R-010": {
+    "c": "mandatory",
+    "t": "Miasto dostawy (BT-77) jest wymagane, gdy podano adres dostawy (BG-15)",
+    "h": "Wpisz miasto dostawy (BT-77), gdy na fakturze znajduje się grupa adresu dostawy (BG-15)."
+  },
+  "DE-R-011": {
+    "c": "mandatory",
+    "t": "Kod pocztowy dostawy (BT-78) jest wymagany, gdy podano adres dostawy (BG-15)",
+    "h": "Wpisz kod pocztowy dostawy (BT-78), gdy na fakturze znajduje się grupa adresu dostawy (BG-15)."
+  },
+  "DE-R-014": {
+    "c": "mandatory",
+    "t": "Stawka kategorii VAT (BT-119) jest obowiązkowa w podziale VAT (BG-23)",
+    "h": "Podaj procentową stawkę kategorii VAT (BT-119) w każdej grupie podziału VAT (BG-23)."
+  },
+  "DE-R-015": {
+    "c": "mandatory",
+    "t": "Referencja nabywcy / Leitweg-ID (BT-10) jest obowiązkowa na fakturach niemieckich",
+    "h": "Podaj referencję nabywcy (BT-10), taką jak niemiecki identyfikator Leitweg-ID lub wewnętrzny numer routingu."
+  },
+  "DE-R-016": {
+    "c": "vat",
+    "t": "Opodatkowane lub zwolnione kody VAT wymagają ID VAT, ID podatkowego lub przedstawiciela sprzedawcy",
+    "h": "Podaj numer VAT sprzedawcy (BT-31), identyfikator rejestracji podatkowej (BT-32) lub przedstawiciela podatkowego (BG-11), gdy używasz kodów VAT S, Z, E, AE, K, G, L lub M."
+  },
+  "DE-R-017": {
+    "c": "code",
+    "t": "Kod typu faktury (BT-3) musi być prawidłowym kodem UNTDID 1001 dla XRechnung",
+    "h": "Ustaw kod typu faktury (BT-3) na jedną z obsługiwanych wartości: 326, 380, 381, 384, 389, 875, 876 lub 877."
+  },
+  "DE-R-018": {
+    "c": "format",
+    "t": "Skonto w warunkach płatności (BT-20) musi być zgodne ze składnią XRechnung",
+    "h": "Zapisz SKONTO w warunkach płatności (BT-20) wyłącznie wielkimi literami w formacie #SKONTO#TAGE=N#PROZENT=N.NN# (z opcjonalnym BASISBETRAG=N#), zakończonym znakiem nowej linii bez zbędnych spacji."
+  },
+  "DE-R-019": {
+    "c": "payment",
+    "t": "Przelew SEPA (kod 58) wymaga prawidłowego IBAN w rachunku płatniczym (BT-84)",
+    "h": "Wpisz prawidłowy numer IBAN w identyfikatorze rachunku płatniczego (BT-84), gdy kod formy płatności (BT-81) to 58."
+  },
+  "DE-R-020": {
+    "c": "payment",
+    "t": "Polecenie zapłaty SEPA (kod 59) wymaga prawidłowego IBAN w obciążanym rachunku (BT-91)",
+    "h": "Wpisz prawidłowy numer IBAN w identyfikatorze obciążanego rachunku (BT-91), gdy kod formy płatności (BT-81) to 59."
+  },
+  "DE-R-022": {
+    "c": "id",
+    "t": "Załączone dokumenty pomocnicze (BG-24) muszą mieć unikalne nazwy plików (BT-125)",
+    "h": "Nadaj każdemu załączonemu dokumentowi (BT-125) w grupie BG-24 inną nazwę pliku, unikalną niezależnie od wielkości liter."
+  },
+  "DE-R-023-1": {
+    "c": "payment",
+    "t": "Kod przelewu (30 lub 58) wymaga grupy przelewu bankowego (BG-17)",
+    "h": "Dodaj grupę przelewu bankowego (BG-17), gdy kod formy płatności (BT-81) wynosi 30 lub 58."
+  },
+  "DE-R-023-2": {
+    "c": "payment",
+    "t": "Kod przelewu (30 lub 58) wyklucza dane karty (BG-18) i polecenia zapłaty (BG-19)",
+    "h": "Usuń dane karty płatniczej (BG-18) oraz polecenia zapłaty (BG-19), gdy kod formy płatności (BT-81) wynosi 30 lub 58."
+  },
+  "DE-R-024-1": {
+    "c": "payment",
+    "t": "Kod karty płatniczej (48, 54 lub 55) wymaga grupy karty płatniczej (BG-18)",
+    "h": "Dodaj grupę danych karty płatniczej (BG-18), gdy kod formy płatności (BT-81) wynosi 48, 54 lub 55."
+  },
+  "DE-R-024-2": {
+    "c": "payment",
+    "t": "Kod karty płatniczej (48, 54 lub 55) wyklucza przelew (BG-17) i polecenie zapłaty (BG-19)",
+    "h": "Usuń dane przelewu bankowego (BG-17) oraz polecenia zapłaty (BG-19), gdy kod formy płatności (BT-81) wynosi 48, 54 lub 55."
+  },
+  "DE-R-025-1": {
+    "c": "payment",
+    "t": "Kod polecenia zapłaty (59) wymaga grupy polecenia zapłaty (BG-19)",
+    "h": "Dodaj grupę polecenia zapłaty (BG-19), gdy kod formy płatności (BT-81) wynosi 59."
+  },
+  "DE-R-025-2": {
+    "c": "payment",
+    "t": "Kod polecenia zapłaty (59) wyklucza przelew (BG-17) i kartę płatniczą (BG-18)",
+    "h": "Usuń dane przelewu bankowego (BG-17) oraz karty płatniczej (BG-18), gdy kod formy płatności (BT-81) wynosi 59."
+  },
+  "DE-R-026": {
+    "c": "mandatory",
+    "t": "Faktura korygująca (BT-3 = 384) wymaga referencji do poprzedniej faktury (BG-3)",
+    "h": "Dodaj co najmniej jedną referencję do poprzedniej faktury (BG-3), gdy kod typu faktury (BT-3) wynosi 384."
+  },
+  "DE-R-027": {
+    "c": "format",
+    "t": "Telefon kontaktowy sprzedawcy (BT-42) musi zawierać co najmniej 3 cyfry",
+    "h": "Popraw numer telefonu kontaktowego sprzedawcy (BT-42), aby zawierał co najmniej 3 cyfry."
+  },
+  "DE-R-028": {
+    "c": "format",
+    "t": "Adres e-mail kontaktu sprzedawcy (BT-43) musi być prawidłowym adresem e-mail",
+    "h": "Wpisz prawidłowy adres e-mail w polu adresu e-mail kontaktu sprzedawcy (BT-43) z jednym znakiem \"@\", co najmniej dwoma znakami po każdej stronie oraz bez otaczających spacji i kropek."
+  },
+  "DE-R-030": {
+    "c": "payment",
+    "t": "Polecenie zapłaty (BG-19) wymaga identyfikatora wierzyciela nadanego przez bank (BT-90)",
+    "h": "Podaj identyfikator wierzyciela nadany przez bank (BT-90) w grupie polecenia zapłaty (BG-19)."
+  },
+  "DE-R-031": {
+    "c": "payment",
+    "t": "Polecenie zapłaty (BG-19) wymaga identyfikatora obciążanego rachunku (BT-91)",
+    "h": "Podaj identyfikator obciążanego rachunku (BT-91) w grupie polecenia zapłaty (BG-19)."
+  },
+  "DE-R-T02": {
+    "c": "format",
+    "t": "Lokalizacja dokumentu zewnętrznego (BT-124) musi być pełnym adresem URL w handlu krajowym w Niemczech",
+    "h": "Zaktualizuj lokalizację dokumentu zewnętrznego (BT-124) na bezwzględny adres URL z prawidłowym schematem, gdy obie strony znajdują się w Niemczech."
+  },
+  "DK-R-002": {
+    "c": "id",
+    "t": "Duńscy dostawcy muszą podać numer rejestrowy CVR",
+    "h": "Dodaj numer rejestrowy CVR duńskiego sprzedawcy w polu identyfikatora rejestracji prawnej sprzedawcy (BT-30)."
+  },
+  "DK-R-003": {
+    "c": "code",
+    "t": "Duńscy dostawcy używający ItemClassification muszą stosować UNSPSC 19.05.01 lub 26.08.01",
+    "h": "Ustaw wersję listy klasyfikacji towarów na UNSPSC 19.05.01 lub 26.08.01 przy klasyfikowaniu pozycji dla duńskich dostawców."
+  },
+  "DK-R-004": {
+    "c": "code",
+    "t": "Duńskie podatki inne niż VAT wymagają AllowanceChargeReasonCode \"ZZZ\" i sformatowanej przyczyny",
+    "h": "Ustaw AllowanceChargeReasonCode na \"ZZZ\" i podaj w przyczynie 4-cyfrową kategorię podatku albo separator \"#\" (nie na początku ani na końcu)."
+  },
+  "DK-R-005": {
+    "c": "payment",
+    "t": "Duńscy dostawcy muszą używać dozwolonego kodu formy płatności",
+    "h": "Ustaw kod formy płatności (BT-81) na jedną z dozwolonych wartości duńskich: 1, 10, 31, 42, 48, 49, 50, 58, 59, 93 lub 97."
+  },
+  "DK-R-006": {
+    "c": "payment",
+    "t": "Forma płatności 31 lub 42 wymaga numeru rachunku i numeru rejestracyjnego banku w Danii",
+    "h": "Podaj zarówno identyfikator rachunku bankowego odbiorcy (BT-84), jak i dane rejestracyjne banku, gdy kod formy płatności to 31 lub 42."
+  },
+  "DK-R-007": {
+    "c": "payment",
+    "t": "Forma płatności 49 wymaga ID mandatu i ID rachunku płatnika",
+    "h": "Podaj zarówno identyfikator referencyjny mandatu (BT-89), jak i identyfikator obciążanego rachunku (BT-91), gdy kod formy płatności to 49."
+  },
+  "DK-R-008": {
+    "c": "payment",
+    "t": "Płatność Giro (kod 50) wymaga prawidłowego prefiksu PaymentID i 7–8-cyfrowego rachunku",
+    "h": "Poprzedź PaymentID (BT-83) prefiksem 01#, 04# lub 15# i wpisz 7- lub 8-cyfrowy numer konta Giro w polu rachunku płatniczego odbiorcy (BT-84)."
+  },
+  "DK-R-009": {
+    "c": "payment",
+    "t": "PaymentID Giro zaczynający się od 04# lub 15# musi zawierać 16-cyfrowy ID instrukcji",
+    "h": "Dopisz 16-cyfrowy identyfikator instrukcji po prefiksie 04# lub 15# w polu PaymentID (BT-83), gdy kod formy płatności to 50."
+  },
+  "DK-R-010": {
+    "c": "payment",
+    "t": "Płatność FIK (kod 93) wymaga prefiksu 71#/73#/75# w PaymentID i 8-znakowego ID rachunku",
+    "h": "Poprzedź PaymentID (BT-83) prefiksem 71#, 73# lub 75# i ustaw identyfikator rachunku odbiorcy (BT-84) na dokładnie 8 znaków."
+  },
+  "DK-R-011": {
+    "c": "payment",
+    "t": "PaymentID FIK zaczynający się od 71# lub 75# musi zawierać 15–16-cyfrowy ID instrukcji",
+    "h": "Dopisz 15- lub 16-cyfrowy identyfikator instrukcji po prefiksie 71# lub 75# w polu PaymentID (BT-83), gdy kod formy płatności to 93."
+  },
+  "DK-R-013": {
+    "c": "id",
+    "t": "Duńscy dostawcy muszą podać schemeID w identyfikatorach sprzedawcy i nabywcy",
+    "h": "Dodaj atrybut schemeID wszędzie tam, gdzie podano identyfikator podmiotu (BT-29 lub BT-46) dla duńskiego sprzedawcy lub nabywcy."
+  },
+  "DK-R-014": {
+    "c": "id",
+    "t": "ID rejestrowe duńskiego sprzedawcy musi używać schemeID \"0184\" (CVR)",
+    "h": "Ustaw schemeID=\"0184\" dla identyfikatora rejestracji prawnej duńskiego sprzedawcy (BT-30)."
+  },
+  "DK-R-016": {
+    "c": "math",
+    "t": "Noty kredytowe duńskich dostawców nie mogą mieć ujemnej kwoty do zapłaty (BT-115)",
+    "h": "Upewnij się, że kwota do zapłaty (BT-115) jest równa zero lub dodatnia na notach kredytowych wystawianych przez duńskich dostawców."
+  },
+  "DK-R-017": {
+    "c": "id",
+    "t": "ID rejestrowe duńskiego nabywcy musi używać schemeID \"0184\" (CVR)",
+    "h": "Ustaw schemeID=\"0184\" dla identyfikatora rejestracji prawnej duńskiego nabywcy (BT-47)."
+  },
+  "GR-R-001-1": {
+    "c": "format",
+    "t": "Numer faktury (BT-1) greckiego dostawcy musi składać się z 6 segmentów",
+    "h": "Sformatuj numer faktury (BT-1) greckiego dostawcy jako 6 segmentów rozdzielonych myślnikami zgodnie z konwencją myDATA."
+  },
+  "GR-R-001-2": {
+    "c": "id",
+    "t": "Pierwszy segment greckiego numeru faktury musi odpowiadać TIN sprzedawcy lub przedstawiciela",
+    "h": "Ustaw pierwszy segment numeru faktury (BT-1) na prawidłowy numer TIN zgodny z numerem TIN sprzedawcy lub jego przedstawiciela podatkowego."
+  },
+  "GR-R-001-3": {
+    "c": "format",
+    "t": "Drugi segment greckiego numeru faktury musi odpowiadać dacie wystawienia (BT-2)",
+    "h": "Ustaw drugi segment numeru faktury (BT-1) na prawidłową datę zgodną z datą wystawienia faktury (BT-2)."
+  },
+  "GR-R-001-4": {
+    "c": "format",
+    "t": "Trzeci segment greckiego numeru faktury musi być nieujemną liczbą całkowitą",
+    "h": "Ustaw trzeci segment numeru faktury (BT-1) na prawidłową nieujemną liczbę całkowitą."
+  },
+  "GR-R-001-5": {
+    "c": "code",
+    "t": "Czwarty segment greckiego numeru faktury musi być prawidłowym typem dokumentu",
+    "h": "Ustaw czwarty segment numeru faktury (BT-1) na zatwierdzony grecki kod typu dokumentu myDATA."
+  },
+  "GR-R-001-6": {
+    "c": "mandatory",
+    "t": "Piąty segment greckiego numeru faktury nie może być pusty",
+    "h": "Uzupełnij piąty segment greckiego numeru faktury (BT-1) niepustą wartością."
+  },
+  "GR-R-001-7": {
+    "c": "mandatory",
+    "t": "Szósty segment greckiego numeru faktury nie może być pusty",
+    "h": "Uzupełnij szósty segment greckiego numeru faktury (BT-1) niepustą wartością."
+  },
+  "GR-R-002": {
+    "c": "mandatory",
+    "t": "Greccy dostawcy muszą podać pełną zarejestrowaną nazwę prawną (BT-27)",
+    "h": "Wpisz pełną nazwę greckiego sprzedawcy (BT-27) dokładnie tak, jak widnieje w greckim rejestrze handlowym lub podatkowym."
+  },
+  "GR-R-003": {
+    "c": "id",
+    "t": "Numer VAT greckiego dostawcy (BT-31) musi zaczynać się od \"EL\" i być prawidłowym TIN",
+    "h": "Wpisz prawidłowy grecki numer TIN z prefiksem \"EL\" w identyfikatorze VAT sprzedawcy (BT-31)."
+  },
+  "GR-R-004-1": {
+    "c": "mandatory",
+    "t": "Faktury greckich dostawców muszą zawierać dokładnie jeden numer myDATA MARK",
+    "h": "Podaj dokładnie jeden numer referencyjny myDATA MARK na fakturach wystawianych przez greckiego sprzedawcę."
+  },
+  "GR-R-004-2": {
+    "c": "format",
+    "t": "Grecki numer myDATA MARK musi być dodatnią liczbą całkowitą",
+    "h": "Popraw numer myDATA MARK tak, aby był prawidłową dodatnią liczbą całkowitą."
+  },
+  "GR-R-005": {
+    "c": "mandatory",
+    "t": "Greccy dostawcy muszą podać pełną nazwę prawną nabywcy (BT-44)",
+    "h": "Wpisz pełną zarejestrowaną nazwę nabywcy w polu nazwy nabywcy (BT-44)."
+  },
+  "GR-R-006": {
+    "c": "vat",
+    "t": "Greccy dostawcy muszą podać numer VAT greckiego nabywcy (BT-48)",
+    "h": "Wpisz identyfikator VAT greckiego nabywcy (BT-48), gdy zarówno sprzedawca, jak i nabywca mają siedzibę w Grecji."
+  },
+  "GR-R-008-2": {
+    "c": "schema",
+    "t": "Greccy dostawcy mogą podać najwyżej jedną referencję URL faktury",
+    "h": "Usuń zduplikowane referencje dokumentu z adresem URL faktury, aby pozostała co najwyżej jedna."
+  },
+  "GR-R-008-3": {
+    "c": "mandatory",
+    "t": "Grecka referencja URL faktury wymaga zewnętrznego identyfikatora URI",
+    "h": "Dodaj lokalizację dokumentu zewnętrznego URI (BT-124) wewnątrz referencji dokumentu pomocniczego INVOICE URL."
+  },
+  "GR-R-009": {
+    "c": "id",
+    "t": "Adres elektroniczny Peppol greckiego sprzedawcy musi używać prawidłowego TIN ze schemeID 9933",
+    "h": "Ustaw adres elektroniczny sprzedawcy (BT-34) na prawidłowy grecki numer TIN z atrybutem schemeID=\"9933\"."
+  },
+  "GR-R-010": {
+    "c": "id",
+    "t": "Adres elektroniczny Peppol greckiego nabywcy musi używać prawidłowego TIN ze schemeID 9933",
+    "h": "Ustaw adres elektroniczny nabywcy (BT-49) na prawidłowy grecki numer TIN z atrybutem schemeID=\"9933\"."
+  },
+  "GR-S-008-1": {
+    "c": "mandatory",
+    "t": "Greccy dostawcy powinni podać referencję dokumentu z adresem URL faktury",
+    "h": "Dodaj referencję dokumentu pomocniczego INVOICE URL (BG-24) wraz z jego zewnętrznym adresem URI (BT-124)."
+  },
+  "GR-S-011": {
+    "c": "id",
+    "t": "Greccy dostawcy muszą podać ID rejestracji podatkowej sprzedawcy z prefiksem kraju",
+    "h": "Poprzedź identyfikator rejestracji podatkowej sprzedawcy (BT-32) kodem kraju."
+  },
+  "IS-R-001": {
+    "c": "code",
+    "t": "Islandzcy sprzedawcy powinni używać kodu typu faktury 380 lub 381 (BT-3)",
+    "h": "Ustaw kod typu faktury (BT-3) na 380 (faktura handlowa) lub 381 (nota kredytowa) dla islandzkich sprzedawców."
+  },
+  "IS-R-002": {
+    "c": "id",
+    "t": "Islandzcy sprzedawcy muszą podać islandzki identyfikator prawny Kennitala (BT-30)",
+    "h": "Wpisz 10-cyfrowy numer Kennitala islandzkiego sprzedawcy w polu identyfikatora rejestracji prawnej sprzedawcy (BT-30)."
+  },
+  "IS-R-003": {
+    "c": "mandatory",
+    "t": "Adres islandzkiego sprzedawcy musi zawierać ulicę (BT-35) i kod pocztowy (BT-38)",
+    "h": "Podaj zarówno pierwszą linię adresu sprzedawcy (BT-35), jak i kod pocztowy sprzedawcy (BT-38) dla islandzkich sprzedawców."
+  },
+  "IS-R-004": {
+    "c": "id",
+    "t": "Handel krajowy w Islandii wymaga numeru Kennitala nabywcy (BT-47)",
+    "h": "Wpisz 10-cyfrowy numer Kennitala nabywcy w identyfikatorze rejestracji prawnej nabywcy (BT-47), gdy obie strony są w Islandii."
+  },
+  "IS-R-005": {
+    "c": "mandatory",
+    "t": "Adres islandzkiego nabywcy krajowego musi zawierać ulicę (BT-50) i kod pocztowy (BT-53)",
+    "h": "Podaj zarówno pierwszą linię adresu nabywcy (BT-50), jak i kod pocztowy nabywcy (BT-53), gdy sprzedawca i nabywca są w Islandii."
+  },
+  "IS-R-006": {
+    "c": "payment",
+    "t": "Islandzki kod formy płatności 9 wymaga 12-cyfrowego numeru rachunku (BT-84)",
+    "h": "Wpisz 12-cyfrowy islandzki numer banku, księgi 66 i rachunku w identyfikatorze rachunku płatniczego (BT-84), gdy kod formy płatności (BT-81) wynosi 9."
+  },
+  "IS-R-007": {
+    "c": "payment",
+    "t": "Islandzki kod formy płatności 42 wymaga 12-cyfrowego numeru rachunku (BT-84)",
+    "h": "Wpisz 12-cyfrowy islandzki numer rachunku bankowego w identyfikatorze rachunku płatniczego (BT-84), gdy kod formy płatności (BT-81) wynosi 42."
+  },
+  "IS-R-008": {
+    "c": "format",
+    "t": "Islandzka referencja ostatecznego terminu EINDAGI (BT-122) musi mieć format YYYY-MM-DD",
+    "h": "Sformatuj identyfikator dokumentu pomocniczego (BT-122) jako YYYY-MM-DD, gdy jego opis to \"EINDAGI\"."
+  },
+  "IS-R-009": {
+    "c": "mandatory",
+    "t": "Faktury islandzkie z referencją EINDAGI muszą zawierać termin płatności (BT-9)",
+    "h": "Podaj termin płatności (BT-9) zawsze, gdy dołączono dokument pomocniczy z opisem \"EINDAGI\"."
+  },
+  "IS-R-010": {
+    "c": "format",
+    "t": "Data ostatecznego terminu EINDAGI (BT-122) nie może być wcześniejsza niż termin płatności (BT-9)",
+    "h": "Ustaw datę EINDAGI w identyfikatorze dokumentu pomocniczego (BT-122) jako równą lub późniejszą niż termin płatności (BT-9)."
+  },
+  "IT-R-001": {
+    "c": "format",
+    "t": "Identyfikator rejestracji podatkowej włoskiego sprzedawcy (BT-32) musi mieć od 11 do 16 znaków",
+    "h": "Zaktualizuj identyfikator rejestracji podatkowej włoskiego sprzedawcy (BT-32) tak, aby liczył od 11 do 16 znaków."
+  },
+  "IT-R-002": {
+    "c": "mandatory",
+    "t": "Włoscy dostawcy muszą podać pierwszą linię adresu sprzedawcy (BT-35)",
+    "h": "Wpisz nazwę ulicy w pierwszej linii adresu sprzedawcy (BT-35) dla włoskich dostawców."
+  },
+  "IT-R-003": {
+    "c": "mandatory",
+    "t": "Włoscy dostawcy muszą podać miasto sprzedawcy (BT-37)",
+    "h": "Wpisz nazwę miasta w polu miasta sprzedawcy (BT-37) dla włoskich dostawców."
+  },
+  "IT-R-004": {
+    "c": "mandatory",
+    "t": "Włoscy dostawcy muszą podać kod pocztowy sprzedawcy (BT-38)",
+    "h": "Wpisz kod pocztowy (CAP) w polu kodu pocztowego sprzedawcy (BT-38) dla włoskich dostawców."
+  },
+  "NL-R-001": {
+    "c": "mandatory",
+    "t": "Noty kredytowe holenderskich dostawców muszą wskazywać poprzednią fakturę (BT-25)",
+    "h": "Dodaj referencję do poprzedniej faktury (BG-3 / BT-25) na notach kredytowych wystawianych przez dostawców z Holandii."
+  },
+  "NL-R-002": {
+    "c": "mandatory",
+    "t": "Adres holenderskiego dostawcy musi zawierać ulicę (BT-35), miasto (BT-37) i kod pocztowy (BT-38)",
+    "h": "Podaj ulicę (BT-35), miasto (BT-37) oraz kod pocztowy (BT-38) w adresie pocztowym holenderskiego sprzedawcy."
+  },
+  "NL-R-003": {
+    "c": "id",
+    "t": "ID rejestrowe holenderskiego dostawcy (BT-30) musi być numerem KVK (0106) lub OIN (0190)",
+    "h": "Ustaw atrybut schemeID identyfikatora rejestracji prawnej sprzedawcy (BT-30) na \"0106\" (KVK) lub \"0190\" (OIN) dla holenderskich dostawców."
+  },
+  "NL-R-004": {
+    "c": "mandatory",
+    "t": "Adres krajowego nabywcy w Holandii musi zawierać ulicę (BT-50), miasto (BT-52) i kod pocztowy",
+    "h": "Podaj ulicę (BT-50), miasto (BT-52) oraz kod pocztowy (BT-53) w adresie pocztowym nabywcy w handlu krajowym w Holandii."
+  },
+  "NL-R-005": {
+    "c": "id",
+    "t": "ID rejestrowe krajowego nabywcy w Holandii (BT-47) musi być numerem KVK (0106) lub OIN (0190)",
+    "h": "Ustaw atrybut schemeID identyfikatora rejestracji prawnej nabywcy (BT-47) na \"0106\" (KVK) lub \"0190\" (OIN), gdy obie strony są w Holandii."
+  },
+  "NL-R-006": {
+    "c": "mandatory",
+    "t": "Adres holenderskiego przedstawiciela podatkowego musi zawierać ulicę (BT-64), miasto (BT-66) i kod pocztowy",
+    "h": "Podaj ulicę (BT-64), miasto (BT-66) oraz kod pocztowy (BT-67) w adresie pocztowym przedstawiciela podatkowego."
+  },
+  "NL-R-007": {
+    "c": "payment",
+    "t": "Holenderscy dostawcy muszą podać formę płatności (BG-16), gdy wymagana jest zapłata",
+    "h": "Dodaj instrukcje płatności (BG-16) z kodem formy płatności (BT-81), gdy nabywca reguluje płatność na rzecz sprzedawcy."
+  },
+  "NL-R-008": {
+    "c": "payment",
+    "t": "Kod formy płatności (BT-81) w handlu krajowym w Holandii musi wynosić 30, 48, 49, 57, 58 lub 59",
+    "h": "Ustaw kod formy płatności (BT-81) na 30, 48, 49, 57, 58 lub 59, gdy zarówno sprzedawca, jak i nabywca znajdują się w Holandii."
+  },
+  "NL-R-009": {
+    "c": "mandatory",
+    "t": "Referencja zamówienia w pozycji (BT-132) wymaga referencji zamówienia w nagłówku (BT-13)",
+    "h": "Podaj numer referencyjny zamówienia (BT-13) na poziomie dokumentu zawsze, gdy pozycja faktury odwołuje się do pozycji zamówienia (BT-132)."
+  },
+  "NO-R-001": {
+    "c": "id",
+    "t": "Norweski numer VAT musi mieć format \"NO\" + 9-cyfrowy numer organizacji + \"MVA\"",
+    "h": "Sformatuj norweski numer VAT sprzedawcy (BT-31) jako \"NO\", po którym następuje 9 cyfr i końcówka \"MVA\"."
+  },
+  "NO-R-002": {
+    "c": "mandatory",
+    "t": "Norweskie firmy muszą umieścić na fakturze słowo \"Foretaksregisteret\"",
+    "h": "Zamieść słowo \"Foretaksregisteret\" w danych prawnych sprzedawcy lub w uwagach na fakturze dla firm zarejestrowanych w Norwegii."
+  },
   "PEPPOL-COMMON-R040": {
     "c": "format",
     "t": "Nieprawidłowa cyfra kontrolna GS1 GLN (schemeID 0088)",
     "h": "13-cyfrowy numer GLN musi mieć poprawną cyfrę kontrolną Modulo-10."
   },
+  "PEPPOL-COMMON-R041": {
+    "c": "format",
+    "t": "Norweski numer organizacji (0192) musi spełniać oficjalny format",
+    "h": "Wpisz prawidłowy 9-cyfrowy norweski numer organizacji z poprawną cyfrą kontrolną Modulus 11."
+  },
+  "PEPPOL-COMMON-R042": {
+    "c": "format",
+    "t": "Duński numer organizacji CVR (0184) musi spełniać oficjalny format",
+    "h": "Wpisz prawidłowy 8-cyfrowy duński numer CVR (lub z prefiksem DK, jeśli dotyczy) z poprawną cyfrą kontrolną."
+  },
+  "PEPPOL-COMMON-R043": {
+    "c": "format",
+    "t": "Belgijski numer przedsiębiorstwa (0208) musi spełniać oficjalny format",
+    "h": "Wpisz prawidłowy 10-cyfrowy belgijski numer przedsiębiorstwa (KBO/BCE) z poprawną cyfrą kontrolną Modulo 97."
+  },
+  "PEPPOL-COMMON-R044": {
+    "c": "format",
+    "t": "Włoski kod IPA Codice Univoco (0201) musi spełniać oficjalny format",
+    "h": "Wpisz prawidłowy 6-znakowy alfanumeryczny włoski kod urzędu IPA (Codice Univoco Ufficio)."
+  },
+  "PEPPOL-COMMON-R045": {
+    "c": "format",
+    "t": "Włoski kod podatkowy Codice Fiscale (0210) musi spełniać oficjalny format",
+    "h": "Wpisz prawidłowy 16-znakowy alfanumeryczny lub 11-cyfrowy włoski numer Codice Fiscale."
+  },
+  "PEPPOL-COMMON-R046": {
+    "c": "format",
+    "t": "Włoski kod podatkowy (Codice Fiscale) musi spełniać oficjalny format",
+    "h": "Wpisz prawidłowy 16-znakowy alfanumeryczny lub 11-cyfrowy włoski numer Codice Fiscale."
+  },
+  "PEPPOL-COMMON-R047": {
+    "c": "format",
+    "t": "Włoski numer VAT Partita IVA (0211) musi spełniać oficjalny format",
+    "h": "Wpisz prawidłowy włoski numer Partita IVA w formacie \"IT\" oraz 11 cyfr."
+  },
+  "PEPPOL-COMMON-R048": {
+    "c": "format",
+    "t": "Włoski numer VAT (Partita IVA) musi spełniać oficjalny format",
+    "h": "Wpisz prawidłowy włoski numer Partita IVA w formacie \"IT\" oraz 11 cyfr."
+  },
+  "PEPPOL-COMMON-R049": {
+    "c": "format",
+    "t": "Szwedzki numer organizacji (0007) musi spełniać oficjalny format",
+    "h": "Wpisz prawidłowy 10-cyfrowy szwedzki numer organizacji (Organisationsnummer) z poprawną cyfrą kontrolną Luhna."
+  },
+  "PEPPOL-COMMON-R050": {
+    "c": "format",
+    "t": "Australijski numer ABN (0151) musi spełniać oficjalny format",
+    "h": "Wpisz prawidłowy 11-cyfrowy australijski numer przedsiębiorstwa (ABN) przechodzący oficjalną walidację wagową."
+  },
+  "PEPPOL-COMMON-R052": {
+    "c": "format",
+    "t": "Duński numer P (jednostki produkcyjnej) musi spełniać oficjalny format",
+    "h": "Wpisz prawidłowy 10-cyfrowy duński numer P izby handlowej."
+  },
+  "PEPPOL-COMMON-R053": {
+    "c": "format",
+    "t": "Duński numer SE (ERSTORG) musi spełniać oficjalny format",
+    "h": "Wpisz prawidłowy 8-cyfrowy duński numer SE (lub numer SE z prefiksem DK)."
+  },
+  "PEPPOL-COMMON-R054": {
+    "c": "format",
+    "t": "Holenderski numer KVK (0106) musi składać się z 8 cyfr",
+    "h": "Sformatuj holenderski numer izby handlowej KVK (schemeID 0106) jako 8 cyfr bez spacji."
+  },
+  "PEPPOL-COMMON-R055": {
+    "c": "format",
+    "t": "Holenderski numer OIN (0190) musi składać się z 20 cyfr",
+    "h": "Sformatuj holenderski numer identyfikacyjny organizacji (OIN, schemeID 0190) jako 20 cyfr."
+  },
+  "PEPPOL-COMMON-R056-1": {
+    "c": "format",
+    "t": "Holenderski numer VAT (9944) musi mieć format NL123456789B12",
+    "h": "Sformatuj holenderski numer VAT (schemeID 9944) jako \"NL\", 9 cyfr, \"B\" i 2 cyfry."
+  },
+  "PEPPOL-COMMON-R056-2": {
+    "c": "format",
+    "t": "Holenderski numer VAT musi mieć format NL123456789B12",
+    "h": "Sformatuj holenderski numer VAT jako \"NL\", 9 cyfr, \"B\" i 2 cyfry."
+  },
+  "PEPPOL-COMMON-R057": {
+    "c": "format",
+    "t": "Holenderski numer oddziału KVK (0217) musi składać się z 12 cyfr",
+    "h": "Sformatuj holenderski numer oddziału izby handlowej KVK (schemeID 0217) jako 12 cyfr."
+  },
+  "PEPPOL-COMMON-R058": {
+    "c": "format",
+    "t": "Luksemburski numer VAT musi spełniać oficjalny format",
+    "h": "Sformatuj luksemburski numer VAT jako \"LU\" oraz 8 cyfr z prawidłowymi cyframi kontrolnymi."
+  },
+  "PEPPOL-COMMON-R059": {
+    "c": "format",
+    "t": "Luksemburski identyfikator prawny Matricule musi spełniać oficjalny format",
+    "h": "Wpisz prawidłowy luksemburski numer z rejestru osób prawnych (Matricule)."
+  },
+  "PEPPOL-COMMON-R062": {
+    "c": "format",
+    "t": "Belgijski numer VAT musi spełniać oficjalny format",
+    "h": "Sformatuj belgijski numer VAT jako \"BE\" oraz 10 cyfr z poprawną kontrolą Modulo 97."
+  },
+  "PEPPOL-EN16931-F001": {
+    "c": "format",
+    "t": "Wszystkie daty w Peppol BIS 3.0 muszą mieć format YYYY-MM-DD",
+    "h": "Sformatuj wartość daty w formacie ISO YYYY-MM-DD bez znaczników czasu ani strefy czasowej."
+  },
+  "PEPPOL-EN16931-P0100": {
+    "c": "profile",
+    "t": "Kod typu faktury (BT-3) musi należeć do dozwolonych kodów faktur Peppol BIS",
+    "h": "Ustaw kod typu faktury (BT-3) na kod faktury zgodny z profilem, np. 380."
+  },
+  "PEPPOL-EN16931-P0101": {
+    "c": "profile",
+    "t": "Kod typu noty kredytowej (BT-3) musi należeć do dozwolonych kodów Peppol BIS",
+    "h": "Ustaw kod typu noty kredytowej (BT-3) na kod zgodny z profilem, np. 381."
+  },
+  "PEPPOL-EN16931-P0104": {
+    "c": "vat",
+    "t": "Kod zwolnienia VATEX-EU-G wymaga kategorii VAT G (eksport poza UE)",
+    "h": "Ustaw kod kategorii VAT (BT-118) na \"G\", gdy stosujesz kod przyczyny zwolnienia z VAT VATEX-EU-G."
+  },
+  "PEPPOL-EN16931-P0105": {
+    "c": "vat",
+    "t": "Kod zwolnienia VATEX-EU-O wymaga kategorii VAT O (nie podlega VAT)",
+    "h": "Ustaw kod kategorii VAT (BT-118) na \"O\", gdy stosujesz kod przyczyny zwolnienia z VAT VATEX-EU-O."
+  },
+  "PEPPOL-EN16931-P0106": {
+    "c": "vat",
+    "t": "Kod zwolnienia VATEX-EU-IC wymaga kategorii VAT K (dostawa wewnątrzwspólnotowa)",
+    "h": "Ustaw kod kategorii VAT (BT-118) na \"K\", gdy stosujesz kod przyczyny zwolnienia z VAT VATEX-EU-IC."
+  },
+  "PEPPOL-EN16931-P0107": {
+    "c": "vat",
+    "t": "Kod zwolnienia VATEX-EU-AE wymaga kategorii VAT AE (odwrotne obciążenie)",
+    "h": "Ustaw kod kategorii VAT (BT-118) na \"AE\", gdy stosujesz kod przyczyny zwolnienia z VAT VATEX-EU-AE."
+  },
+  "PEPPOL-EN16931-P0108": {
+    "c": "vat",
+    "t": "Kod zwolnienia VATEX-EU-D wymaga kategorii VAT E (zwolnienie z podatku)",
+    "h": "Ustaw kod kategorii VAT (BT-118) na \"E\", gdy stosujesz kod przyczyny zwolnienia z VAT VATEX-EU-D."
+  },
+  "PEPPOL-EN16931-P0109": {
+    "c": "vat",
+    "t": "Kod zwolnienia VATEX-EU-F wymaga kategorii VAT E (zwolnienie z podatku)",
+    "h": "Ustaw kod kategorii VAT (BT-118) na \"E\", gdy stosujesz kod przyczyny zwolnienia z VAT VATEX-EU-F."
+  },
+  "PEPPOL-EN16931-P0110": {
+    "c": "vat",
+    "t": "Kod zwolnienia VATEX-EU-I wymaga kategorii VAT E (zwolnienie z podatku)",
+    "h": "Ustaw kod kategorii VAT (BT-118) na \"E\", gdy stosujesz kod przyczyny zwolnienia z VAT VATEX-EU-I."
+  },
+  "PEPPOL-EN16931-P0111": {
+    "c": "vat",
+    "t": "Kod zwolnienia VATEX-EU-J wymaga kategorii VAT E (zwolnienie z podatku)",
+    "h": "Ustaw kod kategorii VAT (BT-118) na \"E\", gdy stosujesz kod przyczyny zwolnienia z VAT VATEX-EU-J."
+  },
+  "PEPPOL-EN16931-P0112": {
+    "c": "profile",
+    "t": "Kody typu faktury 326 i 384 są zastrzeżone dla niemieckich faktur krajowych",
+    "h": "Zmień kod typu faktury (BT-3) z 326 lub 384 na inny, chyba że zarówno sprzedawca, jak i nabywca są podmiotami niemieckimi."
+  },
   "PEPPOL-EN16931-R001": {
     "c": "profile",
     "t": "Brak identyfikatora procesu Peppol (BT-23)",
     "h": "Ustaw ProfileID na 'urn:fdc:peppol.eu:2017:poacc:billing:01:1.0'."
+  },
+  "PEPPOL-EN16931-R002": {
+    "c": "profile",
+    "t": "Poza niemieckim handlem krajowym dozwolona jest najwyżej jedna uwaga dokumentu (BG-1)",
+    "h": "Scal uwagi na poziomie dokumentu (BG-1 / BT-22) w jedną uwagę, chyba że obie strony są podmiotami niemieckimi."
   },
   "PEPPOL-EN16931-R003": {
     "c": "mandatory",
@@ -993,6 +1833,16 @@
     "c": "profile",
     "t": "Nieprawidłowy identyfikator specyfikacji Peppol (BT-24)",
     "h": "Ustaw oficjalny URN Peppol BIS Billing 3.0 w CustomizationID."
+  },
+  "PEPPOL-EN16931-R005": {
+    "c": "code",
+    "t": "Waluta rozliczenia VAT (BT-6) musi różnić się od waluty faktury (BT-5)",
+    "h": "Usuń kod waluty rozliczenia VAT (BT-6) albo ustaw go na walutę inną niż kod waluty faktury (BT-5)."
+  },
+  "PEPPOL-EN16931-R007": {
+    "c": "profile",
+    "t": "Proces biznesowy (BT-23) musi spełniać format URN procesu rozliczeniowego Peppol",
+    "h": "Ustaw typ procesu biznesowego (BT-23) na \"urn:fdc:peppol.eu:2017:poacc:billing:NN:1.0\" z 2-cyfrowym numerem procesu NN."
   },
   "PEPPOL-EN16931-R008": {
     "c": "schema",
@@ -1009,20 +1859,885 @@
     "t": "Wymagany adres elektroniczny sprzedawcy (BT-34)",
     "h": "Dodaj EndpointID z atrybutem schemeID po stronie sprzedawcy."
   },
+  "PEPPOL-EN16931-R040": {
+    "c": "math",
+    "t": "Kwota rabatu lub obciążenia musi być równa podstawie pomnożonej przez procent",
+    "h": "Przelicz kwotę rabatu lub obciążenia jako iloczyn kwoty bazowej i wartości procentowej podzielony przez 100."
+  },
+  "PEPPOL-EN16931-R041": {
+    "c": "mandatory",
+    "t": "Kwota bazowa rabatu lub obciążenia jest wymagana, gdy podano procent",
+    "h": "Podaj kwotę bazową rabatu lub obciążenia (BT-93, BT-100, BT-137 lub BT-142) zawsze, gdy określono stawkę procentową."
+  },
+  "PEPPOL-EN16931-R042": {
+    "c": "mandatory",
+    "t": "Procent rabatu lub obciążenia jest wymagany, gdy podano kwotę bazową",
+    "h": "Podaj procent rabatu lub obciążenia (BT-94, BT-101, BT-138 lub BT-143) zawsze, gdy określono kwotę bazową."
+  },
+  "PEPPOL-EN16931-R043": {
+    "c": "code",
+    "t": "Wskaźnik ChargeIndicator rabatu/obciążenia musi mieć wartość \"true\" lub \"false\"",
+    "h": "Ustaw wartość ChargeIndicator w elemencie AllowanceCharge wyłącznie małymi literami na \"true\" (obciążenie) lub \"false\" (rabat)."
+  },
+  "PEPPOL-EN16931-R043-1": {
+    "c": "code",
+    "t": "Wskaźnik ChargeIndicator rabatu/obciążenia dokumentu musi wynosić \"true\" lub \"false\"",
+    "h": "Ustaw wartość ChargeIndicator w elemencie AllowanceCharge na poziomie dokumentu wyłącznie na \"true\" lub \"false\"."
+  },
+  "PEPPOL-EN16931-R043-2": {
+    "c": "code",
+    "t": "Wskaźnik ChargeIndicator rabatu/obciążenia pozycji musi wynosić \"true\" lub \"false\"",
+    "h": "Ustaw wartość ChargeIndicator w elemencie AllowanceCharge na poziomie pozycji wyłącznie na \"true\" lub \"false\"."
+  },
+  "PEPPOL-EN16931-R044": {
+    "c": "code",
+    "t": "Obciążenia na poziomie ceny są zabronione; ChargeIndicator musi wynosić \"false\"",
+    "h": "Ustaw wskaźnik ChargeIndicator w elemencie AllowanceCharge na poziomie ceny na \"false\" (dozwolone są wyłącznie rabaty cenowe)."
+  },
+  "PEPPOL-EN16931-R046": {
+    "c": "math",
+    "t": "Cena netto pozycji (BT-146) musi być równa cenie brutto (BT-148) minus rabat (BT-147)",
+    "h": "Przelicz cenę netto pozycji (BT-146) jako cenę brutto pozycji (BT-148) minus rabat cenowy pozycji (BT-147)."
+  },
   "PEPPOL-EN16931-R051": {
     "c": "code",
     "t": "Brak wymaganego pola: BT-111, BT-5",
     "h": "Dodaj poprawną wartość w polu BT-111, BT-5."
+  },
+  "PEPPOL-EN16931-R053": {
+    "c": "schema",
+    "t": "Podaj tylko jeden blok TaxTotal zawierający podsumy VAT (BG-23)",
+    "h": "Pozostaw dokładnie jeden blok TaxTotal zawierający wpisy TaxSubtotal (BG-23) w walucie faktury."
+  },
+  "PEPPOL-EN16931-R054": {
+    "c": "schema",
+    "t": "Podaj jeden blok TaxTotal bez podsum, gdy używana jest waluta VAT (BT-6)",
+    "h": "Dodaj dokładnie jeden dodatkowy blok TaxTotal bez wpisów TaxSubtotal, gdy podano kod waluty rozliczenia VAT (BT-6)."
+  },
+  "PEPPOL-EN16931-R055": {
+    "c": "math",
+    "t": "Łączny VAT (BT-110) i VAT w walucie rozliczeniowej (BT-111) muszą mieć ten sam znak",
+    "h": "Upewnij się, że łączna kwota VAT faktury (BT-110) i kwota VAT w walucie rozliczeniowej (BT-111) są obie dodatnie, obie ujemne lub obie równe zero."
+  },
+  "PEPPOL-EN16931-R061": {
+    "c": "payment",
+    "t": "Polecenie zapłaty wymaga identyfikatora referencyjnego mandatu (BT-89)",
+    "h": "Podaj identyfikator referencyjny mandatu (BT-89) w grupie polecenia zapłaty (BG-19)."
+  },
+  "PEPPOL-EN16931-R080": {
+    "c": "schema",
+    "t": "Na poziomie dokumentu dozwolona jest tylko jedna referencja projektu (BT-11)",
+    "h": "Usuń nadmiarowe elementy referencji projektu, aby na poziomie dokumentu występowała najwyżej jedna referencja projektu (BT-11)."
+  },
+  "PEPPOL-EN16931-R100": {
+    "c": "schema",
+    "t": "Dozwolony jest tylko jeden identyfikator fakturowanego obiektu (BT-128) na pozycję",
+    "h": "Pozostaw najwyżej jeden identyfikator fakturowanego obiektu (BT-128) na każdą pozycję faktury (BG-25)."
+  },
+  "PEPPOL-EN16931-R101": {
+    "c": "code",
+    "t": "Referencja dokumentu w pozycji (BT-128) może wskazywać tylko fakturowany obiekt",
+    "h": "Ustaw DocumentTypeCode na \"130\" w elemencie DocumentReference na poziomie pozycji, aby reprezentował identyfikator fakturowanego obiektu (BT-128)."
+  },
+  "PEPPOL-EN16931-R110": {
+    "c": "format",
+    "t": "Data początkowa okresu pozycji (BT-134) musi mieścić się w okresie faktury (BG-14)",
+    "h": "Popraw datę początkową okresu pozycji faktury (BT-134) tak, aby była równa lub późniejsza niż data początkowa okresu fakturowania (BT-73)."
+  },
+  "PEPPOL-EN16931-R111": {
+    "c": "format",
+    "t": "Data końcowa okresu pozycji (BT-135) musi mieścić się w okresie faktury (BG-14)",
+    "h": "Popraw datę końcową okresu pozycji faktury (BT-135) tak, aby była równa lub wcześniejsza niż data końcowa okresu fakturowania (BT-74)."
   },
   "PEPPOL-EN16931-R120": {
     "c": "math",
     "t": "Wartość netto pozycji (BT-131) nie zgadza się z ilością × ceną jednostkową",
     "h": "Sprawdź BT-131 = zaokr((Ilość × Cena / Baza) − rabaty + opłaty, 2)."
   },
+  "PEPPOL-EN16931-R121": {
+    "c": "math",
+    "t": "Ilość bazowa ceny pozycji (BT-149) musi być większa od zera",
+    "h": "Ustaw ilość bazową ceny pozycji (BT-149) na liczbę dodatnią, ściśle większą od zera."
+  },
+  "PEPPOL-EN16931-R130": {
+    "c": "code",
+    "t": "Jednostka ilości bazowej ceny (BT-150) musi zgadzać się z jednostką ilości fakturowanej (BT-130)",
+    "h": "Ustaw kod jednostki miary ilości bazowej ceny pozycji (BT-150) tak, aby odpowiadał kodowi jednostki ilości fakturowanej (BT-130)."
+  },
+  "PEPPOL-EN16931-R141": {
+    "c": "schema",
+    "t": "Sekcja nabywcy na nocie kredytowej (BG-7) musi zawierać dokładnie jeden blok podmiotu",
+    "h": "Upewnij się, że grupa nabywcy na nocie kredytowej (BG-7) zawiera dokładnie jeden element z danymi podmiotu."
+  },
+  "PEPPOL-EN16931-R142": {
+    "c": "schema",
+    "t": "Sekcja nabywcy na nocie kredytowej (BG-7) musi zawierać dokładnie jeden blok podmiotu prawnego",
+    "h": "Upewnij się, że blok nabywcy (BG-7) zawiera dokładnie jedną grupę danych podmiotu prawnego."
+  },
+  "PEPPOL-EN16931-R143": {
+    "c": "mandatory",
+    "t": "Podmiot prawny nabywcy na nocie kredytowej musi zawierać jedną nazwę nabywcy (BT-44)",
+    "h": "Podaj dokładnie jedną nazwę nabywcy (BT-44) wewnątrz bloku podmiotu prawnego nabywcy na nocie kredytowej."
+  },
+  "PEPPOL-EN16931-R144": {
+    "c": "mandatory",
+    "t": "Schemat podatkowy nabywcy na nocie kredytowej musi mieć dokładnie jeden ID schematu",
+    "h": "Podaj dokładnie jeden identyfikator schematu podatkowego (np. \"VAT\") w sekcji schematu podatkowego nabywcy na nocie kredytowej."
+  },
+  "PEPPOL-EN16931-R145": {
+    "c": "mandatory",
+    "t": "Schemat podatkowy nabywcy na nocie kredytowej musi mieć jeden numer VAT nabywcy (BT-48)",
+    "h": "Podaj dokładnie jeden identyfikator VAT nabywcy (BT-48) w schemacie podatkowym nabywcy na nocie kredytowej."
+  },
+  "PEPPOL-EN16931-R146": {
+    "c": "mandatory",
+    "t": "Nabywca na nocie kredytowej (BG-7) musi mieć dokładnie jeden adres pocztowy (BG-8)",
+    "h": "Podaj dokładnie jeden adres pocztowy nabywcy (BG-8) na nocie kredytowej."
+  },
+  "PEPPOL-EN16931-R148": {
+    "c": "mandatory",
+    "t": "Adres pocztowy nabywcy na nocie kredytowej (BG-8) musi zawierać dokładnie jeden kraj",
+    "h": "Podaj dokładnie jedną grupę kraju wewnątrz adresu pocztowego nabywcy (BG-8) na nocie kredytowej."
+  },
+  "PEPPOL-EN16931-R149": {
+    "c": "mandatory",
+    "t": "Adres nabywcy na nocie kredytowej musi zawierać jeden kod kraju nabywcy (BT-55)",
+    "h": "Podaj dokładnie jeden kod kraju ISO nabywcy (BT-55) wewnątrz adresu pocztowego nabywcy na nocie kredytowej."
+  },
+  "PEPPOL-EN16931-R150": {
+    "c": "mandatory",
+    "t": "Nabywca na nocie kredytowej (BG-7) musi mieć jeden adres elektroniczny (BT-49)",
+    "h": "Podaj dokładnie jeden adres elektroniczny nabywcy (BT-49) na nocie kredytowej."
+  },
+  "PEPPOL-EN16931-R151": {
+    "c": "schema",
+    "t": "Sekcja sprzedawcy na nocie kredytowej (BG-4) musi zawierać dokładnie jeden blok podmiotu",
+    "h": "Upewnij się, że grupa sprzedawcy na nocie kredytowej (BG-4) zawiera dokładnie jeden element z danymi podmiotu."
+  },
+  "PEPPOL-EN16931-R152": {
+    "c": "schema",
+    "t": "Sekcja sprzedawcy na nocie kredytowej (BG-4) musi zawierać dokładnie jeden blok podmiotu prawnego",
+    "h": "Upewnij się, że blok sprzedawcy (BG-4) zawiera dokładnie jedną grupę danych podmiotu prawnego."
+  },
+  "PEPPOL-EN16931-R153": {
+    "c": "mandatory",
+    "t": "Podmiot prawny sprzedawcy na nocie kredytowej musi zawierać jedną nazwę sprzedawcy (BT-27)",
+    "h": "Podaj dokładnie jedną nazwę sprzedawcy (BT-27) wewnątrz bloku podmiotu prawnego sprzedawcy na nocie kredytowej."
+  },
+  "PEPPOL-EN16931-R154": {
+    "c": "mandatory",
+    "t": "Schemat podatkowy sprzedawcy na nocie kredytowej musi mieć dokładnie jeden ID schematu",
+    "h": "Podaj dokładnie jeden identyfikator schematu podatkowego (np. \"VAT\") w sekcji schematu podatkowego sprzedawcy na nocie kredytowej."
+  },
+  "PEPPOL-EN16931-R155": {
+    "c": "mandatory",
+    "t": "Schemat podatkowy sprzedawcy na nocie kredytowej musi mieć jeden ID VAT lub podatkowy (BT-31/BT-32)",
+    "h": "Podaj dokładnie jeden identyfikator VAT sprzedawcy (BT-31) lub identyfikator rejestracji podatkowej (BT-32) w schemacie podatkowym sprzedawcy na nocie kredytowej."
+  },
+  "PEPPOL-EN16931-R156": {
+    "c": "mandatory",
+    "t": "Sprzedawca na nocie kredytowej (BG-4) musi mieć dokładnie jeden adres pocztowy (BG-5)",
+    "h": "Podaj dokładnie jeden adres pocztowy sprzedawcy (BG-5) na nocie kredytowej."
+  },
+  "PEPPOL-EN16931-R158": {
+    "c": "mandatory",
+    "t": "Adres pocztowy sprzedawcy na nocie kredytowej (BG-5) musi zawierać jeden kraj",
+    "h": "Podaj dokładnie jedną grupę kraju wewnątrz adresu pocztowego sprzedawcy (BG-5) na nocie kredytowej."
+  },
+  "PEPPOL-EN16931-R159": {
+    "c": "mandatory",
+    "t": "Adres sprzedawcy na nocie kredytowej musi zawierać jeden kod kraju sprzedawcy (BT-40)",
+    "h": "Podaj dokładnie jeden kod kraju ISO sprzedawcy (BT-40) wewnątrz adresu pocztowego sprzedawcy na nocie kredytowej."
+  },
+  "PEPPOL-EN16931-R160": {
+    "c": "mandatory",
+    "t": "Sprzedawca na nocie kredytowej (BG-4) musi mieć jeden adres elektroniczny (BT-34)",
+    "h": "Podaj dokładnie jeden adres elektroniczny sprzedawcy (BT-34) na nocie kredytowej."
+  },
+  "PEPPOL-EN16931-R161": {
+    "c": "mandatory",
+    "t": "Zewnętrzne odniesienie załącznika noty kredytowej wymaga jednego URI (BT-124)",
+    "h": "Podaj dokładnie jeden identyfikator URI lokalizacji dokumentu zewnętrznego (BT-124) w każdym zewnętrznym odniesieniu do załącznika na nocie kredytowej."
+  },
+  "PEPPOL-EN16931-R162": {
+    "c": "vat",
+    "t": "Rabat lub obciążenie noty kredytowej wymaga jednej kategorii VAT",
+    "h": "Podaj dokładnie jeden blok kategorii VAT w każdym rabacie lub obciążeniu na poziomie dokumentu (BG-20/BG-21) na nocie kredytowej."
+  },
+  "PEPPOL-EN16931-R164": {
+    "c": "vat",
+    "t": "Kategoria VAT rabatu/obciążenia noty kredytowej wymaga jednego ID schematu podatkowego",
+    "h": "Podaj dokładnie jeden identyfikator schematu podatkowego (np. \"VAT\") w każdej kategorii VAT rabatu lub obciążenia na nocie kredytowej."
+  },
+  "PEPPOL-EN16931-R165": {
+    "c": "vat",
+    "t": "Rabat lub obciążenie noty kredytowej wymaga jednego kodu kategorii VAT (BT-95/BT-102)",
+    "h": "Podaj dokładnie jeden kod kategorii VAT (BT-95 lub BT-102) w każdym rabacie lub obciążeniu na poziomie dokumentu na nocie kredytowej."
+  },
+  "PEPPOL-EN16931-R166": {
+    "c": "schema",
+    "t": "Odniesienie rozliczeniowe noty kredytowej (BG-3) wymaga jednego odniesienia do faktury",
+    "h": "Upewnij się, że każda grupa odniesienia do poprzedniej faktury (BG-3) na nocie kredytowej zawiera dokładnie jedno odniesienie do dokumentu faktury."
+  },
+  "PEPPOL-EN16931-R167": {
+    "c": "mandatory",
+    "t": "Odniesienie obiektu w pozycji noty kredytowej wymaga jednego kodu typu dokumentu",
+    "h": "Podaj dokładnie jeden kod typu dokumentu (np. \"130\") w każdym odniesieniu obiektu w pozycji noty kredytowej."
+  },
+  "PEPPOL-EN16931-R168": {
+    "c": "mandatory",
+    "t": "Każda pozycja noty kredytowej (BG-25) musi zawierać jeden blok towaru/usługi (BG-31)",
+    "h": "Upewnij się, że każda pozycja noty kredytowej (BG-25) zawiera dokładnie jedną grupę informacji o towarze lub usłudze (BG-31)."
+  },
+  "PEPPOL-EN16931-R169": {
+    "c": "schema",
+    "t": "Właściwość towaru/usługi na nocie kredytowej wymaga jednej wartości (BT-161)",
+    "h": "Upewnij się, że każdy blok dodatkowej właściwości w pozycji noty kredytowej zawiera dokładnie jedną wartość właściwości (BT-161)."
+  },
+  "PEPPOL-EN16931-R170": {
+    "c": "vat",
+    "t": "Pozycja noty kredytowej musi mieć jedną kategorię VAT (BG-30)",
+    "h": "Dodaj dokładnie jedną grupę informacji o VAT pozycji (BG-30) do każdej pozycji noty kredytowej."
+  },
+  "PEPPOL-EN16931-R172": {
+    "c": "vat",
+    "t": "Kategoria podatku pozycji noty kredytowej wymaga jednego ID schematu podatkowego",
+    "h": "Umieść dokładnie jeden identyfikator schematu podatkowego (np. VAT) w każdej kategorii VAT pozycji noty kredytowej."
+  },
+  "PEPPOL-EN16931-R173": {
+    "c": "vat",
+    "t": "Pozycja noty kredytowej wymaga jednego kodu kategorii VAT (BT-151)",
+    "h": "Określ dokładnie jeden kod kategorii VAT (BT-151) w każdej pozycji noty kredytowej."
+  },
+  "PEPPOL-EN16931-R174": {
+    "c": "code",
+    "t": "Klasyfikacja towaru/usługi noty kredytowej wymaga jednego kodu (BT-158)",
+    "h": "Podaj dokładnie jeden identyfikator klasyfikacji towaru lub usługi (BT-158) w każdej klasyfikacji na nocie kredytowej."
+  },
+  "PEPPOL-EN16931-R175": {
+    "c": "code",
+    "t": "Kraj pochodzenia na nocie kredytowej wymaga jednego kodu (BT-159)",
+    "h": "Wprowadź dokładnie jeden kod kraju ISO (BT-159) w bloku kraju pochodzenia towaru na nocie kredytowej."
+  },
+  "PEPPOL-EN16931-R176": {
+    "c": "schema",
+    "t": "Pozycja noty kredytowej musi mieć jedną nazwę (BT-153)",
+    "h": "Podaj dokładnie jedną nazwę towaru lub usługi (BT-153) dla każdej pozycji noty kredytowej."
+  },
+  "PEPPOL-EN16931-R177": {
+    "c": "schema",
+    "t": "Pozycja noty kredytowej musi mieć jedną grupę cenową (BG-29)",
+    "h": "Umieść dokładnie jeden blok szczegółów ceny (BG-29) w każdej pozycji noty kredytowej."
+  },
+  "PEPPOL-EN16931-R178": {
+    "c": "schema",
+    "t": "Pozycja noty kredytowej musi mieć jedną ilość (BT-129)",
+    "h": "Podaj dokładnie jedną korygowaną ilość (BT-129) w każdej pozycji noty kredytowej."
+  },
+  "PEPPOL-EN16931-R179": {
+    "c": "schema",
+    "t": "Pozycja noty kredytowej wymaga jednej kwoty netto (BT-131)",
+    "h": "Umieść dokładnie jedną kwotę netto pozycji (BT-131) w każdej pozycji noty kredytowej."
+  },
+  "PEPPOL-EN16931-R181": {
+    "c": "schema",
+    "t": "Adres dostawy noty kredytowej wymaga jednego kraju (BG-15)",
+    "h": "Upewnij się, że adres dostawy na nocie kredytowej (BG-15) zawiera dokładnie jeden element kraju."
+  },
+  "PEPPOL-EN16931-R182": {
+    "c": "code",
+    "t": "Adres dostawy noty kredytowej wymaga kodu kraju (BT-80)",
+    "h": "Podaj dokładnie jeden kod kraju dostawy (BT-80) w adresie dostawy noty kredytowej."
+  },
+  "PEPPOL-EN16931-R183": {
+    "c": "schema",
+    "t": "Odbiorca dostawy na nocie kredytowej wymaga jednej nazwy (BT-70)",
+    "h": "Umieść dokładnie jedną nazwę odbiorcy dostawy (BT-70) w bloku odbiorcy dostawy noty kredytowej."
+  },
+  "PEPPOL-EN16931-R184": {
+    "c": "schema",
+    "t": "Sumy noty kredytowej wymagają jednej sumy kwot netto pozycji (BT-106)",
+    "h": "Upewnij się, że podsumowanie dokumentu noty kredytowej (BG-22) zawiera dokładnie jedną sumę kwot netto pozycji (BT-106)."
+  },
+  "PEPPOL-EN16931-R185": {
+    "c": "schema",
+    "t": "Sumy noty kredytowej wymagają jednej kwoty netto bez VAT (BT-109)",
+    "h": "Upewnij się, że podsumowanie dokumentu noty kredytowej (BG-22) zawiera dokładnie jedną kwotę całkowitą bez VAT (BT-109)."
+  },
+  "PEPPOL-EN16931-R186": {
+    "c": "schema",
+    "t": "Sumy noty kredytowej wymagają jednej kwoty brutto z VAT (BT-112)",
+    "h": "Upewnij się, że podsumowanie dokumentu noty kredytowej (BG-22) zawiera dokładnie jedną kwotę całkowitą z VAT (BT-112)."
+  },
+  "PEPPOL-EN16931-R187": {
+    "c": "payment",
+    "t": "Podmiot prawny odbiorcy płatności noty kredytowej wymaga jednego ID (BT-61)",
+    "h": "Podaj dokładnie jeden identyfikator rejestracji prawnej odbiorcy płatności (BT-61) w bloku podmiotu prawnego odbiorcy płatności na nocie kredytowej."
+  },
+  "PEPPOL-EN16931-R188": {
+    "c": "payment",
+    "t": "Odbiorca płatności noty kredytowej wymaga jednej nazwy (BT-59)",
+    "h": "Upewnij się, że sekcja odbiorcy płatności (BG-10) na nocie kredytowej zawiera dokładnie jedną nazwę odbiorcy płatności (BT-59)."
+  },
+  "PEPPOL-EN16931-R189": {
+    "c": "payment",
+    "t": "Oddział banku płatności noty kredytowej wymaga jednego ID (BT-86)",
+    "h": "Podaj dokładnie jeden identyfikator dostawcy usług płatniczych lub kod BIC (BT-86) w bloku oddziału rachunku odbiorcy płatności noty kredytowej."
+  },
+  "PEPPOL-EN16931-R190": {
+    "c": "payment",
+    "t": "Rachunek odbiorcy płatności noty kredytowej wymaga jednego ID (BT-84)",
+    "h": "Określ dokładnie jeden identyfikator rachunku płatniczego lub numer IBAN (BT-84) w rachunku odbiorcy płatności noty kredytowej."
+  },
+  "PEPPOL-EN16931-R191": {
+    "c": "payment",
+    "t": "Rachunek płatnika noty kredytowej wymaga jednego ID (BT-91)",
+    "h": "Podaj dokładnie jeden identyfikator obciążanego rachunku (BT-91) w bloku polecenia zapłaty na nocie kredytowej."
+  },
+  "PEPPOL-EN16931-R192": {
+    "c": "payment",
+    "t": "Warunki płatności noty kredytowej wymagają jednej uwagi (BT-20)",
+    "h": "Upewnij się, że blok warunków płatności na nocie kredytowej zawiera dokładnie jeden tekst warunków płatności (BT-20)."
+  },
+  "PEPPOL-EN16931-R193": {
+    "c": "schema",
+    "t": "Przedstawiciel podatkowy noty kredytowej wymaga jednej nazwy (BT-62)",
+    "h": "Podaj dokładnie jedną nazwę przedstawiciela podatkowego sprzedawcy (BT-62), gdy na nocie kredytowej wskazano przedstawiciela podatkowego (BG-11)."
+  },
+  "PEPPOL-EN16931-R194": {
+    "c": "vat",
+    "t": "Przedstawiciel podatkowy noty kredytowej wymaga jednego schematu podatkowego",
+    "h": "Umieść dokładnie jeden blok schematu podatkowego w sekcji przedstawiciela podatkowego sprzedawcy (BG-11) na nocie kredytowej."
+  },
+  "PEPPOL-EN16931-R195": {
+    "c": "vat",
+    "t": "Przedstawiciel podatkowy noty kredytowej wymaga jednego ID schematu podatkowego",
+    "h": "Podaj dokładnie jeden identyfikator schematu podatkowego (np. VAT) dla przedstawiciela podatkowego sprzedawcy na nocie kredytowej."
+  },
+  "PEPPOL-EN16931-R196": {
+    "c": "vat",
+    "t": "Przedstawiciel podatkowy noty kredytowej wymaga jednego numeru VAT (BT-63)",
+    "h": "Wprowadź dokładnie jeden identyfikator VAT przedstawiciela podatkowego sprzedawcy (BT-63) na nocie kredytowej."
+  },
+  "PEPPOL-EN16931-R197": {
+    "c": "schema",
+    "t": "Przedstawiciel podatkowy noty kredytowej wymaga jednego adresu (BG-12)",
+    "h": "Umieść dokładnie jeden blok adresu pocztowego (BG-12) dla przedstawiciela podatkowego sprzedawcy na nocie kredytowej."
+  },
+  "PEPPOL-EN16931-R199": {
+    "c": "schema",
+    "t": "Adres przedstawiciela podatkowego noty kredytowej wymaga jednego kraju (BG-12)",
+    "h": "Upewnij się, że adres przedstawiciela podatkowego sprzedawcy (BG-12) na nocie kredytowej zawiera dokładnie jeden element kraju."
+  },
+  "PEPPOL-EN16931-R200": {
+    "c": "code",
+    "t": "Adres przedstawiciela podatkowego noty kredytowej wymaga kodu kraju (BT-69)",
+    "h": "Podaj dokładnie jeden kod kraju przedstawiciela podatkowego (BT-69) w jego adresie na nocie kredytowej."
+  },
+  "PEPPOL-EN16931-R202": {
+    "c": "vat",
+    "t": "Zestawienie VAT noty kredytowej wymaga jednego ID schematu podatkowego",
+    "h": "Określ dokładnie jeden identyfikator schematu podatkowego (VAT) w każdej kategorii zestawienia VAT noty kredytowej."
+  },
+  "PEPPOL-EN16931-R203": {
+    "c": "vat",
+    "t": "Zestawienie VAT noty kredytowej wymaga jednego kodu kategorii (BT-118)",
+    "h": "Podaj dokładnie jeden kod kategorii VAT (BT-118) w każdej grupie zestawienia VAT (BG-23) noty kredytowej."
+  },
+  "PEPPOL-EN16931-R204": {
+    "c": "vat",
+    "t": "Zestawienie VAT noty kredytowej wymaga podstawy opodatkowania (BT-116)",
+    "h": "Umieść dokładnie jedną podstawę opodatkowania kategorii VAT (BT-116) w każdym zestawieniu VAT (BG-23) noty kredytowej."
+  },
+  "PEPPOL-EN16931-R205": {
+    "c": "code",
+    "t": "Nota kredytowa musi mieć jeden kod typu dokumentu (BT-3)",
+    "h": "Upewnij się, że nagłówek noty kredytowej zawiera dokładnie jeden kod typu noty kredytowej (BT-3)."
+  },
+  "PEPPOL-EN16931-R206": {
+    "c": "profile",
+    "t": "Nota kredytowa musi mieć jeden identyfikator specyfikacji (BT-24)",
+    "h": "Umieść dokładnie jeden identyfikator specyfikacji (BT-24) w elemencie głównym noty kredytowej."
+  },
+  "PEPPOL-EN16931-R207": {
+    "c": "code",
+    "t": "Nota kredytowa musi mieć jeden kod waluty (BT-5)",
+    "h": "Podaj dokładnie jeden kod waluty dokumentu (BT-5) w elemencie głównym noty kredytowej."
+  },
+  "PEPPOL-EN16931-R208": {
+    "c": "profile",
+    "t": "Nota kredytowa musi mieć jeden identyfikator procesu biznesowego (BT-23)",
+    "h": "Umieść dokładnie jeden identyfikator typu procesu biznesowego (BT-23) w elemencie głównym noty kredytowej."
+  },
+  "PEPPOL-EN16931-R210": {
+    "c": "schema",
+    "t": "Sekcja nabywcy faktury musi zawierać jeden podmiot (BG-7)",
+    "h": "Upewnij się, że sekcja nabywcy na fakturze zawiera dokładnie jeden blok podmiotu nabywcy (BG-7)."
+  },
+  "PEPPOL-EN16931-R211": {
+    "c": "schema",
+    "t": "Nabywca na fakturze musi mieć jeden blok podmiotu prawnego (BG-7)",
+    "h": "Umieść dokładnie jeden blok podmiotu prawnego w sekcji nabywcy (BG-7)."
+  },
+  "PEPPOL-EN16931-R212": {
+    "c": "schema",
+    "t": "Podmiot prawny nabywcy faktury wymaga jednej nazwy (BT-44)",
+    "h": "Podaj dokładnie jedną nazwę rejestrową nabywcy (BT-44) w bloku podmiotu prawnego nabywcy."
+  },
+  "PEPPOL-EN16931-R213": {
+    "c": "vat",
+    "t": "Blok podatkowy nabywcy faktury musi mieć jeden ID schematu podatkowego",
+    "h": "Określ dokładnie jeden identyfikator schematu podatkowego (np. VAT) w bloku rejestracji podatkowej nabywcy."
+  },
+  "PEPPOL-EN16931-R214": {
+    "c": "vat",
+    "t": "Blok podatkowy nabywcy faktury musi mieć jeden numer VAT (BT-48)",
+    "h": "Podaj dokładnie jeden identyfikator VAT nabywcy (BT-48) w bloku rejestracji podatkowej nabywcy."
+  },
+  "PEPPOL-EN16931-R215": {
+    "c": "schema",
+    "t": "Nabywca na fakturze musi mieć jeden adres pocztowy (BG-8)",
+    "h": "Umieść dokładnie jeden blok adresu pocztowego nabywcy (BG-8) w sekcji nabywcy."
+  },
+  "PEPPOL-EN16931-R217": {
+    "c": "schema",
+    "t": "Adres nabywcy faktury musi zawierać jeden kraj (BG-8)",
+    "h": "Upewnij się, że adres pocztowy nabywcy (BG-8) zawiera dokładnie jeden element kraju."
+  },
+  "PEPPOL-EN16931-R218": {
+    "c": "code",
+    "t": "Adres nabywcy faktury wymaga jednego kodu kraju (BT-55)",
+    "h": "Wprowadź dokładnie jeden kod kraju nabywcy (BT-55) w adresie pocztowym nabywcy."
+  },
+  "PEPPOL-EN16931-R219": {
+    "c": "id",
+    "t": "Nabywca na fakturze musi mieć jeden adres elektroniczny (BT-49)",
+    "h": "Podaj dokładnie jeden adres elektroniczny nabywcy (BT-49) wraz z atrybutem schematu."
+  },
+  "PEPPOL-EN16931-R220": {
+    "c": "schema",
+    "t": "Sekcja sprzedawcy faktury musi zawierać jeden podmiot (BG-4)",
+    "h": "Upewnij się, że sekcja sprzedawcy na fakturze zawiera dokładnie jeden blok podmiotu sprzedawcy (BG-4)."
+  },
+  "PEPPOL-EN16931-R221": {
+    "c": "schema",
+    "t": "Sprzedawca na fakturze musi mieć jeden blok podmiotu prawnego (BG-4)",
+    "h": "Umieść dokładnie jeden blok podmiotu prawnego w sekcji sprzedawcy (BG-4)."
+  },
+  "PEPPOL-EN16931-R222": {
+    "c": "schema",
+    "t": "Podmiot prawny sprzedawcy faktury wymaga jednej nazwy (BT-27)",
+    "h": "Podaj dokładnie jedną nazwę rejestrową sprzedawcy (BT-27) w bloku podmiotu prawnego sprzedawcy."
+  },
+  "PEPPOL-EN16931-R223": {
+    "c": "vat",
+    "t": "Blok podatkowy sprzedawcy faktury musi mieć jeden ID schematu podatkowego",
+    "h": "Określ dokładnie jeden identyfikator schematu podatkowego (VAT lub podatek lokalny) w każdym bloku rejestracji podatkowej sprzedawcy."
+  },
+  "PEPPOL-EN16931-R224": {
+    "c": "vat",
+    "t": "Blok podatkowy sprzedawcy faktury wymaga jednego ID (BT-31 / BT-32)",
+    "h": "Podaj dokładnie jeden identyfikator VAT lub identyfikator podatkowy sprzedawcy (BT-31 lub BT-32) w każdym bloku podatkowym sprzedawcy."
+  },
+  "PEPPOL-EN16931-R225": {
+    "c": "schema",
+    "t": "Sprzedawca na fakturze musi mieć jeden adres pocztowy (BG-5)",
+    "h": "Umieść dokładnie jeden blok adresu pocztowego sprzedawcy (BG-5) w sekcji sprzedawcy."
+  },
+  "PEPPOL-EN16931-R227": {
+    "c": "schema",
+    "t": "Adres sprzedawcy faktury musi zawierać jeden kraj (BG-5)",
+    "h": "Upewnij się, że adres pocztowy sprzedawcy (BG-5) zawiera dokładnie jeden element kraju."
+  },
+  "PEPPOL-EN16931-R228": {
+    "c": "code",
+    "t": "Adres sprzedawcy faktury wymaga jednego kodu kraju (BT-40)",
+    "h": "Wprowadź dokładnie jeden kod kraju sprzedawcy (BT-40) w adresie pocztowym sprzedawcy."
+  },
+  "PEPPOL-EN16931-R229": {
+    "c": "id",
+    "t": "Sprzedawca na fakturze musi mieć jeden adres elektroniczny (BT-34)",
+    "h": "Podaj dokładnie jeden adres elektroniczny sprzedawcy (BT-34) wraz z atrybutem schematu."
+  },
+  "PEPPOL-EN16931-R230": {
+    "c": "schema",
+    "t": "Zewnętrzny załącznik faktury wymaga jednego URI (BT-124)",
+    "h": "Podaj dokładnie jeden identyfikator URI lokalizacji dokumentu zewnętrznego (BT-124) w każdym odniesieniu do zewnętrznego załącznika."
+  },
+  "PEPPOL-EN16931-R231": {
+    "c": "vat",
+    "t": "Rabat lub obciążenie faktury wymaga jednej kategorii VAT",
+    "h": "Upewnij się, że każdy rabat (BG-20) lub obciążenie (BG-21) na poziomie dokumentu zawiera dokładnie jedną grupę kategorii VAT."
+  },
+  "PEPPOL-EN16931-R233": {
+    "c": "vat",
+    "t": "VAT rabatu/obciążenia faktury wymaga jednego ID schematu podatkowego",
+    "h": "Określ dokładnie jeden identyfikator schematu podatkowego (VAT) w każdej kategorii VAT rabatu lub obciążenia na poziomie dokumentu."
+  },
+  "PEPPOL-EN16931-R234": {
+    "c": "vat",
+    "t": "Rabat/obciążenie faktury wymaga kodu VAT (BT-95/102)",
+    "h": "Podaj dokładnie jeden kod kategorii VAT (BT-95 lub BT-102) w każdym rabacie lub obciążeniu na poziomie dokumentu."
+  },
+  "PEPPOL-EN16931-R235": {
+    "c": "schema",
+    "t": "Odniesienie rozliczeniowe faktury wymaga jednego odniesienia do dokumentu (BG-3)",
+    "h": "Umieść dokładnie jedno odniesienie do dokumentu faktury w każdym bloku odniesienia do poprzedniej faktury (BG-3)."
+  },
+  "PEPPOL-EN16931-R237": {
+    "c": "schema",
+    "t": "Adres dostawy faktury musi zawierać jeden kraj (BG-15)",
+    "h": "Upewnij się, że adres dostawy na fakturze (BG-15) zawiera dokładnie jeden element kraju."
+  },
+  "PEPPOL-EN16931-R238": {
+    "c": "code",
+    "t": "Adres dostawy faktury wymaga kodu kraju (BT-80)",
+    "h": "Podaj dokładnie jeden kod kraju dostawy (BT-80) w adresie dostawy faktury."
+  },
+  "PEPPOL-EN16931-R239": {
+    "c": "schema",
+    "t": "Odbiorca dostawy faktury musi mieć jedną nazwę (BT-70)",
+    "h": "Umieść dokładnie jedną nazwę odbiorcy dostawy (BT-70) w bloku odbiorcy dostawy faktury."
+  },
+  "PEPPOL-EN16931-R240": {
+    "c": "code",
+    "t": "Odniesienie dokumentu w pozycji faktury wymaga kodu typu (BT-128)",
+    "h": "Określ dokładnie jeden kod typu dokumentu w każdym odniesieniu do dokumentu w pozycji faktury."
+  },
+  "PEPPOL-EN16931-R241": {
+    "c": "schema",
+    "t": "Właściwość towaru/usługi w pozycji faktury wymaga jednej wartości (BT-161)",
+    "h": "Upewnij się, że każdy blok dodatkowej właściwości w pozycji faktury zawiera dokładnie jedną wartość właściwości (BT-161)."
+  },
+  "PEPPOL-EN16931-R242": {
+    "c": "vat",
+    "t": "Pozycja faktury musi mieć jedną kategorię VAT (BG-30)",
+    "h": "Dodaj dokładnie jedną grupę informacji o VAT pozycji (BG-30) do każdej pozycji faktury."
+  },
+  "PEPPOL-EN16931-R244": {
+    "c": "vat",
+    "t": "Kategoria VAT pozycji faktury wymaga jednego ID schematu podatkowego",
+    "h": "Umieść dokładnie jeden identyfikator schematu podatkowego (VAT) w każdej kategorii VAT pozycji faktury."
+  },
+  "PEPPOL-EN16931-R245": {
+    "c": "vat",
+    "t": "Pozycja faktury wymaga jednego kodu kategorii VAT (BT-151)",
+    "h": "Określ dokładnie jeden kod kategorii VAT (BT-151) w każdej pozycji faktury."
+  },
+  "PEPPOL-EN16931-R246": {
+    "c": "code",
+    "t": "Klasyfikacja towaru/usługi w pozycji faktury wymaga jednego kodu (BT-158)",
+    "h": "Podaj dokładnie jeden identyfikator klasyfikacji towaru lub usługi (BT-158) w każdej klasyfikacji na fakturze."
+  },
+  "PEPPOL-EN16931-R247": {
+    "c": "code",
+    "t": "Kraj pochodzenia w pozycji faktury wymaga jednego kodu (BT-159)",
+    "h": "Wprowadź dokładnie jeden kod kraju ISO (BT-159) w bloku kraju pochodzenia w pozycji faktury."
+  },
+  "PEPPOL-EN16931-R248": {
+    "c": "schema",
+    "t": "Pozycja faktury musi mieć jedną nazwę towaru/usługi (BT-153)",
+    "h": "Podaj dokładnie jedną nazwę towaru lub usługi (BT-153) dla każdej pozycji faktury."
+  },
+  "PEPPOL-EN16931-R249": {
+    "c": "schema",
+    "t": "Pozycja faktury musi mieć jedną grupę cenową (BG-29)",
+    "h": "Umieść dokładnie jeden blok szczegółów ceny (BG-29) w każdej pozycji faktury."
+  },
+  "PEPPOL-EN16931-R250": {
+    "c": "schema",
+    "t": "Pozycja faktury musi mieć jedną fakturowaną ilość (BT-129)",
+    "h": "Podaj dokładnie jedną fakturowaną ilość (BT-129) w każdej pozycji faktury."
+  },
+  "PEPPOL-EN16931-R252": {
+    "c": "schema",
+    "t": "Sumy faktury wymagają jednej sumy kwot netto pozycji (BT-106)",
+    "h": "Upewnij się, że podsumowanie dokumentu faktury (BG-22) zawiera dokładnie jedną sumę kwot netto pozycji (BT-106)."
+  },
+  "PEPPOL-EN16931-R253": {
+    "c": "schema",
+    "t": "Sumy faktury wymagają jednej kwoty netto bez VAT (BT-109)",
+    "h": "Upewnij się, że podsumowanie dokumentu faktury (BG-22) zawiera dokładnie jedną kwotę całkowitą bez VAT (BT-109)."
+  },
+  "PEPPOL-EN16931-R254": {
+    "c": "schema",
+    "t": "Sumy faktury wymagają jednej kwoty brutto z VAT (BT-112)",
+    "h": "Upewnij się, że podsumowanie dokumentu faktury (BG-22) zawiera dokładnie jedną kwotę całkowitą z VAT (BT-112)."
+  },
+  "PEPPOL-EN16931-R255": {
+    "c": "payment",
+    "t": "Podmiot prawny odbiorcy płatności faktury wymaga jednego ID (BT-61)",
+    "h": "Podaj dokładnie jeden identyfikator rejestracji prawnej odbiorcy płatności (BT-61) w bloku podmiotu prawnego odbiorcy płatności na fakturze."
+  },
+  "PEPPOL-EN16931-R256": {
+    "c": "payment",
+    "t": "Odbiorca płatności faktury musi mieć jedną nazwę (BT-59)",
+    "h": "Upewnij się, że sekcja odbiorcy płatności (BG-10) na fakturze zawiera dokładnie jedną nazwę odbiorcy płatności (BT-59)."
+  },
+  "PEPPOL-EN16931-R257": {
+    "c": "payment",
+    "t": "Oddział rachunku płatniczego faktury wymaga jednego ID (BT-86)",
+    "h": "Podaj dokładnie jeden identyfikator dostawcy usług płatniczych lub kod BIC (BT-86) w bloku oddziału rachunku odbiorcy płatności faktury."
+  },
+  "PEPPOL-EN16931-R258": {
+    "c": "payment",
+    "t": "Rachunek odbiorcy płatności faktury wymaga jednego ID (BT-84)",
+    "h": "Określ dokładnie jeden identyfikator rachunku płatniczego lub numer IBAN (BT-84) w rachunku odbiorcy płatności faktury."
+  },
+  "PEPPOL-EN16931-R259": {
+    "c": "payment",
+    "t": "Rachunek płatnika faktury wymaga jednego ID (BT-91)",
+    "h": "Podaj dokładnie jeden identyfikator obciążanego rachunku (BT-91) w bloku polecenia zapłaty na fakturze."
+  },
+  "PEPPOL-EN16931-R260": {
+    "c": "payment",
+    "t": "Warunki płatności faktury muszą zawierać jedną uwagę (BT-20)",
+    "h": "Upewnij się, że blok warunków płatności na fakturze zawiera dokładnie jeden tekst warunków płatności (BT-20)."
+  },
+  "PEPPOL-EN16931-R261": {
+    "c": "schema",
+    "t": "Przedstawiciel podatkowy faktury wymaga jednej nazwy (BT-62)",
+    "h": "Podaj dokładnie jedną nazwę przedstawiciela podatkowego sprzedawcy (BT-62), gdy na fakturze wskazano przedstawiciela podatkowego (BG-11)."
+  },
+  "PEPPOL-EN16931-R262": {
+    "c": "vat",
+    "t": "Przedstawiciel podatkowy faktury wymaga jednego schematu podatkowego",
+    "h": "Umieść dokładnie jeden blok schematu podatkowego w sekcji przedstawiciela podatkowego sprzedawcy (BG-11) na fakturze."
+  },
+  "PEPPOL-EN16931-R263": {
+    "c": "vat",
+    "t": "Przedstawiciel podatkowy faktury wymaga jednego ID schematu podatkowego",
+    "h": "Podaj dokładnie jeden identyfikator schematu podatkowego (np. VAT) dla przedstawiciela podatkowego sprzedawcy na fakturze."
+  },
+  "PEPPOL-EN16931-R264": {
+    "c": "vat",
+    "t": "Przedstawiciel podatkowy faktury wymaga jednego numeru VAT (BT-63)",
+    "h": "Wprowadź dokładnie jeden identyfikator VAT przedstawiciela podatkowego sprzedawcy (BT-63) na fakturze."
+  },
+  "PEPPOL-EN16931-R265": {
+    "c": "schema",
+    "t": "Przedstawiciel podatkowy faktury wymaga jednego adresu (BG-12)",
+    "h": "Umieść dokładnie jeden blok adresu pocztowego (BG-12) dla przedstawiciela podatkowego sprzedawcy na fakturze."
+  },
+  "PEPPOL-EN16931-R267": {
+    "c": "schema",
+    "t": "Adres przedstawiciela podatkowego faktury wymaga jednego kraju (BG-12)",
+    "h": "Upewnij się, że adres przedstawiciela podatkowego sprzedawcy (BG-12) na fakturze zawiera dokładnie jeden element kraju."
+  },
+  "PEPPOL-EN16931-R268": {
+    "c": "code",
+    "t": "Adres przedstawiciela podatkowego faktury wymaga kodu kraju (BT-69)",
+    "h": "Podaj dokładnie jeden kod kraju przedstawiciela podatkowego (BT-69) w jego adresie na fakturze."
+  },
+  "PEPPOL-EN16931-R270": {
+    "c": "vat",
+    "t": "Zestawienie VAT faktury wymaga jednego ID schematu podatkowego",
+    "h": "Określ dokładnie jeden identyfikator schematu podatkowego (VAT) w każdej kategorii zestawienia VAT faktury."
+  },
+  "PEPPOL-EN16931-R271": {
+    "c": "vat",
+    "t": "Zestawienie VAT faktury wymaga jednego kodu kategorii (BT-118)",
+    "h": "Podaj dokładnie jeden kod kategorii VAT (BT-118) w każdej grupie zestawienia VAT (BG-23) faktury."
+  },
+  "PEPPOL-EN16931-R272": {
+    "c": "vat",
+    "t": "Zestawienie VAT faktury wymaga podstawy opodatkowania (BT-116)",
+    "h": "Umieść dokładnie jedną podstawę opodatkowania kategorii VAT (BT-116) w każdym zestawieniu VAT (BG-23) faktury."
+  },
+  "PEPPOL-EN16931-R273": {
+    "c": "profile",
+    "t": "Faktura musi mieć jeden identyfikator specyfikacji (BT-24)",
+    "h": "Umieść dokładnie jeden identyfikator specyfikacji (BT-24) w elemencie głównym faktury."
+  },
+  "PEPPOL-EN16931-R274": {
+    "c": "code",
+    "t": "Faktura musi mieć jeden kod waluty (BT-5)",
+    "h": "Podaj dokładnie jeden kod waluty dokumentu (BT-5) w elemencie głównym faktury."
+  },
+  "PEPPOL-EN16931-R275": {
+    "c": "code",
+    "t": "Faktura musi mieć jeden kod typu dokumentu (BT-3)",
+    "h": "Upewnij się, że nagłówek faktury zawiera dokładnie jeden kod typu faktury (BT-3)."
+  },
+  "PEPPOL-EN16931-R276": {
+    "c": "profile",
+    "t": "Faktura musi mieć jeden identyfikator procesu biznesowego (BT-23)",
+    "h": "Umieść dokładnie jeden identyfikator typu procesu biznesowego (BT-23) w elemencie głównym faktury."
+  },
+  "SE-R-001": {
+    "c": "id",
+    "t": "Szwedzki numer VAT sprzedawcy musi mieć 14 znaków",
+    "h": "Zapisz szwedzki numer VAT sprzedawcy (BT-31) jako 14 znaków: prefiks SE i 12 cyfr."
+  },
+  "SE-R-002": {
+    "c": "id",
+    "t": "Szwedzki numer VAT musi kończyć się 12 cyframi",
+    "h": "Upewnij się, że ostatnie 12 znaków szwedzkiego numeru VAT sprzedawcy (BT-31) to wyłącznie cyfry."
+  },
+  "SE-R-003": {
+    "c": "id",
+    "t": "Szwedzki numer organizacyjny musi składać się wyłącznie z cyfr",
+    "h": "Usuń myślniki i litery ze szwedzkiego numeru organizacyjnego (BT-30), aby zawierał wyłącznie cyfry."
+  },
+  "SE-R-004": {
+    "c": "id",
+    "t": "Szwedzki numer organizacyjny musi mieć 10 cyfr",
+    "h": "Wprowadź szwedzki numer rejestracji prawnej sprzedawcy (BT-30) jako dokładnie 10 cyfr bez separatorów."
+  },
+  "SE-R-005": {
+    "c": "vat",
+    "t": "Identyfikator podatkowy szwedzkiego sprzedawcy musi zawierać 'Godkänd för F-skatt'",
+    "h": "Ustaw identyfikator rejestracji podatkowej sprzedawcy (BT-32) na 'Godkänd för F-skatt' przy rejestracji szwedzkiego podatku F-skatt."
+  },
+  "SE-R-006": {
+    "c": "vat",
+    "t": "Podstawowa stawka VAT szwedzkiego sprzedawcy musi wynosić 6, 12 lub 25%",
+    "h": "Zmień stawkę VAT w kategorii podstawowej dla szwedzkiego sprzedawcy na 6, 12 lub 25."
+  },
+  "SE-R-007": {
+    "c": "payment",
+    "t": "Szwedzki numer konta Plusgiro musi zawierać wyłącznie cyfry",
+    "h": "Usuń myślniki i spacje ze szwedzkiego numeru konta Plusgiro (BT-84), pozostawiając wyłącznie cyfry."
+  },
+  "SE-R-008": {
+    "c": "payment",
+    "t": "Szwedzki numer konta Bankgiro musi zawierać wyłącznie cyfry",
+    "h": "Usuń myślniki i spacje ze szwedzkiego numeru konta Bankgiro (BT-84), pozostawiając wyłącznie cyfry."
+  },
+  "SE-R-009": {
+    "c": "payment",
+    "t": "Szwedzki numer konta Bankgiro musi mieć 7–8 cyfr",
+    "h": "Podaj prawidłowy 7- lub 8-cyfrowy numer szwedzkiego konta Bankgiro w polu BT-84."
+  },
+  "SE-R-010": {
+    "c": "payment",
+    "t": "Szwedzki numer konta Plusgiro musi mieć 2–8 cyfr",
+    "h": "Podaj prawidłowy numer szwedzkiego konta Plusgiro o długości od 2 do 8 cyfr w polu BT-84."
+  },
+  "SE-R-011": {
+    "c": "payment",
+    "t": "Szwedzkie Bankgiro/Plusgiro wymaga kodu 30 i ID oddziału",
+    "h": "Ustaw kod środka płatności (BT-81) na 30, a identyfikator oddziału instytucji finansowej (BT-86) na SE:BANKGIRO lub SE:PLUSGIRO."
+  },
+  "SE-R-012": {
+    "c": "payment",
+    "t": "Krajowy szwedzki przelew bankowy wymaga kodu 30",
+    "h": "Użyj kodu środka płatności 30 (BT-81) dla przelewów bankowych między szwedzkimi kontrahentami krajowymi."
+  },
+  "SE-R-013": {
+    "c": "id",
+    "t": "Cyfra kontrolna szwedzkiego numeru organizacyjnego musi spełniać algorytm Luhna",
+    "h": "Sprawdź i popraw 10-cyfrowy szwedzki numer organizacyjny (BT-30), aby jego ostatnia cyfra kontrolna Luhna była prawidłowa."
+  },
+  "SK-R-001": {
+    "c": "mandatory",
+    "t": "Słowacka faktura korygująca powinna wskazywać poprzednią fakturę (BG-3)",
+    "h": "Dodaj co najmniej jedno odniesienie do poprzedniej faktury (BG-3), gdy obie strony są ze Słowacji, a kod typu dokumentu (BT-3) to 384."
+  },
+  "SK-R-002": {
+    "c": "mandatory",
+    "t": "Słowacka faktura krajowa wymaga ulicy sprzedawcy (BT-35)",
+    "h": "Wprowadź pierwszą linię adresu / ulicę sprzedawcy (BT-35) dla słowackich transakcji krajowych."
+  },
+  "SK-R-003": {
+    "c": "mandatory",
+    "t": "Słowacka faktura krajowa wymaga miasta sprzedawcy (BT-37)",
+    "h": "Wprowadź miasto sprzedawcy (BT-37) dla słowackich transakcji krajowych."
+  },
+  "SK-R-004": {
+    "c": "mandatory",
+    "t": "Słowacka faktura krajowa wymaga kodu pocztowego sprzedawcy (BT-38)",
+    "h": "Wprowadź kod pocztowy sprzedawcy (BT-38) dla słowackich transakcji krajowych."
+  },
+  "SK-R-005": {
+    "c": "mandatory",
+    "t": "Słowacka faktura krajowa wymaga ulicy nabywcy (BT-50)",
+    "h": "Wprowadź pierwszą linię adresu / ulicę nabywcy (BT-50) dla słowackich transakcji krajowych."
+  },
+  "SK-R-006": {
+    "c": "mandatory",
+    "t": "Słowacka faktura krajowa wymaga miasta nabywcy (BT-52)",
+    "h": "Wprowadź miasto nabywcy (BT-52) dla słowackich transakcji krajowych."
+  },
+  "SK-R-007": {
+    "c": "mandatory",
+    "t": "Słowacka faktura krajowa wymaga kodu pocztowego nabywcy (BT-53)",
+    "h": "Wprowadź kod pocztowy nabywcy (BT-53) dla słowackich transakcji krajowych."
+  },
   "aligned-ibrp-001-ae": {
     "c": "profile",
     "t": "Podstawowa stawka VAT w ZEA musi wynosić 5%",
     "h": "Ustaw stawkę kategorii 'S' na 5."
+  },
+  "aligned-ibrp-002-ae": {
+    "c": "profile",
+    "t": "Nieprawidłowy format procesu biznesowego PINT-AE (IBT-023)",
+    "h": "Ustaw identyfikator procesu biznesowego (IBT-023) na 'urn:peppol:bis:billing' lub 'urn:peppol:bis:selfbilling'."
+  },
+  "aligned-ibrp-004": {
+    "c": "math",
+    "t": "Cena netto pozycji musi równać się cenie brutto minus rabat (IBT-146)",
+    "h": "Przelicz cenę jednostkową netto (IBT-146), aby była równa cenie brutto (IBT-148) pomniejszonej o rabat cenowy (IBT-147)."
+  },
+  "aligned-ibrp-032": {
+    "c": "vat",
+    "t": "Rabat na poziomie dokumentu wymaga kodu kategorii VAT (IBT-095)",
+    "h": "Przypisz kod kategorii VAT (IBT-095) do każdego rabatu na poziomie dokumentu (IBG-20)."
+  },
+  "aligned-ibrp-037": {
+    "c": "vat",
+    "t": "Obciążenie na poziomie dokumentu wymaga kodu kategorii VAT (IBT-102)",
+    "h": "Przypisz kod kategorii VAT (IBT-102) do każdego obciążenia na poziomie dokumentu (IBG-21)."
+  },
+  "aligned-ibrp-045": {
+    "c": "vat",
+    "t": "Zestawienie VAT wymaga podstawy opodatkowania (IBT-116)",
+    "h": "Podaj podstawę opodatkowania kategorii VAT (IBT-116) dla każdej pozycji zestawienia VAT (IBG-23)."
+  },
+  "aligned-ibrp-046": {
+    "c": "vat",
+    "t": "Zestawienie VAT wymaga kwoty podatku (IBT-117)",
+    "h": "Podaj kwotę podatku kategorii VAT (IBT-117) dla każdej pozycji zestawienia VAT (IBG-23)."
+  },
+  "aligned-ibrp-047": {
+    "c": "vat",
+    "t": "Zestawienie VAT wymaga kodu kategorii VAT (IBT-118)",
+    "h": "Określ kod kategorii VAT (IBT-118) dla każdej pozycji zestawienia VAT (IBG-23)."
+  },
+  "aligned-ibrp-048": {
+    "c": "vat",
+    "t": "Zestawienie VAT wymaga stawki kategorii VAT (IBT-119)",
+    "h": "Wprowadź stawkę kategorii VAT (IBT-119) w każdej pozycji zestawienia VAT (IBG-23), chyba że kategoria oznacza zwolnienie lub niepodleganie VAT."
+  },
+  "aligned-ibrp-057": {
+    "c": "math",
+    "t": "Kwota bazowa i procent rabatu muszą występować razem (IBT-093/94)",
+    "h": "Podaj jednocześnie kwotę bazową rabatu (IBT-093) i procent rabatu (IBT-094) albo pomiń oba pola."
+  },
+  "aligned-ibrp-058": {
+    "c": "math",
+    "t": "Kwota bazowa i procent obciążenia muszą występować razem (IBT-100/101)",
+    "h": "Podaj jednocześnie kwotę bazową obciążenia (IBT-100) i procent obciążenia (IBT-101) albo pomiń oba pola."
+  },
+  "aligned-ibrp-ae-01-ae": {
+    "c": "vat",
+    "t": "Pozycje z odwrotnym obciążeniem wymagają kategorii AE w zestawieniu VAT",
+    "h": "Dodaj grupę zestawienia VAT (IBG-23) z kodem kategorii VAT 'AE' (odwrotne obciążenie) w polu IBT-118."
+  },
+  "aligned-ibrp-ae-05-ae": {
+    "c": "vat",
+    "t": "Pozycja z odwrotnym obciążeniem wymaga stawki VAT (IBT-152)",
+    "h": "Podaj właściwą stawkę VAT towaru lub usługi (IBT-152) w każdej pozycji oznaczonej odwrotnym obciążeniem (IBT-151)."
+  },
+  "aligned-ibrp-ae-06": {
+    "c": "vat",
+    "t": "Stawka VAT rabatu z odwrotnym obciążeniem musi wynosić zero (IBT-096)",
+    "h": "Ustaw stawkę VAT rabatu na poziomie dokumentu (IBT-096) na 0, gdy jego kategoria VAT (IBT-095) to odwrotne obciążenie."
+  },
+  "aligned-ibrp-ae-07": {
+    "c": "vat",
+    "t": "Stawka VAT obciążenia z odwrotnym obciążeniem musi wynosić zero (IBT-103)",
+    "h": "Ustaw stawkę VAT obciążenia na poziomie dokumentu (IBT-103) na 0, gdy jego kategoria VAT (IBT-102) to odwrotne obciążenie."
   },
   "aligned-ibrp-ae-08-ae": {
     "c": "math",
@@ -1034,35 +2749,1240 @@
     "t": "Wymagana korekta pola IBT-117, IBT-118",
     "h": "Sprawdź i popraw wartość IBT-117, IBT-118 zgodnie ze standardem."
   },
+  "aligned-ibrp-e-01": {
+    "c": "vat",
+    "t": "Pozycje zwolnione z VAT wymagają odpowiedniego zestawienia VAT (IBG-23)",
+    "h": "Umieść dokładnie jedną grupę zestawienia VAT (IBG-23) z kodem kategorii VAT 'E' (zwolnienie z VAT) w polu IBT-118."
+  },
+  "aligned-ibrp-e-05": {
+    "c": "vat",
+    "t": "Pozycja zwolniona z VAT nie może zawierać stawki VAT (IBT-152)",
+    "h": "Usuń stawkę VAT towaru lub usługi (IBT-152) z każdej pozycji faktury, której kod kategorii VAT (IBT-151) oznacza zwolnienie."
+  },
+  "aligned-ibrp-e-06": {
+    "c": "vat",
+    "t": "Stawka VAT rabatu zwolnionego z VAT musi wynosić zero (IBT-096)",
+    "h": "Ustaw stawkę VAT rabatu na poziomie dokumentu (IBT-096) na 0, gdy jego kategoria VAT (IBT-095) oznacza zwolnienie z VAT."
+  },
+  "aligned-ibrp-e-07": {
+    "c": "vat",
+    "t": "Stawka VAT obciążenia zwolnionego z VAT musi wynosić zero (IBT-103)",
+    "h": "Ustaw stawkę VAT obciążenia na poziomie dokumentu (IBT-103) na 0, gdy jego kategoria VAT (IBT-102) oznacza zwolnienie z VAT."
+  },
+  "aligned-ibrp-e-08": {
+    "c": "math",
+    "t": "Podstawa opodatkowania VAT zwolnionego nie zgadza się z sumą pozycji",
+    "h": "Przelicz podstawę opodatkowania dla zwolnienia z VAT (IBT-116) jako sumę kwot netto zwolnionych pozycji plus obciążenia minus rabaty."
+  },
+  "aligned-ibrp-e-09": {
+    "c": "vat",
+    "t": "Kwota podatku dla kategorii zwolnionej z VAT musi wynosić zero (IBT-117)",
+    "h": "Ustaw kwotę podatku kategorii VAT (IBT-117) na 0 w grupie zestawienia VAT (IBG-23) dla zwolnienia z VAT."
+  },
+  "aligned-ibrp-o-01": {
+    "c": "vat",
+    "t": "Pozycje poza zakresem VAT wymagają zestawienia VAT z kategorią O",
+    "h": "Umieść dokładnie jedną grupę zestawienia VAT (IBG-23) z kodem kategorii VAT 'O' (niepodlegający VAT) w polu IBT-118."
+  },
+  "aligned-ibrp-o-05": {
+    "c": "vat",
+    "t": "Pozycja poza zakresem VAT nie może zawierać stawki VAT (IBT-152)",
+    "h": "Usuń stawkę VAT towaru lub usługi (IBT-152) z każdej pozycji oznaczonej kodem 'O' (niepodlegający VAT) w polu IBT-151."
+  },
+  "aligned-ibrp-o-06": {
+    "c": "vat",
+    "t": "Rabat poza zakresem VAT nie może zawierać stawki VAT (IBT-096)",
+    "h": "Usuń stawkę VAT (IBT-096) z każdego rabatu na poziomie dokumentu oznaczonego kodem 'O' (niepodlegający VAT) w polu IBT-095."
+  },
+  "aligned-ibrp-o-07": {
+    "c": "vat",
+    "t": "Obciążenie poza zakresem VAT nie może zawierać stawki VAT (IBT-103)",
+    "h": "Usuń stawkę VAT (IBT-103) z każdego obciążenia na poziomie dokumentu oznaczonego kodem 'O' (niepodlegający VAT) w polu IBT-102."
+  },
+  "aligned-ibrp-o-08": {
+    "c": "math",
+    "t": "Podstawa opodatkowania poza zakresem VAT nie zgadza się z sumą pozycji",
+    "h": "Przelicz podstawę opodatkowania dla kategorii niepodlegającej VAT (IBT-116) jako sumę odpowiednich pozycji plus obciążenia minus rabaty."
+  },
+  "aligned-ibrp-o-09": {
+    "c": "vat",
+    "t": "Kwota VAT dla pozycji poza zakresem VAT musi wynosić zero (IBT-117)",
+    "h": "Ustaw kwotę podatku kategorii VAT (IBT-117) na 0 w grupie zestawienia VAT (IBG-23) dla kategorii niepodlegającej VAT."
+  },
   "aligned-ibrp-o-11-ae": {
     "c": "vat",
     "t": "Wymagana korekta pola IBT-118, IBT-119",
     "h": "Sprawdź i popraw wartość IBT-118, IBT-119 zgodnie ze standardem."
+  },
+  "aligned-ibrp-s-01": {
+    "c": "vat",
+    "t": "Pozycje ze stawką podstawową wymagają zestawienia VAT z kategorią S",
+    "h": "Dodaj co najmniej jedną grupę zestawienia VAT (IBG-23) z kodem kategorii VAT 'S' (stawka podstawowa) w polu IBT-118."
+  },
+  "aligned-ibrp-s-05": {
+    "c": "vat",
+    "t": "Stawka VAT pozycji ze stawką podstawową musi przekraczać zero (IBT-152)",
+    "h": "Wprowadź stawkę VAT większą od 0 w polu IBT-152 dla każdej pozycji, której kod kategorii VAT (IBT-151) oznacza stawkę podstawową."
+  },
+  "aligned-ibrp-s-06": {
+    "c": "vat",
+    "t": "Stawka VAT rabatu ze stawką podstawową musi przekraczać zero",
+    "h": "Wprowadź stawkę VAT większą od 0 w polu IBT-096 dla każdego rabatu na poziomie dokumentu ze stawką podstawową."
+  },
+  "aligned-ibrp-s-07": {
+    "c": "vat",
+    "t": "Stawka VAT obciążenia ze stawką podstawową musi przekraczać zero",
+    "h": "Wprowadź stawkę VAT większą od 0 w polu IBT-103 dla każdego obciążenia na poziomie dokumentu ze stawką podstawową."
+  },
+  "aligned-ibrp-s-08": {
+    "c": "math",
+    "t": "Podstawa opodatkowania VAT podstawowego nie zgadza się z sumą pozycji",
+    "h": "Przelicz podstawę opodatkowania VAT ze stawką podstawową (IBT-116) dla każdej stawki jako sumę odpowiednich pozycji plus obciążenia minus rabaty."
+  },
+  "aligned-ibrp-s-09": {
+    "c": "math",
+    "t": "Kwota VAT ze stawką podstawową musi równać się podstawie razy stawka",
+    "h": "Przelicz kwotę podatku kategorii VAT (IBT-117), aby była równa podstawie opodatkowania (IBT-116) pomnożonej przez stawkę VAT (IBT-119)."
   },
   "aligned-ibrp-s-10": {
     "c": "vat",
     "t": "Wymagana korekta pola IBT-185, IBT-186",
     "h": "Sprawdź i popraw wartość IBT-185, IBT-186 zgodnie ze standardem."
   },
+  "aligned-ibrp-sr-12": {
+    "c": "vat",
+    "t": "Identyfikator podatkowy sprzedawcy (IBT-031) może wystąpić tylko raz",
+    "h": "Usuń zduplikowane elementy identyfikatora podatkowego sprzedawcy (IBT-031), aby podać co najwyżej jeden."
+  },
+  "aligned-ibrp-z-01": {
+    "c": "vat",
+    "t": "Pozycje ze stawką 0% wymagają zestawienia VAT z kategorią Z",
+    "h": "Umieść dokładnie jedną grupę zestawienia VAT (IBG-23) z kodem kategorii VAT 'Z' (stawka 0%) w polu IBT-118."
+  },
+  "aligned-ibrp-z-05": {
+    "c": "vat",
+    "t": "Stawka VAT pozycji ze stawką 0% musi wynosić zero (IBT-152)",
+    "h": "Ustaw stawkę VAT towaru lub usługi (IBT-152) na 0 w każdej pozycji z kodem kategorii VAT 'Z' (stawka 0%)."
+  },
+  "aligned-ibrp-z-06": {
+    "c": "vat",
+    "t": "Stawka VAT rabatu ze stawką 0% musi wynosić zero (IBT-096)",
+    "h": "Ustaw stawkę VAT rabatu na poziomie dokumentu (IBT-096) na 0, gdy jego kategoria VAT (IBT-095) ma stawkę 0%."
+  },
+  "aligned-ibrp-z-07": {
+    "c": "vat",
+    "t": "Stawka VAT obciążenia ze stawką 0% musi wynosić zero (IBT-103)",
+    "h": "Ustaw stawkę VAT obciążenia na poziomie dokumentu (IBT-103) na 0, gdy jego kategoria VAT (IBT-102) ma stawkę 0%."
+  },
+  "aligned-ibrp-z-08": {
+    "c": "math",
+    "t": "Podstawa opodatkowania ze stawką 0% nie zgadza się z sumą pozycji",
+    "h": "Przelicz podstawę opodatkowania VAT ze stawką 0% (IBT-116) jako sumę pozycji ze stawką 0% plus obciążenia minus rabaty."
+  },
+  "aligned-ibrp-z-09": {
+    "c": "vat",
+    "t": "Kwota VAT dla kategorii ze stawką 0% musi wynosić zero (IBT-117)",
+    "h": "Ustaw kwotę podatku kategorii VAT (IBT-117) na 0 w grupie zestawienia VAT (IBG-23) dla stawki 0%."
+  },
+  "ibr-001": {
+    "c": "profile",
+    "t": "Faktura musi zawierać identyfikator specyfikacji (IBT-024)",
+    "h": "Dodaj identyfikator specyfikacji (IBT-024) w nagłówku dokumentu."
+  },
   "ibr-001-ae": {
     "c": "code",
     "t": "Nieprawidłowy numer TRN sprzedawcy (ZEA)",
     "h": "Podaj 15-cyfrowy numer TRN ZEA zaczynający się od 100."
+  },
+  "ibr-002": {
+    "c": "id",
+    "t": "Faktura musi posiadać numer faktury (IBT-001)",
+    "h": "Wprowadź niepusty numer faktury lub noty kredytowej w polu IBT-001."
+  },
+  "ibr-002-ae": {
+    "c": "format",
+    "t": "Kurs wymiany walut może mieć maksymalnie 6 miejsc po przecinku (BTAE-04)",
+    "h": "Zaokrąglij kurs wymiany walut (BTAE-04) do maksymalnie 6 miejsc po przecinku."
+  },
+  "ibr-003": {
+    "c": "mandatory",
+    "t": "Faktura musi zawierać datę wystawienia (IBT-002)",
+    "h": "Podaj datę wystawienia faktury (IBT-002) w formacie YYYY-MM-DD."
+  },
+  "ibr-004": {
+    "c": "code",
+    "t": "Dokument musi mieć kod typu faktury lub noty kredytowej (IBT-003)",
+    "h": "Określ kod typu faktury lub noty kredytowej (IBT-003) w nagłówku dokumentu."
+  },
+  "ibr-005": {
+    "c": "code",
+    "t": "Faktura musi zawierać kod waluty dokumentu (IBT-005)",
+    "h": "Wprowadź prawidłowy 3-literowy kod waluty ISO 4217 w polu IBT-005."
+  },
+  "ibr-005-ae": {
+    "c": "code",
+    "t": "Częstotliwość fakturowania musi używać prawidłowego kodu ZEA (BTAE-06)",
+    "h": "Wybierz prawidłowy kod z listy kodów częstotliwości fakturowania ZEA dla pola BTAE-06."
+  },
+  "ibr-006": {
+    "c": "mandatory",
+    "t": "Faktura musi zawierać nazwę sprzedawcy (IBT-027)",
+    "h": "Wprowadź nazwę sprzedawcy (IBT-027) w sekcji sprzedawcy (IBG-04)."
+  },
+  "ibr-006-ae": {
+    "c": "vat",
+    "t": "Pozycja z odwrotnym obciążeniem w ZEA wymaga kodu RCM (BTAE-09)",
+    "h": "Wybierz prawidłowy kod z listy towarów i usług objętych RCM w ZEA w polu BTAE-09 dla pozycji z odwrotnym obciążeniem."
+  },
+  "ibr-007": {
+    "c": "mandatory",
+    "t": "Faktura musi zawierać nazwę nabywcy (IBT-044)",
+    "h": "Wprowadź nazwę nabywcy (IBT-044) w sekcji nabywcy (IBG-07)."
+  },
+  "ibr-007-ae": {
+    "c": "id",
+    "t": "Faktura ze strefy wolnocłowej wymaga identyfikatora beneficjenta (BTAE-01)",
+    "h": "Podaj identyfikator beneficjenta (BTAE-01), gdy kod typu transakcji faktury (BTAE-02) wskazuje strefę wolnocłową (1XXXXXXX)."
+  },
+  "ibr-008": {
+    "c": "mandatory",
+    "t": "Faktura musi zawierać adres pocztowy sprzedawcy (IBG-05)",
+    "h": "Dodaj grupę adresu pocztowego sprzedawcy (IBG-05) do sekcji sprzedawcy."
+  },
+  "ibr-009": {
+    "c": "code",
+    "t": "Adres sprzedawcy musi zawierać kod kraju (IBT-040)",
+    "h": "Podaj prawidłowy kod kraju ISO 3166-1 w polu kodu kraju sprzedawcy (IBT-040)."
+  },
+  "ibr-010": {
+    "c": "mandatory",
+    "t": "Faktura musi zawierać adres pocztowy nabywcy (IBG-08)",
+    "h": "Dodaj grupę adresu pocztowego nabywcy (IBG-08) do sekcji nabywcy."
+  },
+  "ibr-010-ae": {
+    "c": "id",
+    "t": "Numer paszportu nabywcy wymaga kraju wydania (BTAE-19)",
+    "h": "Podaj kod kraju wydania paszportu (BTAE-19), gdy typ identyfikatora rejestracji prawnej nabywcy (BTAE-16) to paszport."
+  },
+  "ibr-011": {
+    "c": "code",
+    "t": "Adres nabywcy musi zawierać kod kraju (IBT-055)",
+    "h": "Podaj prawidłowy kod kraju ISO 3166-1 w polu kodu kraju nabywcy (IBT-055)."
+  },
+  "ibr-011-ae": {
+    "c": "code",
+    "t": "Kraj wydania paszportu nabywcy musi używać kodu ISO 3166-1 (BTAE-19)",
+    "h": "Zastąp kod kraju wydania paszportu nabywcy (BTAE-19) prawidłowym dwuliterowym kodem ISO 3166-1 alpha-2."
+  },
+  "ibr-012": {
+    "c": "mandatory",
+    "t": "Faktura musi zawierać sumę kwot netto pozycji (IBT-106)",
+    "h": "Podaj sumę kwot netto pozycji faktury (IBT-106) w podsumowaniu dokumentu (IBG-22)."
+  },
+  "ibr-012-ae": {
+    "c": "id",
+    "t": "Numer paszportu sprzedawcy wymaga kraju wydania (BTAE-18)",
+    "h": "Podaj kod kraju wydania paszportu (BTAE-18), gdy typ identyfikatora rejestracji prawnej sprzedawcy (BTAE-15) to paszport."
+  },
+  "ibr-013": {
+    "c": "mandatory",
+    "t": "Faktura musi zawierać kwotę całkowitą bez podatku (IBT-109)",
+    "h": "Podaj kwotę całkowitą faktury bez podatku (IBT-109) w podsumowaniu dokumentu (IBG-22)."
+  },
+  "ibr-013-ae": {
+    "c": "code",
+    "t": "Kraj wydania paszportu sprzedawcy musi używać kodu ISO 3166-1 (BTAE-18)",
+    "h": "Zastąp kod kraju wydania paszportu sprzedawcy (BTAE-18) prawidłowym dwuliterowym kodem ISO 3166-1 alpha-2."
+  },
+  "ibr-014": {
+    "c": "mandatory",
+    "t": "Faktura musi zawierać kwotę całkowitą z podatkiem (IBT-112)",
+    "h": "Podaj kwotę całkowitą faktury z podatkiem (IBT-112) w podsumowaniu dokumentu (IBG-22)."
+  },
+  "ibr-015": {
+    "c": "mandatory",
+    "t": "Faktura musi zawierać kwotę do zapłaty (IBT-115)",
+    "h": "Podaj kwotę do zapłaty (IBT-115) w podsumowaniu dokumentu (IBG-22)."
+  },
+  "ibr-016": {
+    "c": "mandatory",
+    "t": "Faktura musi zawierać co najmniej jedną pozycję (IBG-25)",
+    "h": "Dodaj co najmniej jedną pozycję faktury (IBG-25) do dokumentu."
+  },
+  "ibr-017": {
+    "c": "payment",
+    "t": "Nazwa odbiorcy płatności (IBT-059) jest wymagana, gdy jest on inny niż sprzedawca",
+    "h": "Wprowadź nazwę odbiorcy płatności (IBT-059), gdy wskazano odrębnego odbiorcę płatności (IBG-10)."
+  },
+  "ibr-018": {
+    "c": "mandatory",
+    "t": "Przedstawiciel podatkowy sprzedawcy wymaga nazwy (IBT-062)",
+    "h": "Podaj nazwę przedstawiciela podatkowego sprzedawcy (IBT-062), gdy wskazano przedstawiciela podatkowego (IBG-11)."
+  },
+  "ibr-019": {
+    "c": "mandatory",
+    "t": "Przedstawiciel podatkowy sprzedawcy wymaga adresu (IBG-12)",
+    "h": "Podaj adres pocztowy przedstawiciela podatkowego sprzedawcy (IBG-12), gdy wskazano przedstawiciela podatkowego (IBG-11)."
+  },
+  "ibr-020": {
+    "c": "code",
+    "t": "Adres przedstawiciela podatkowego wymaga kodu kraju (IBT-069)",
+    "h": "Wprowadź prawidłowy kod kraju ISO 3166-1 w polu kodu kraju przedstawiciela podatkowego (IBT-069)."
+  },
+  "ibr-021": {
+    "c": "id",
+    "t": "Każda pozycja faktury wymaga identyfikatora pozycji (IBT-126)",
+    "h": "Przypisz unikalny identyfikator pozycji faktury (IBT-126) do każdej pozycji faktury (IBG-25)."
+  },
+  "ibr-022": {
+    "c": "mandatory",
+    "t": "Każda pozycja faktury wymaga ilości (IBT-129)",
+    "h": "Wprowadź fakturowaną ilość (IBT-129) w każdej pozycji faktury (IBG-25)."
+  },
+  "ibr-023": {
+    "c": "code",
+    "t": "Ilość w pozycji faktury wymaga kodu jednostki miary (IBT-130)",
+    "h": "Określ prawidłowy kod jednostki miary UN/ECE (IBT-130) dla ilości w każdej pozycji faktury."
+  },
+  "ibr-024": {
+    "c": "mandatory",
+    "t": "Każda pozycja faktury wymaga kwoty netto (IBT-131)",
+    "h": "Podaj kwotę netto pozycji faktury (IBT-131) w każdej pozycji faktury (IBG-25)."
+  },
+  "ibr-025": {
+    "c": "mandatory",
+    "t": "Każda pozycja faktury musi zawierać nazwę towaru lub usługi (IBT-153)",
+    "h": "Wprowadź nazwę towaru lub usługi (IBT-153) w każdej pozycji faktury (IBG-25)."
+  },
+  "ibr-026": {
+    "c": "mandatory",
+    "t": "Każda pozycja faktury musi mieć cenę jednostkową netto (IBT-146)",
+    "h": "Podaj cenę jednostkową netto (IBT-146) w każdej pozycji faktury (IBG-25)."
+  },
+  "ibr-027": {
+    "c": "format",
+    "t": "Cena jednostkowa netto nie może być ujemna (IBT-146)",
+    "h": "Zmień cenę jednostkową netto (IBT-146) na zero lub wartość dodatnią, a obniżki wykazuj poprzez ujemną ilość lub rabaty."
+  },
+  "ibr-028": {
+    "c": "format",
+    "t": "Cena jednostkowa brutto nie może być ujemna (IBT-148)",
+    "h": "Ustaw cenę jednostkową brutto (IBT-148) na zero lub wartość dodatnią."
+  },
+  "ibr-029": {
+    "c": "format",
+    "t": "Data końcowa okresu fakturowania poprzedza datę początkową (IBT-073/74)",
+    "h": "Popraw datę końcową okresu fakturowania (IBT-074), aby była równa lub późniejsza niż data początkowa (IBT-073)."
+  },
+  "ibr-030": {
+    "c": "format",
+    "t": "Data końcowa okresu pozycji poprzedza datę początkową (IBT-134/135)",
+    "h": "Popraw datę końcową okresu pozycji faktury (IBT-135), aby była równa lub późniejsza niż data początkowa (IBT-134)."
+  },
+  "ibr-031": {
+    "c": "mandatory",
+    "t": "Rabat na poziomie dokumentu wymaga kwoty (IBT-092)",
+    "h": "Wprowadź kwotę rabatu na poziomie dokumentu (IBT-092) dla każdego rabatu (IBG-20)."
+  },
+  "ibr-033": {
+    "c": "mandatory",
+    "t": "Rabat na poziomie dokumentu wymaga powodu lub kodu (IBT-097/98)",
+    "h": "Podaj powód rabatu na poziomie dokumentu (IBT-097) lub kod powodu (IBT-098) w każdym rabacie."
+  },
+  "ibr-036": {
+    "c": "mandatory",
+    "t": "Obciążenie na poziomie dokumentu wymaga kwoty (IBT-099)",
+    "h": "Wprowadź kwotę obciążenia na poziomie dokumentu (IBT-099) dla każdego obciążenia (IBG-21)."
+  },
+  "ibr-038": {
+    "c": "mandatory",
+    "t": "Obciążenie na poziomie dokumentu wymaga powodu lub kodu (IBT-104/105)",
+    "h": "Podaj powód obciążenia na poziomie dokumentu (IBT-104) lub kod powodu (IBT-105) w każdym obciążeniu."
+  },
+  "ibr-041": {
+    "c": "mandatory",
+    "t": "Rabat pozycji faktury wymaga kwoty (IBT-136)",
+    "h": "Wprowadź kwotę rabatu pozycji faktury (IBT-136) dla każdego rabatu pozycji (IBG-27)."
+  },
+  "ibr-042": {
+    "c": "mandatory",
+    "t": "Rabat pozycji faktury wymaga powodu lub kodu (IBT-139/140)",
+    "h": "Podaj powód rabatu pozycji faktury (IBT-139) lub kod powodu (IBT-140) w każdym rabacie pozycji."
+  },
+  "ibr-043": {
+    "c": "mandatory",
+    "t": "Obciążenie pozycji faktury wymaga kwoty (IBT-141)",
+    "h": "Wprowadź kwotę obciążenia pozycji faktury (IBT-141) dla każdego obciążenia pozycji (IBG-28)."
+  },
+  "ibr-044": {
+    "c": "mandatory",
+    "t": "Obciążenie pozycji faktury wymaga powodu lub kodu (IBT-144/145)",
+    "h": "Podaj powód obciążenia pozycji faktury (IBT-144) lub kod powodu (IBT-145) w każdym obciążeniu pozycji."
+  },
+  "ibr-049": {
+    "c": "payment",
+    "t": "Instrukcja płatności wymaga kodu formy płatności (IBT-081)",
+    "h": "Podaj prawidłowy kod formy płatności (IBT-081) w każdej grupie instrukcji płatności (IBG-16)."
+  },
+  "ibr-052": {
+    "c": "id",
+    "t": "Dokument uzupełniający wymaga identyfikatora (IBT-122)",
+    "h": "Podaj identyfikator referencyjny dokumentu uzupełniającego (IBT-122) dla każdego dodatkowego dokumentu (IBG-24)."
+  },
+  "ibr-053": {
+    "c": "vat",
+    "t": "Waluta rozliczenia podatku wymaga łącznej kwoty podatku w tej walucie",
+    "h": "Podaj łączną kwotę podatku w walucie rozliczenia (IBT-111), gdy określono kod waluty rozliczenia podatku (IBT-006)."
+  },
+  "ibr-054": {
+    "c": "mandatory",
+    "t": "Atrybut towaru lub usługi musi zawierać nazwę i wartość (IBG-32)",
+    "h": "Dodaj zarówno nazwę atrybutu (IBT-160), jak i jego wartość (IBT-161) w każdej grupie atrybutów pozycji (IBG-32)."
+  },
+  "ibr-055": {
+    "c": "mandatory",
+    "t": "Odniesienie do poprzedniej faktury wymaga jej numeru (IBT-025)",
+    "h": "Wpisz numer referencyjny poprzedniej faktury (IBT-025) w każdej grupie odniesień do poprzednich faktur (IBG-03)."
   },
   "ibr-055-ae": {
     "c": "mandatory",
     "t": "Wymagana korekta pola IBT-003",
     "h": "Sprawdź i popraw wartość IBT-003 zgodnie ze standardem."
   },
+  "ibr-056": {
+    "c": "mandatory",
+    "t": "Przedstawiciel podatkowy sprzedawcy wymaga identyfikatora podatkowego (IBT-063)",
+    "h": "Podaj identyfikator podatkowy przedstawiciela podatkowego sprzedawcy (IBT-063), gdy uwzględniono sekcję przedstawiciela (IBG-11)."
+  },
+  "ibr-057": {
+    "c": "mandatory",
+    "t": "Adres dostawy wymaga kodu kraju (IBT-080)",
+    "h": "Dodaj prawidłowy kod kraju dostawy (IBT-080) w każdym bloku adresu dostawy (IBG-15)."
+  },
+  "ibr-062": {
+    "c": "id",
+    "t": "Adres elektroniczny sprzedawcy wymaga identyfikatora schematu (IBT-034)",
+    "h": "Określ atrybut identyfikatora schematu dla adresu elektronicznego sprzedawcy (IBT-034)."
+  },
+  "ibr-063": {
+    "c": "id",
+    "t": "Adres elektroniczny nabywcy wymaga identyfikatora schematu (IBT-049)",
+    "h": "Określ atrybut identyfikatora schematu dla adresu elektronicznego nabywcy (IBT-049)."
+  },
+  "ibr-064": {
+    "c": "id",
+    "t": "Standardowy identyfikator pozycji wymaga identyfikatora schematu (IBT-157)",
+    "h": "Dodaj atrybut schematu identyfikacji do każdego standardowego identyfikatora towaru lub usługi (IBT-157)."
+  },
+  "ibr-065": {
+    "c": "id",
+    "t": "Klasyfikacja pozycji wymaga identyfikatora schematu (IBT-158)",
+    "h": "Dodaj atrybut identyfikatora schematu klasyfikacji do każdego kodu klasyfikacji towaru lub usługi (IBT-158)."
+  },
+  "ibr-066": {
+    "c": "payment",
+    "t": "Faktura może zawierać najwyżej jedną kartę płatniczą (IBG-18)",
+    "h": "Usuń zduplikowane bloki karty płatniczej (IBG-18), aby na fakturze znajdowała się najwyżej jedna karta."
+  },
+  "ibr-067": {
+    "c": "payment",
+    "t": "Faktura może zawierać najwyżej jedno polecenie zapłaty (IBG-19)",
+    "h": "Usuń nadmiarowe bloki upoważnienia do polecenia zapłaty (IBG-19), aby na fakturze było najwyżej jedno."
+  },
+  "ibr-068": {
+    "c": "id",
+    "t": "Identyfikatory GLN muszą spełniać reguły formatu GS1",
+    "h": "Popraw cyfrę kontrolną i 13-cyfrowy format GS1 numeru GLN we wszystkich polach identyfikatorów stron, adresów elektronicznych i rejestracyjnych."
+  },
+  "ibr-069": {
+    "c": "id",
+    "t": "Nieprawidłowy format norweskiego numeru organizacji",
+    "h": "Wpisz prawidłowy 9-cyfrowy norweski numer organizacji przechodzący kontrolę Mod-11 we wszystkich polach identyfikatorów stron, punktów końcowych i rejestracyjnych."
+  },
+  "ibr-070": {
+    "c": "id",
+    "t": "Nieprawidłowy format duńskiego numeru organizacji CVR",
+    "h": "Wpisz prawidłowy 8-cyfrowy duński numer CVR w odpowiednim polu identyfikatora punktu końcowego, strony lub rejestracji prawnej."
+  },
+  "ibr-071": {
+    "c": "schema",
+    "t": "Dokument dodatkowy nie może łączyć identyfikatora obiektu z załącznikiem",
+    "h": "Rozdziel identyfikator fakturowanego obiektu (IBT-018) i załącznik binarny (IBT-125) na osobne wpisy dokumentów uzupełniających (IBG-24)."
+  },
+  "ibr-072": {
+    "c": "schema",
+    "t": "Dokument dodatkowy nie może łączyć identyfikatora obiektu z opisem",
+    "h": "Rozdziel identyfikator fakturowanego obiektu (IBT-018) i opis dokumentu (IBT-123) na osobne wpisy dokumentów uzupełniających (IBG-24)."
+  },
+  "ibr-073": {
+    "c": "format",
+    "t": "Daty na fakturze muszą mieć format YYYY-MM-DD",
+    "h": "Sformatuj wszystkie pola dat (np. datę wystawienia, termin płatności, datę obowiązku podatkowego i daty okresów) zgodnie ze ścisłym formatem ISO 8601 YYYY-MM-DD."
+  },
+  "ibr-074": {
+    "c": "format",
+    "t": "Załącznik binarny wymaga typu MIME (IBT-125-1)",
+    "h": "Dodaj prawidłowy atrybut typu MIME (IBT-125-1) do każdego osadzonego załącznika binarnego (IBT-125)."
+  },
+  "ibr-075": {
+    "c": "format",
+    "t": "Załącznik binarny wymaga nazwy pliku (IBT-125-2)",
+    "h": "Podaj atrybut nazwy pliku (IBT-125-2) w każdym elemencie osadzonego załącznika binarnego (IBT-125)."
+  },
+  "ibr-076": {
+    "c": "profile",
+    "t": "Wymagany jest identyfikator procesu biznesowego (IBT-023)",
+    "h": "Dodaj identyfikator typu procesu biznesowego (IBT-023) w nagłówku faktury."
+  },
+  "ibr-077": {
+    "c": "vat",
+    "t": "Waluta rozliczenia podatku musi się różnić od waluty faktury",
+    "h": "Usuń walutę rozliczenia podatku (IBT-006) albo ustaw kod waluty inny niż waluta faktury (IBT-005)."
+  },
+  "ibr-078": {
+    "c": "schema",
+    "t": "Dozwolony jest tylko jeden identyfikator fakturowanego obiektu na poziomie dokumentu",
+    "h": "Pozostaw najwyżej jeden identyfikator fakturowanego obiektu na poziomie dokumentu (IBT-018) i usuń duplikaty."
+  },
+  "ibr-079": {
+    "c": "format",
+    "t": "Dokument nie może zawierać pustych elementów XML",
+    "h": "Uzupełnij każdy pusty element prawidłową wartością albo usuń nieużywane puste znaczniki XML z faktury."
+  },
+  "ibr-080": {
+    "c": "mandatory",
+    "t": "Wymagany jest adres elektroniczny nabywcy (IBT-049)",
+    "h": "Podaj adres elektroniczny nabywcy (IBT-049) wraz z jego identyfikatorem schematu."
+  },
+  "ibr-081": {
+    "c": "mandatory",
+    "t": "Wymagany jest adres elektroniczny sprzedawcy (IBT-034)",
+    "h": "Podaj adres elektroniczny sprzedawcy (IBT-034) wraz z identyfikatorem schematu w sekcji sprzedawcy."
+  },
+  "ibr-082": {
+    "c": "format",
+    "t": "Wskaźnik rabatu lub obciążenia musi mieć wartość 'true' lub 'false'",
+    "h": "Ustaw wskaźnik obciążenia w każdym elemencie rabatu lub obciążenia dokładnie na zapisane małymi literami 'true' lub 'false'."
+  },
+  "ibr-083": {
+    "c": "math",
+    "t": "Obciążenie na poziomie ceny jest niedozwolone (IBT-147)",
+    "h": "Ustaw wskaźnik rabatu/obciążenia na poziomie ceny na 'false', a ewentualne dopłaty wykaż jako obciążenia pozycji lub dokumentu."
+  },
+  "ibr-084": {
+    "c": "math",
+    "t": "Łączne kwoty podatku w obu walutach muszą mieć ten sam znak",
+    "h": "Upewnij się, że łączna kwota podatku na fakturze (IBT-110) oraz kwota podatku w walucie rozliczenia (IBT-111) są jednocześnie dodatnie lub ujemne."
+  },
+  "ibr-085": {
+    "c": "format",
+    "t": "Data początku okresu pozycji musi mieścić się w okresie faktury",
+    "h": "Skoryguj datę początku okresu pozycji faktury (IBT-134), aby mieściła się w okresie fakturowania podanym w nagłówku (IBG-14)."
+  },
+  "ibr-086": {
+    "c": "format",
+    "t": "Data końca okresu pozycji musi mieścić się w okresie faktury",
+    "h": "Skoryguj datę końca okresu pozycji faktury (IBT-135), aby mieściła się w okresie fakturowania podanym w nagłówku (IBG-14)."
+  },
+  "ibr-087": {
+    "c": "math",
+    "t": "Ilość bazowa ceny musi być większa od zera",
+    "h": "Ustaw ilość bazową ceny towaru lub usługi (IBT-149) na liczbę dodatnią, ściśle większą od zera."
+  },
+  "ibr-088": {
+    "c": "code",
+    "t": "Jednostka ilości bazowej ceny musi być zgodna z jednostką ilości fakturowanej",
+    "h": "Dopasuj kod jednostki miary ilości bazowej ceny (IBT-150) do kodu jednostki ilości fakturowanej (IBT-130) w danej pozycji."
+  },
+  "ibr-089": {
+    "c": "schema",
+    "t": "Dozwolony jest tylko jeden identyfikator fakturowanego obiektu na pozycję (IBG-25)",
+    "h": "Usuń zduplikowane identyfikatory fakturowanego obiektu na poziomie pozycji (IBT-128), aby każda pozycja faktury (IBG-25) miała najwyżej jeden."
+  },
+  "ibr-090": {
+    "c": "schema",
+    "t": "Dozwolone jest tylko jedno odniesienie do projektu na poziomie dokumentu",
+    "h": "Usuń zduplikowane odniesienia do projektu (IBT-011), aby na poziomie dokumentu występowało najwyżej jedno."
+  },
+  "ibr-091": {
+    "c": "format",
+    "t": "Kwota do zapłaty może mieć maksymalnie dwa miejsca po przecinku (IBT-115)",
+    "h": "Zaokrąglij kwotę do zapłaty (IBT-115) do najwyżej dwóch miejsc po przecinku."
+  },
+  "ibr-092": {
+    "c": "schema",
+    "t": "Nie można łączyć odniesień do dokumentu wydania na poziomie nagłówka i pozycji",
+    "h": "Usuń odniesienie do dokumentu wydania na poziomie dokumentu (IBT-016) albo odniesienia na poziomie pozycji (IBT-184), aby stosować tylko jeden poziom."
+  },
+  "ibr-093": {
+    "c": "payment",
+    "t": "Wymagana łączna kwota zapłacona, gdy podano kwotę zapłaconą w pozycji",
+    "h": "Podaj łączną kwotę zapłaconą lub przedpłatę (IBT-113) na poziomie dokumentu, gdy występuje kwota zapłacona (IBT-180)."
+  },
+  "ibr-094": {
+    "c": "schema",
+    "t": "Odniesienie do umowy może wystąpić najwyżej raz (IBT-012)",
+    "h": "Usuń zduplikowane odniesienia do umowy (IBT-012), aby występowało najwyżej jedno."
+  },
+  "ibr-095": {
+    "c": "schema",
+    "t": "Odniesienie do dokumentu przyjęcia może wystąpić najwyżej raz (IBT-015)",
+    "h": "Usuń zduplikowane odniesienia do dokumentu przyjęcia (IBT-015), aby uwzględnić najwyżej jedno."
+  },
+  "ibr-096": {
+    "c": "schema",
+    "t": "Odniesienie do dokumentu wydania może wystąpić najwyżej raz (IBT-016)",
+    "h": "Usuń zduplikowane odniesienia do dokumentu wydania (IBT-016), aby uwzględnić najwyżej jedno."
+  },
+  "ibr-097": {
+    "c": "schema",
+    "t": "Blok okresu fakturowania może wystąpić najwyżej raz (IBG-14)",
+    "h": "Scal lub usuń zduplikowane bloki okresu fakturowania na poziomie dokumentu (IBG-14), aby występował najwyżej jeden."
+  },
+  "ibr-098": {
+    "c": "schema",
+    "t": "Nazwa sprzedawcy może wystąpić najwyżej raz (IBT-027)",
+    "h": "Usuń zduplikowane elementy nazwy sprzedawcy (IBT-027), aby podana była tylko jedna nazwa."
+  },
+  "ibr-099": {
+    "c": "schema",
+    "t": "Nazwa handlowa sprzedawcy może wystąpić najwyżej raz (IBT-028)",
+    "h": "Usuń zduplikowane elementy nazwy handlowej sprzedawcy (IBT-028), aby występowała najwyżej jedna."
+  },
+  "ibr-100": {
+    "c": "schema",
+    "t": "Identyfikator rejestracji prawnej sprzedawcy może wystąpić raz (IBT-030)",
+    "h": "Usuń nadmiarowe identyfikatory rejestracji prawnej sprzedawcy (IBT-030), aby występował najwyżej jeden."
+  },
+  "ibr-101": {
+    "c": "schema",
+    "t": "Dodatkowe informacje prawne sprzedawcy mogą wystąpić raz (IBT-033)",
+    "h": "Połącz lub usuń nadmiarowe pola dodatkowych informacji prawnych sprzedawcy (IBT-033), aby występowało najwyżej jedno."
+  },
+  "ibr-101-ae": {
+    "c": "mandatory",
+    "t": "Licencja handlowa nabywcy wymaga nazwy organu wydającego (BTAE-11)",
+    "h": "Podaj nazwę organu wydającego (BTAE-11), gdy typ identyfikatora rejestracji prawnej nabywcy (BTAE-16) to Commercial/Trade license."
+  },
+  "ibr-102": {
+    "c": "schema",
+    "t": "Nazwa nabywcy może wystąpić najwyżej raz (IBT-044)",
+    "h": "Usuń zduplikowane elementy nazwy nabywcy (IBT-044), aby podana była tylko jedna nazwa."
+  },
+  "ibr-102-ae": {
+    "c": "vat",
+    "t": "Podstawa opodatkowania VAT marży musi odpowiadać sumie pozycji",
+    "h": "Ustaw podstawę opodatkowania dla kategorii VAT (IBT-116) oznaczonej jako 'Standard rate additional VAT' (IBT-118) na sumę kwot netto odpowiadających pozycji faktury (IBT-131)."
+  },
+  "ibr-103": {
+    "c": "schema",
+    "t": "Identyfikator rejestracji prawnej nabywcy może wystąpić raz (IBT-047)",
+    "h": "Usuń zduplikowane identyfikatory rejestracji prawnej nabywcy (IBT-047), aby występował najwyżej jeden."
+  },
+  "ibr-103-ae": {
+    "c": "vat",
+    "t": "Pozycje z odwrotnym obciążeniem wymagają numeru VAT nabywcy (IBT-048)",
+    "h": "Wpisz numer rejestracji VAT nabywcy (IBT-048), gdy dowolna pozycja faktury korzysta z odwrotnego obciążenia VAT (IBT-151)."
+  },
+  "ibr-104": {
+    "c": "schema",
+    "t": "Identyfikator podatkowy nabywcy może wystąpić najwyżej raz (IBT-048)",
+    "h": "Usuń zduplikowane identyfikatory podatkowe nabywcy (IBT-048), aby występował najwyżej jeden."
+  },
+  "ibr-104-ae": {
+    "c": "mandatory",
+    "t": "Blok VAT pozycji wymaga kwoty pozycji i kwoty VAT w AED",
+    "h": "Podaj zarówno kwotę pozycji faktury w AED (BTAE-10), jak i kwotę VAT pozycji w AED (BTAE-08), gdy występuje blok informacji o VAT pozycji (IBG-30)."
+  },
+  "ibr-105": {
+    "c": "schema",
+    "t": "Identyfikator odbiorcy płatności może wystąpić najwyżej raz (IBT-060)",
+    "h": "Usuń zduplikowane identyfikatory odbiorcy płatności (IBT-060), gdy odbiorca płatności (IBG-10) różni się od sprzedawcy (IBG-04)."
+  },
+  "ibr-105-ae": {
+    "c": "vat",
+    "t": "Pozycje w procedurze marży wymagają jednej grupy podsumowania VAT (IBG-23)",
+    "h": "Dodaj dokładnie jedną grupę podsumowania VAT (IBG-23) z kodem kategorii VAT 'Standard rate additional VAT' (IBT-118), gdy jest używana w pozycjach."
+  },
+  "ibr-106": {
+    "c": "schema",
+    "t": "Identyfikator prawny odbiorcy płatności może wystąpić raz (IBT-061)",
+    "h": "Usuń zduplikowane identyfikatory prawne odbiorcy płatności (IBT-061), gdy odbiorca płatności (IBG-10) różni się od sprzedawcy (IBG-04)."
+  },
+  "ibr-107": {
+    "c": "schema",
+    "t": "Blok informacji o dostawie może wystąpić raz (IBG-13)",
+    "h": "Scal dane dostawy w jeden blok informacji o dostawie (IBG-13) i usuń duplikaty."
+  },
+  "ibr-108": {
+    "c": "schema",
+    "t": "Nazwa odbiorcy dostawy może wystąpić raz (IBT-070)",
+    "h": "Usuń zduplikowane nazwy odbiorcy dostawy (IBT-070), aby występowała najwyżej jedna."
+  },
+  "ibr-108-ae": {
+    "c": "vat",
+    "t": "Kwota podatku w podsumowaniu VAT dla procedury marży musi wynosić zero",
+    "h": "Ustaw kwotę podatku kategorii VAT (IBT-117) na 0 w grupie podsumowania VAT (IBG-23) dla kategorii 'Standard rate additional VAT'."
+  },
+  "ibr-109": {
+    "c": "schema",
+    "t": "Numer pozycji zamówienia może wystąpić raz na pozycję faktury (IBT-132)",
+    "h": "Usuń zduplikowane odniesienia do pozycji zamówienia (IBT-132), aby każda pozycja faktury miała najwyżej jedno."
+  },
+  "ibr-110": {
+    "c": "schema",
+    "t": "Blok okresu pozycji faktury może wystąpić raz (IBG-26)",
+    "h": "Usuń zduplikowane bloki okresu pozycji faktury (IBG-26), aby każda pozycja miała najwyżej jeden."
+  },
+  "ibr-111": {
+    "c": "schema",
+    "t": "Rabat cenowy pozycji może wystąpić najwyżej raz (IBT-147)",
+    "h": "Usuń zduplikowane elementy rabatu cenowego (IBT-147), aby na cenę pozycji przypadał najwyżej jeden."
+  },
+  "ibr-111-ae": {
+    "c": "vat",
+    "t": "Stawka VAT pozycji w procedurze marży nie może wynosić zero (IBT-152)",
+    "h": "Ustaw niezerową stawkę VAT towaru lub usługi (IBT-152) w pozycjach z kategorią 'Standard rate additional VAT' (IBT-151)."
+  },
+  "ibr-112": {
+    "c": "schema",
+    "t": "Nazwa handlowa nabywcy może wystąpić najwyżej raz (IBT-045)",
+    "h": "Usuń zduplikowane elementy nazwy handlowej nabywcy (IBT-045), aby występowała najwyżej jedna."
+  },
+  "ibr-113": {
+    "c": "id",
+    "t": "Nieprawidłowy format belgijskiego numeru przedsiębiorstwa",
+    "h": "Wpisz prawidłowy 10-cyfrowy belgijski numer przedsiębiorstwa (zaczynający się od 0 lub 1 i przechodzący kontrolę Mod-97) w odpowiednim polu identyfikatora."
+  },
+  "ibr-114": {
+    "c": "id",
+    "t": "Nieprawidłowy format włoskiego kodu organizacyjnego IPA",
+    "h": "Wpisz prawidłowy 6-znakowy alfanumeryczny włoski kod IPA (Codice Univoco Unita Organizzativa) w odpowiednim polu identyfikatora."
+  },
+  "ibr-114-ae": {
+    "c": "vat",
+    "t": "Obciążenie dokumentu nie może używać VAT procedury marży (IBT-102)",
+    "h": "Zmień kod kategorii VAT obciążenia na poziomie dokumentu (IBT-102) na prawidłową kategorię inną niż 'Standard rate additional VAT'."
+  },
+  "ibr-115": {
+    "c": "id",
+    "t": "Nieprawidłowy format włoskiego kodu podatkowego (Codice Fiscale)",
+    "h": "Wpisz prawidłowy włoski kod Codice Fiscale (16 znaków alfanumerycznych dla osób fizycznych lub 11 cyfr dla podmiotów)."
+  },
+  "ibr-115-ae": {
+    "c": "vat",
+    "t": "Rabat dokumentu nie może używać VAT procedury marży (IBT-095)",
+    "h": "Zmień kod kategorii VAT rabatu na poziomie dokumentu (IBT-095) na prawidłową kategorię inną niż 'Standard rate additional VAT'."
+  },
+  "ibr-116": {
+    "c": "id",
+    "t": "Nieprawidłowy format włoskiego numeru VAT (Partita IVA)",
+    "h": "Wpisz prawidłowy 11-cyfrowy włoski numer Partita IVA w odpowiednim polu identyfikatora punktu końcowego, strony lub rejestracji prawnej."
+  },
+  "ibr-116-ae": {
+    "c": "vat",
+    "t": "Transakcja w procedurze marży wymaga kodu VAT marży (IBT-151)",
+    "h": "Ustaw kod kategorii VAT pozycji (IBT-151) na 'Standard rate additional VAT', gdy typ transakcji (BTAE-02) ma postać XX1XXXXX."
+  },
+  "ibr-119": {
+    "c": "format",
+    "t": "Czas wystawienia faktury musi mieć format hh:mm:ss (IBT-168)",
+    "h": "Sformatuj czas wystawienia faktury (IBT-168) jako hh:mm:ss z opcjonalnymi ułamkami sekund i przesunięciem strefy czasowej."
+  },
+  "ibr-119-ae": {
+    "c": "vat",
+    "t": "Podsumowanie VAT wymaga stawki poza zwolnieniem i brakiem opodatkowania",
+    "h": "Podaj stawkę kategorii VAT (IBT-119) w każdym podsumowaniu VAT (IBG-23), chyba że kategoria oznacza zwolnienie z VAT lub niepodleganie VAT."
+  },
+  "ibr-120": {
+    "c": "id",
+    "t": "Nieprawidłowy format australijskiego numeru firmy (ABN)",
+    "h": "Wpisz prawidłowy 11-cyfrowy australijski numer firmy (ABN) zgodny z sumą kontrolną ABN w odpowiednim polu identyfikatora."
+  },
+  "ibr-120-ae": {
+    "c": "vat",
+    "t": "Podsumowanie VAT ze stawką zerową musi mieć stawkę 0% (IBT-119)",
+    "h": "Ustaw stawkę kategorii VAT (IBT-119) na 0 w każdym podsumowaniu VAT (IBG-23), w którym kod kategorii VAT (IBT-118) oznacza stawkę zerową."
+  },
+  "ibr-121": {
+    "c": "format",
+    "t": "Suma rabatów dokumentu może mieć maksymalnie dwa miejsca po przecinku (IBT-107)",
+    "h": "Zaokrąglij sumę rabatów na poziomie dokumentu (IBT-107) do najwyżej dwóch miejsc po przecinku."
+  },
+  "ibr-121-ae": {
+    "c": "vat",
+    "t": "Podsumowanie VAT dla zwolnienia musi pomijać stawkę VAT (IBT-119)",
+    "h": "Usuń stawkę kategorii VAT (IBT-119) z każdego podsumowania VAT (IBG-23), którego kod kategorii VAT (IBT-118) oznacza zwolnienie z VAT."
+  },
+  "ibr-122": {
+    "c": "format",
+    "t": "Suma obciążeń dokumentu może mieć maksymalnie dwa miejsca po przecinku (IBT-108)",
+    "h": "Zaokrąglij sumę obciążeń na poziomie dokumentu (IBT-108) do najwyżej dwóch miejsc po przecinku."
+  },
+  "ibr-122-ae": {
+    "c": "vat",
+    "t": "Dokument poza zakresem VAT ogranicza dozwolone kategorie VAT",
+    "h": "W dokumentach poza zakresem VAT (IBT-003) używaj w polach IBT-095, IBT-102 i IBT-151 wyłącznie kategorii zwolnionej, niepodlegającej VAT lub stawki zerowej."
+  },
+  "ibr-123": {
+    "c": "format",
+    "t": "Suma netto faktury może mieć maksymalnie dwa miejsca po przecinku (IBT-109)",
+    "h": "Zaokrąglij łączną kwotę faktury bez podatku (IBT-109) do najwyżej dwóch miejsc po przecinku."
+  },
+  "ibr-123-ae": {
+    "c": "mandatory",
+    "t": "Informacje o VAT pozycji (IBG-30) wymagane raz, chyba że poza zakresem VAT",
+    "h": "Dodaj dokładnie jedną grupę informacji o VAT pozycji (IBG-30) w każdej pozycji faktury, chyba że typ dokumentu (IBT-003) jest poza zakresem VAT."
+  },
+  "ibr-124": {
+    "c": "format",
+    "t": "Łączna kwota podatku może mieć maksymalnie dwa miejsca po przecinku (IBT-110)",
+    "h": "Zaokrąglij łączną kwotę podatku na fakturze (IBT-110) do najwyżej dwóch miejsc po przecinku."
+  },
+  "ibr-124-ae": {
+    "c": "vat",
+    "t": "Nota kredytowa nie może zawierać daty obowiązku podatkowego VAT (IBT-007)",
+    "h": "Usuń datę obowiązku podatkowego VAT (IBT-007), gdy kod typu faktury (IBT-003) oznacza notę kredytową."
+  },
+  "ibr-125": {
+    "c": "format",
+    "t": "Suma brutto faktury może mieć maksymalnie dwa miejsca po przecinku (IBT-112)",
+    "h": "Zaokrąglij łączną kwotę faktury z podatkiem (IBT-112) do najwyżej dwóch miejsc po przecinku."
+  },
+  "ibr-125-ae": {
+    "c": "mandatory",
+    "t": "Opis towaru lub usługi jest wymagany w każdej pozycji (IBT-154)",
+    "h": "Podaj jasny opis towaru lub usługi (IBT-154) w bloku informacji o pozycji (IBG-31) dla każdej pozycji faktury."
+  },
+  "ibr-126": {
+    "c": "math",
+    "t": "Wszystkie atrybuty waluty muszą być zgodne z walutą faktury",
+    "h": "Ustaw każdy atrybut currencyID na kod waluty faktury (IBT-005), z wyjątkiem kwot wykazywanych w walucie rozliczenia podatku (IBT-006)."
+  },
+  "ibr-126-ae": {
+    "c": "mandatory",
+    "t": "Szczegóły ceny wymagają ilości bazowej i ceny brutto (IBG-29)",
+    "h": "Podaj zarówno ilość bazową ceny (IBT-149), jak i cenę brutto pozycji (IBT-148) w szczegółach ceny (IBG-29)."
+  },
+  "ibr-127": {
+    "c": "id",
+    "t": "Nieprawidłowy format szwedzkiego numeru organizacji",
+    "h": "Wpisz prawidłowy 10-cyfrowy szwedzki numer organizacji zgodny z algorytmem Luhna w odpowiednim polu identyfikatora."
+  },
+  "ibr-127-ae": {
+    "c": "payment",
+    "t": "Termin płatności jest wymagany przy dodatnim saldzie do zapłaty (IBT-009)",
+    "h": "Podaj termin płatności (IBT-009), gdy kwota do zapłaty (IBT-115) jest większa od zera, z wyjątkiem not kredytowych i dostaw uznanych."
+  },
+  "ibr-128-ae": {
+    "c": "code",
+    "t": "Adres w ZEA wymaga prawidłowego kodu emiratu",
+    "h": "Ustaw kod jednostki administracyjnej kraju (IBT-039, IBT-054, IBT-068 lub IBT-079) na AUH, DXB, SHJ, UAQ, FUJ, AJM lub RAK, gdy kod kraju to 'AE'."
+  },
+  "ibr-131-ae": {
+    "c": "math",
+    "t": "Kwota rabatu musi równać się podstawie pomnożonej przez procent",
+    "h": "Przelicz kwotę rabatu (IBT-092 lub IBT-136), aby równała się kwocie bazowej pomnożonej przez stawkę procentową i podzielonej przez 100."
+  },
+  "ibr-132-ae": {
+    "c": "id",
+    "t": "Numer VAT TRN w ZEA musi mieć 15 cyfr, zaczynać się od 1 i kończyć na 03",
+    "h": "Popraw numer VAT TRN w ZEA w polu IBT-031, IBT-048, IBT-063 lub BTAE-14 na 15-cyfrowy numer zaczynający się od '1' i kończący na '03'."
+  },
+  "ibr-133-ae": {
+    "c": "vat",
+    "t": "Kod schematu podatkowego musi wynosić 'VAT', chyba że użyto TIN",
+    "h": "Ustaw identyfikator schematu podatkowego na 'VAT' w polach kategorii i identyfikatorów VAT, chyba że podano identyfikator rejestracji podatkowej sprzedawcy (IBT-032)."
+  },
+  "ibr-134-ae": {
+    "c": "mandatory",
+    "t": "Wymagany jest identyfikator VAT sprzedawcy (IBT-031)",
+    "h": "Podaj identyfikator VAT sprzedawcy (IBT-031), chyba że typ dokumentu (IBT-003) jest poza zakresem VAT."
+  },
+  "ibr-135-ae": {
+    "c": "id",
+    "t": "Krajowa faktura B2B/B2G w ZEA wymaga identyfikatora lub numeru VAT nabywcy",
+    "h": "Podaj identyfikator nabywcy (IBT-046) lub numer VAT nabywcy (IBT-048) dla krajowych faktur Peppol w ZEA (0235) innych niż B2C."
+  },
+  "ibr-136-ae": {
+    "c": "mandatory",
+    "t": "Faktura poza zakresem VAT wymaga identyfikatora prawnego nabywcy (IBT-047)",
+    "h": "Podaj identyfikator rejestracji prawnej nabywcy (IBT-047), gdy kod typu faktury (IBT-003) jest poza zakresem VAT."
+  },
+  "ibr-137-ae": {
+    "c": "mandatory",
+    "t": "Fakturowanie przez ujawnionego agenta wymaga identyfikatora zleceniodawcy (BTAE-14)",
+    "h": "Podaj identyfikator zleceniodawcy (BTAE-14), gdy kod typu transakcji (BTAE-02) ma flagę ujawnionego agenta (XXXXX1XX)."
+  },
+  "ibr-138-ae": {
+    "c": "mandatory",
+    "t": "Faktura zbiorcza wymaga okresu fakturowania (IBG-14)",
+    "h": "Dodaj blok okresu fakturowania (IBG-14) z datą początku lub końca, gdy typ transakcji (BTAE-02) oznacza fakturę zbiorczą (XXX1XXXX)."
+  },
+  "ibr-139-ae": {
+    "c": "code",
+    "t": "Kody kategorii podatkowych muszą pochodzić z uzgodnionej listy ZEA",
+    "h": "Wybierz prawidłowe uzgodnione kody kategorii podatkowych dla pól IBT-095, IBT-102, IBT-118 oraz IBT-151."
+  },
+  "ibr-140-ae": {
+    "c": "vat",
+    "t": "Walutą rozliczenia podatku musi być AED, jeśli została podana (IBT-006)",
+    "h": "Ustaw kod waluty rozliczenia podatku (IBT-006) na 'AED' albo usuń to pole, jeśli faktura jest już wystawiona w AED."
+  },
+  "ibr-141-ae": {
+    "c": "vat",
+    "t": "Data obowiązku podatkowego VAT musi poprzedzać datę wystawienia faktury (IBT-007)",
+    "h": "Upewnij się, że data obowiązku podatkowego VAT (IBT-007) jest wcześniejsza niż data wystawienia faktury (IBT-002)."
+  },
+  "ibr-142-ae": {
+    "c": "mandatory",
+    "t": "Dostawa e-commerce wymaga pełnego adresu dostawy (IBG-13)",
+    "h": "Uzupełnij pierwszą linię adresu dostawy (IBT-075), miasto (IBT-077) oraz emirat (IBT-079), gdy typ transakcji (BTAE-02) oznacza e-commerce (XXXXXX1X)."
+  },
+  "ibr-143-ae": {
+    "c": "mandatory",
+    "t": "Adres sprzedawcy wymaga ulicy, miasta i emiratu (IBG-05)",
+    "h": "Podaj pierwszą linię adresu sprzedawcy (IBT-035), miasto (IBT-037) i jednostkę administracyjną (IBT-039) w adresie pocztowym sprzedawcy (IBG-05)."
+  },
+  "ibr-144-ae": {
+    "c": "mandatory",
+    "t": "Adres nabywcy wymaga ulicy, miasta i emiratu (IBG-08)",
+    "h": "Podaj pierwszą linię adresu nabywcy (IBT-050), miasto (IBT-052) i jednostkę administracyjną (IBT-054) w adresie pocztowym nabywcy (IBG-08)."
+  },
+  "ibr-145-ae": {
+    "c": "vat",
+    "t": "Każda pozycja faktury wymaga kodu kategorii VAT (IBT-151)",
+    "h": "Przypisz prawidłowy kod kategorii VAT towaru lub usługi (IBT-151) do każdej pozycji faktury (IBG-25)."
+  },
+  "ibr-146-ae": {
+    "c": "math",
+    "t": "Kwota obciążenia musi równać się podstawie pomnożonej przez procent",
+    "h": "Przelicz kwotę obciążenia (IBT-099 lub IBT-141), aby równała się kwocie bazowej pomnożonej przez stawkę procentową i podzielonej przez 100."
+  },
+  "ibr-147-ae": {
+    "c": "math",
+    "t": "Kwota netto pozycji musi odpowiadać ilości, cenie i korektom",
+    "h": "Przelicz kwotę netto pozycji faktury (IBT-131) według wzoru (IBT-129 * IBT-146 / IBT-149) + obciążenia pozycji (IBT-141) - rabaty pozycji (IBT-136)."
+  },
+  "ibr-148-ae": {
+    "c": "id",
+    "t": "Numer TIN sprzedawcy musi mieć 10 cyfr i zaczynać się od 1 (IBT-032)",
+    "h": "Sformatuj identyfikator rejestracji podatkowej sprzedawcy (IBT-032) jako 10-cyfrowy numer TIN zaczynający się od '1'."
+  },
+  "ibr-149-ae": {
+    "c": "mandatory",
+    "t": "Nabywca Peppol w ZEA wymaga identyfikatora rejestracji prawnej (IBT-047)",
+    "h": "Podaj identyfikator rejestracji prawnej nabywcy (IBT-047), gdy schemat to '0235', a adres elektroniczny (IBT-049) nie ma formatu 1XXXXXXXXX ani 9XXXXXXXXX."
+  },
+  "ibr-150-ae": {
+    "c": "mandatory",
+    "t": "Sprzedawca Peppol w ZEA wymaga identyfikatora rejestracji prawnej (IBT-030)",
+    "h": "Podaj identyfikator rejestracji prawnej sprzedawcy (IBT-030), gdy identyfikator schematu punktu końcowego sprzedawcy (IBT-034-1) to '0235'."
+  },
+  "ibr-151-ae": {
+    "c": "vat",
+    "t": "Standardowa faktura nie może zawierać wyłącznie pozycji zwolnionych lub poza VAT",
+    "h": "Dodaj co najmniej jedną pozycję opodatkowaną lub ze stawką zerową albo zmień typ faktury (IBT-003), jeśli wszystkie pozycje są zwolnione lub poza zakresem VAT."
+  },
+  "ibr-152-ae": {
+    "c": "mandatory",
+    "t": "Eksport wymaga danych adresu dostawy poza ZEA (IBG-13)",
+    "h": "Podaj ulicę (IBT-075), miasto (IBT-077), region (IBT-079) oraz kod kraju inny niż AE (IBT-080) w adresie dostawy dla transakcji eksportowych (XXXXXXX1)."
+  },
+  "ibr-153-ae": {
+    "c": "math",
+    "t": "Waluty kursu wymiany muszą przeliczać walutę faktury na AED",
+    "h": "Ustaw walutę źródłową kursu na walutę faktury (IBT-005), a docelową na 'AED' (IBT-006), gdy podano kurs wymiany BTAE-04."
+  },
+  "ibr-154-ae": {
+    "c": "code",
+    "t": "Typ transakcji musi być 8-bitowym ciągiem binarnym (BTAE-02)",
+    "h": "Podaj kod typu transakcji faktury (BTAE-02) jako prawidłowy ciąg maksymalnie ośmiu flag '0' i '1' zgodnie z listą kodów ZEA."
+  },
+  "ibr-157-ae": {
+    "c": "profile",
+    "t": "Faktura poza zakresem VAT wyklucza specjalne flagi transakcji",
+    "h": "Wyzeruj flagi faktury zbiorczej (XXX1XXXX), dostawy uznanej (X1XXXXXX) i procedury marży (XX1XXXXX) w polu BTAE-02 na dokumentach poza zakresem VAT."
+  },
+  "ibr-158-ae": {
+    "c": "mandatory",
+    "t": "Nota kredytowa wymaga kodu przyczyny wystawienia (BTAE-03)",
+    "h": "Podaj prawidłowy kod przyczyny noty kredytowej (BTAE-03), gdy kod typu dokumentu (IBT-003) oznacza notę kredytową."
+  },
+  "ibr-159-ae": {
+    "c": "math",
+    "t": "Faktura w walucie obcej wymaga kursu wymiany (BTAE-04)",
+    "h": "Podaj kurs wymiany waluty na AED (BTAE-04), gdy kod waluty faktury (IBT-005) jest inny niż 'AED'."
+  },
+  "ibr-160-ae": {
+    "c": "mandatory",
+    "t": "Częstotliwość fakturowania 'Others' wymaga uwagi na fakturze (IBT-022)",
+    "h": "Wpisz wyjaśnienie w uwadze do faktury (IBT-022), gdy częstotliwość fakturowania (BTAE-06) ma wartość 'Others'."
+  },
+  "ibr-162-ae": {
+    "c": "vat",
+    "t": "Kwota VAT w AED w pozycji z odwrotnym obciążeniem musi wynosić zero",
+    "h": "Ustaw kwotę VAT pozycji w AED (BTAE-08) na 0 w każdej pozycji faktury, której kod kategorii VAT (IBT-151) oznacza odwrotne obciążenie."
+  },
+  "ibr-163-ae": {
+    "c": "vat",
+    "t": "Pozycja zwolniona musi pomijać kwotę VAT pozycji w AED (BTAE-08)",
+    "h": "Usuń kwotę VAT pozycji w AED (BTAE-08) z każdej pozycji faktury, której kod kategorii VAT (IBT-151) oznacza zwolnienie z VAT."
+  },
+  "ibr-165-ae": {
+    "c": "vat",
+    "t": "Kwota VAT w AED w pozycji ze stawką zerową musi wynosić zero (BTAE-08)",
+    "h": "Ustaw kwotę VAT pozycji w AED (BTAE-08) na 0 w każdej pozycji faktury, której kod kategorii VAT (IBT-151) oznacza stawkę zerową."
+  },
+  "ibr-166-ae": {
+    "c": "vat",
+    "t": "Pozycja z odwrotnym obciążeniem wymaga typu towarów lub usług (BTAE-09)",
+    "h": "Określ rodzaj towarów lub usług (BTAE-09) w informacjach o pozycji (IBG-31) dla każdej pozycji z odwrotnym obciążeniem VAT (IBT-151)."
+  },
+  "ibr-167-ae": {
+    "c": "vat",
+    "t": "Pozycja zwolniona wymaga kodu przyczyny zwolnienia z VAT (IBT-186)",
+    "h": "Dodaj prawidłowy kod przyczyny zwolnienia z VAT (IBT-186) w informacjach o VAT pozycji (IBG-30), gdy kategoria VAT (IBT-151) oznacza zwolnienie z VAT."
+  },
+  "ibr-168-ae": {
+    "c": "vat",
+    "t": "Rabat zwolniony wymaga kodu przyczyny zwolnienia z VAT (IBT-196)",
+    "h": "Podaj kod przyczyny zwolnienia z VAT dla rabatu na poziomie dokumentu (IBT-196), gdy kategoria VAT rabatu (IBT-095) oznacza zwolnienie z VAT."
+  },
+  "ibr-169-ae": {
+    "c": "vat",
+    "t": "Obciążenie zwolnione wymaga kodu przyczyny zwolnienia z VAT (IBT-198)",
+    "h": "Podaj kod przyczyny zwolnienia z VAT dla obciążenia na poziomie dokumentu (IBT-198), gdy kategoria VAT obciążenia (IBT-102) oznacza zwolnienie z VAT."
+  },
+  "ibr-172-ae": {
+    "c": "mandatory",
+    "t": "Licencja handlowa sprzedawcy wymaga nazwy organu wydającego (BTAE-12)",
+    "h": "Podaj nazwę organu wydającego (BTAE-12), gdy typ identyfikatora rejestracji prawnej sprzedawcy (BTAE-15) to Commercial/Trade license."
+  },
+  "ibr-173-ae": {
+    "c": "code",
+    "t": "Typ rejestracji sprzedawcy w ZEA musi pochodzić z dozwolonej listy (BTAE-15)",
+    "h": "Ustaw typ identyfikatora rejestracji prawnej sprzedawcy (BTAE-15) na Commercial/Trade license, Emirates ID, Passport lub Cabinet decision."
+  },
+  "ibr-174-ae": {
+    "c": "id",
+    "t": "Pozycja z odwrotnym obciążeniem wymaga kodu HS ze schematem 0160",
+    "h": "Podaj standardowy identyfikator pozycji (IBT-157) z identyfikatorem schematu '0160' (IBT-157-1) w pozycjach z odwrotnym obciążeniem VAT."
+  },
+  "ibr-175-ae": {
+    "c": "vat",
+    "t": "Faktura w walucie innej niż AED wymaga sumy VAT i brutto w AED",
+    "h": "Podaj łączną kwotę VAT w AED (IBT-111) oraz łączną kwotę brutto w AED (BTAE-20), gdy waluta faktury (IBT-005) jest inna niż AED."
+  },
+  "ibr-176-ae": {
+    "c": "id",
+    "t": "Numer VAT sprzedawcy nie może być taki sam jak identyfikator zleceniodawcy",
+    "h": "Upewnij się, że numer VAT sprzedawcy (IBT-031) i identyfikator zleceniodawcy (BTAE-14) mają różne wartości przy fakturowaniu przez ujawnionego agenta."
+  },
+  "ibr-177-ae": {
+    "c": "mandatory",
+    "t": "Wymagany jest numer TIN lub identyfikator VAT sprzedawcy",
+    "h": "Podaj identyfikator rejestracji podatkowej sprzedawcy (IBT-032) albo identyfikator VAT sprzedawcy (IBT-031)."
+  },
+  "ibr-178-ae": {
+    "c": "vat",
+    "t": "Schemat podatkowy sprzedawcy nie może mieć wartości 'VAT', gdy podano TIN",
+    "h": "Zmień lub pomiń kod schematu podatkowego 'VAT' w polu IBT-031-1, gdy podano identyfikator rejestracji podatkowej sprzedawcy (IBT-032)."
+  },
+  "ibr-179-ae": {
+    "c": "schema",
+    "t": "Identyfikator VAT nabywcy może wystąpić najwyżej raz (IBT-048)",
+    "h": "Usuń zduplikowane identyfikatory VAT nabywcy (IBT-048), aby na fakturze występował najwyżej jeden."
+  },
+  "ibr-180-ae": {
+    "c": "mandatory",
+    "t": "Identyfikator prawny nabywcy w ZEA wymaga typu rejestracji (BTAE-16)",
+    "h": "Podaj typ identyfikatora rejestracji prawnej nabywcy (BTAE-16), gdy podano identyfikator prawny nabywcy (IBT-047) w schemacie '0235'."
+  },
+  "ibr-181-ae": {
+    "c": "mandatory",
+    "t": "Identyfikator prawny sprzedawcy w ZEA wymaga typu rejestracji (BTAE-15)",
+    "h": "Podaj typ identyfikatora rejestracji prawnej sprzedawcy (BTAE-15), gdy podano identyfikator prawny sprzedawcy (IBT-030) w schemacie '0235'."
+  },
+  "ibr-183-ae": {
+    "c": "code",
+    "t": "Typ rejestracji nabywcy w ZEA musi pochodzić z dozwolonej listy (BTAE-16)",
+    "h": "Ustaw typ identyfikatora rejestracji prawnej nabywcy (BTAE-16) na Commercial/Trade license, Emirates ID, Passport lub Cabinet decision."
+  },
+  "ibr-184-ae": {
+    "c": "mandatory",
+    "t": "Typ pozycji 'Goods' wymaga kodu klasyfikacji (IBT-158)",
+    "h": "Podaj identyfikator klasyfikacji towaru (IBT-158), gdy typ pozycji (BTAE-13) ma wartość 'Goods'."
+  },
+  "ibr-185-ae": {
+    "c": "mandatory",
+    "t": "Typ pozycji 'Services' wymaga kodu SAC (BTAE-17)",
+    "h": "Podaj kod klasyfikacji usług SAC (BTAE-17), gdy typ pozycji (BTAE-13) ma wartość 'Services'."
+  },
+  "ibr-186-ae": {
+    "c": "mandatory",
+    "t": "Typ pozycji 'Both' wymaga zarówno kodu HS, jak i kodu SAC",
+    "h": "Podaj zarówno identyfikator klasyfikacji towaru (IBT-158), jak i kod klasyfikacji usług SAC (BTAE-17), gdy typ pozycji (BTAE-13) ma wartość 'Both'."
+  },
+  "ibr-187-ae": {
+    "c": "format",
+    "t": "Kody HS i SAC pozycji muszą spełniać minimalną liczbę cyfr",
+    "h": "Wpisz co najmniej wymaganą minimalną liczbę cyfr w identyfikatorze klasyfikacji towaru (IBT-158) i kodzie usług SAC (BTAE-17)."
+  },
+  "ibr-188-ae": {
+    "c": "code",
+    "t": "Schemat klasyfikacji towaru musi mieć wartość 'HS' (IBT-158-1)",
+    "h": "Ustaw identyfikator schematu klasyfikacji towaru (IBT-158-1) na 'HS', gdy podano identyfikator klasyfikacji (IBT-158)."
+  },
+  "ibr-189-ae": {
+    "c": "code",
+    "t": "Schemat kodu usług musi mieć wartość 'SAC' (BTAE-17-1)",
+    "h": "Ustaw identyfikator schematu kodu klasyfikacji usług (BTAE-17-1) na 'SAC', gdy podano kod usług (BTAE-17)."
+  },
+  "ibr-190-ae": {
+    "c": "vat",
+    "t": "Standardowa stawka VAT w ZEA musi wynosić 5.00%",
+    "h": "Ustaw stawkę VAT (IBT-152, IBT-096 lub IBT-103) na 5.00 wszędzie tam, gdzie kod kategorii VAT oznacza stawkę standardową."
+  },
+  "ibr-191-ae": {
+    "c": "payment",
+    "t": "Kod formy płatności jest wymagany poza notą kredytową i dostawą uznaną (IBT-081)",
+    "h": "Podaj kod formy płatności (IBT-081), chyba że dokument jest notą kredytową lub dotyczy dostawy uznanej (X1XXXXXX)."
+  },
+  "ibr-192-ae": {
+    "c": "payment",
+    "t": "Przelew bankowy wymaga identyfikatora rachunku płatniczego (IBT-084)",
+    "h": "Podaj identyfikator rachunku płatniczego (IBT-084), gdy kod formy płatności (IBT-081) oznacza przelew."
+  },
+  "ibr-193-ae": {
+    "c": "mandatory",
+    "t": "Wymagany jest unikalny numer identyfikacyjny faktury (BTAE-07)",
+    "h": "Uzupełnij unikalny numer identyfikacyjny ZEA (BTAE-07) na fakturze."
+  },
+  "ibr-194-ae": {
+    "c": "mandatory",
+    "t": "Wymagana jest kwota pozycji faktury w AED (BTAE-10)",
+    "h": "Podaj kwotę pozycji faktury w AED (BTAE-10) w każdej pozycji faktury."
+  },
+  "ibr-196-ae": {
+    "c": "mandatory",
+    "t": "Na fakturze wymagany jest kod Incoterms (BTAE-22)",
+    "h": "Podaj właściwą wartość Incoterms (BTAE-22) na fakturze."
+  },
+  "ibr-cl-01": {
+    "c": "code",
+    "t": "Kod typu dokumentu musi pochodzić z listy UNTDID 1001 (IBT-003)",
+    "h": "Zastąp kod typu faktury (IBT-003) prawidłowym kodem faktury lub noty kredytowej z listy UNTDID 1001."
+  },
+  "ibr-cl-03": {
+    "c": "code",
+    "t": "Atrybuty waluty kwot muszą używać kodów ISO 4217",
+    "h": "Ustaw każdy atrybut currencyID na prawidłowy 3-literowy kod waluty ISO 4217 zapisany wielkimi literami."
+  },
+  "ibr-cl-04": {
+    "c": "code",
+    "t": "Waluta faktury musi używać kodu ISO 4217 alpha-3 (IBT-005)",
+    "h": "Zastąp kod waluty faktury (IBT-005) prawidłowym 3-literowym kodem ISO 4217, np. EUR, USD lub AED."
+  },
+  "ibr-cl-05": {
+    "c": "code",
+    "t": "Waluta rozliczenia podatku musi używać kodu ISO 4217 alpha-3 (IBT-006)",
+    "h": "Zastąp kod waluty rozliczenia podatku (IBT-006) prawidłowym 3-literowym kodem waluty ISO 4217."
+  },
+  "ibr-cl-07": {
+    "c": "code",
+    "t": "Schemat identyfikatora obiektu musi używać podzbioru UNTDID 1153",
+    "h": "Użyj prawidłowego kodu schematu UNTDID 1153 dla identyfikatorów fakturowanego obiektu na poziomie dokumentu (IBT-018-1) lub pozycji (IBT-128-1)."
+  },
+  "ibr-cl-10": {
+    "c": "code",
+    "t": "Schemat identyfikatora strony musi pochodzić z listy ISO 6523 ICD",
+    "h": "Ustaw identyfikator schematu dla identyfikatora nabywcy (IBT-046-1) lub odbiorcy płatności (IBT-060-1) na prawidłowy kod ISO 6523 ICD."
+  },
+  "ibr-cl-11": {
+    "c": "code",
+    "t": "Schemat rejestracji prawnej musi pochodzić z listy ISO 6523 ICD",
+    "h": "Ustaw identyfikator schematu dla identyfikatorów rejestracji prawnej (IBT-030-1, IBT-047-1, IBT-061-1) na prawidłowy kod ISO 6523 ICD."
+  },
+  "ibr-cl-13": {
+    "c": "code",
+    "t": "Schemat klasyfikacji pozycji musi pochodzić z listy UNTDID 7143",
+    "h": "Użyj prawidłowego identyfikatora schematu UNTDID 7143 (IBT-158-1) dla każdego kodu klasyfikacji towaru lub usługi."
+  },
+  "ibr-cl-14": {
+    "c": "code",
+    "t": "Kody krajów stron i dostawy muszą używać normy ISO 3166-1",
+    "h": "Zastąp nieprawidłowe kody krajów w adresach stron lub dostawy (IBT-040, IBT-055, IBT-069, IBT-080, IBT-175) prawidłowymi kodami ISO 3166-1 alpha-2."
+  },
+  "ibr-cl-15": {
+    "c": "code",
+    "t": "Kod kraju pochodzenia pozycji musi używać normy ISO 3166-1 (IBT-159)",
+    "h": "Zastąp kod kraju pochodzenia towaru (IBT-159) prawidłowym 2-literowym kodem ISO 3166-1 alpha-2."
+  },
+  "ibr-cl-16": {
+    "c": "code",
+    "t": "Kod formy płatności musi pochodzić z listy UNCL 4461 (IBT-081)",
+    "h": "Użyj prawidłowego kodu formy płatności z listy UNCL 4461 w polu IBT-081."
+  },
+  "ibr-cl-19": {
+    "c": "code",
+    "t": "Kod przyczyny rabatu musi pochodzić z listy UNCL 5189",
+    "h": "Zastąp kody przyczyny rabatu na poziomie dokumentu (IBT-098) lub pozycji (IBT-140) prawidłowymi wpisami z listy UNCL 5189."
+  },
+  "ibr-cl-20": {
+    "c": "code",
+    "t": "Kod przyczyny obciążenia musi pochodzić z listy UNCL 7161",
+    "h": "Zastąp kody przyczyny obciążenia na poziomie dokumentu (IBT-105) lub pozycji (IBT-145) prawidłowymi wpisami z listy UNCL 7161."
+  },
+  "ibr-cl-21": {
+    "c": "code",
+    "t": "Schemat standardowego identyfikatora pozycji musi używać ISO 6523 ICD (IBT-157)",
+    "h": "Ustaw identyfikator schematu dla standardowego identyfikatora towaru lub usługi (IBT-157) na prawidłowy kod ISO 6523 ICD."
+  },
+  "ibr-cl-23": {
+    "c": "code",
+    "t": "Kody jednostek miary muszą pochodzić z listy UN/ECE Rec 20 / Rec 21",
+    "h": "Użyj prawidłowego kodu jednostki miary z zaleceń UN/ECE Rec 20 lub Rec 21 dla ilości fakturowanej (IBT-130) i bazowej (IBT-150)."
+  },
+  "ibr-cl-24": {
+    "c": "code",
+    "t": "Kod MIME załącznika musi pochodzić z dozwolonej listy IANA",
+    "h": "Ustaw kod MIME załącznika binarnego (IBT-125-1) na obsługiwany typ mediów z dozwolonego podzbioru IANA."
+  },
+  "ibr-cl-25": {
+    "c": "code",
+    "t": "Schemat adresu elektronicznego musi pochodzić z listy CEF EAS",
+    "h": "Ustaw atrybuty schematu adresu elektronicznego sprzedawcy (IBT-034-1) i nabywcy (IBT-049-1) na prawidłowe kody CEF EAS."
+  },
+  "ibr-cl-26": {
+    "c": "code",
+    "t": "Schemat identyfikatora miejsca dostawy musi używać ISO 6523 ICD",
+    "h": "Ustaw atrybut schematu identyfikatora miejsca dostawy (IBT-071-1) na prawidłowy kod ISO 6523 ICD."
+  },
   "ibr-co-10": {
     "c": "math",
     "t": "Suma pozycji (IBT-106) nie zgadza się z sumą wierszy",
     "h": "Sprawdź IBT-131 i popraw IBT-106."
   },
+  "ibr-co-11": {
+    "c": "math",
+    "t": "Suma rabatów dokumentu musi odpowiadać sumie w nagłówku (IBT-107)",
+    "h": "Przelicz łączną kwotę rabatów dokumentu (IBT-107), aby równała się sumie wszystkich rabatów na poziomie dokumentu (IBT-092)."
+  },
+  "ibr-co-12": {
+    "c": "math",
+    "t": "Suma obciążeń dokumentu musi odpowiadać sumie w nagłówku (IBT-108)",
+    "h": "Przelicz łączną kwotę obciążeń dokumentu (IBT-108), aby równała się sumie wszystkich obciążeń na poziomie dokumentu (IBT-099)."
+  },
   "ibr-co-13": {
     "c": "math",
     "t": "Wartość netto (IBT-109) jest niezgodna",
     "h": "IBT-109 musi równać się IBT-106 − IBT-107 + IBT-108."
+  },
+  "ibr-co-14": {
+    "c": "math",
+    "t": "Łączny podatek na fakturze musi równać się sumie podatków z podsumowania VAT",
+    "h": "Przelicz łączną kwotę podatku na fakturze (IBT-110), aby równała się sumie kwot podatku wszystkich kategorii VAT (IBT-117)."
   },
   "ibr-co-15": {
     "c": "math",
@@ -1073,5 +3993,185 @@
     "c": "math",
     "t": "Kwota do zapłaty (IBT-115) jest niezgodna",
     "h": "IBT-115 musi równać się IBT-112 − IBT-113 + IBT-114."
+  },
+  "ibr-co-19": {
+    "c": "mandatory",
+    "t": "Okres fakturowania wymaga daty początku, daty końca lub obu",
+    "h": "Uzupełnij datę początku okresu fakturowania (IBT-073), datę końca (IBT-074) albo obie, gdy występuje blok okresu fakturowania (IBG-14)."
+  },
+  "ibr-co-20": {
+    "c": "mandatory",
+    "t": "Okres pozycji wymaga daty początku, daty końca lub obu",
+    "h": "Uzupełnij datę początku okresu pozycji (IBT-134), datę końca (IBT-135) albo obie, gdy występuje blok okresu pozycji (IBG-26)."
+  },
+  "ibr-co-26": {
+    "c": "mandatory",
+    "t": "Sprzedawca wymaga identyfikatora, numeru prawnego lub podatkowego",
+    "h": "Podaj co najmniej jeden z identyfikatorów sprzedawcy: identyfikator strony (IBT-029), rejestracji prawnej (IBT-030) lub podatkowy (IBT-031)."
+  },
+  "ibr-sr-05": {
+    "c": "schema",
+    "t": "Opis warunków płatności może wystąpić najwyżej raz (IBT-020)",
+    "h": "Połącz wszystkie warunki płatności w jeden element warunków płatności (IBT-020)."
+  },
+  "ibr-sr-06": {
+    "c": "schema",
+    "t": "Odniesienie do poprzedniej faktury może wystąpić raz (IBT-025)",
+    "h": "Pozostaw tylko jeden numer referencyjny poprzedniej faktury (IBT-025) w obrębie jednego bloku odniesienia do poprzedniej faktury."
+  },
+  "ibr-sr-07": {
+    "c": "mandatory",
+    "t": "Blok poprzedniej faktury wymaga numeru faktury (IBT-025)",
+    "h": "Wpisz numer poprzedniej faktury (IBT-025) w każdym bloku odniesienia do poprzedniej faktury (IBG-03)."
+  },
+  "ibr-sr-16": {
+    "c": "schema",
+    "t": "Identyfikator nabywcy może wystąpić najwyżej raz (IBT-046)",
+    "h": "Usuń zduplikowane identyfikatory nabywcy (IBT-046), aby występował najwyżej jeden."
+  },
+  "ibr-sr-19": {
+    "c": "schema",
+    "t": "Nazwa odbiorcy płatności może wystąpić najwyżej raz (IBT-059)",
+    "h": "Usuń zduplikowane elementy nazwy odbiorcy płatności (IBT-059), gdy odbiorca płatności różni się od sprzedawcy."
+  },
+  "ibr-sr-22": {
+    "c": "schema",
+    "t": "Nazwa przedstawiciela podatkowego sprzedawcy może wystąpić raz (IBT-062)",
+    "h": "Usuń zduplikowane nazwy przedstawiciela podatkowego sprzedawcy (IBT-062), aby występowała najwyżej jedna."
+  },
+  "ibr-sr-23": {
+    "c": "schema",
+    "t": "Identyfikator podatkowy przedstawiciela sprzedawcy może wystąpić raz (IBT-063)",
+    "h": "Usuń zduplikowane identyfikatory podatkowe przedstawiciela podatkowego sprzedawcy (IBT-063), aby występował najwyżej jeden."
+  },
+  "ibr-sr-27": {
+    "c": "schema",
+    "t": "Kod formy płatności może wystąpić najwyżej raz (IBT-081)",
+    "h": "Usuń zduplikowane kody formy płatności (IBT-081) w obrębie bloku instrukcji płatności."
+  },
+  "ibr-sr-28": {
+    "c": "schema",
+    "t": "Identyfikator upoważnienia może wystąpić najwyżej raz (IBT-089)",
+    "h": "Usuń zduplikowane identyfikatory referencyjne upoważnienia do polecenia zapłaty (IBT-089), aby występował najwyżej jeden."
+  },
+  "ibr-sr-30": {
+    "c": "schema",
+    "t": "Opis przyczyny rabatu może wystąpić najwyżej raz (IBT-097)",
+    "h": "Połącz lub usuń zduplikowane opisy przyczyny rabatu (IBT-097), aby na każdy rabat przypadał najwyżej jeden."
+  },
+  "ibr-sr-31": {
+    "c": "schema",
+    "t": "Opis przyczyny obciążenia może wystąpić najwyżej raz (IBT-104)",
+    "h": "Połącz lub usuń zduplikowane opisy przyczyny obciążenia (IBT-104), aby na każde obciążenie przypadał najwyżej jeden."
+  },
+  "ibr-sr-32": {
+    "c": "schema",
+    "t": "Opis przyczyny zwolnienia z VAT może wystąpić raz (IBT-120)",
+    "h": "Połącz lub usuń zduplikowane opisy przyczyny zwolnienia z VAT (IBT-120) w każdej grupie podsumowania VAT."
+  },
+  "ibr-sr-33": {
+    "c": "schema",
+    "t": "Opis dokumentu uzupełniającego może wystąpić raz (IBT-123)",
+    "h": "Pozostaw najwyżej jeden opis dokumentu uzupełniającego (IBT-123) dla każdego odniesienia do dodatkowego dokumentu."
+  },
+  "ibr-sr-34": {
+    "c": "schema",
+    "t": "Uwaga do pozycji faktury może wystąpić najwyżej raz (IBT-127)",
+    "h": "Scal wiele uwag pozycji w jeden element uwagi do pozycji faktury (IBT-127) na każdą pozycję."
+  },
+  "ibr-sr-38": {
+    "c": "schema",
+    "t": "Opis przyczyny zwolnienia z podatku pozycji może wystąpić raz (IBT-185)",
+    "h": "Pozostaw najwyżej jeden opis przyczyny zwolnienia z podatku dla fakturowanej pozycji (IBT-185) w każdej pozycji faktury."
+  },
+  "ibr-sr-39": {
+    "c": "schema",
+    "t": "Odniesienie do projektu może wystąpić najwyżej raz (IBT-011)",
+    "h": "Usuń zduplikowane elementy odniesienia do projektu (IBT-011), aby występowało najwyżej jedno."
+  },
+  "ibr-sr-42": {
+    "c": "schema",
+    "t": "Schemat podatkowy sprzedawcy może wystąpić najwyżej dwa razy",
+    "h": "Ogranicz liczbę wpisów schematu podatkowego sprzedawcy do maksymalnie dwóch (np. jeden dla VAT i jeden dla lokalnej rejestracji podatkowej)."
+  },
+  "ibr-sr-46": {
+    "c": "schema",
+    "t": "Opis formy płatności może wystąpić najwyżej raz (IBT-082)",
+    "h": "Połącz lub usuń zduplikowane opisy formy płatności (IBT-082) w każdym bloku formy płatności."
+  },
+  "ibr-sr-49": {
+    "c": "schema",
+    "t": "Data obowiązku podatkowego może wystąpić najwyżej raz (IBT-007)",
+    "h": "Usuń zduplikowane elementy daty obowiązku podatkowego (IBT-007), aby podana była najwyżej jedna data."
+  },
+  "ibr-sr-50": {
+    "c": "schema",
+    "t": "Opis towaru lub usługi może wystąpić najwyżej raz (IBT-154)",
+    "h": "Połącz wiele wierszy opisu w jeden element opisu towaru lub usługi (IBT-154) w każdej pozycji faktury."
+  },
+  "ibr-sr-51": {
+    "c": "schema",
+    "t": "Treść uwagi do faktury może wystąpić najwyżej raz (IBT-022)",
+    "h": "Scal oddzielne teksty uwag w jeden element uwagi (IBT-022) w obrębie każdego bloku uwag."
+  },
+  "ibr-sr-52": {
+    "c": "schema",
+    "t": "Odniesienie do przetargu lub części może wystąpić najwyżej raz (IBT-017)",
+    "h": "Usuń zduplikowane odniesienia do przetargu lub części zamówienia (IBT-017), aby występowało najwyżej jedno."
+  },
+  "ibr-sr-53": {
+    "c": "schema",
+    "t": "Dodatkowa linia adresu sprzedawcy może wystąpić raz (IBT-162)",
+    "h": "Pozostaw najwyżej jedną dodatkową linię adresu ulicy (IBT-162) w adresie pocztowym sprzedawcy."
+  },
+  "ibr-sr-54": {
+    "c": "schema",
+    "t": "Dodatkowa linia adresu nabywcy może wystąpić raz (IBT-163)",
+    "h": "Pozostaw najwyżej jedną dodatkową linię adresu ulicy (IBT-163) w adresie pocztowym nabywcy."
+  },
+  "ibr-sr-55": {
+    "c": "schema",
+    "t": "Dodatkowa linia adresu przedstawiciela podatkowego może wystąpić raz (IBT-164)",
+    "h": "Pozostaw najwyżej jedną dodatkową linię adresu ulicy (IBT-164) w adresie przedstawiciela podatkowego sprzedawcy."
+  },
+  "ibr-sr-56": {
+    "c": "schema",
+    "t": "Dodatkowa linia adresu dostawy może wystąpić raz (IBT-165)",
+    "h": "Pozostaw najwyżej jedną dodatkową linię adresu ulicy (IBT-165) w adresie dostawy."
+  },
+  "ibr-sr-57": {
+    "c": "mandatory",
+    "t": "Wymagany jest identyfikator firmy w bloku schematu podatkowego strony",
+    "h": "Podaj identyfikator podatkowy firmy w każdym bloku schematu podatkowego strony."
+  },
+  "ibr-sr-58": {
+    "c": "mandatory",
+    "t": "Wymagany jest kod kategorii podatkowej pozycji (IBT-151)",
+    "h": "Dodaj kod kategorii podatkowej fakturowanej pozycji (IBT-151) w każdej pozycji faktury."
+  },
+  "ibr-sr-59": {
+    "c": "schema",
+    "t": "Dodatkowa linia adresu odbiorcy płatności może wystąpić raz (IBT-174)",
+    "h": "Pozostaw najwyżej jedną dodatkową linię adresu ulicy (IBT-174) w adresie pocztowym odbiorcy płatności."
+  },
+  "ibr-sr-60": {
+    "c": "schema",
+    "t": "Identyfikator instrukcji płatności może wystąpić raz (IBT-187)",
+    "h": "Usuń zduplikowane identyfikatory instrukcji płatności (IBT-187), aby w każdej formie płatności występował najwyżej jeden."
+  },
+  "ibr-sr-61": {
+    "c": "schema",
+    "t": "Przyczyna zwolnienia dla rabatu lub obciążenia może wystąpić raz",
+    "h": "Pozostaw najwyżej jeden opis przyczyny zwolnienia z podatku dla rabatu (IBT-197) lub obciążenia (IBT-199) na poziomie dokumentu."
+  },
+  "ibr-sr-62": {
+    "c": "schema",
+    "t": "Odniesienie do dokumentu wydania w pozycji może wystąpić raz (IBT-184)",
+    "h": "Usuń zduplikowane odniesienia do dokumentu wydania na poziomie pozycji (IBT-184), aby każda pozycja miała najwyżej jedno."
+  },
+  "ibr-sr-63": {
+    "c": "profile",
+    "t": "Identyfikator specyfikacji nie może zawierać symboli wieloznacznych (IBT-024)",
+    "h": "Zastąp wszelkie znaki wieloznaczne, takie jak '*', w identyfikatorze specyfikacji (IBT-024) dokładnym identyfikatorem URN profilu."
   }
 }

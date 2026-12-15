@@ -85,7 +85,7 @@ export async function ensureRuleCatalog(lang) {
     targets.map((code) => {
       if (cache.has(code)) return Promise.resolve();
       if (inflight.has(code)) return inflight.get(code);
-      const p = fetch(`/packs/i18n/rules.${code}.json?v=1`)
+      const p = fetch(`/packs/i18n/rules.${code}.json?v=2`)
         .then((r) => (r.ok ? r.json() : {}))
         .then((data) => cache.set(code, data || {}))
         .catch(() => cache.set(code, {}))

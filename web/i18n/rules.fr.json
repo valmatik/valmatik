@@ -2089,10 +2089,655 @@
     "t": "Chaque ligne d'avoir (BG-25) doit contenir exactement un bloc d'article (BG-31)",
     "h": "Vérifiez que chaque ligne d'avoir (BG-25) contient exactement un groupe d'informations sur l'article (BG-31)."
   },
+  "PEPPOL-EN16931-R169": {
+    "c": "schema",
+    "t": "Une propriété d'article d'avoir doit avoir une seule valeur (BT-161)",
+    "h": "Vérifiez que chaque bloc de propriété supplémentaire d'article sur une ligne d'avoir contient exactement une valeur de propriété (BT-161)."
+  },
+  "PEPPOL-EN16931-R170": {
+    "c": "vat",
+    "t": "Une ligne d'avoir doit avoir une seule catégorie de TVA (BG-30)",
+    "h": "Ajoutez exactement un groupe d'informations de TVA de ligne (BG-30) à chaque ligne d'avoir."
+  },
+  "PEPPOL-EN16931-R172": {
+    "c": "vat",
+    "t": "La catégorie de TVA de ligne d'avoir requiert un identifiant de régime fiscal",
+    "h": "Indiquez exactement un identifiant de régime fiscal (tel que VAT) dans la catégorie de TVA de chaque ligne d'avoir."
+  },
+  "PEPPOL-EN16931-R173": {
+    "c": "vat",
+    "t": "Une ligne d'avoir doit contenir un code de catégorie de TVA (BT-151)",
+    "h": "Renseignez exactement un code de catégorie de TVA (BT-151) sur chaque ligne d'avoir."
+  },
+  "PEPPOL-EN16931-R174": {
+    "c": "code",
+    "t": "La classification d'article d'avoir requiert un seul code (BT-158)",
+    "h": "Indiquez exactement un identifiant de classification d'article (BT-158) dans chaque bloc de classification de marchandise de l'avoir."
+  },
+  "PEPPOL-EN16931-R175": {
+    "c": "code",
+    "t": "Le pays d'origine d'article d'avoir requiert un seul code (BT-159)",
+    "h": "Saisissez exactement un code pays ISO (BT-159) dans le bloc du pays d'origine de l'article sur l'avoir."
+  },
+  "PEPPOL-EN16931-R176": {
+    "c": "schema",
+    "t": "Un article de ligne d'avoir doit avoir un seul nom (BT-153)",
+    "h": "Renseignez exactement un nom d'article (BT-153) pour chaque ligne d'avoir."
+  },
+  "PEPPOL-EN16931-R177": {
+    "c": "schema",
+    "t": "Une ligne d'avoir doit avoir un seul groupe de prix (BG-29)",
+    "h": "Incluez exactement un bloc de détails de prix (BG-29) sur chaque ligne d'avoir."
+  },
+  "PEPPOL-EN16931-R178": {
+    "c": "schema",
+    "t": "Une ligne d'avoir doit avoir une seule quantité (BT-129)",
+    "h": "Indiquez exactement une quantité créditée (BT-129) sur chaque ligne d'avoir."
+  },
+  "PEPPOL-EN16931-R179": {
+    "c": "schema",
+    "t": "Une ligne d'avoir doit avoir un seul montant net (BT-131)",
+    "h": "Incluez exactement un montant net de ligne (BT-131) sur chaque ligne d'avoir."
+  },
+  "PEPPOL-EN16931-R181": {
+    "c": "schema",
+    "t": "L'adresse de livraison de l'avoir requiert un seul pays (BG-15)",
+    "h": "Vérifiez que l'adresse de livraison de l'avoir (BG-15) contient exactement un élément pays."
+  },
+  "PEPPOL-EN16931-R182": {
+    "c": "code",
+    "t": "L'adresse de livraison de l'avoir requiert un code pays (BT-80)",
+    "h": "Renseignez exactement un code pays de livraison (BT-80) dans l'adresse de livraison de l'avoir."
+  },
+  "PEPPOL-EN16931-R183": {
+    "c": "schema",
+    "t": "Le destinataire de livraison de l'avoir requiert un seul nom (BT-70)",
+    "h": "Incluez exactement un nom du destinataire de livraison (BT-70) dans le bloc correspondant de l'avoir."
+  },
+  "PEPPOL-EN16931-R184": {
+    "c": "schema",
+    "t": "Les totaux de l'avoir requièrent une somme des montants nets (BT-106)",
+    "h": "Vérifiez que les totaux du document de l'avoir (BG-22) contiennent exactement une somme des montants nets de ligne (BT-106)."
+  },
+  "PEPPOL-EN16931-R185": {
+    "c": "schema",
+    "t": "Les totaux de l'avoir requièrent un total hors TVA (BT-109)",
+    "h": "Vérifiez que les totaux du document de l'avoir (BG-22) contiennent exactement un montant total hors TVA (BT-109)."
+  },
+  "PEPPOL-EN16931-R186": {
+    "c": "schema",
+    "t": "Les totaux de l'avoir requièrent un total TTC (BT-112)",
+    "h": "Vérifiez que les totaux du document de l'avoir (BG-22) contiennent exactement un montant total TVA incluse (BT-112)."
+  },
+  "PEPPOL-EN16931-R187": {
+    "c": "payment",
+    "t": "L'entité légale du bénéficiaire de l'avoir requiert un identifiant (BT-61)",
+    "h": "Renseignez exactement un identifiant d'enregistrement légal du bénéficiaire (BT-61) dans l'entité légale du bénéficiaire de l'avoir."
+  },
+  "PEPPOL-EN16931-R188": {
+    "c": "payment",
+    "t": "Le bénéficiaire de l'avoir doit avoir un seul nom (BT-59)",
+    "h": "Vérifiez que la section bénéficiaire de l'avoir (BG-10) contient exactement un nom de bénéficiaire (BT-59)."
+  },
+  "PEPPOL-EN16931-R189": {
+    "c": "payment",
+    "t": "L'agence bancaire du bénéficiaire de l'avoir requiert un identifiant (BT-86)",
+    "h": "Indiquez exactement un identifiant de prestataire de services de paiement ou BIC (BT-86) dans l'agence du compte bénéficiaire de l'avoir."
+  },
+  "PEPPOL-EN16931-R190": {
+    "c": "payment",
+    "t": "Le compte du bénéficiaire de l'avoir requiert un identifiant (BT-84)",
+    "h": "Renseignez exactement un identifiant de compte de paiement ou IBAN (BT-84) dans le compte financier du bénéficiaire de l'avoir."
+  },
+  "PEPPOL-EN16931-R191": {
+    "c": "payment",
+    "t": "Le compte du payeur de l'avoir requiert un identifiant (BT-91)",
+    "h": "Indiquez exactement un identifiant de compte débité (BT-91) dans le mandat de prélèvement de l'avoir."
+  },
+  "PEPPOL-EN16931-R192": {
+    "c": "payment",
+    "t": "Les conditions de paiement de l'avoir requièrent une seule note (BT-20)",
+    "h": "Vérifiez que le bloc des conditions de paiement de l'avoir contient exactement une note textuelle de conditions de paiement (BT-20)."
+  },
+  "PEPPOL-EN16931-R193": {
+    "c": "schema",
+    "t": "Le représentant fiscal de l'avoir requiert un seul nom (BT-62)",
+    "h": "Renseignez exactement un nom de représentant fiscal du vendeur (BT-62) lorsqu'un représentant fiscal (BG-11) est présent."
+  },
+  "PEPPOL-EN16931-R194": {
+    "c": "vat",
+    "t": "Le représentant fiscal de l'avoir requiert un seul régime fiscal",
+    "h": "Incluez exactement un bloc de régime fiscal dans la section du représentant fiscal du vendeur (BG-11) de l'avoir."
+  },
+  "PEPPOL-EN16931-R195": {
+    "c": "vat",
+    "t": "Le représentant fiscal de l'avoir requiert un identifiant de régime fiscal",
+    "h": "Renseignez exactement un identifiant de régime fiscal (tel que VAT) pour le représentant fiscal du vendeur sur l'avoir."
+  },
+  "PEPPOL-EN16931-R196": {
+    "c": "vat",
+    "t": "Le représentant fiscal de l'avoir requiert un numéro de TVA (BT-63)",
+    "h": "Saisissez exactement un identifiant de TVA du représentant fiscal du vendeur (BT-63) sur l'avoir."
+  },
+  "PEPPOL-EN16931-R197": {
+    "c": "schema",
+    "t": "Le représentant fiscal de l'avoir requiert une seule adresse (BG-12)",
+    "h": "Incluez exactement un bloc d'adresse postale (BG-12) pour le représentant fiscal du vendeur sur l'avoir."
+  },
+  "PEPPOL-EN16931-R199": {
+    "c": "schema",
+    "t": "L'adresse du représentant fiscal de l'avoir requiert un seul pays (BG-12)",
+    "h": "Vérifiez que l'adresse du représentant fiscal du vendeur sur l'avoir (BG-12) contient exactement un élément pays."
+  },
+  "PEPPOL-EN16931-R200": {
+    "c": "code",
+    "t": "L'adresse du représentant fiscal de l'avoir requiert un code pays (BT-69)",
+    "h": "Indiquez exactement un code pays du représentant fiscal (BT-69) dans l'adresse du représentant fiscal de l'avoir."
+  },
+  "PEPPOL-EN16931-R202": {
+    "c": "vat",
+    "t": "La ventilation TVA de l'avoir requiert un identifiant de régime fiscal",
+    "h": "Renseignez exactement un identifiant de régime fiscal (VAT) dans chaque catégorie de ventilation de TVA de l'avoir."
+  },
+  "PEPPOL-EN16931-R203": {
+    "c": "vat",
+    "t": "La ventilation TVA de l'avoir requiert un seul code (BT-118)",
+    "h": "Indiquez exactement un code de catégorie de TVA (BT-118) dans chaque groupe de ventilation de TVA de l'avoir (BG-23)."
+  },
+  "PEPPOL-EN16931-R204": {
+    "c": "vat",
+    "t": "La ventilation TVA de l'avoir requiert une base imposable (BT-116)",
+    "h": "Incluez exactement une base imposable par catégorie de TVA (BT-116) dans chaque ventilation de TVA de l'avoir (BG-23)."
+  },
+  "PEPPOL-EN16931-R205": {
+    "c": "code",
+    "t": "L'avoir doit comporter un seul code de type de document (BT-3)",
+    "h": "Vérifiez que l'en-tête de l'avoir contient exactement un code de type d'avoir (BT-3)."
+  },
+  "PEPPOL-EN16931-R206": {
+    "c": "profile",
+    "t": "L'avoir doit comporter un seul identifiant de spécification (BT-24)",
+    "h": "Incluez exactement un identifiant de spécification (BT-24) à la racine de l'avoir."
+  },
+  "PEPPOL-EN16931-R207": {
+    "c": "code",
+    "t": "L'avoir doit comporter un seul code devise (BT-5)",
+    "h": "Renseignez exactement un code devise du document (BT-5) à la racine de l'avoir."
+  },
+  "PEPPOL-EN16931-R208": {
+    "c": "profile",
+    "t": "L'avoir doit comporter un identifiant de processus métier (BT-23)",
+    "h": "Incluez exactement un identifiant de type de processus métier (BT-23) à la racine de l'avoir."
+  },
+  "PEPPOL-EN16931-R210": {
+    "c": "schema",
+    "t": "La section acheteur de la facture doit contenir une seule partie (BG-7)",
+    "h": "Vérifiez que la section client de la facture contient exactement un bloc acheteur (BG-7)."
+  },
+  "PEPPOL-EN16931-R211": {
+    "c": "schema",
+    "t": "L'acheteur de la facture doit avoir un seul bloc d'entité légale (BG-7)",
+    "h": "Incluez exactement un bloc d'entité légale dans la section acheteur (BG-7)."
+  },
+  "PEPPOL-EN16931-R212": {
+    "c": "schema",
+    "t": "L'entité légale de l'acheteur requiert un seul nom (BT-44)",
+    "h": "Renseignez exactement une raison sociale de l'acheteur (BT-44) dans l'entité légale de l'acheteur."
+  },
+  "PEPPOL-EN16931-R213": {
+    "c": "vat",
+    "t": "Le bloc fiscal de l'acheteur requiert un identifiant de régime fiscal",
+    "h": "Indiquez exactement un identifiant de régime fiscal (tel que VAT) dans le bloc d'enregistrement fiscal de l'acheteur."
+  },
+  "PEPPOL-EN16931-R214": {
+    "c": "vat",
+    "t": "Le bloc fiscal de l'acheteur requiert un numéro de TVA (BT-48)",
+    "h": "Renseignez exactement un identifiant de TVA de l'acheteur (BT-48) dans le bloc d'enregistrement fiscal de l'acheteur."
+  },
+  "PEPPOL-EN16931-R215": {
+    "c": "schema",
+    "t": "L'acheteur de la facture doit avoir une seule adresse postale (BG-8)",
+    "h": "Incluez exactement un bloc d'adresse postale de l'acheteur (BG-8) dans la section acheteur."
+  },
+  "PEPPOL-EN16931-R217": {
+    "c": "schema",
+    "t": "L'adresse de l'acheteur doit contenir un seul pays (BG-8)",
+    "h": "Vérifiez que l'adresse postale de l'acheteur (BG-8) contient exactement un élément pays."
+  },
+  "PEPPOL-EN16931-R218": {
+    "c": "code",
+    "t": "L'adresse de l'acheteur requiert un seul code pays (BT-55)",
+    "h": "Saisissez exactement un code pays de l'acheteur (BT-55) dans l'adresse postale de l'acheteur."
+  },
+  "PEPPOL-EN16931-R219": {
+    "c": "id",
+    "t": "L'acheteur de la facture doit avoir une adresse électronique (BT-49)",
+    "h": "Renseignez exactement une adresse électronique de l'acheteur (BT-49) accompagnée de son attribut de schéma."
+  },
+  "PEPPOL-EN16931-R220": {
+    "c": "schema",
+    "t": "La section vendeur de la facture doit contenir une seule partie (BG-4)",
+    "h": "Vérifiez que la section fournisseur de la facture contient exactement un bloc vendeur (BG-4)."
+  },
+  "PEPPOL-EN16931-R221": {
+    "c": "schema",
+    "t": "Le vendeur de la facture doit avoir un seul bloc d'entité légale (BG-4)",
+    "h": "Incluez exactement un bloc d'entité légale dans la section vendeur (BG-4)."
+  },
+  "PEPPOL-EN16931-R222": {
+    "c": "schema",
+    "t": "L'entité légale du vendeur requiert un seul nom (BT-27)",
+    "h": "Renseignez exactement une raison sociale du vendeur (BT-27) dans l'entité légale du vendeur."
+  },
+  "PEPPOL-EN16931-R223": {
+    "c": "vat",
+    "t": "Le bloc fiscal du vendeur requiert un identifiant de régime fiscal",
+    "h": "Indiquez exactement un identifiant de régime fiscal (VAT ou taxe locale) dans chaque bloc d'enregistrement fiscal du vendeur."
+  },
+  "PEPPOL-EN16931-R224": {
+    "c": "vat",
+    "t": "Le bloc fiscal du vendeur requiert un identifiant (BT-31 / BT-32)",
+    "h": "Renseignez exactement un identifiant de TVA ou d'enregistrement fiscal du vendeur (BT-31 ou BT-32) par bloc fiscal du vendeur."
+  },
+  "PEPPOL-EN16931-R225": {
+    "c": "schema",
+    "t": "Le vendeur de la facture doit avoir une seule adresse postale (BG-5)",
+    "h": "Incluez exactement un bloc d'adresse postale du vendeur (BG-5) dans la section vendeur."
+  },
+  "PEPPOL-EN16931-R227": {
+    "c": "schema",
+    "t": "L'adresse du vendeur doit contenir un seul pays (BG-5)",
+    "h": "Vérifiez que l'adresse postale du vendeur (BG-5) contient exactement un élément pays."
+  },
+  "PEPPOL-EN16931-R228": {
+    "c": "code",
+    "t": "L'adresse du vendeur requiert un seul code pays (BT-40)",
+    "h": "Saisissez exactement un code pays du vendeur (BT-40) dans l'adresse postale du vendeur."
+  },
+  "PEPPOL-EN16931-R229": {
+    "c": "id",
+    "t": "Le vendeur de la facture doit avoir une adresse électronique (BT-34)",
+    "h": "Renseignez exactement une adresse électronique du vendeur (BT-34) accompagnée de son attribut de schéma."
+  },
+  "PEPPOL-EN16931-R230": {
+    "c": "schema",
+    "t": "Une pièce jointe externe de facture requiert un seul URI (BT-124)",
+    "h": "Indiquez exactement un URI d'emplacement de document externe (BT-124) dans chaque référence de pièce jointe externe."
+  },
+  "PEPPOL-EN16931-R231": {
+    "c": "vat",
+    "t": "Une remise ou majoration de facture requiert une catégorie de TVA",
+    "h": "Vérifiez que chaque remise (BG-20) ou majoration (BG-21) au niveau du document contient exactement un groupe de catégorie de TVA."
+  },
+  "PEPPOL-EN16931-R233": {
+    "c": "vat",
+    "t": "La TVA de remise/majoration requiert un identifiant de régime fiscal",
+    "h": "Indiquez exactement un identifiant de régime fiscal (VAT) dans la catégorie de TVA de chaque remise ou majoration au niveau du document."
+  },
+  "PEPPOL-EN16931-R234": {
+    "c": "vat",
+    "t": "Une remise/majoration de facture requiert un code TVA (BT-95/102)",
+    "h": "Renseignez exactement un code de catégorie de TVA (BT-95 ou BT-102) sur chaque remise ou majoration au niveau du document."
+  },
+  "PEPPOL-EN16931-R235": {
+    "c": "schema",
+    "t": "La référence de facturation requiert une référence de document (BG-3)",
+    "h": "Incluez exactement une référence de facture dans chaque bloc de référence à une facture antérieure (BG-3)."
+  },
+  "PEPPOL-EN16931-R237": {
+    "c": "schema",
+    "t": "L'adresse de livraison de la facture requiert un seul pays (BG-15)",
+    "h": "Vérifiez que l'adresse de livraison de la facture (BG-15) contient exactement un élément pays."
+  },
+  "PEPPOL-EN16931-R238": {
+    "c": "code",
+    "t": "L'adresse de livraison de la facture requiert un code pays (BT-80)",
+    "h": "Renseignez exactement un code pays de livraison (BT-80) dans l'adresse de livraison de la facture."
+  },
+  "PEPPOL-EN16931-R239": {
+    "c": "schema",
+    "t": "Le destinataire de livraison de la facture requiert un nom (BT-70)",
+    "h": "Incluez exactement un nom du destinataire de livraison (BT-70) dans le bloc correspondant de la facture."
+  },
+  "PEPPOL-EN16931-R240": {
+    "c": "code",
+    "t": "La référence de document de ligne requiert un code type (BT-128)",
+    "h": "Indiquez exactement un code de type de document dans chaque référence de document d'une ligne de facture."
+  },
+  "PEPPOL-EN16931-R241": {
+    "c": "schema",
+    "t": "Une propriété d'article de ligne requiert une seule valeur (BT-161)",
+    "h": "Vérifiez que chaque bloc de propriété supplémentaire d'article sur une ligne de facture contient exactement une valeur de propriété (BT-161)."
+  },
+  "PEPPOL-EN16931-R242": {
+    "c": "vat",
+    "t": "Une ligne de facture doit avoir une seule catégorie de TVA (BG-30)",
+    "h": "Ajoutez exactement un groupe d'informations de TVA de ligne (BG-30) à chaque ligne de facture."
+  },
+  "PEPPOL-EN16931-R244": {
+    "c": "vat",
+    "t": "La catégorie TVA de ligne de facture requiert un identifiant de régime fiscal",
+    "h": "Incluez exactement un identifiant de régime fiscal (VAT) dans la catégorie de TVA de chaque ligne de facture."
+  },
+  "PEPPOL-EN16931-R245": {
+    "c": "vat",
+    "t": "Une ligne de facture requiert un code de catégorie de TVA (BT-151)",
+    "h": "Renseignez exactement un code de catégorie de TVA (BT-151) sur chaque ligne de facture."
+  },
+  "PEPPOL-EN16931-R246": {
+    "c": "code",
+    "t": "La classification d'article de ligne requiert un seul code (BT-158)",
+    "h": "Indiquez exactement un identifiant de classification d'article (BT-158) dans chaque classification de marchandise de la facture."
+  },
+  "PEPPOL-EN16931-R247": {
+    "c": "code",
+    "t": "Le pays d'origine d'article de ligne requiert un seul code (BT-159)",
+    "h": "Saisissez exactement un code pays ISO (BT-159) dans le bloc du pays d'origine de l'article de la ligne de facture."
+  },
+  "PEPPOL-EN16931-R248": {
+    "c": "schema",
+    "t": "Un article de ligne de facture doit avoir un seul nom (BT-153)",
+    "h": "Renseignez exactement un nom d'article (BT-153) pour chaque ligne de facture."
+  },
+  "PEPPOL-EN16931-R249": {
+    "c": "schema",
+    "t": "Une ligne de facture doit avoir un seul groupe de prix (BG-29)",
+    "h": "Incluez exactement un bloc de détails de prix (BG-29) sur chaque ligne de facture."
+  },
+  "PEPPOL-EN16931-R250": {
+    "c": "schema",
+    "t": "Une ligne de facture doit avoir une seule quantité facturée (BT-129)",
+    "h": "Indiquez exactement une quantité facturée (BT-129) sur chaque ligne de facture."
+  },
+  "PEPPOL-EN16931-R252": {
+    "c": "schema",
+    "t": "Les totaux de facture requièrent une somme des montants nets (BT-106)",
+    "h": "Vérifiez que les totaux de la facture (BG-22) contiennent exactement une somme des montants nets de ligne (BT-106)."
+  },
+  "PEPPOL-EN16931-R253": {
+    "c": "schema",
+    "t": "Les totaux de facture requièrent un total hors TVA (BT-109)",
+    "h": "Vérifiez que les totaux de la facture (BG-22) contiennent exactement un montant total hors TVA (BT-109)."
+  },
+  "PEPPOL-EN16931-R254": {
+    "c": "schema",
+    "t": "Les totaux de facture requièrent un total TTC (BT-112)",
+    "h": "Vérifiez que les totaux de la facture (BG-22) contiennent exactement un montant total TVA incluse (BT-112)."
+  },
+  "PEPPOL-EN16931-R255": {
+    "c": "payment",
+    "t": "L'entité légale du bénéficiaire de facture requiert un identifiant (BT-61)",
+    "h": "Renseignez exactement un identifiant d'enregistrement légal du bénéficiaire (BT-61) dans l'entité légale du bénéficiaire de la facture."
+  },
+  "PEPPOL-EN16931-R256": {
+    "c": "payment",
+    "t": "Le bénéficiaire de la facture doit avoir un seul nom (BT-59)",
+    "h": "Vérifiez que la section bénéficiaire de la facture (BG-10) contient exactement un nom de bénéficiaire (BT-59)."
+  },
+  "PEPPOL-EN16931-R257": {
+    "c": "payment",
+    "t": "L'agence bancaire du bénéficiaire de facture requiert un identifiant (BT-86)",
+    "h": "Indiquez exactement un identifiant de prestataire de services de paiement ou BIC (BT-86) dans l'agence du compte bénéficiaire de la facture."
+  },
+  "PEPPOL-EN16931-R258": {
+    "c": "payment",
+    "t": "Le compte financier du bénéficiaire requiert un identifiant (BT-84)",
+    "h": "Renseignez exactement un identifiant de compte de paiement ou IBAN (BT-84) dans le compte financier du bénéficiaire de la facture."
+  },
+  "PEPPOL-EN16931-R259": {
+    "c": "payment",
+    "t": "Le compte financier du payeur requiert un identifiant (BT-91)",
+    "h": "Indiquez exactement un identifiant de compte débité (BT-91) dans le mandat de prélèvement de la facture."
+  },
+  "PEPPOL-EN16931-R260": {
+    "c": "payment",
+    "t": "Les conditions de paiement de la facture requièrent une seule note (BT-20)",
+    "h": "Vérifiez que le bloc des conditions de paiement de la facture contient exactement une note textuelle de conditions de paiement (BT-20)."
+  },
+  "PEPPOL-EN16931-R261": {
+    "c": "schema",
+    "t": "Le représentant fiscal de la facture requiert un seul nom (BT-62)",
+    "h": "Renseignez exactement un nom de représentant fiscal du vendeur (BT-62) lorsqu'un représentant fiscal (BG-11) est présent."
+  },
+  "PEPPOL-EN16931-R262": {
+    "c": "vat",
+    "t": "Le représentant fiscal de la facture requiert un seul régime fiscal",
+    "h": "Incluez exactement un bloc de régime fiscal dans la section du représentant fiscal du vendeur (BG-11) de la facture."
+  },
+  "PEPPOL-EN16931-R263": {
+    "c": "vat",
+    "t": "Le représentant fiscal de la facture requiert un identifiant de régime fiscal",
+    "h": "Renseignez exactement un identifiant de régime fiscal (tel que VAT) pour le représentant fiscal du vendeur sur la facture."
+  },
+  "PEPPOL-EN16931-R264": {
+    "c": "vat",
+    "t": "Le représentant fiscal de la facture requiert un numéro de TVA (BT-63)",
+    "h": "Saisissez exactement un identifiant de TVA du représentant fiscal du vendeur (BT-63) sur la facture."
+  },
+  "PEPPOL-EN16931-R265": {
+    "c": "schema",
+    "t": "Le représentant fiscal de la facture requiert une seule adresse (BG-12)",
+    "h": "Incluez exactement un bloc d'adresse postale (BG-12) pour le représentant fiscal du vendeur sur la facture."
+  },
+  "PEPPOL-EN16931-R267": {
+    "c": "schema",
+    "t": "L'adresse du représentant fiscal de facture requiert un seul pays (BG-12)",
+    "h": "Vérifiez que l'adresse du représentant fiscal du vendeur sur la facture (BG-12) contient exactement un élément pays."
+  },
+  "PEPPOL-EN16931-R268": {
+    "c": "code",
+    "t": "L'adresse du représentant fiscal requiert un code pays (BT-69)",
+    "h": "Indiquez exactement un code pays du représentant fiscal (BT-69) dans l'adresse du représentant fiscal de la facture."
+  },
+  "PEPPOL-EN16931-R270": {
+    "c": "vat",
+    "t": "La ventilation TVA de la facture requiert un identifiant de régime fiscal",
+    "h": "Renseignez exactement un identifiant de régime fiscal (VAT) dans chaque catégorie de ventilation de TVA de la facture."
+  },
+  "PEPPOL-EN16931-R271": {
+    "c": "vat",
+    "t": "La ventilation TVA de la facture requiert un seul code (BT-118)",
+    "h": "Indiquez exactement un code de catégorie de TVA (BT-118) dans chaque groupe de ventilation de TVA de la facture (BG-23)."
+  },
+  "PEPPOL-EN16931-R272": {
+    "c": "vat",
+    "t": "La ventilation TVA de la facture requiert une base imposable (BT-116)",
+    "h": "Incluez exactement une base imposable par catégorie de TVA (BT-116) dans chaque ventilation de TVA de la facture (BG-23)."
+  },
+  "PEPPOL-EN16931-R273": {
+    "c": "profile",
+    "t": "La facture doit comporter un seul identifiant de spécification (BT-24)",
+    "h": "Incluez exactement un identifiant de spécification (BT-24) à la racine de la facture."
+  },
+  "PEPPOL-EN16931-R274": {
+    "c": "code",
+    "t": "La facture doit comporter un seul code devise (BT-5)",
+    "h": "Renseignez exactement un code devise du document (BT-5) à la racine de la facture."
+  },
+  "PEPPOL-EN16931-R275": {
+    "c": "code",
+    "t": "La facture doit comporter un seul code de type de document (BT-3)",
+    "h": "Vérifiez que l'en-tête de la facture contient exactement un code de type de facture (BT-3)."
+  },
+  "PEPPOL-EN16931-R276": {
+    "c": "profile",
+    "t": "La facture doit comporter un identifiant de processus métier (BT-23)",
+    "h": "Incluez exactement un identifiant de type de processus métier (BT-23) à la racine de la facture."
+  },
+  "SE-R-001": {
+    "c": "id",
+    "t": "Le numéro de TVA d'un vendeur suédois doit comporter 14 caractères",
+    "h": "Formatez le numéro de TVA du vendeur suédois (BT-31) sur 14 caractères commençant par SE suivi de 12 chiffres."
+  },
+  "SE-R-002": {
+    "c": "id",
+    "t": "Le numéro de TVA suédois doit se terminer par 12 chiffres",
+    "h": "Vérifiez que les 12 derniers caractères du numéro de TVA du vendeur suédois (BT-31) sont exclusivement des chiffres."
+  },
+  "SE-R-003": {
+    "c": "id",
+    "t": "Le numéro d'organisation suédois doit être numérique",
+    "h": "Supprimez tout tiret ou lettre du numéro d'organisation suédois (BT-30) afin qu'il ne contienne que des chiffres."
+  },
+  "SE-R-004": {
+    "c": "id",
+    "t": "Le numéro d'organisation suédois doit comporter 10 chiffres",
+    "h": "Saisissez le numéro d'enregistrement légal du vendeur suédois (BT-30) sur exactement 10 chiffres sans séparateurs."
+  },
+  "SE-R-005": {
+    "c": "vat",
+    "t": "L'identifiant fiscal suédois doit indiquer 'Godkänd för F-skatt'",
+    "h": "Définissez l'identifiant d'enregistrement fiscal du vendeur (BT-32) sur 'Godkänd för F-skatt' pour la taxe F suédoise."
+  },
+  "SE-R-006": {
+    "c": "vat",
+    "t": "Le taux normal de TVA suédois doit être de 6, 12 ou 25 %",
+    "h": "Modifiez tout taux de TVA au taux normal d'un vendeur suédois pour qu'il soit égal à 6, 12 ou 25."
+  },
+  "SE-R-007": {
+    "c": "payment",
+    "t": "Le numéro de compte Plusgiro suédois doit être numérique",
+    "h": "Supprimez les tirets et espaces de l'identifiant de compte Plusgiro suédois (BT-84) pour ne conserver que des chiffres."
+  },
+  "SE-R-008": {
+    "c": "payment",
+    "t": "Le numéro de compte Bankgiro suédois doit être numérique",
+    "h": "Supprimez les tirets et espaces de l'identifiant de compte Bankgiro suédois (BT-84) pour ne conserver que des chiffres."
+  },
+  "SE-R-009": {
+    "c": "payment",
+    "t": "Le numéro de compte Bankgiro suédois doit comporter 7 à 8 chiffres",
+    "h": "Indiquez un numéro de compte Bankgiro suédois numérique valide de 7 ou 8 chiffres dans BT-84."
+  },
+  "SE-R-010": {
+    "c": "payment",
+    "t": "Le numéro de compte Plusgiro suédois doit comporter 2 à 8 chiffres",
+    "h": "Indiquez un numéro de compte Plusgiro suédois numérique valide de 2 à 8 chiffres dans BT-84."
+  },
+  "SE-R-011": {
+    "c": "payment",
+    "t": "Bankgiro/Plusgiro suédois requiert le code 30 et l'identifiant d'agence",
+    "h": "Définissez le code de moyen de paiement (BT-81) sur 30 et l'identifiant d'agence bancaire (BT-86) sur SE:BANKGIRO ou SE:PLUSGIRO."
+  },
+  "SE-R-012": {
+    "c": "payment",
+    "t": "Un virement domestique suédois doit utiliser le code 30",
+    "h": "Utilisez le code de moyen de paiement 30 (BT-81) pour les virements entre partenaires commerciaux situés en Suède."
+  },
+  "SE-R-013": {
+    "c": "id",
+    "t": "La clé de contrôle du numéro d'organisation suédois doit valider Luhn",
+    "h": "Vérifiez et corrigez le numéro d'organisation suédois à 10 chiffres (BT-30) afin que son chiffre de contrôle Luhn soit valide."
+  },
+  "SK-R-001": {
+    "c": "mandatory",
+    "t": "Une facture rectificative slovaque doit citer la facture antérieure (BG-3)",
+    "h": "Ajoutez au moins une référence de facture antérieure (BG-3) lorsque les deux parties sont en Slovaquie et que le code type (BT-3) est 384."
+  },
+  "SK-R-002": {
+    "c": "mandatory",
+    "t": "Une facture domestique slovaque requiert la rue du vendeur (BT-35)",
+    "h": "Saisissez la ligne d'adresse 1 / rue du vendeur (BT-35) pour les opérations domestiques en Slovaquie."
+  },
+  "SK-R-003": {
+    "c": "mandatory",
+    "t": "Une facture domestique slovaque requiert la ville du vendeur (BT-37)",
+    "h": "Saisissez la ville du vendeur (BT-37) pour les opérations domestiques en Slovaquie."
+  },
+  "SK-R-004": {
+    "c": "mandatory",
+    "t": "Une facture domestique slovaque requiert le code postal du vendeur (BT-38)",
+    "h": "Saisissez le code postal du vendeur (BT-38) pour les opérations domestiques en Slovaquie."
+  },
+  "SK-R-005": {
+    "c": "mandatory",
+    "t": "Une facture domestique slovaque requiert la rue de l'acheteur (BT-50)",
+    "h": "Saisissez la ligne d'adresse 1 / rue de l'acheteur (BT-50) pour les opérations domestiques en Slovaquie."
+  },
+  "SK-R-006": {
+    "c": "mandatory",
+    "t": "Une facture domestique slovaque requiert la ville de l'acheteur (BT-52)",
+    "h": "Saisissez la ville de l'acheteur (BT-52) pour les opérations domestiques en Slovaquie."
+  },
+  "SK-R-007": {
+    "c": "mandatory",
+    "t": "Une facture domestique slovaque requiert le code postal de l'acheteur (BT-53)",
+    "h": "Saisissez le code postal de l'acheteur (BT-53) pour les opérations domestiques en Slovaquie."
+  },
   "aligned-ibrp-001-ae": {
     "c": "profile",
     "t": "Le taux normal de TVA aux EAU doit être de 5 %",
     "h": "Définissez le taux de la catégorie 'S' sur 5."
+  },
+  "aligned-ibrp-002-ae": {
+    "c": "profile",
+    "t": "Le format du processus métier PINT-AE (IBT-023) est invalide",
+    "h": "Définissez le type de processus métier (IBT-023) sur 'urn:peppol:bis:billing' ou 'urn:peppol:bis:selfbilling'."
+  },
+  "aligned-ibrp-004": {
+    "c": "math",
+    "t": "Le prix net d'article doit égaler le brut moins la remise (IBT-146)",
+    "h": "Recalculez le prix net de l'article (IBT-146) afin qu'il soit égal au prix brut (IBT-148) moins la remise sur prix (IBT-147)."
+  },
+  "aligned-ibrp-032": {
+    "c": "vat",
+    "t": "Une remise de document requiert un code de catégorie de TVA (IBT-095)",
+    "h": "Attribuez un code de catégorie de TVA (IBT-095) à chaque remise au niveau du document (IBG-20)."
+  },
+  "aligned-ibrp-037": {
+    "c": "vat",
+    "t": "Une majoration de document requiert un code de catégorie de TVA (IBT-102)",
+    "h": "Attribuez un code de catégorie de TVA (IBT-102) à chaque majoration au niveau du document (IBG-21)."
+  },
+  "aligned-ibrp-045": {
+    "c": "vat",
+    "t": "La ventilation TVA requiert une base imposable (IBT-116)",
+    "h": "Renseignez la base imposable par catégorie de TVA (IBT-116) pour chaque entrée de ventilation de TVA (IBG-23)."
+  },
+  "aligned-ibrp-046": {
+    "c": "vat",
+    "t": "La ventilation TVA requiert un montant de taxe (IBT-117)",
+    "h": "Renseignez le montant de TVA par catégorie (IBT-117) pour chaque entrée de ventilation de TVA (IBG-23)."
+  },
+  "aligned-ibrp-047": {
+    "c": "vat",
+    "t": "La ventilation TVA requiert un code de catégorie de TVA (IBT-118)",
+    "h": "Indiquez le code de catégorie de TVA (IBT-118) pour chaque entrée de ventilation de TVA (IBG-23)."
+  },
+  "aligned-ibrp-048": {
+    "c": "vat",
+    "t": "La ventilation TVA requiert un taux de catégorie de TVA (IBT-119)",
+    "h": "Saisissez le taux de catégorie de TVA (IBT-119) sur chaque entrée de ventilation de TVA (IBG-23), sauf pour les catégories exonérée ou hors champ TVA."
+  },
+  "aligned-ibrp-057": {
+    "c": "math",
+    "t": "La base et le pourcentage de remise doivent aller par paire (IBT-093/94)",
+    "h": "Renseignez ensemble le montant de base de la remise (IBT-093) et le pourcentage de remise (IBT-094), ou omettez les deux."
+  },
+  "aligned-ibrp-058": {
+    "c": "math",
+    "t": "La base et le pourcentage de majoration doivent aller par paire (IBT-100/101)",
+    "h": "Renseignez ensemble le montant de base de la majoration (IBT-100) et le pourcentage de majoration (IBT-101), ou omettez les deux."
+  },
+  "aligned-ibrp-ae-01-ae": {
+    "c": "vat",
+    "t": "Les articles en autoliquidation requièrent une ventilation TVA AE",
+    "h": "Ajoutez un groupe de ventilation de TVA (IBG-23) avec le code de catégorie de TVA 'AE' (autoliquidation) dans IBT-118."
+  },
+  "aligned-ibrp-ae-05-ae": {
+    "c": "vat",
+    "t": "Une ligne en autoliquidation requiert un taux de TVA d'article (IBT-152)",
+    "h": "Indiquez le taux de TVA applicable à l'article facturé (IBT-152) sur chaque ligne marquée en autoliquidation (IBT-151)."
+  },
+  "aligned-ibrp-ae-06": {
+    "c": "vat",
+    "t": "Le taux de TVA d'une remise en autoliquidation doit être nul (IBT-096)",
+    "h": "Définissez le taux de TVA de la remise au niveau du document (IBT-096) sur 0 lorsque sa catégorie de TVA (IBT-095) est l'autoliquidation."
+  },
+  "aligned-ibrp-ae-07": {
+    "c": "vat",
+    "t": "Le taux de TVA d'une majoration en autoliquidation doit être nul (IBT-103)",
+    "h": "Définissez le taux de TVA de la majoration au niveau du document (IBT-103) sur 0 lorsque sa catégorie de TVA (IBT-102) est l'autoliquidation."
   },
   "aligned-ibrp-ae-08-ae": {
     "c": "math",
@@ -2104,35 +2749,1240 @@
     "t": "Vérification requise pour IBT-117, IBT-118",
     "h": "Vérifiez et corrigez IBT-117, IBT-118 selon la spécification."
   },
+  "aligned-ibrp-e-01": {
+    "c": "vat",
+    "t": "Les articles exonérés requièrent une ventilation TVA exonérée (IBG-23)",
+    "h": "Incluez exactement un groupe de ventilation de TVA (IBG-23) avec le code de catégorie de TVA 'E' (exonéré de TVA) dans IBT-118."
+  },
+  "aligned-ibrp-e-05": {
+    "c": "vat",
+    "t": "Une ligne exonérée de TVA ne doit pas inclure de taux de TVA (IBT-152)",
+    "h": "Supprimez le taux de TVA de l'article facturé (IBT-152) de toute ligne de facture dont le code de catégorie de TVA (IBT-151) est exonéré."
+  },
+  "aligned-ibrp-e-06": {
+    "c": "vat",
+    "t": "Le taux de TVA d'une remise exonérée doit être nul (IBT-096)",
+    "h": "Définissez le taux de TVA de la remise au niveau du document (IBT-096) sur 0 lorsque sa catégorie de TVA (IBT-095) est exonérée de TVA."
+  },
+  "aligned-ibrp-e-07": {
+    "c": "vat",
+    "t": "Le taux de TVA d'une majoration exonérée doit être nul (IBT-103)",
+    "h": "Définissez le taux de TVA de la majoration au niveau du document (IBT-103) sur 0 lorsque sa catégorie de TVA (IBT-102) est exonérée de TVA."
+  },
+  "aligned-ibrp-e-08": {
+    "c": "math",
+    "t": "La base imposable exonérée ne correspond pas à la somme des lignes",
+    "h": "Recalculez la base imposable exonérée de TVA (IBT-116) afin qu'elle égale la somme des montants nets des lignes exonérées plus les majorations moins les remises."
+  },
+  "aligned-ibrp-e-09": {
+    "c": "vat",
+    "t": "Le montant de TVA de la catégorie exonérée doit être nul (IBT-117)",
+    "h": "Définissez le montant de TVA de la catégorie (IBT-117) sur 0 dans le groupe de ventilation de TVA exonérée (IBG-23)."
+  },
+  "aligned-ibrp-o-01": {
+    "c": "vat",
+    "t": "Les articles hors champ requièrent une ventilation TVA non soumise",
+    "h": "Incluez exactement un groupe de ventilation de TVA (IBG-23) avec le code de catégorie de TVA 'O' (hors champ TVA) dans IBT-118."
+  },
+  "aligned-ibrp-o-05": {
+    "c": "vat",
+    "t": "Une ligne hors champ ne doit pas inclure de taux de TVA (IBT-152)",
+    "h": "Supprimez le taux de TVA de l'article facturé (IBT-152) de toute ligne portant le code 'O' (hors champ TVA) dans IBT-151."
+  },
+  "aligned-ibrp-o-06": {
+    "c": "vat",
+    "t": "Une remise hors champ doit omettre le taux de TVA (IBT-096)",
+    "h": "Supprimez le taux de TVA (IBT-096) de toute remise au niveau du document portant le code 'O' (hors champ TVA) dans IBT-095."
+  },
+  "aligned-ibrp-o-07": {
+    "c": "vat",
+    "t": "Une majoration hors champ doit omettre le taux de TVA (IBT-103)",
+    "h": "Supprimez le taux de TVA (IBT-103) de toute majoration au niveau du document portant le code 'O' (hors champ TVA) dans IBT-102."
+  },
+  "aligned-ibrp-o-08": {
+    "c": "math",
+    "t": "La base imposable hors champ ne correspond pas à la somme des lignes",
+    "h": "Recalculez la base imposable hors champ TVA (IBT-116) comme la somme des lignes correspondantes plus les majorations moins les remises."
+  },
+  "aligned-ibrp-o-09": {
+    "c": "vat",
+    "t": "Le montant de TVA hors champ doit être nul (IBT-117)",
+    "h": "Définissez le montant de TVA de la catégorie (IBT-117) sur 0 dans le groupe de ventilation de TVA hors champ (IBG-23)."
+  },
   "aligned-ibrp-o-11-ae": {
     "c": "vat",
     "t": "Vérification requise pour IBT-118, IBT-119",
     "h": "Vérifiez et corrigez IBT-118, IBT-119 selon la spécification."
+  },
+  "aligned-ibrp-s-01": {
+    "c": "vat",
+    "t": "Les articles au taux normal requièrent une ventilation TVA standard",
+    "h": "Ajoutez au moins un groupe de ventilation de TVA (IBG-23) avec le code de catégorie de TVA 'S' (taux normal) dans IBT-118."
+  },
+  "aligned-ibrp-s-05": {
+    "c": "vat",
+    "t": "Le taux de TVA d'une ligne au taux normal doit dépasser zéro (IBT-152)",
+    "h": "Saisissez un taux de TVA supérieur à 0 dans IBT-152 sur chaque ligne dont le code de catégorie de TVA (IBT-151) est au taux normal."
+  },
+  "aligned-ibrp-s-06": {
+    "c": "vat",
+    "t": "Le taux de TVA d'une remise au taux normal doit dépasser zéro",
+    "h": "Saisissez un taux de TVA supérieur à 0 dans IBT-096 pour toute remise au niveau du document classée au taux normal."
+  },
+  "aligned-ibrp-s-07": {
+    "c": "vat",
+    "t": "Le taux de TVA d'une majoration au taux normal doit dépasser zéro",
+    "h": "Saisissez un taux de TVA supérieur à 0 dans IBT-103 pour toute majoration au niveau du document classée au taux normal."
+  },
+  "aligned-ibrp-s-08": {
+    "c": "math",
+    "t": "La base imposable au taux normal ne correspond pas à la somme des lignes",
+    "h": "Recalculez chaque base imposable au taux normal (IBT-116) par taux comme la somme des lignes correspondantes plus les majorations moins les remises."
+  },
+  "aligned-ibrp-s-09": {
+    "c": "math",
+    "t": "La TVA au taux normal doit égaler la base imposable multipliée par le taux",
+    "h": "Recalculez le montant de TVA de la catégorie (IBT-117) afin qu'il égale la base imposable (IBT-116) multipliée par le taux de TVA (IBT-119)."
   },
   "aligned-ibrp-s-10": {
     "c": "vat",
     "t": "Vérification requise pour IBT-185, IBT-186",
     "h": "Vérifiez et corrigez IBT-185, IBT-186 selon la spécification."
   },
+  "aligned-ibrp-sr-12": {
+    "c": "vat",
+    "t": "L'identifiant fiscal du vendeur (IBT-031) ne peut apparaître qu'une fois",
+    "h": "Supprimez les éléments d'identifiant fiscal du vendeur (IBT-031) en double afin d'en fournir au plus un."
+  },
+  "aligned-ibrp-z-01": {
+    "c": "vat",
+    "t": "Les articles à taux zéro requièrent une ventilation TVA à taux zéro",
+    "h": "Incluez exactement un groupe de ventilation de TVA (IBG-23) avec le code de catégorie de TVA 'Z' (taux zéro) dans IBT-118."
+  },
+  "aligned-ibrp-z-05": {
+    "c": "vat",
+    "t": "Le taux de TVA d'une ligne à taux zéro doit égaler zéro (IBT-152)",
+    "h": "Définissez le taux de TVA de l'article facturé (IBT-152) sur 0 sur chaque ligne portant le code de catégorie de TVA 'Z' (taux zéro)."
+  },
+  "aligned-ibrp-z-06": {
+    "c": "vat",
+    "t": "Le taux de TVA d'une remise à taux zéro doit être nul (IBT-096)",
+    "h": "Définissez le taux de TVA de la remise au niveau du document (IBT-096) sur 0 lorsque sa catégorie de TVA (IBT-095) est à taux zéro."
+  },
+  "aligned-ibrp-z-07": {
+    "c": "vat",
+    "t": "Le taux de TVA d'une majoration à taux zéro doit être nul (IBT-103)",
+    "h": "Définissez le taux de TVA de la majoration au niveau du document (IBT-103) sur 0 lorsque sa catégorie de TVA (IBT-102) est à taux zéro."
+  },
+  "aligned-ibrp-z-08": {
+    "c": "math",
+    "t": "La base imposable à taux zéro ne correspond pas à la somme des lignes",
+    "h": "Recalculez la base imposable à taux zéro (IBT-116) comme la somme des lignes à taux zéro plus les majorations moins les remises."
+  },
+  "aligned-ibrp-z-09": {
+    "c": "vat",
+    "t": "Le montant de TVA à taux zéro doit être nul (IBT-117)",
+    "h": "Définissez le montant de TVA de la catégorie (IBT-117) sur 0 dans le groupe de ventilation de TVA à taux zéro (IBG-23)."
+  },
+  "ibr-001": {
+    "c": "profile",
+    "t": "La facture doit inclure un identifiant de spécification (IBT-024)",
+    "h": "Ajoutez l'identifiant de spécification (IBT-024) dans l'en-tête du document."
+  },
   "ibr-001-ae": {
     "c": "code",
     "t": "Numéro TRN vendeur EAU invalide",
     "h": "Saisissez un numéro TRN émirati valide de 15 chiffres commençant par 100."
+  },
+  "ibr-002": {
+    "c": "id",
+    "t": "La facture doit comporter un numéro de facture (IBT-001)",
+    "h": "Saisissez un numéro de facture ou d'avoir non vide dans IBT-001."
+  },
+  "ibr-002-ae": {
+    "c": "format",
+    "t": "Le taux de change est limité à 6 décimales (BTAE-04)",
+    "h": "Arrondissez le taux de change (BTAE-04) à au plus 6 décimales."
+  },
+  "ibr-003": {
+    "c": "mandatory",
+    "t": "La facture doit comporter une date d'émission (IBT-002)",
+    "h": "Renseignez la date d'émission de la facture (IBT-002) au format YYYY-MM-DD."
+  },
+  "ibr-004": {
+    "c": "code",
+    "t": "Le document doit comporter un code de type de facture ou d'avoir (IBT-003)",
+    "h": "Indiquez le code de type de facture ou d'avoir (IBT-003) dans l'en-tête du document."
+  },
+  "ibr-005": {
+    "c": "code",
+    "t": "La facture doit comporter un code devise du document (IBT-005)",
+    "h": "Saisissez un code devise ISO 4217 à 3 lettres valide dans IBT-005."
+  },
+  "ibr-005-ae": {
+    "c": "code",
+    "t": "La fréquence de facturation doit utiliser un code EAU valide (BTAE-06)",
+    "h": "Sélectionnez un code valide dans la liste des fréquences de facturation des Émirats arabes unis pour BTAE-06."
+  },
+  "ibr-006": {
+    "c": "mandatory",
+    "t": "La facture doit inclure le nom du vendeur (IBT-027)",
+    "h": "Saisissez le nom du vendeur (IBT-027) dans la section vendeur (IBG-04)."
+  },
+  "ibr-006-ae": {
+    "c": "vat",
+    "t": "Une ligne en autoliquidation EAU requiert un code biens RCM (BTAE-09)",
+    "h": "Sélectionnez un code valide dans la liste des biens ou services soumis à RCM aux Émirats arabes unis dans BTAE-09 pour les lignes en autoliquidation."
+  },
+  "ibr-007": {
+    "c": "mandatory",
+    "t": "La facture doit inclure le nom de l'acheteur (IBT-044)",
+    "h": "Saisissez le nom de l'acheteur (IBT-044) dans la section acheteur (IBG-07)."
+  },
+  "ibr-007-ae": {
+    "c": "id",
+    "t": "Une facture en zone franche requiert l'identifiant bénéficiaire (BTAE-01)",
+    "h": "Renseignez l'identifiant du bénéficiaire (BTAE-01) lorsque le code de type de transaction de facture (BTAE-02) indique une zone franche (1XXXXXXX)."
+  },
+  "ibr-008": {
+    "c": "mandatory",
+    "t": "La facture doit inclure l'adresse postale du vendeur (IBG-05)",
+    "h": "Ajoutez le groupe d'adresse postale du vendeur (IBG-05) dans la section vendeur."
+  },
+  "ibr-009": {
+    "c": "code",
+    "t": "L'adresse du vendeur doit inclure un code pays (IBT-040)",
+    "h": "Renseignez un code pays ISO 3166-1 valide dans le code pays du vendeur (IBT-040)."
+  },
+  "ibr-010": {
+    "c": "mandatory",
+    "t": "La facture doit inclure l'adresse postale de l'acheteur (IBG-08)",
+    "h": "Ajoutez le groupe d'adresse postale de l'acheteur (IBG-08) dans la section acheteur."
+  },
+  "ibr-010-ae": {
+    "c": "id",
+    "t": "Le passeport de l'acheteur requiert le pays d'émission (BTAE-19)",
+    "h": "Renseignez le code pays d'émission du passeport (BTAE-19) lorsque le type d'identifiant légal de l'acheteur (BTAE-16) est un passeport."
+  },
+  "ibr-011": {
+    "c": "code",
+    "t": "L'adresse de l'acheteur doit inclure un code pays (IBT-055)",
+    "h": "Renseignez un code pays ISO 3166-1 valide dans le code pays de l'acheteur (IBT-055)."
+  },
+  "ibr-011-ae": {
+    "c": "code",
+    "t": "Le pays du passeport acheteur doit suivre ISO 3166-1 (BTAE-19)",
+    "h": "Remplacez le code pays d'émission du passeport de l'acheteur (BTAE-19) par un code pays ISO 3166-1 alpha-2 valide."
+  },
+  "ibr-012": {
+    "c": "mandatory",
+    "t": "La facture doit comporter la somme des montants nets de ligne (IBT-106)",
+    "h": "Renseignez la somme des montants nets des lignes de facture (IBT-106) dans les totaux du document (IBG-22)."
+  },
+  "ibr-012-ae": {
+    "c": "id",
+    "t": "Le passeport du vendeur requiert le pays d'émission (BTAE-18)",
+    "h": "Renseignez le code pays d'émission du passeport (BTAE-18) lorsque le type d'identifiant légal du vendeur (BTAE-15) est un passeport."
+  },
+  "ibr-013": {
+    "c": "mandatory",
+    "t": "La facture doit comporter le montant total hors taxe (IBT-109)",
+    "h": "Renseignez le montant total de la facture hors taxe (IBT-109) dans les totaux du document (IBG-22)."
+  },
+  "ibr-013-ae": {
+    "c": "code",
+    "t": "Le pays du passeport vendeur doit suivre ISO 3166-1 (BTAE-18)",
+    "h": "Remplacez le code pays d'émission du passeport du vendeur (BTAE-18) par un code pays ISO 3166-1 alpha-2 valide."
+  },
+  "ibr-014": {
+    "c": "mandatory",
+    "t": "La facture doit comporter le montant total TTC (IBT-112)",
+    "h": "Renseignez le montant total de la facture taxe incluse (IBT-112) dans les totaux du document (IBG-22)."
+  },
+  "ibr-015": {
+    "c": "mandatory",
+    "t": "La facture doit comporter le montant dû à payer (IBT-115)",
+    "h": "Renseignez le montant dû à payer (IBT-115) dans les totaux du document (IBG-22)."
+  },
+  "ibr-016": {
+    "c": "mandatory",
+    "t": "La facture doit contenir au moins une ligne de facture (IBG-25)",
+    "h": "Ajoutez au moins une ligne de facture (IBG-25) au document."
+  },
+  "ibr-017": {
+    "c": "payment",
+    "t": "Le nom du bénéficiaire (IBT-059) est requis s'il diffère du vendeur",
+    "h": "Saisissez le nom du bénéficiaire (IBT-059) lorsqu'une partie bénéficiaire distincte (IBG-10) est indiquée."
+  },
+  "ibr-018": {
+    "c": "mandatory",
+    "t": "Le représentant fiscal du vendeur requiert un nom (IBT-062)",
+    "h": "Renseignez le nom du représentant fiscal du vendeur (IBT-062) lorsqu'un représentant fiscal (IBG-11) est présent."
+  },
+  "ibr-019": {
+    "c": "mandatory",
+    "t": "Le représentant fiscal du vendeur requiert une adresse (IBG-12)",
+    "h": "Renseignez l'adresse postale du représentant fiscal du vendeur (IBG-12) lorsqu'un représentant fiscal (IBG-11) est présent."
+  },
+  "ibr-020": {
+    "c": "code",
+    "t": "L'adresse du représentant fiscal requiert un code pays (IBT-069)",
+    "h": "Saisissez un code pays ISO 3166-1 valide dans le code pays du représentant fiscal (IBT-069)."
+  },
+  "ibr-021": {
+    "c": "id",
+    "t": "Chaque ligne de facture requiert un identifiant de ligne (IBT-126)",
+    "h": "Attribuez un identifiant de ligne de facture unique (IBT-126) à chaque ligne de facture (IBG-25)."
+  },
+  "ibr-022": {
+    "c": "mandatory",
+    "t": "Chaque ligne de facture requiert une quantité (IBT-129)",
+    "h": "Saisissez la quantité facturée (IBT-129) sur chaque ligne de facture (IBG-25)."
+  },
+  "ibr-023": {
+    "c": "code",
+    "t": "La quantité de ligne de facture requiert un code unité (IBT-130)",
+    "h": "Indiquez un code d'unité de mesure UN/ECE valide (IBT-130) pour la quantité de chaque ligne de facture."
+  },
+  "ibr-024": {
+    "c": "mandatory",
+    "t": "Chaque ligne de facture requiert un montant net (IBT-131)",
+    "h": "Renseignez le montant net de la ligne de facture (IBT-131) sur chaque ligne de facture (IBG-25)."
+  },
+  "ibr-025": {
+    "c": "mandatory",
+    "t": "Chaque ligne de facture doit inclure un nom d'article (IBT-153)",
+    "h": "Saisissez le nom de l'article (IBT-153) sur chaque ligne de facture (IBG-25)."
+  },
+  "ibr-026": {
+    "c": "mandatory",
+    "t": "Chaque ligne de facture doit comporter un prix net d'article (IBT-146)",
+    "h": "Renseignez le prix net de l'article (IBT-146) sur chaque ligne de facture (IBG-25)."
+  },
+  "ibr-027": {
+    "c": "format",
+    "t": "Le prix net d'article ne peut pas être négatif (IBT-146)",
+    "h": "Modifiez le prix net de l'article (IBT-146) en zéro ou en un nombre positif, et représentez les déductions par une quantité négative ou des remises."
+  },
+  "ibr-028": {
+    "c": "format",
+    "t": "Le prix brut d'article ne peut pas être négatif (IBT-148)",
+    "h": "Définissez le prix brut de l'article (IBT-148) sur zéro ou sur une valeur positive."
+  },
+  "ibr-029": {
+    "c": "format",
+    "t": "La fin de période de facturation précède le début (IBT-073/74)",
+    "h": "Corrigez la date de fin de période de facturation (IBT-074) afin qu'elle soit égale ou postérieure à la date de début (IBT-073)."
+  },
+  "ibr-030": {
+    "c": "format",
+    "t": "La fin de période de ligne précède le début (IBT-134/135)",
+    "h": "Corrigez la date de fin de période de ligne de facture (IBT-135) afin qu'elle soit égale ou postérieure à la date de début (IBT-134)."
+  },
+  "ibr-031": {
+    "c": "mandatory",
+    "t": "Une remise de document requiert un montant (IBT-092)",
+    "h": "Saisissez le montant de la remise au niveau du document (IBT-092) pour chaque remise (IBG-20)."
+  },
+  "ibr-033": {
+    "c": "mandatory",
+    "t": "Une remise de document requiert un motif ou un code (IBT-097/98)",
+    "h": "Indiquez un motif de remise au niveau du document (IBT-097) ou un code de motif (IBT-098) sur chaque remise."
+  },
+  "ibr-036": {
+    "c": "mandatory",
+    "t": "Une majoration de document requiert un montant (IBT-099)",
+    "h": "Saisissez le montant de la majoration au niveau du document (IBT-099) pour chaque majoration (IBG-21)."
+  },
+  "ibr-038": {
+    "c": "mandatory",
+    "t": "Une majoration de document requiert un motif ou un code (IBT-104/105)",
+    "h": "Indiquez un motif de majoration au niveau du document (IBT-104) ou un code de motif (IBT-105) sur chaque majoration."
+  },
+  "ibr-041": {
+    "c": "mandatory",
+    "t": "Une remise de ligne requiert un montant (IBT-136)",
+    "h": "Saisissez le montant de la remise de ligne de facture (IBT-136) pour chaque remise de ligne (IBG-27)."
+  },
+  "ibr-042": {
+    "c": "mandatory",
+    "t": "Une remise de ligne requiert un motif ou un code (IBT-139/140)",
+    "h": "Indiquez un motif de remise de ligne de facture (IBT-139) ou un code de motif (IBT-140) sur chaque remise de ligne."
+  },
+  "ibr-043": {
+    "c": "mandatory",
+    "t": "Une majoration de ligne requiert un montant (IBT-141)",
+    "h": "Saisissez le montant de la majoration de ligne de facture (IBT-141) pour chaque majoration de ligne (IBG-28)."
+  },
+  "ibr-044": {
+    "c": "mandatory",
+    "t": "Une majoration de ligne requiert un motif ou un code (IBT-144/145)",
+    "h": "Indiquez un motif de majoration de ligne de facture (IBT-144) ou un code de motif (IBT-145) sur chaque majoration de ligne."
+  },
+  "ibr-049": {
+    "c": "payment",
+    "t": "Une instruction de paiement requiert un code de moyen (IBT-081)",
+    "h": "Renseignez un code de type de moyen de paiement valide (IBT-081) dans chaque groupe d'instructions de paiement (IBG-16)."
+  },
+  "ibr-052": {
+    "c": "id",
+    "t": "Un document justificatif requiert une référence (IBT-122)",
+    "h": "Renseignez un identifiant de référence de document justificatif (IBT-122) pour chaque document justificatif supplémentaire (IBG-24)."
+  },
+  "ibr-053": {
+    "c": "vat",
+    "t": "La devise fiscale requiert le total des taxes en devise comptable",
+    "h": "Renseignez le montant total des taxes de la facture en devise comptable (IBT-111) lorsque le code devise de comptabilisation fiscale (IBT-006) est défini."
+  },
+  "ibr-054": {
+    "c": "mandatory",
+    "t": "Un attribut d'article doit inclure un nom et une valeur (IBG-32)",
+    "h": "Ajoutez à la fois un nom d'attribut d'article (IBT-160) et une valeur (IBT-161) dans chaque groupe d'attributs d'article (IBG-32)."
+  },
+  "ibr-055": {
+    "c": "mandatory",
+    "t": "Le groupe facture précédente requiert un numéro de référence (IBT-025)",
+    "h": "Saisissez le numéro de référence de la facture précédente (IBT-025) dans chaque groupe de référence à une facture précédente (IBG-03)."
   },
   "ibr-055-ae": {
     "c": "mandatory",
     "t": "Vérification requise pour IBT-003",
     "h": "Vérifiez et corrigez IBT-003 selon la spécification."
   },
+  "ibr-056": {
+    "c": "mandatory",
+    "t": "Le représentant fiscal du vendeur requiert un identifiant fiscal (IBT-063)",
+    "h": "Indiquez l'identifiant fiscal du représentant fiscal du vendeur (IBT-063) dès qu'un représentant fiscal (IBG-11) est présent."
+  },
+  "ibr-057": {
+    "c": "mandatory",
+    "t": "L'adresse de livraison requiert un code pays (IBT-080)",
+    "h": "Ajoutez un code pays de livraison valide (IBT-080) dans chaque bloc d'adresse de livraison (IBG-15)."
+  },
+  "ibr-062": {
+    "c": "id",
+    "t": "L'adresse électronique du vendeur requiert un identifiant de schéma (IBT-034)",
+    "h": "Précisez l'attribut d'identifiant de schéma sur l'adresse électronique du vendeur (IBT-034)."
+  },
+  "ibr-063": {
+    "c": "id",
+    "t": "L'adresse électronique de l'acheteur requiert un identifiant de schéma (IBT-049)",
+    "h": "Précisez l'attribut d'identifiant de schéma sur l'adresse électronique de l'acheteur (IBT-049)."
+  },
+  "ibr-064": {
+    "c": "id",
+    "t": "L'identifiant standard de l'article requiert un identifiant de schéma (IBT-157)",
+    "h": "Ajoutez l'attribut de schéma d'identification à chaque identifiant standard d'article (IBT-157)."
+  },
+  "ibr-065": {
+    "c": "id",
+    "t": "La classification de l'article requiert un identifiant de schéma (IBT-158)",
+    "h": "Ajoutez l'attribut d'identifiant de schéma de classification à chaque identifiant de classification d'article (IBT-158)."
+  },
+  "ibr-066": {
+    "c": "payment",
+    "t": "La facture autorise au plus un compte de carte de paiement (IBG-18)",
+    "h": "Supprimez les blocs de compte de carte de paiement (IBG-18) en double afin qu'un seul compte de carte figure sur la facture."
+  },
+  "ibr-067": {
+    "c": "payment",
+    "t": "La facture autorise au plus un mandat de paiement (IBG-19)",
+    "h": "Supprimez les blocs de mandat de paiement (IBG-19) en trop afin qu'un seul mandat figure sur la facture."
+  },
+  "ibr-068": {
+    "c": "id",
+    "t": "Les identifiants GLN doivent respecter le format GS1",
+    "h": "Corrigez la clé de contrôle et le format GS1 à 13 chiffres du numéro GLN dans tous les champs d'identifiant de tiers, de point d'accès et d'immatriculation légale."
+  },
+  "ibr-069": {
+    "c": "id",
+    "t": "Format du numéro d'organisation norvégien invalide",
+    "h": "Saisissez un numéro d'organisation norvégien valide à 9 chiffres satisfaisant au contrôle Mod-11 dans tous les champs d'identifiant concernés."
+  },
+  "ibr-070": {
+    "c": "id",
+    "t": "Format du numéro d'organisation danois CVR invalide",
+    "h": "Saisissez un numéro CVR danois valide à 8 chiffres dans le champ d'identifiant de point d'accès, de tiers ou d'immatriculation légale concerné."
+  },
+  "ibr-071": {
+    "c": "schema",
+    "t": "Un document joint ne peut mêler identifiant d'objet et pièce jointe",
+    "h": "Séparez l'identifiant d'objet facturé (IBT-018) et la pièce jointe binaire (IBT-125) dans deux entrées distinctes de pièces justificatives (IBG-24)."
+  },
+  "ibr-072": {
+    "c": "schema",
+    "t": "Un document joint ne peut mêler identifiant d'objet et description",
+    "h": "Séparez l'identifiant d'objet facturé (IBT-018) et la description du document (IBT-123) dans deux entrées distinctes de pièces justificatives (IBG-24)."
+  },
+  "ibr-073": {
+    "c": "format",
+    "t": "Les dates de la facture doivent utiliser le format YYYY-MM-DD",
+    "h": "Reformatez tous les champs de date (émission, échéance, exigibilité de la TVA, périodes) au format strict ISO 8601 YYYY-MM-DD."
+  },
+  "ibr-074": {
+    "c": "format",
+    "t": "L'objet binaire joint requiert un type MIME (IBT-125-1)",
+    "h": "Ajoutez un attribut de type de média MIME valide (IBT-125-1) à chaque pièce jointe binaire intégrée (IBT-125)."
+  },
+  "ibr-075": {
+    "c": "format",
+    "t": "L'objet binaire joint requiert un nom de fichier (IBT-125-2)",
+    "h": "Indiquez un attribut de nom de fichier (IBT-125-2) sur chaque élément de pièce jointe binaire intégrée (IBT-125)."
+  },
+  "ibr-076": {
+    "c": "profile",
+    "t": "L'identifiant de processus métier est obligatoire (IBT-023)",
+    "h": "Ajoutez l'identifiant de type de processus métier (IBT-023) dans l'en-tête de la facture."
+  },
+  "ibr-077": {
+    "c": "vat",
+    "t": "La devise comptable de TVA doit différer de la devise de facture",
+    "h": "Supprimez la devise comptable de TVA (IBT-006) ou choisissez un code devise différent de la devise de la facture (IBT-005)."
+  },
+  "ibr-078": {
+    "c": "schema",
+    "t": "Un seul identifiant d'objet facturé est autorisé au niveau document",
+    "h": "Conservez au plus un identifiant d'objet facturé au niveau du document (IBT-018) et supprimez tout doublon."
+  },
+  "ibr-079": {
+    "c": "format",
+    "t": "Le document ne doit pas contenir d'éléments XML vides",
+    "h": "Renseignez chaque élément vide avec une valeur valide ou supprimez les balises vides inutilisées de la facture."
+  },
+  "ibr-080": {
+    "c": "mandatory",
+    "t": "L'adresse électronique de l'acheteur est obligatoire (IBT-049)",
+    "h": "Indiquez l'adresse électronique de l'acheteur (IBT-049) accompagnée de son identifiant de schéma."
+  },
+  "ibr-081": {
+    "c": "mandatory",
+    "t": "L'adresse électronique du vendeur est obligatoire (IBT-034)",
+    "h": "Indiquez l'adresse électronique du vendeur (IBT-034) et son identifiant de schéma dans le bloc vendeur."
+  },
+  "ibr-082": {
+    "c": "format",
+    "t": "L'indicateur de remise ou majoration doit valoir 'true' ou 'false'",
+    "h": "Définissez l'indicateur de majoration de chaque remise ou majoration strictement en minuscules sur 'true' ou 'false'."
+  },
+  "ibr-083": {
+    "c": "math",
+    "t": "Les majorations au niveau du prix sont interdites (IBT-147)",
+    "h": "Définissez l'indicateur de remise/majoration au niveau du prix sur 'false' et déclarez toute majoration au niveau de la ligne de facture ou du document."
+  },
+  "ibr-084": {
+    "c": "math",
+    "t": "Les totaux de TVA dans les deux devises doivent avoir le même signe",
+    "h": "Vérifiez que le montant total de TVA de la facture (IBT-110) et le montant de TVA en devise comptable (IBT-111) sont tous deux positifs ou tous deux négatifs."
+  },
+  "ibr-085": {
+    "c": "format",
+    "t": "Le début de période de ligne doit être dans la période de facture",
+    "h": "Ajustez la date de début de période de ligne de facture (IBT-134) afin qu'elle soit comprise dans la période de facturation d'en-tête (IBG-14)."
+  },
+  "ibr-086": {
+    "c": "format",
+    "t": "La fin de période de ligne doit être dans la période de facture",
+    "h": "Ajustez la date de fin de période de ligne de facture (IBT-135) afin qu'elle soit comprise dans la période de facturation d'en-tête (IBG-14)."
+  },
+  "ibr-087": {
+    "c": "math",
+    "t": "La quantité de base du prix d'article doit être supérieure à zéro",
+    "h": "Définissez la quantité de base du prix d'article (IBT-149) sur un nombre strictement supérieur à zéro."
+  },
+  "ibr-088": {
+    "c": "code",
+    "t": "L'unité de base du prix doit correspondre à l'unité facturée",
+    "h": "Alignez le code unité de la quantité de base du prix d'article (IBT-150) sur le code unité de la quantité facturée (IBT-130) de la ligne."
+  },
+  "ibr-089": {
+    "c": "schema",
+    "t": "Un seul identifiant d'objet facturé autorisé par ligne (IBG-25)",
+    "h": "Supprimez les identifiants d'objet facturé en double au niveau ligne (IBT-128) afin que chaque ligne de facture (IBG-25) en contienne au plus un."
+  },
+  "ibr-090": {
+    "c": "schema",
+    "t": "Une seule référence de projet est autorisée au niveau document",
+    "h": "Supprimez les références de projet en double (IBT-011) afin qu'une seule figure au niveau du document."
+  },
+  "ibr-091": {
+    "c": "format",
+    "t": "Le montant net à payer autorise au plus deux décimales (IBT-115)",
+    "h": "Arrondissez le montant net à payer (IBT-115) à deux décimales au maximum."
+  },
+  "ibr-092": {
+    "c": "schema",
+    "t": "Impossible de mêler avis d'expédition en en-tête et en ligne",
+    "h": "Supprimez soit la référence d'avis d'expédition au niveau du document (IBT-016), soit les références au niveau ligne (IBT-184) afin de n'utiliser qu'un seul niveau."
+  },
+  "ibr-093": {
+    "c": "payment",
+    "t": "Montant total payé requis lorsqu'un montant payé existe en ligne",
+    "h": "Indiquez le montant total payé ou d'acompte (IBT-113) au niveau du document dès qu'un montant payé (IBT-180) est présent."
+  },
+  "ibr-094": {
+    "c": "schema",
+    "t": "La référence de contrat ne peut apparaître qu'une fois (IBT-012)",
+    "h": "Supprimez les références de contrat en double (IBT-012) afin qu'au plus une référence soit présente."
+  },
+  "ibr-095": {
+    "c": "schema",
+    "t": "La référence d'avis de réception est autorisée une fois (IBT-015)",
+    "h": "Supprimez les références d'avis de réception en double (IBT-015) afin qu'au plus une soit incluse."
+  },
+  "ibr-096": {
+    "c": "schema",
+    "t": "La référence d'avis d'expédition est autorisée une fois (IBT-016)",
+    "h": "Supprimez les références d'avis d'expédition en double (IBT-016) afin qu'au plus une soit incluse."
+  },
+  "ibr-097": {
+    "c": "schema",
+    "t": "Le bloc période de facturation est autorisé au plus une fois (IBG-14)",
+    "h": "Regroupez ou supprimez les blocs de période de facturation en double au niveau document (IBG-14) afin qu'il n'en existe qu'un seul."
+  },
+  "ibr-098": {
+    "c": "schema",
+    "t": "Le nom du vendeur ne peut apparaître qu'une seule fois (IBT-027)",
+    "h": "Supprimez les éléments de nom du vendeur en double (IBT-027) afin qu'un seul nom de vendeur soit présent."
+  },
+  "ibr-099": {
+    "c": "schema",
+    "t": "Le nom commercial du vendeur est autorisé au plus une fois (IBT-028)",
+    "h": "Supprimez les éléments de nom commercial du vendeur en double (IBT-028) afin qu'au plus un soit présent."
+  },
+  "ibr-100": {
+    "c": "schema",
+    "t": "Identifiant légal du vendeur autorisé une seule fois (IBT-030)",
+    "h": "Supprimez les identifiants d'immatriculation légale du vendeur en trop (IBT-030) afin qu'au plus un apparaisse."
+  },
+  "ibr-101": {
+    "c": "schema",
+    "t": "Mentions légales complémentaires du vendeur autorisées une fois (IBT-033)",
+    "h": "Regroupez ou supprimez les champs supplémentaires d'informations légales du vendeur (IBT-033) afin qu'au plus un soit présent."
+  },
+  "ibr-101-ae": {
+    "c": "mandatory",
+    "t": "La licence commerciale de l'acheteur requiert l'autorité (BTAE-11)",
+    "h": "Indiquez le nom de l'autorité émettrice (BTAE-11) lorsque le type d'immatriculation légale de l'acheteur (BTAE-16) est une licence commerciale."
+  },
+  "ibr-102": {
+    "c": "schema",
+    "t": "Le nom de l'acheteur ne peut apparaître qu'une seule fois (IBT-044)",
+    "h": "Supprimez les éléments de nom de l'acheteur en double (IBT-044) afin qu'un seul nom d'acheteur soit présent."
+  },
+  "ibr-102-ae": {
+    "c": "vat",
+    "t": "La base imposable du régime de la marge doit égaler la somme des lignes",
+    "h": "Définissez la base imposable de la catégorie de TVA (IBT-116) pour la TVA supplémentaire au taux normal (IBT-118) égale à la somme des montants nets des lignes correspondantes (IBT-131)."
+  },
+  "ibr-103": {
+    "c": "schema",
+    "t": "Identifiant légal de l'acheteur autorisé une seule fois (IBT-047)",
+    "h": "Supprimez les identifiants d'immatriculation légale de l'acheteur en double (IBT-047) afin qu'au plus un apparaisse."
+  },
+  "ibr-103-ae": {
+    "c": "vat",
+    "t": "Les lignes en autoliquidation requièrent le n° TVA acheteur (IBT-048)",
+    "h": "Saisissez le numéro d'identification TVA de l'acheteur (IBT-048) lorsqu'une ligne de facture utilise l'autoliquidation de la TVA (IBT-151)."
+  },
+  "ibr-104": {
+    "c": "schema",
+    "t": "L'identifiant fiscal de l'acheteur est autorisé au plus une fois (IBT-048)",
+    "h": "Supprimez les identifiants fiscaux de l'acheteur en double (IBT-048) afin qu'au plus un soit présent."
+  },
+  "ibr-104-ae": {
+    "c": "mandatory",
+    "t": "Le bloc TVA de ligne requiert les montants ligne et TVA en AED",
+    "h": "Indiquez à la fois le montant de ligne de facture en AED (BTAE-10) et le montant de TVA de ligne en AED (BTAE-08) lorsque les informations TVA de ligne (IBG-30) sont présentes."
+  },
+  "ibr-105": {
+    "c": "schema",
+    "t": "L'identifiant du bénéficiaire est autorisé au plus une fois (IBT-060)",
+    "h": "Supprimez les identifiants du bénéficiaire en double (IBT-060) lorsque le bénéficiaire (IBG-10) diffère du vendeur (IBG-04)."
+  },
+  "ibr-105-ae": {
+    "c": "vat",
+    "t": "Les lignes au régime de la marge requièrent une ventilation TVA (IBG-23)",
+    "h": "Incluez exactement un groupe de ventilation de la TVA (IBG-23) avec le code de catégorie de TVA supplémentaire au taux normal (IBT-118) lorsqu'il est utilisé sur des lignes."
+  },
+  "ibr-106": {
+    "c": "schema",
+    "t": "L'identifiant légal du bénéficiaire est autorisé une fois (IBT-061)",
+    "h": "Supprimez les identifiants légaux du bénéficiaire en double (IBT-061) lorsque le bénéficiaire (IBG-10) diffère du vendeur (IBG-04)."
+  },
+  "ibr-107": {
+    "c": "schema",
+    "t": "Le bloc d'informations de livraison est autorisé une fois (IBG-13)",
+    "h": "Regroupez les détails de livraison dans un seul bloc d'informations de livraison (IBG-13) et supprimez les doublons."
+  },
+  "ibr-108": {
+    "c": "schema",
+    "t": "Le nom du destinataire de livraison est autorisé une fois (IBT-070)",
+    "h": "Supprimez les noms de destinataire de livraison en double (IBT-070) afin qu'au plus un soit présent."
+  },
+  "ibr-108-ae": {
+    "c": "vat",
+    "t": "Le montant de TVA de la ventilation du régime de la marge doit être nul",
+    "h": "Définissez le montant de TVA de la catégorie (IBT-117) à 0 dans le groupe de ventilation de la TVA (IBG-23) de la TVA supplémentaire au taux normal."
+  },
+  "ibr-109": {
+    "c": "schema",
+    "t": "La ligne de commande référencée est autorisée une fois par ligne (IBT-132)",
+    "h": "Supprimez les identifiants de ligne de bon de commande en double (IBT-132) afin que chaque ligne de facture en comporte au plus un."
+  },
+  "ibr-110": {
+    "c": "schema",
+    "t": "Le bloc période de ligne de facture est autorisé une fois (IBG-26)",
+    "h": "Supprimez les blocs de période de ligne de facture en double (IBG-26) afin que chaque ligne en comporte au plus un."
+  },
+  "ibr-111": {
+    "c": "schema",
+    "t": "La remise sur prix d'article est autorisée au plus une fois (IBT-147)",
+    "h": "Supprimez les éléments de remise sur prix d'article en double (IBT-147) afin qu'au plus un figure par prix de ligne."
+  },
+  "ibr-111-ae": {
+    "c": "vat",
+    "t": "Le taux de TVA d'une ligne au régime de la marge ne peut être nul (IBT-152)",
+    "h": "Définissez un taux de TVA d'article facturé non nul (IBT-152) sur les lignes classées en TVA supplémentaire au taux normal (IBT-151)."
+  },
+  "ibr-112": {
+    "c": "schema",
+    "t": "Le nom commercial de l'acheteur est autorisé au plus une fois (IBT-045)",
+    "h": "Supprimez les éléments de nom commercial de l'acheteur en double (IBT-045) afin qu'au plus un soit présent."
+  },
+  "ibr-113": {
+    "c": "id",
+    "t": "Format du numéro d'entreprise belge invalide",
+    "h": "Saisissez un numéro d'entreprise belge valide à 10 chiffres (commençant par 0 ou 1 et satisfaisant au contrôle Mod-97) dans le champ d'identifiant concerné."
+  },
+  "ibr-114": {
+    "c": "id",
+    "t": "Format du code d'organisation italien IPA invalide",
+    "h": "Saisissez un code IPA italien alphanumérique valide à 6 caractères (Codice Univoco Unita Organizzativa) dans le champ d'identifiant concerné."
+  },
+  "ibr-114-ae": {
+    "c": "vat",
+    "t": "Une majoration document ne peut utiliser la TVA sur la marge (IBT-102)",
+    "h": "Modifiez le code de catégorie de TVA de la majoration au niveau document (IBT-102) pour une catégorie valide autre que la TVA supplémentaire au taux normal."
+  },
+  "ibr-115": {
+    "c": "id",
+    "t": "Format du code fiscal italien (Codice Fiscale) invalide",
+    "h": "Saisissez un Codice Fiscale italien valide (16 caractères alphanumériques pour les particuliers ou 11 chiffres pour les personnes morales)."
+  },
+  "ibr-115-ae": {
+    "c": "vat",
+    "t": "Une remise document ne peut utiliser la TVA sur la marge (IBT-095)",
+    "h": "Modifiez le code de catégorie de TVA de la remise au niveau document (IBT-095) pour une catégorie valide autre que la TVA supplémentaire au taux normal."
+  },
+  "ibr-116": {
+    "c": "id",
+    "t": "Format du numéro de TVA italien (Partita IVA) invalide",
+    "h": "Saisissez un numéro de Partita IVA italien valide à 11 chiffres dans le champ d'identifiant de point d'accès, de tiers ou d'immatriculation légale concerné."
+  },
+  "ibr-116-ae": {
+    "c": "vat",
+    "t": "Une opération sur la marge requiert le code TVA sur la marge (IBT-151)",
+    "h": "Définissez le code de catégorie de TVA de ligne (IBT-151) sur TVA supplémentaire au taux normal lorsque le type de transaction (BTAE-02) est XX1XXXXX."
+  },
+  "ibr-119": {
+    "c": "format",
+    "t": "L'heure d'émission de la facture doit suivre hh:mm:ss (IBT-168)",
+    "h": "Formatez l'heure d'émission de la facture (IBT-168) en hh:mm:ss avec fractions de seconde et fuseau horaire facultatifs."
+  },
+  "ibr-119-ae": {
+    "c": "vat",
+    "t": "La ventilation TVA requiert un taux sauf exonération ou hors champ",
+    "h": "Indiquez le taux de catégorie de TVA (IBT-119) dans chaque ventilation de la TVA (IBG-23), sauf pour les catégories exonérées ou hors champ de la TVA."
+  },
+  "ibr-120": {
+    "c": "id",
+    "t": "Format du numéro d'entreprise australien (ABN) invalide",
+    "h": "Saisissez un numéro ABN australien valide à 11 chiffres satisfaisant à la clé de contrôle ABN dans le champ d'identifiant concerné."
+  },
+  "ibr-120-ae": {
+    "c": "vat",
+    "t": "La ventilation TVA à taux zéro doit avoir un taux de 0 % (IBT-119)",
+    "h": "Définissez le taux de catégorie de TVA (IBT-119) à 0 dans chaque ventilation de la TVA (IBG-23) dont le code de catégorie (IBT-118) est au taux zéro."
+  },
+  "ibr-121": {
+    "c": "format",
+    "t": "Le total des remises document autorise au plus deux décimales (IBT-107)",
+    "h": "Arrondissez la somme des remises au niveau du document (IBT-107) à deux décimales au maximum."
+  },
+  "ibr-121-ae": {
+    "c": "vat",
+    "t": "La ventilation TVA exonérée doit omettre le taux de TVA (IBT-119)",
+    "h": "Supprimez le taux de catégorie de TVA (IBT-119) de toute ventilation de la TVA (IBG-23) dont le code de catégorie (IBT-118) est exonéré de TVA."
+  },
+  "ibr-122": {
+    "c": "format",
+    "t": "Le total des majorations document autorise au plus deux décimales (IBT-108)",
+    "h": "Arrondissez la somme des majorations au niveau du document (IBT-108) à deux décimales au maximum."
+  },
+  "ibr-122-ae": {
+    "c": "vat",
+    "t": "Un document hors champ limite les catégories de TVA autorisées",
+    "h": "Utilisez uniquement les catégories Exonéré, Hors champ de la TVA ou Taux zéro pour IBT-095, IBT-102 et IBT-151 sur les documents hors champ (IBT-003)."
+  },
+  "ibr-123": {
+    "c": "format",
+    "t": "Le total HT de la facture autorise au plus deux décimales (IBT-109)",
+    "h": "Arrondissez le montant total HT de la facture (IBT-109) à deux décimales au maximum."
+  },
+  "ibr-123-ae": {
+    "c": "mandatory",
+    "t": "Infos TVA de ligne (IBG-30) requises une fois sauf hors champ",
+    "h": "Incluez exactement un groupe d'informations TVA de ligne (IBG-30) par ligne de facture, sauf si le type de document (IBT-003) est hors champ de la TVA."
+  },
+  "ibr-124": {
+    "c": "format",
+    "t": "Le total TVA de la facture autorise au plus deux décimales (IBT-110)",
+    "h": "Arrondissez le montant total de TVA de la facture (IBT-110) à deux décimales au maximum."
+  },
+  "ibr-124-ae": {
+    "c": "vat",
+    "t": "Les avoirs ne doivent pas inclure de date d'exigibilité TVA (IBT-007)",
+    "h": "Supprimez la date d'exigibilité de la TVA (IBT-007) lorsque le code type de facture (IBT-003) correspond à un avoir."
+  },
+  "ibr-125": {
+    "c": "format",
+    "t": "Le total TTC de la facture autorise au plus deux décimales (IBT-112)",
+    "h": "Arrondissez le montant total TTC de la facture (IBT-112) à deux décimales au maximum."
+  },
+  "ibr-125-ae": {
+    "c": "mandatory",
+    "t": "La description d'article est obligatoire sur chaque ligne (IBT-154)",
+    "h": "Fournissez une description claire de l'article (IBT-154) dans les informations article (IBG-31) pour chaque ligne de facture."
+  },
+  "ibr-126": {
+    "c": "math",
+    "t": "Tous les attributs devise doivent correspondre à la devise de facture",
+    "h": "Définissez chaque attribut currencyID sur le code devise de la facture (IBT-005), sauf pour les montants exprimés en devise comptable de TVA (IBT-006)."
+  },
+  "ibr-126-ae": {
+    "c": "mandatory",
+    "t": "Les détails de prix requièrent quantité de base et prix brut (IBG-29)",
+    "h": "Indiquez à la fois la quantité de base du prix d'article (IBT-149) et le prix brut d'article (IBT-148) dans les détails de prix (IBG-29)."
+  },
+  "ibr-127": {
+    "c": "id",
+    "t": "Format du numéro d'organisation suédois invalide",
+    "h": "Saisissez un numéro d'organisation suédois valide à 10 chiffres satisfaisant au contrôle de Luhn dans le champ d'identifiant concerné."
+  },
+  "ibr-127-ae": {
+    "c": "payment",
+    "t": "Date d'échéance requise lorsque le solde à payer est positif (IBT-009)",
+    "h": "Indiquez la date d'échéance de paiement (IBT-009) dès que le montant net à payer (IBT-115) est supérieur à zéro, sauf sur les avoirs ou livraisons assimilées."
+  },
+  "ibr-128-ae": {
+    "c": "code",
+    "t": "Une adresse aux Émirats arabes unis requiert un code émirat valide",
+    "h": "Définissez le code de subdivision pays (IBT-039, IBT-054, IBT-068 ou IBT-079) sur AUH, DXB, SHJ, UAQ, FUJ, AJM ou RAK lorsque le pays est 'AE'."
+  },
+  "ibr-131-ae": {
+    "c": "math",
+    "t": "Le montant de remise doit égaler la base multipliée par le pourcentage",
+    "h": "Recalculez le montant de la remise (IBT-092 ou IBT-136) afin qu'il soit égal au montant de base multiplié par le pourcentage divisé par 100."
+  },
+  "ibr-132-ae": {
+    "c": "id",
+    "t": "TRN TVA des EAU : 15 chiffres débutant par 1 et finissant par 03",
+    "h": "Corrigez le numéro TRN de TVA des EAU dans IBT-031, IBT-048, IBT-063 ou BTAE-14 en un nombre à 15 chiffres commençant par '1' et finissant par '03'."
+  },
+  "ibr-133-ae": {
+    "c": "vat",
+    "t": "Le code de régime fiscal doit être 'VAT' sauf si un TIN est utilisé",
+    "h": "Définissez l'identifiant de régime fiscal sur 'VAT' dans les champs de catégorie et d'identifiant de TVA, sauf si l'identifiant fiscal du vendeur (IBT-032) est fourni."
+  },
+  "ibr-134-ae": {
+    "c": "mandatory",
+    "t": "L'identifiant TVA du vendeur est obligatoire (IBT-031)",
+    "h": "Indiquez l'identifiant TVA du vendeur (IBT-031), sauf si le type de document (IBT-003) est hors champ de la TVA."
+  },
+  "ibr-135-ae": {
+    "c": "id",
+    "t": "Facture B2B/B2G EAU non export : ID ou n° TVA acheteur requis",
+    "h": "Indiquez soit l'identifiant acheteur (IBT-046), soit l'identifiant TVA acheteur (IBT-048) pour les factures domestiques Peppol EAU (0235) hors B2C."
+  },
+  "ibr-136-ae": {
+    "c": "mandatory",
+    "t": "Facture hors champ : identifiant légal de l'acheteur requis (IBT-047)",
+    "h": "Indiquez l'identifiant d'immatriculation légale de l'acheteur (IBT-047) lorsque le code type de facture (IBT-003) est hors champ de la TVA."
+  },
+  "ibr-137-ae": {
+    "c": "mandatory",
+    "t": "La facturation par mandataire déclaré requiert l'ID mandant (BTAE-14)",
+    "h": "Indiquez l'identifiant du mandant (BTAE-14) dès que le type de transaction de facture (BTAE-02) active l'indicateur de mandataire déclaré (XXXXX1XX)."
+  },
+  "ibr-138-ae": {
+    "c": "mandatory",
+    "t": "Une facture récapitulative requiert une période de facturation (IBG-14)",
+    "h": "Ajoutez la période de facturation (IBG-14) avec date de début et/ou de fin lorsque le type de transaction (BTAE-02) est une facture récapitulative (XXX1XXXX)."
+  },
+  "ibr-139-ae": {
+    "c": "code",
+    "t": "Les codes de catégorie fiscale doivent utiliser la liste alignée EAU",
+    "h": "Sélectionnez des codes de catégorie fiscale alignés valides pour IBT-095, IBT-102, IBT-118 et IBT-151."
+  },
+  "ibr-140-ae": {
+    "c": "vat",
+    "t": "La devise comptable de TVA doit être AED si renseignée (IBT-006)",
+    "h": "Définissez le code de devise comptable de TVA (IBT-006) sur 'AED' ou supprimez-le si la facture est déjà libellée en AED."
+  },
+  "ibr-141-ae": {
+    "c": "vat",
+    "t": "La date d'exigibilité TVA doit précéder la date d'émission (IBT-007)",
+    "h": "Vérifiez que la date d'exigibilité de la TVA (IBT-007) est antérieure à la date d'émission de la facture (IBT-002)."
+  },
+  "ibr-142-ae": {
+    "c": "mandatory",
+    "t": "Vente e-commerce : adresse de livraison complète requise (IBG-13)",
+    "h": "Renseignez la ligne d'adresse 1 (IBT-075), la ville (IBT-077) et l'émirat (IBT-079) de livraison lorsque le type de transaction (BTAE-02) est E-commerce (XXXXXX1X)."
+  },
+  "ibr-143-ae": {
+    "c": "mandatory",
+    "t": "L'adresse du vendeur requiert rue, ville et émirat (IBG-05)",
+    "h": "Indiquez la ligne d'adresse 1 (IBT-035), la ville (IBT-037) et la subdivision pays (IBT-039) dans l'adresse postale du vendeur (IBG-05)."
+  },
+  "ibr-144-ae": {
+    "c": "mandatory",
+    "t": "L'adresse de l'acheteur requiert rue, ville et émirat (IBG-08)",
+    "h": "Indiquez la ligne d'adresse 1 (IBT-050), la ville (IBT-052) et la subdivision pays (IBT-054) dans l'adresse postale de l'acheteur (IBG-08)."
+  },
+  "ibr-145-ae": {
+    "c": "vat",
+    "t": "Chaque ligne requiert un code de catégorie de TVA d'article (IBT-151)",
+    "h": "Attribuez un code de catégorie de TVA d'article facturé valide (IBT-151) à chaque ligne de facture (IBG-25)."
+  },
+  "ibr-146-ae": {
+    "c": "math",
+    "t": "Le montant de majoration doit égaler la base multipliée par le pourcentage",
+    "h": "Recalculez le montant de la majoration (IBT-099 ou IBT-141) afin qu'il soit égal au montant de base multiplié par le pourcentage divisé par 100."
+  },
+  "ibr-147-ae": {
+    "c": "math",
+    "t": "Le montant net de ligne doit correspondre à quantité, prix et ajustements",
+    "h": "Recalculez le montant net de la ligne de facture (IBT-131) selon (IBT-129 * IBT-146 / IBT-149) + majorations de ligne (IBT-141) - remises de ligne (IBT-136)."
+  },
+  "ibr-148-ae": {
+    "c": "id",
+    "t": "Le TIN du vendeur doit comporter 10 chiffres commençant par 1 (IBT-032)",
+    "h": "Formatez l'identifiant fiscal du vendeur (IBT-032) en un numéro TIN numérique de 10 chiffres commençant par '1'."
+  },
+  "ibr-149-ae": {
+    "c": "mandatory",
+    "t": "Acheteur Peppol EAU : identifiant légal requis (IBT-047)",
+    "h": "Indiquez l'identifiant d'immatriculation légale de l'acheteur (IBT-047) lorsque le schéma est '0235' et que l'adresse électronique (IBT-049) n'est ni 1XXXXXXXXX ni 9XXXXXXXXX."
+  },
+  "ibr-150-ae": {
+    "c": "mandatory",
+    "t": "Vendeur Peppol EAU : identifiant légal requis (IBT-030)",
+    "h": "Indiquez l'identifiant d'immatriculation légale du vendeur (IBT-030) dès que l'identifiant de schéma d'adresse électronique du vendeur (IBT-034-1) est '0235'."
+  },
+  "ibr-151-ae": {
+    "c": "vat",
+    "t": "Une facture standard ne peut contenir que des lignes exonérées ou hors champ",
+    "h": "Ajoutez au moins une ligne taxable ou à taux zéro, ou modifiez le type de facture (IBT-003) si toutes les lignes sont exonérées ou hors champ de la TVA."
+  },
+  "ibr-152-ae": {
+    "c": "mandatory",
+    "t": "L'exportation requiert une adresse de livraison hors AE (IBG-13)",
+    "h": "Indiquez la rue (IBT-075), la ville (IBT-077), la subdivision (IBT-079) et un pays de livraison différent de AE (IBT-080) pour les exportations (XXXXXXX1)."
+  },
+  "ibr-153-ae": {
+    "c": "math",
+    "t": "Le taux de change doit convertir la devise de facture en AED",
+    "h": "Définissez la devise source du taux de change sur la devise de la facture (IBT-005) et la devise cible sur 'AED' (IBT-006) lorsque BTAE-04 est renseigné."
+  },
+  "ibr-154-ae": {
+    "c": "code",
+    "t": "Le type de transaction doit être une chaîne binaire à 8 bits (BTAE-02)",
+    "h": "Indiquez le code de type de transaction de facture (BTAE-02) sous forme d'une chaîne valide de huit indicateurs '0' ou '1' au maximum selon la liste des EAU."
+  },
+  "ibr-157-ae": {
+    "c": "profile",
+    "t": "Une facture hors champ interdit certains indicateurs de transaction",
+    "h": "Désactivez les indicateurs Facture récapitulative (XXX1XXXX), Livraison assimilée (X1XXXXXX) et Régime de la marge (XX1XXXXX) dans BTAE-02 sur les documents hors champ."
+  },
+  "ibr-158-ae": {
+    "c": "mandatory",
+    "t": "Un avoir requiert un code motif d'avoir (BTAE-03)",
+    "h": "Indiquez un code motif d'avoir valide (BTAE-03) dès que le code type de facture (IBT-003) correspond à un avoir."
+  },
+  "ibr-159-ae": {
+    "c": "math",
+    "t": "Une facture en devise étrangère requiert un taux de change (BTAE-04)",
+    "h": "Précisez le taux de change vers l'AED (BTAE-04) dès que le code devise de la facture (IBT-005) n'est pas 'AED'."
+  },
+  "ibr-160-ae": {
+    "c": "mandatory",
+    "t": "La fréquence de facturation 'Others' requiert une note de facture (IBT-022)",
+    "h": "Saisissez une explication dans la note de facture (IBT-022) dès que la fréquence de facturation (BTAE-06) est définie sur 'Others'."
+  },
+  "ibr-162-ae": {
+    "c": "vat",
+    "t": "Le montant TVA en AED d'une ligne en autoliquidation doit être nul",
+    "h": "Définissez le montant de TVA de ligne en AED (BTAE-08) à 0 pour toute ligne de facture dont le code de catégorie de TVA (IBT-151) est l'autoliquidation."
+  },
+  "ibr-163-ae": {
+    "c": "vat",
+    "t": "Une ligne exonérée doit omettre le montant TVA en AED (BTAE-08)",
+    "h": "Supprimez le montant de TVA de ligne en AED (BTAE-08) de toute ligne de facture dont le code de catégorie de TVA (IBT-151) est exonéré."
+  },
+  "ibr-165-ae": {
+    "c": "vat",
+    "t": "Le montant TVA en AED d'une ligne à taux zéro doit être nul (BTAE-08)",
+    "h": "Définissez le montant de TVA de ligne en AED (BTAE-08) à 0 pour toute ligne de facture dont le code de catégorie de TVA (IBT-151) est à taux zéro."
+  },
+  "ibr-166-ae": {
+    "c": "vat",
+    "t": "Une ligne en autoliquidation requiert le type de bien ou service (BTAE-09)",
+    "h": "Précisez le type de bien ou de service (BTAE-09) dans les informations article (IBG-31) pour chaque ligne de TVA en autoliquidation (IBT-151)."
+  },
+  "ibr-167-ae": {
+    "c": "vat",
+    "t": "Une ligne exonérée requiert un code motif d'exonération TVA (IBT-186)",
+    "h": "Ajoutez un code motif d'exonération de TVA valide (IBT-186) dans les informations TVA de ligne (IBG-30) lorsque la catégorie de TVA (IBT-151) est exonérée."
+  },
+  "ibr-168-ae": {
+    "c": "vat",
+    "t": "Une remise exonérée requiert un code motif d'exonération (IBT-196)",
+    "h": "Indiquez un code motif d'exonération de TVA pour remise au niveau document (IBT-196) lorsque la catégorie de TVA de la remise (IBT-095) est exonérée."
+  },
+  "ibr-169-ae": {
+    "c": "vat",
+    "t": "Une majoration exonérée requiert un code motif d'exonération (IBT-198)",
+    "h": "Indiquez un code motif d'exonération de TVA pour majoration au niveau document (IBT-198) lorsque la catégorie de TVA de la majoration (IBT-102) est exonérée."
+  },
+  "ibr-172-ae": {
+    "c": "mandatory",
+    "t": "La licence commerciale du vendeur requiert l'autorité (BTAE-12)",
+    "h": "Indiquez le nom de l'autorité émettrice (BTAE-12) lorsque le type d'identifiant d'immatriculation légale du vendeur (BTAE-15) est une licence commerciale."
+  },
+  "ibr-173-ae": {
+    "c": "code",
+    "t": "Le type d'immatriculation du vendeur EAU doit suivre la liste (BTAE-15)",
+    "h": "Définissez le type d'identifiant d'immatriculation légale du vendeur (BTAE-15) sur licence commerciale, Emirates ID, passeport ou décision du Cabinet."
+  },
+  "ibr-174-ae": {
+    "c": "id",
+    "t": "Ligne en autoliquidation : ID article HS avec schéma 0160 requis",
+    "h": "Indiquez l'identifiant standard d'article (IBT-157) avec l'identifiant de schéma '0160' (IBT-157-1) sur les lignes de TVA en autoliquidation."
+  },
+  "ibr-175-ae": {
+    "c": "vat",
+    "t": "Facture hors AED : totaux TVA et TTC en AED requis",
+    "h": "Indiquez à la fois le total de TVA en AED (IBT-111) et le montant total TTC en AED (BTAE-20) lorsque la devise de la facture (IBT-005) n'est pas l'AED."
+  },
+  "ibr-176-ae": {
+    "c": "id",
+    "t": "L'ID TVA du vendeur mandataire ne peut égaler l'ID du mandant",
+    "h": "Vérifiez que l'identifiant TVA du vendeur (IBT-031) et l'identifiant du mandant (BTAE-14) sont distincts dans le cadre d'une facturation par mandataire déclaré."
+  },
+  "ibr-177-ae": {
+    "c": "mandatory",
+    "t": "Le TIN ou l'identifiant TVA du vendeur doit être fourni",
+    "h": "Indiquez soit l'identifiant fiscal du vendeur (IBT-032), soit l'identifiant TVA du vendeur (IBT-031)."
+  },
+  "ibr-178-ae": {
+    "c": "vat",
+    "t": "Le régime fiscal du vendeur ne peut être 'VAT' si un TIN est présent",
+    "h": "Modifiez ou omettez le code de régime fiscal 'VAT' sur IBT-031-1 lorsque l'identifiant fiscal du vendeur (IBT-032) est renseigné."
+  },
+  "ibr-179-ae": {
+    "c": "schema",
+    "t": "L'identifiant TVA de l'acheteur est autorisé au plus une fois (IBT-048)",
+    "h": "Supprimez les identifiants TVA de l'acheteur en double (IBT-048) afin qu'au plus un figure sur la facture."
+  },
+  "ibr-180-ae": {
+    "c": "mandatory",
+    "t": "ID légal acheteur EAU : type d'immatriculation requis (BTAE-16)",
+    "h": "Indiquez le type d'identifiant d'immatriculation légale de l'acheteur (BTAE-16) dès que l'identifiant légal de l'acheteur (IBT-047) est présent sous le schéma '0235'."
+  },
+  "ibr-181-ae": {
+    "c": "mandatory",
+    "t": "ID légal vendeur EAU : type d'immatriculation requis (BTAE-15)",
+    "h": "Indiquez le type d'identifiant d'immatriculation légale du vendeur (BTAE-15) dès que l'identifiant légal du vendeur (IBT-030) est présent sous le schéma '0235'."
+  },
+  "ibr-183-ae": {
+    "c": "code",
+    "t": "Le type d'immatriculation de l'acheteur EAU doit suivre la liste (BTAE-16)",
+    "h": "Définissez le type d'identifiant d'immatriculation légale de l'acheteur (BTAE-16) sur licence commerciale, Emirates ID, passeport ou décision du Cabinet."
+  },
+  "ibr-184-ae": {
+    "c": "mandatory",
+    "t": "Le type d'article 'Goods' requiert un code de classification (IBT-158)",
+    "h": "Indiquez un identifiant de classification d'article (IBT-158) dès que le type d'article (BTAE-13) est défini sur 'Goods'."
+  },
+  "ibr-185-ae": {
+    "c": "mandatory",
+    "t": "Le type d'article 'Services' requiert un code SAC (BTAE-17)",
+    "h": "Indiquez un code comptable de service SAC (BTAE-17) dès que le type d'article (BTAE-13) est défini sur 'Services'."
+  },
+  "ibr-186-ae": {
+    "c": "mandatory",
+    "t": "Le type d'article 'Both' requiert à la fois les codes HS et SAC",
+    "h": "Indiquez à la fois l'identifiant de classification d'article (IBT-158) et le code comptable de service (BTAE-17) lorsque le type d'article (BTAE-13) est 'Both'."
+  },
+  "ibr-187-ae": {
+    "c": "format",
+    "t": "Les codes HS et SAC doivent respecter la longueur minimale requise",
+    "h": "Saisissez au moins le nombre minimal de chiffres requis dans l'identifiant de classification d'article (IBT-158) et le code comptable de service (BTAE-17)."
+  },
+  "ibr-188-ae": {
+    "c": "code",
+    "t": "Le schéma de classification d'article doit être 'HS' (IBT-158-1)",
+    "h": "Définissez l'identifiant de schéma de classification d'article (IBT-158-1) sur 'HS' dès qu'un identifiant de classification d'article (IBT-158) est fourni."
+  },
+  "ibr-189-ae": {
+    "c": "code",
+    "t": "Le schéma du code comptable de service doit être 'SAC' (BTAE-17-1)",
+    "h": "Définissez l'identifiant de schéma du code comptable de service (BTAE-17-1) sur 'SAC' dès qu'un code comptable de service (BTAE-17) est fourni."
+  },
+  "ibr-190-ae": {
+    "c": "vat",
+    "t": "Le taux normal de TVA aux EAU doit être de 5,00 %",
+    "h": "Définissez le taux de TVA (IBT-152, IBT-096 ou IBT-103) sur 5.00 partout où le code de catégorie de TVA est au taux normal."
+  },
+  "ibr-191-ae": {
+    "c": "payment",
+    "t": "Code moyen de paiement requis sauf avoir ou livraison assimilée (IBT-081)",
+    "h": "Indiquez le code type de moyen de paiement (IBT-081), sauf si le document est un avoir ou une livraison assimilée (X1XXXXXX)."
+  },
+  "ibr-192-ae": {
+    "c": "payment",
+    "t": "Un virement bancaire requiert l'identifiant de compte (IBT-084)",
+    "h": "Indiquez l'identifiant du compte de paiement (IBT-084) dès que le code type de moyen de paiement (IBT-081) correspond à un virement."
+  },
+  "ibr-193-ae": {
+    "c": "mandatory",
+    "t": "Un numéro d'identifiant unique de facture est obligatoire (BTAE-07)",
+    "h": "Renseignez le numéro d'identifiant unique des EAU (BTAE-07) sur la facture."
+  },
+  "ibr-194-ae": {
+    "c": "mandatory",
+    "t": "Le montant de ligne de facture en AED est obligatoire (BTAE-10)",
+    "h": "Indiquez le montant de la ligne de facture en AED (BTAE-10) sur chaque ligne de facture."
+  },
+  "ibr-196-ae": {
+    "c": "mandatory",
+    "t": "Un code Incoterms est obligatoire sur la facture (BTAE-22)",
+    "h": "Indiquez la valeur Incoterms applicable (BTAE-22) sur la facture."
+  },
+  "ibr-cl-01": {
+    "c": "code",
+    "t": "Le code type de document doit venir de la liste UNTDID 1001 (IBT-003)",
+    "h": "Remplacez le code type de facture (IBT-003) par un code de facture ou d'avoir valide issu de la liste UNTDID 1001."
+  },
+  "ibr-cl-03": {
+    "c": "code",
+    "t": "Les attributs de devise des montants doivent utiliser ISO 4217",
+    "h": "Définissez chaque attribut currencyID sur un code devise ISO 4217 valide à 3 lettres majuscules."
+  },
+  "ibr-cl-04": {
+    "c": "code",
+    "t": "La devise de la facture doit utiliser ISO 4217 alpha-3 (IBT-005)",
+    "h": "Remplacez le code devise de la facture (IBT-005) par un code ISO 4217 valide à 3 lettres tel que EUR, USD ou AED."
+  },
+  "ibr-cl-05": {
+    "c": "code",
+    "t": "La devise comptable de TVA doit utiliser ISO 4217 alpha-3 (IBT-006)",
+    "h": "Remplacez le code de devise comptable de TVA (IBT-006) par un code devise ISO 4217 valide à 3 lettres."
+  },
+  "ibr-cl-07": {
+    "c": "code",
+    "t": "Le schéma d'ID d'objet doit utiliser le sous-ensemble UNTDID 1153",
+    "h": "Utilisez un code de schéma UNTDID 1153 valide pour les identifiants d'objet facturé au niveau document (IBT-018-1) ou ligne (IBT-128-1)."
+  },
+  "ibr-cl-10": {
+    "c": "code",
+    "t": "Le schéma d'ID de tiers doit utiliser la liste ISO 6523 ICD",
+    "h": "Définissez l'identifiant de schéma des identifiants de l'acheteur (IBT-046-1) ou du bénéficiaire (IBT-060-1) sur un code ISO 6523 ICD valide."
+  },
+  "ibr-cl-11": {
+    "c": "code",
+    "t": "Le schéma d'immatriculation légale doit utiliser ISO 6523 ICD",
+    "h": "Définissez l'identifiant de schéma des identifiants d'immatriculation légale (IBT-030-1, IBT-047-1, IBT-061-1) sur un code ISO 6523 ICD valide."
+  },
+  "ibr-cl-13": {
+    "c": "code",
+    "t": "Le schéma de classification d'article doit utiliser UNTDID 7143",
+    "h": "Utilisez un identifiant de schéma UNTDID 7143 valide (IBT-158-1) pour chaque identifiant de classification d'article."
+  },
+  "ibr-cl-14": {
+    "c": "code",
+    "t": "Les codes pays des tiers et de livraison doivent utiliser ISO 3166-1",
+    "h": "Remplacez les codes pays invalides dans les adresses des tiers ou de livraison (IBT-040, IBT-055, IBT-069, IBT-080, IBT-175) par des codes ISO 3166-1 alpha-2 valides."
+  },
+  "ibr-cl-15": {
+    "c": "code",
+    "t": "Le code pays d'origine d'article doit utiliser ISO 3166-1 (IBT-159)",
+    "h": "Remplacez le code pays d'origine de l'article (IBT-159) par un code ISO 3166-1 alpha-2 valide à 2 lettres."
+  },
+  "ibr-cl-16": {
+    "c": "code",
+    "t": "Le code moyen de paiement doit utiliser la liste UNCL 4461 (IBT-081)",
+    "h": "Utilisez un code type de moyen de paiement valide issu de la liste UNCL 4461 dans IBT-081."
+  },
+  "ibr-cl-19": {
+    "c": "code",
+    "t": "Le code motif de remise doit utiliser la liste UNCL 5189",
+    "h": "Remplacez les codes motif de remise au niveau document (IBT-098) ou ligne (IBT-140) par des codes valides de la liste UNCL 5189."
+  },
+  "ibr-cl-20": {
+    "c": "code",
+    "t": "Le code motif de majoration doit utiliser la liste UNCL 7161",
+    "h": "Remplacez les codes motif de majoration au niveau document (IBT-105) ou ligne (IBT-145) par des codes valides de la liste UNCL 7161."
+  },
+  "ibr-cl-21": {
+    "c": "code",
+    "t": "Le schéma d'ID standard d'article doit utiliser ISO 6523 ICD (IBT-157)",
+    "h": "Définissez l'identifiant de schéma de l'identifiant standard d'article (IBT-157) sur un code ISO 6523 ICD valide."
+  },
+  "ibr-cl-23": {
+    "c": "code",
+    "t": "Les codes d'unité doivent utiliser la liste UN/ECE Rec 20 / Rec 21",
+    "h": "Utilisez un code d'unité de mesure valide de la recommandation UN/ECE 20 (ou Rec 21) pour les quantités facturées (IBT-130) et de base (IBT-150)."
+  },
+  "ibr-cl-24": {
+    "c": "code",
+    "t": "Le code MIME de pièce jointe doit utiliser la liste IANA autorisée",
+    "h": "Définissez le code MIME de la pièce jointe binaire (IBT-125-1) sur un type de média pris en charge dans le sous-ensemble IANA autorisé."
+  },
+  "ibr-cl-25": {
+    "c": "code",
+    "t": "Le schéma d'adresse électronique doit utiliser la liste CEF EAS",
+    "h": "Définissez les attributs de schéma d'adresse électronique du vendeur (IBT-034-1) et de l'acheteur (IBT-049-1) sur des codes CEF EAS valides."
+  },
+  "ibr-cl-26": {
+    "c": "code",
+    "t": "Le schéma d'ID de lieu de livraison doit utiliser ISO 6523 ICD",
+    "h": "Définissez l'attribut de schéma de l'identifiant du lieu de livraison (IBT-071-1) sur un code ISO 6523 ICD valide."
+  },
   "ibr-co-10": {
     "c": "math",
     "t": "Total des lignes (IBT-106) différent de la somme des lignes",
     "h": "Vérifiez IBT-131 et ajustez IBT-106."
   },
+  "ibr-co-11": {
+    "c": "math",
+    "t": "La somme des remises document doit égaler le total d'en-tête (IBT-107)",
+    "h": "Recalculez le total des remises au niveau document (IBT-107) pour qu'il soit égal à la somme de tous les montants de remise au niveau document (IBT-092)."
+  },
+  "ibr-co-12": {
+    "c": "math",
+    "t": "La somme des majorations document doit égaler le total d'en-tête (IBT-108)",
+    "h": "Recalculez le total des majorations au niveau document (IBT-108) pour qu'il soit égal à la somme de tous les montants de majoration au niveau document (IBT-099)."
+  },
   "ibr-co-13": {
     "c": "math",
     "t": "Total HT (IBT-109) incohérent",
     "h": "IBT-109 doit être égal à IBT-106 − IBT-107 + IBT-108."
+  },
+  "ibr-co-14": {
+    "c": "math",
+    "t": "Le total TVA doit égaler la somme des montants de ventilation TVA",
+    "h": "Recalculez le montant total de TVA de la facture (IBT-110) afin qu'il soit égal à la somme de tous les montants de TVA par catégorie (IBT-117)."
   },
   "ibr-co-15": {
     "c": "math",
@@ -2143,5 +3993,185 @@
     "c": "math",
     "t": "Net à payer (IBT-115) incohérent",
     "h": "IBT-115 doit être égal à IBT-112 − IBT-113 + IBT-114."
+  },
+  "ibr-co-19": {
+    "c": "mandatory",
+    "t": "La période de facturation requiert une date de début, de fin ou les deux",
+    "h": "Renseignez la date de début (IBT-073), la date de fin (IBT-074) ou les deux dès que le bloc période de facturation (IBG-14) est présent."
+  },
+  "ibr-co-20": {
+    "c": "mandatory",
+    "t": "La période de ligne requiert une date de début, de fin ou les deux",
+    "h": "Renseignez la date de début (IBT-134), la date de fin (IBT-135) ou les deux dès que le bloc période de ligne (IBG-26) est présent."
+  },
+  "ibr-co-26": {
+    "c": "mandatory",
+    "t": "Le vendeur requiert un identifiant, un ID légal ou un ID fiscal",
+    "h": "Indiquez au moins un des éléments suivants : identifiant du vendeur (IBT-029), identifiant d'immatriculation légale du vendeur (IBT-030) ou identifiant fiscal du vendeur (IBT-031)."
+  },
+  "ibr-sr-05": {
+    "c": "schema",
+    "t": "Le texte des conditions de paiement est autorisé une fois (IBT-020)",
+    "h": "Regroupez plusieurs conditions de paiement dans un seul élément de conditions de paiement (IBT-020)."
+  },
+  "ibr-sr-06": {
+    "c": "schema",
+    "t": "Référence de facture précédente autorisée une fois (IBT-025)",
+    "h": "Conservez un seul numéro de référence de facture précédente (IBT-025) dans un bloc de référence à une facture précédente."
+  },
+  "ibr-sr-07": {
+    "c": "mandatory",
+    "t": "Le bloc facture précédente requiert un numéro de facture (IBT-025)",
+    "h": "Saisissez le numéro de la facture précédente (IBT-025) dans chaque bloc de référence à une facture précédente (IBG-03)."
+  },
+  "ibr-sr-16": {
+    "c": "schema",
+    "t": "L'identifiant de l'acheteur est autorisé au plus une fois (IBT-046)",
+    "h": "Supprimez les identifiants de l'acheteur en double (IBT-046) afin qu'au plus un soit présent."
+  },
+  "ibr-sr-19": {
+    "c": "schema",
+    "t": "Le nom du bénéficiaire est autorisé au plus une fois (IBT-059)",
+    "h": "Supprimez les éléments de nom du bénéficiaire en double (IBT-059) lorsque le bénéficiaire diffère du vendeur."
+  },
+  "ibr-sr-22": {
+    "c": "schema",
+    "t": "Nom du représentant fiscal du vendeur autorisé une fois (IBT-062)",
+    "h": "Supprimez les noms de représentant fiscal du vendeur en double (IBT-062) afin qu'au plus un apparaisse."
+  },
+  "ibr-sr-23": {
+    "c": "schema",
+    "t": "ID fiscal du représentant fiscal du vendeur autorisé une fois (IBT-063)",
+    "h": "Supprimez les identifiants fiscaux du représentant fiscal du vendeur en double (IBT-063) afin qu'au plus un apparaisse."
+  },
+  "ibr-sr-27": {
+    "c": "schema",
+    "t": "Le code moyen de paiement est autorisé au plus une fois (IBT-081)",
+    "h": "Supprimez les codes de moyen de paiement en double (IBT-081) au sein du bloc d'instructions de paiement."
+  },
+  "ibr-sr-28": {
+    "c": "schema",
+    "t": "L'identifiant de référence de mandat est autorisé une fois (IBT-089)",
+    "h": "Supprimez les identifiants de référence de mandat en double (IBT-089) afin qu'au plus un apparaisse."
+  },
+  "ibr-sr-30": {
+    "c": "schema",
+    "t": "Le texte motif de remise est autorisé au plus une fois (IBT-097)",
+    "h": "Regroupez ou supprimez les textes de motif de remise en double (IBT-097) afin qu'au plus un apparaisse par remise."
+  },
+  "ibr-sr-31": {
+    "c": "schema",
+    "t": "Le texte motif de majoration est autorisé au plus une fois (IBT-104)",
+    "h": "Regroupez ou supprimez les textes de motif de majoration en double (IBT-104) afin qu'au plus un apparaisse par majoration."
+  },
+  "ibr-sr-32": {
+    "c": "schema",
+    "t": "Le texte motif d'exonération TVA est autorisé une fois (IBT-120)",
+    "h": "Regroupez ou supprimez les textes de motif d'exonération de TVA en double (IBT-120) par groupe de ventilation de la TVA."
+  },
+  "ibr-sr-33": {
+    "c": "schema",
+    "t": "Description de pièce justificative autorisée une fois (IBT-123)",
+    "h": "Conservez au plus une description de pièce justificative (IBT-123) par référence de document supplémentaire."
+  },
+  "ibr-sr-34": {
+    "c": "schema",
+    "t": "La note de ligne de facture est autorisée au plus une fois (IBT-127)",
+    "h": "Fusionnez plusieurs notes de ligne en un seul élément de note de ligne de facture (IBT-127) par ligne."
+  },
+  "ibr-sr-38": {
+    "c": "schema",
+    "t": "Motif d'exonération fiscale de ligne autorisé une fois (IBT-185)",
+    "h": "Conservez au plus un texte de motif d'exonération fiscale d'article facturé (IBT-185) par ligne de facture."
+  },
+  "ibr-sr-39": {
+    "c": "schema",
+    "t": "La référence de projet est autorisée au plus une fois (IBT-011)",
+    "h": "Supprimez les éléments de référence de projet en double (IBT-011) afin qu'au plus un soit présent."
+  },
+  "ibr-sr-42": {
+    "c": "schema",
+    "t": "Régime fiscal du vendeur autorisé au plus deux fois",
+    "h": "Limitez à deux au maximum les entrées de régime fiscal du vendeur (par exemple, une pour la TVA et une pour l'immatriculation fiscale locale)."
+  },
+  "ibr-sr-46": {
+    "c": "schema",
+    "t": "Le texte du moyen de paiement est autorisé au plus une fois (IBT-082)",
+    "h": "Regroupez ou supprimez les textes explicatifs de moyen de paiement en double (IBT-082) par bloc de moyen de paiement."
+  },
+  "ibr-sr-49": {
+    "c": "schema",
+    "t": "La date d'exigibilité fiscale est autorisée au plus une fois (IBT-007)",
+    "h": "Supprimez les éléments de date d'exigibilité fiscale en double (IBT-007) afin qu'au plus une date soit fournie."
+  },
+  "ibr-sr-50": {
+    "c": "schema",
+    "t": "La description d'article est autorisée au plus une fois (IBT-154)",
+    "h": "Regroupez plusieurs lignes de description dans un seul élément de description d'article (IBT-154) par ligne de facture."
+  },
+  "ibr-sr-51": {
+    "c": "schema",
+    "t": "Le texte de note de facture est autorisé au plus une fois (IBT-022)",
+    "h": "Fusionnez les valeurs de note distinctes en un seul élément de note (IBT-022) par bloc de note."
+  },
+  "ibr-sr-52": {
+    "c": "schema",
+    "t": "Référence d'appel d'offres ou de lot autorisée une fois (IBT-017)",
+    "h": "Supprimez les éléments de référence d'appel d'offres ou de lot en double (IBT-017) afin qu'au plus un apparaisse."
+  },
+  "ibr-sr-53": {
+    "c": "schema",
+    "t": "Ligne d'adresse supplémentaire vendeur autorisée une fois (IBT-162)",
+    "h": "Conservez au plus une ligne d'adresse supplémentaire (IBT-162) dans l'adresse postale du vendeur."
+  },
+  "ibr-sr-54": {
+    "c": "schema",
+    "t": "Ligne d'adresse supplémentaire acheteur autorisée une fois (IBT-163)",
+    "h": "Conservez au plus une ligne d'adresse supplémentaire (IBT-163) dans l'adresse postale de l'acheteur."
+  },
+  "ibr-sr-55": {
+    "c": "schema",
+    "t": "Ligne d'adresse supplémentaire du représentant fiscal autorisée une fois (IBT-164)",
+    "h": "Conservez au plus une ligne d'adresse supplémentaire (IBT-164) dans l'adresse du représentant fiscal du vendeur."
+  },
+  "ibr-sr-56": {
+    "c": "schema",
+    "t": "Ligne d'adresse supplémentaire de livraison autorisée une fois (IBT-165)",
+    "h": "Conservez au plus une ligne d'adresse supplémentaire (IBT-165) dans l'adresse de livraison."
+  },
+  "ibr-sr-57": {
+    "c": "mandatory",
+    "t": "Identifiant d'entreprise requis dans le bloc de régime fiscal",
+    "h": "Indiquez l'identifiant fiscal de l'entreprise dans chaque bloc de régime fiscal d'un tiers."
+  },
+  "ibr-sr-58": {
+    "c": "mandatory",
+    "t": "Code de catégorie fiscale d'article requis en ligne (IBT-151)",
+    "h": "Ajoutez le code de catégorie fiscale d'article facturé (IBT-151) à chaque ligne de facture."
+  },
+  "ibr-sr-59": {
+    "c": "schema",
+    "t": "Ligne d'adresse supplémentaire bénéficiaire autorisée une fois (IBT-174)",
+    "h": "Conservez au plus une ligne d'adresse supplémentaire (IBT-174) dans l'adresse postale du bénéficiaire."
+  },
+  "ibr-sr-60": {
+    "c": "schema",
+    "t": "Identifiant d'instruction de paiement autorisé une fois (IBT-187)",
+    "h": "Supprimez les identifiants d'instruction de paiement en double (IBT-187) afin qu'au plus un apparaisse par moyen de paiement."
+  },
+  "ibr-sr-61": {
+    "c": "schema",
+    "t": "Motif d'exonération de remise/majoration autorisé une fois",
+    "h": "Conservez au plus un texte de motif d'exonération fiscale par remise (IBT-197) ou majoration (IBT-199) au niveau document."
+  },
+  "ibr-sr-62": {
+    "c": "schema",
+    "t": "Référence d'avis d'expédition de ligne autorisée une fois (IBT-184)",
+    "h": "Supprimez les références d'avis d'expédition de ligne en double (IBT-184) afin que chaque ligne de facture en comporte au plus une."
+  },
+  "ibr-sr-63": {
+    "c": "profile",
+    "t": "L'identifiant de spécification ne doit pas contenir de jokers (IBT-024)",
+    "h": "Remplacez tout caractère joker tel que '*' dans l'identifiant de spécification (IBT-024) par l'URN exacte du profil."
   }
 }

@@ -8,8 +8,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BT_PATH = ROOT / "crates" / "valmatik" / "src" / "bt_registry.json"
 I18N_DIR = ROOT / "web" / "i18n"
 LOCALES = ("en", "tr", "de", "fr", "pl", "ar")
-FULL_PARITY_LOCALES = ("en", "tr", "de")
-MIN_SUBSET_RULES = {"fr": 400, "pl": 200, "ar": 200}
+FULL_PARITY_LOCALES = LOCALES
 VALID_CATEGORIES = {"math", "vat", "mandatory", "id", "payment", "code", "format", "profile", "schema"}
 
 errors: list[str] = []
@@ -39,8 +38,6 @@ for loc in LOCALES:
     catalogs[loc] = data
     if loc in FULL_PARITY_LOCALES and len(data) < 835:
         errors.append(f"{fp.name} has only {len(data)} entries (expected >= 835)")
-    elif loc in MIN_SUBSET_RULES and len(data) < MIN_SUBSET_RULES[loc]:
-        errors.append(f"{fp.name} has only {len(data)} entries (expected >= {MIN_SUBSET_RULES[loc]})")
     for rid, row in data.items():
         cat = row.get("c", "")
         title = row.get("t", "")
@@ -53,7 +50,7 @@ for loc in LOCALES:
             errors.append(f"{fp.name} rule {rid} truncated title: {title!r}")
         if not isinstance(how, str) or not how.strip():
             errors.append(f"{fp.name} rule {rid} empty fix hint")
-        elif "…" in how:
+        elif "…" in how or "..." in how:
             errors.append(f"{fp.name} rule {rid} truncated fix hint")
 
 if "en" in catalogs:

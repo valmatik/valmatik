@@ -414,7 +414,6 @@ function initThemeController(onThemeChange) {
   const toggleLabel = document.getElementById('theme-toggle-label');
   const sunIcon = document.getElementById('theme-icon-sun');
   const moonIcon = document.getElementById('theme-icon-moon');
-  const brandLogo = document.getElementById('brand-logo');
   const benchChart = document.getElementById('bench-chart-img');
 
   function currentTheme() {
@@ -424,9 +423,10 @@ function initThemeController(onThemeChange) {
   function applyTheme(mode, persist) {
     const isDark = mode !== 'light';
     html.setAttribute('data-theme', isDark ? 'dark' : 'light');
-    if (brandLogo) {
-      brandLogo.src = isDark ? '/assets/mark-dark.webp' : '/assets/mark-light.webp';
-    }
+    document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', isDark ? 'dark' : 'light');
+    $('theme').setAttribute('aria-pressed', String(isDark));
+    const logo = document.querySelector('img#brand-logo');
+    if (logo) logo.src = isDark ? '/assets/logo-dark.svg' : '/assets/logo-light.svg';
     if (benchChart) {
       benchChart.src = isDark ? '/assets/saxon-benchmark-dark.svg' : '/assets/saxon-benchmark-light.svg';
     }
@@ -455,6 +455,7 @@ function initThemeController(onThemeChange) {
 
   applyTheme(currentTheme(), false);
 
+  $('theme').onclick = () => applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true);
   if (toggleBtn) {
     toggleBtn.addEventListener('click', () => {
       applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true);
@@ -486,12 +487,15 @@ const state = {
   showMissingFields: false,
 };
 
-let lang = navigator.language.split('-')[0],
+const languages = all('[data-lang]');
+const preferred = navigator.languages?.length ? navigator.languages : [navigator.language];
+let lang = preferred.map((tag) => tag.toLowerCase().split('-')[0])
+    .find((code) => languages.some((b) => b.dataset.lang === code)) || 'en',
   catalog,
   btRegistry = null,
   btLabelsByCode = new Map(),
   timer;
-if (!translations.open[lang]) lang = 'en';
+
 
 const tLabel = (k) => translations[k]?.[lang] || translations[k]?.en || k;
 const pack = () =>
@@ -519,10 +523,18 @@ function button(cls, title, handler) {
 }
 
 function localize() {
-  const section = find('playground');
+  const section = $('root');
   section.lang = lang;
   section.dir = lang === 'ar' ? 'rtl' : 'ltr';
-  $('language').value = lang;
+  for (const choice of languages) {
+    const selected = choice.dataset.lang === lang;
+    choice.setAttribute('aria-pressed', String(selected));
+    if (selected) {
+      $('language').replaceChildren(...[...choice.children].map((node) => node.cloneNode(true)));
+      $('language').setAttribute('aria-label', tLabel('language') + ' · ' + choice.textContent);
+    }
+  }
+  $('languages').setAttribute('aria-label', tLabel('language'));
   rebuildBtLabels();
   for (const elem of all('[data-i]')) elem.textContent = tLabel(elem.dataset.i);
   $('back').textContent = (lang === 'ar' ? '→ ' : '← ') + tLabel('back');
@@ -533,22 +545,28 @@ function localize() {
     $('pack').options[$('pack').options.length - 1].textContent = tLabel('preview');
 }
 
-const worker = new Worker('/assets/validator.worker.js?v=7', { type: 'module' });
+let worker;
 const pending = new Map();
 let seq = 0;
-worker.onmessage = ({ data }) => {
-  const task = pending.get(data.id);
-  if (!task) return;
-  pending.delete(data.id);
-  if (data.type === 'error') task.reject(Error(data.message));
-  else task.resolve(data);
-};
-worker.onerror = (e) => {
-  for (const task of pending.values()) task.reject(Error(e.message));
-  pending.clear();
-};
+function startWorker() {
+  worker = new Worker('/assets/validator.worker.js?v=8', { type: 'module' });
+  worker.onmessage = ({ data }) => {
+    const task = pending.get(data.id);
+    if (!task) return;
+    pending.delete(data.id);
+    if (data.type === 'error') task.reject(Error(data.message));
+    else task.resolve(data);
+  };
+  worker.onerror = (e) => {
+    for (const task of pending.values()) task.reject(Error(e.message));
+    pending.clear();
+    worker.terminate();
+    worker = null;
+  };
+}
 function run(payload) {
   return new Promise((resolve, reject) => {
+    if (!worker) startWorker();
     const id = ++seq;
     pending.set(id, { resolve, reject });
     worker.postMessage({ type: 'validate', id, ...payload });
@@ -573,7 +591,7 @@ function createState(doc) {
       theme.of(getThemeExtensions(document.documentElement.dataset.theme)),
       decorationsField,
       keymap.of([...defaultKeymap, ...historyKeymap, ...searchKeymap]),
-      EditorView.contentAttributes.of({ 'aria-label': 'XML / JSON', dir: 'ltr' }),
+      EditorView.contentAttributes.of({ 'aria-label': 'XML / JSON', dir: 'ltr', tabindex: '0' }),
       EditorView.updateListener.of((update) => {
         if (update.docChanged) edited();
       }),
@@ -594,17 +612,18 @@ function layout() {
   $('root').dataset.mobile = state.mobile;
   $('editor-shell').hidden = summary || (mobile && state.mobile !== 'xml');
   $('invoice').hidden = !summary;
-  find('tab-cells').hidden = summary || mobile;
+  find('tab-cells').hidden = summary;
   find('tab-json').hidden = summary;
   all('.pg-inspector')[0].hidden = mobile && state.mobile === 'xml';
   $('back').hidden = !mobile || state.mobile !== 'xml';
-  $('xray-bar').hidden = !issue() || (mobile && state.mobile !== 'diagnostics');
+  all('[data-view="xml"]')[0].hidden = !mobile || state.mobile === 'xml';
   for (const b of all('button[data-mode]'))
     b.setAttribute('aria-pressed', String(state.mode === b.dataset.mode));
   for (const b of all('[data-view]')) b.setAttribute('aria-pressed', String(state.mobile === b.dataset.view));
   for (const b of all('[data-tab]')) {
     const selected = b.dataset.tab === state.tab;
     b.setAttribute('aria-selected', String(selected));
+    b.tabIndex = selected ? 0 : -1;
     const p = panel(b.dataset.tab);
     if (selected) {
       p.hidden = false;
@@ -625,6 +644,18 @@ function selectTab(tab) {
 }
 
 for (const b of all('[data-tab],[data-view]')) b.onclick = () => selectTab(b.dataset.tab || b.dataset.view);
+all('.pg-tablist')[0].onkeydown = (event) => {
+  const tabs = all('[data-tab]:not([hidden])');
+  const pos = tabs.indexOf(event.target);
+  if (pos < 0) return;
+  const step = lang === 'ar' ? -1 : 1;
+  const next = { ArrowRight: pos + step, ArrowLeft: pos - step, Home: 0, End: tabs.length - 1 }[event.key];
+  if (next === undefined) return;
+  event.preventDefault();
+  const tab = tabs[(next + tabs.length) % tabs.length];
+  selectTab(tab.dataset.tab);
+  tab.focus();
+};
 for (const b of all('button[data-mode]')) {
   b.onclick = () => {
     state.mode = b.dataset.mode;
@@ -687,7 +718,7 @@ function status(phase) {
   $('type').title = view?.meta.profileVersion || '';
   $('diag-count').textContent = issueCount;
   $('cell-count').textContent = view?.fields.length || 0;
-  all('[data-view]')[0].textContent = tLabel('diagnostics') + ' (' + issueCount + ')';
+
   for (const key of ['export-json', 'export-sarif', 'download']) $(key).disabled = !ok;
   const f = state.file;
   const modified = !!f && text() !== f.original;
@@ -728,7 +759,7 @@ function invalidate(phase, inUpdate = false) {
     activeContributorIndex: -1,
   });
   if (!inUpdate) editor.dispatch({ effects: setDecorationsEffect.of(Decoration.none) });
-  for (const n of all('.pg-panel,#pg-xray-bar,#pg-drift')) n.replaceChildren();
+  for (const n of all('.pg-panel,#pg-drift')) n.replaceChildren();
   $('drift').hidden = find('tab-security').hidden = find('tab-pdf').hidden = true;
   if (['security', 'pdf'].includes(state.tab)) state.tab = 'diagnostics';
   alertUser();
@@ -847,7 +878,8 @@ function receive(result, rev, scroll) {
   const parse = !result.data.profile || view.issues.some((v) => v.source === 'Parser');
   state.lastResult = result;
   state.view = view;
-  state.activeIndex = view.issues.length ? 0 : -1;
+  const root = view.equations.findIndex((eq) => eq.proof?.rootCause && eq.proof.cascadesTo?.length);
+  state.activeIndex = root >= 0 ? root : view.issues.length ? 0 : -1;
   state.activeRuleId = issue()?.id || null;
   status(parse ? 'parse_error' : view.report.isValid ? 'valid' : 'invalid');
   if (state.file.item) {
@@ -885,6 +917,7 @@ function receive(result, rev, scroll) {
   decorate();
   layout();
   if (issue()) {
+    panel('diagnostics').scrollTop = 0;
     focusNote();
     if (scroll) focusSpan(issue().span, false);
   }
@@ -975,7 +1008,12 @@ function renderDiagnostics() {
     const isCascaded = Boolean(proof && !proof.rootCause && proof.causedBy?.length);
 
     const card = el('article', 'pg-diag-card' + (isCascaded ? ' is-cascaded' : ''));
-    const main = button('pg-main', '', () => activate(i));
+    const main = button('pg-main', '', () => {
+      if (i === state.activeIndex && card.classList.contains('is-active')) {
+        card.classList.remove('is-active');
+        main.setAttribute('aria-expanded', 'false');
+      } else activate(i);
+    });
     const head = el('span', 'pg-diag-head');
     head.append(
       severity(v),
@@ -990,23 +1028,12 @@ function renderDiagnostics() {
     }
     main.append(head, el('span', 'pg-diag-msg', exp.title));
 
-    if (proof) {
-      main.append(
-        el(
-          'span',
-          'pg-diag-sub',
-          `${tLabel('yourInvoice')}: ${moneyFmt(proof.target.value, proof.currency)} · ${tLabel('shouldBe')}: ${moneyFmt(proof.computed, proof.currency)} (${proof.delta})`,
-        ),
-      );
-      if (isCascaded) {
-        main.append(el('span', 'pg-cascade-note', `↳ ${tLabel('cascadedFrom')}: ${proof.causedBy.join(', ')}`));
-      }
-    } else if (exp.hint) {
-      main.append(el('span', 'pg-diag-sub', exp.hint));
+    if (isCascaded) {
+      main.append(el('span', 'pg-cascade-note', tLabel('cascadedFrom') + ' · ' + proof.causedBy.join(', ')));
     }
-
+    card.dataset.issue = i;
     const actions = el('div', 'pg-rel-row');
-    if (v.span) {
+    if (v.span && !proof?.terms?.length) {
       const btPrefix = proof?.target?.bt ? `${proof.target.bt} · ` : '';
       actions.append(
         button('pg-jump-chip pg-jump-fault', `↗ ${btPrefix}${tLabel('line')} ${v.span.line}`, () =>
@@ -1014,7 +1041,7 @@ function renderDiagnostics() {
         ),
       );
     }
-    eq.contributors.slice(0, 4).forEach((r, j) => {
+    if (!proof) eq.contributors.slice(0, 4).forEach((r, j) => {
       if (!r.span) return;
       const chipLabel = r.bt
         ? `∑ ${r.bt} · ${tLabel('line')} ${r.span.line}${r.value ? ` (${r.value})` : ''}`
@@ -1041,8 +1068,9 @@ function renderDiagnostics() {
       ),
     );
     detail.lastChild.dir = 'ltr';
-    card.append(main, actions, detail);
-    list.append(card);
+    card.append(main, el('div', 'pg-explanation'), actions, detail);
+    if (i === state.activeIndex) list.prepend(card);
+    else list.append(card);
   });
   panel('diagnostics').replaceChildren(list);
 }
@@ -1055,11 +1083,7 @@ function opSymbol(op) {
 }
 
 function renderEquation() {
-  const bar = $('xray-bar');
-  const v = issue();
-  if (!v) return;
-  bar.replaceChildren();
-  redrawEquation();
+  if (issue()) redrawEquation();
 }
 
 function redrawEquation() {
@@ -1068,50 +1092,23 @@ function redrawEquation() {
   const j = state.activeContributorIndex;
   if (!v) return;
 
-  all('.pg-diag-card').forEach((card, k) => {
+  all('.pg-diag-card').forEach((card) => {
+    const k = Number(card.dataset.issue);
     card.classList.toggle('is-active', i === k);
-    card.classList.toggle('is-selected', i === k);
-    card.firstChild.setAttribute('aria-pressed', String(i === k));
+    if (i !== k) card.querySelector('.pg-explanation').replaceChildren();
+    card.firstChild.setAttribute('aria-expanded', String(i === k));
     [...card.querySelectorAll('.pg-jump-rel')].forEach((b, n) =>
       b.setAttribute('aria-pressed', String(k === i && j === n)),
     );
   });
 
-  const bar = $('xray-bar');
+  const bar = all('.pg-diag-card.is-active .pg-explanation')[0];
   const eq = state.view.equations[i];
   const proof = eq.proof;
   const exp = explain(i);
 
-  const head = el('div', 'pg-proof-head');
-  const titleWrap = el('div', 'pg-proof-title-wrap');
-  const badges = el('div', 'pg-proof-badges');
-  badges.append(
-    severity(v),
-    el('span', 'pg-rule-id', v.id),
-    el('span', 'pg-cat-chip', categoryLabel(exp.category, lang)),
-  );
-  if (proof) {
-    if (proof.rootCause) {
-      badges.append(el('span', 'pg-root-badge', tLabel('rootCause')));
-    } else if (proof.causedBy?.length) {
-      badges.append(el('span', 'pg-cascade-badge', `↳ ${tLabel('cascadedFrom')}: ${proof.causedBy.join(', ')}`));
-    }
-    if (proof.cascadesTo?.length) {
-      badges.append(el('span', 'pg-cascade-badge', `${tLabel('affects')}: ${proof.cascadesTo.join(', ')}`));
-    }
-  }
-  titleWrap.append(badges, el('div', 'pg-proof-headline', exp.title));
-  if (exp.hint) {
-    titleWrap.append(el('div', 'pg-proof-hint', `${tLabel('howToFix')}: ${exp.hint}`));
-  }
-
-  const actions = el('div', 'pg-proof-actions');
-  if (canApplyFix(i)) {
-    actions.append(makeFixButton(i));
-  }
-  head.append(titleWrap, actions);
-
-  const children = [head];
+  const children = [];
+  if (exp.hint) children.push(el('p', 'pg-proof-hint', exp.hint));
 
   // Signed Arithmetic Proof Flow (shows exact BT terms, missing 0.00 terms, '=', '≠', and delta!)
   if (proof && proof.terms?.length) {
@@ -1130,7 +1127,7 @@ function redrawEquation() {
       );
       if (cardTag === 'button') {
         card.type = 'button';
-        card.onclick = () => activate(i, contribIdx, false);
+        card.onclick = () => activate(i, contribIdx, true);
       }
       const kicker = el('span', 'pg-eq-kicker');
       kicker.append(el('code', '', tm.bt), document.createTextNode(termLabel));
@@ -1157,7 +1154,7 @@ function redrawEquation() {
 
     const actCard = el('button', 'pg-eq-card is-actual' + (j === -1 ? ' is-focused' : ''));
     actCard.type = 'button';
-    actCard.onclick = () => activate(i, -1, false);
+    actCard.onclick = () => activate(i, -1, true);
     const actKicker = el('span', 'pg-eq-kicker');
     actKicker.append(el('code', '', proof.target.bt), document.createTextNode(tLabel('yourInvoice')));
     actCard.append(
@@ -1168,7 +1165,7 @@ function redrawEquation() {
     flow.append(actCard);
 
     if (proof.delta && proof.delta !== '0.00') {
-      flow.append(el('span', 'pg-eq-delta', `${tLabel('diff')} ${proof.delta} ${proof.currency}`.trim()));
+      flow.append(el('span', 'pg-eq-delta', `${tLabel('diff')} \u2066${proof.delta} ${proof.currency}\u2069`.trim()));
     }
     children.push(flow);
   } else if (decimal.test(eq.expectedValue) && eq.lhs) {
@@ -1178,7 +1175,7 @@ function redrawEquation() {
       if (k > 0) flow.append(el('span', 'pg-eq-sign', eq.operator || '+'));
       const btn = el('button', 'pg-eq-card' + (k === j ? ' is-focused' : ''));
       btn.type = 'button';
-      btn.onclick = () => activate(i, k, false);
+      btn.onclick = () => activate(i, k, true);
       const kicker = el('span', 'pg-eq-kicker');
       if (r.bt) kicker.append(el('code', '', r.bt), document.createTextNode(btLabelsByCode.get(r.bt) || ''));
       else kicker.textContent = tLabel('contributor');
@@ -1198,7 +1195,7 @@ function redrawEquation() {
     flow.append(expCard, el('span', 'pg-eq-sign is-neq', '≠'));
     const actCard = el('button', 'pg-eq-card is-actual' + (j === -1 ? ' is-focused' : ''));
     actCard.type = 'button';
-    actCard.onclick = () => activate(i, -1, false);
+    actCard.onclick = () => activate(i, -1, true);
     actCard.append(
       el('span', 'pg-eq-kicker', tLabel('yourInvoice')),
       el('span', 'pg-eq-val', moneyFmt(eq.lhs, eq.unit)),
@@ -1208,6 +1205,20 @@ function redrawEquation() {
     children.push(flow);
   }
 
+  if (proof?.cascadesTo?.length) {
+    const related = el('div', 'pg-linked');
+    related.append(el('span', '', tLabel('affects')));
+    for (const id of proof.cascadesTo) {
+      const index = state.view.issues.findIndex((item) => item.id === id);
+      if (index < 0) related.append(el('span', '', id));
+      else related.append(button('pg-related', id, () => {
+        activate(index);
+        all('.pg-diag-card.is-active .pg-main')[0]?.focus({ preventScroll: true });
+      }));
+    }
+    children.push(related);
+  }
+  if (canApplyFix(i)) children.push(makeFixButton(i));
   bar.replaceChildren(...children);
 }
 
@@ -1228,8 +1239,7 @@ function focusNote() {
 function focusSpan(span, select) {
   const range = spanToRange(editor.state.doc, span);
   if (!range) return;
-  const pgRect = document.getElementById('playground')?.getBoundingClientRect();
-  const visible = Boolean(pgRect && pgRect.top < window.innerHeight && pgRect.bottom > 0);
+  const visible = $('root').open && !$('editor-shell').hidden;
   editor.dispatch({
     ...(select ? { selection: { anchor: range.from, head: range.to } } : {}),
     ...(visible ? { effects: EditorView.scrollIntoView(range.from, { y: 'center' }) } : {}),
@@ -1241,6 +1251,7 @@ function revealCard() {
   if (!active || active.offsetHeight === 0) return;
   const scroller = panel('diagnostics');
   const y = active.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
+  if (y >= scroller.scrollTop && y + active.offsetHeight <= scroller.scrollTop + scroller.clientHeight) return;
   scroller.scrollTo({
     top: y - 6,
     behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth',
@@ -1249,6 +1260,7 @@ function revealCard() {
 
 function activate(i, j = -1, jump = false) {
   const v = state.view.issues[i];
+  const fromProof = document.activeElement?.closest('.pg-eq-flow');
   Object.assign(state, { activeIndex: i, activeRuleId: v.id, activeContributorIndex: j });
   if (jump && state.mode !== 'developer') {
     state.mode = 'developer';
@@ -1256,6 +1268,7 @@ function activate(i, j = -1, jump = false) {
   }
   selectTab(small.matches && jump ? 'xml' : 'diagnostics');
   redrawEquation();
+  if (fromProof && !small.matches) all('.pg-eq-card.is-focused')[0]?.focus({ preventScroll: true });
   focusNote();
   decorate();
   highlightFields();
@@ -1263,7 +1276,6 @@ function activate(i, j = -1, jump = false) {
   if (span) focusSpan(span, true);
   revealCard();
   if (small.matches && jump) {
-    $('editor-shell').scrollIntoView({ block: 'center' });
     $('back').focus({ preventScroll: true });
   }
 }
@@ -1283,7 +1295,7 @@ class InlineBadge extends WidgetType {
       'div',
       'cm-xray-inline cm-xray-inline-' + (rel < 0 ? v.effectiveSeverity : 'related'),
     );
-    box.dir = find('playground').dir;
+    box.dir = $('root').dir;
     if (rel < 0) {
       const exp = explain(this.index);
       box.append(severity(v), el('code', '', v.id));
@@ -1357,7 +1369,6 @@ function renderFields() {
   if (!state.view) return;
   const view = state.view;
   const signed = !!state.file.security || /<(?:[\w.-]+:)?Signature[\s>]/.test(text());
-  const q = state.fieldQuery.trim().toLowerCase();
 
   const rootWrap = el('div', '');
 
@@ -1366,6 +1377,7 @@ function renderFields() {
   const search = el('input', 'pg-fields-search');
   search.type = 'search';
   search.placeholder = tLabel('searchFields');
+  search.setAttribute('aria-label', search.placeholder);
   search.value = state.fieldQuery;
   search.oninput = () => {
     state.fieldQuery = search.value;
@@ -1402,7 +1414,7 @@ function renderFields() {
   $('invoice').replaceChildren();
   panel('cells').replaceChildren();
   target.replaceChildren(rootWrap);
-  if (q) search.focus();
+
   highlightFields();
 }
 
@@ -1436,7 +1448,7 @@ function renderFieldGroups(host, view, signed) {
       ];
 
   const buckets = new Map(groupOrder.map((g) => [g.id, { meta: g, present: [], missing: [] }]));
-  const fallbackBucket = buckets.get('other') || groupOrder[groupOrder.length - 1];
+  const fallbackBucket = buckets.get('other') || buckets.get(groupOrder.at(-1).id);
 
   const matchQuery = (bt, label, value) => {
     if (!q) return true;
@@ -1540,7 +1552,10 @@ function renderFieldGroups(host, view, signed) {
           input.select();
         };
         input.onkeydown = (e) => {
-          if (e.key === 'Escape') input.value = value;
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            input.value = value;
+          }
           if (['Escape', 'Enter'].includes(e.key)) input.blur();
         };
         input.onblur = () => {
@@ -1725,20 +1740,19 @@ $('pack').onchange = $('policy').onchange = () => {
     processBatch(++state.batchId);
   }
 };
-$('language').onchange = async () => {
-  lang = $('language').value;
-  await ensureRuleCatalog(lang);
+for (const choice of languages) choice.onclick = async () => {
+  closePop('languages');
+  lang = choice.dataset.lang;
   localize();
+  await ensureRuleCatalog(lang);
   renderBatch();
+  status(state.phase);
   if (state.view) {
     renderDiagnostics();
     renderFields();
     renderEquation();
     decorate();
-    focusNote();
-    status(state.phase);
-  } else {
-    status(state.phase);
+    if (issue()) focusNote();
   }
 };
 $('reset').onclick = () => {
@@ -1862,7 +1876,39 @@ async function init() {
   $('sample').add(new Option('—', ''));
   for (const s of SAMPLES) $('sample').add(new Option(s.label, s.id));
   $('sample').value = SAMPLES[0].id;
-  if (!state.revision) await loadSample();
+  if (!state.file) await loadSample();
 }
 
-init().catch((e) => loadError(state.revision, e));
+let initializing;
+function openInspector() {
+  const dialog = $('root');
+  if (dialog.open) return;
+  dialog.showModal();
+  layout();
+  if (!initializing) {
+    $('open-file').disabled = true;
+    initializing = init().then(() => { $('open-file').disabled = false; }).catch((e) => {
+      initializing = null;
+      loadError(state.revision, e);
+    });
+  } else if (issue()) {
+    const j = state.activeContributorIndex;
+    focusSpan(j < 0 ? issue().span : issue().related_spans[j]?.span, false);
+  }
+}
+
+$('launch').onclick = openInspector;
+for (const link of document.querySelectorAll('a[href="#playground"]')) {
+  link.addEventListener('click', (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    openInspector();
+  });
+}
+$('root').addEventListener('close', () => {
+  if (location.hash === '#playground') window.history.replaceState(window.history.state, '', location.pathname + location.search);
+});
+window.addEventListener('hashchange', () => {
+  if (location.hash === '#playground') openInspector();
+});
+if (location.hash === '#playground') openInspector();

@@ -1,9 +1,10 @@
 import { createServer } from 'node:http';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve, sep, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 export function previewServer(dir) {
-  const csp = readFileSync(resolve(dir, 'netlify.toml'), 'utf8').match(
+  const config = existsSync(resolve(dir, 'netlify.toml')) ? resolve(dir, 'netlify.toml') : resolve(dir, '../netlify.toml');
+  const csp = readFileSync(config, 'utf8').match(
     /Content-Security-Policy = "([^"]+)"/,
   )[1];
   const server = createServer((req, res) => {
@@ -11,7 +12,7 @@ export function previewServer(dir) {
       const path = new URL(req.url, 'http://localhost').pathname;
       if (
         !['GET', 'HEAD'].includes(req.method) ||
-        !/^\/(?:index\.html|(?:assets|samples|packs|wasm)\/[\w.\/-]+)?$/.test(path)
+        !/^\/(?:index\.html|favicon\.ico|apple-touch-icon\.png|(?:assets|samples|packs|wasm)\/[\w.\/-]+)?$/.test(path)
       )
         throw Error();
       const file = resolve(dir, '.' + path);
@@ -30,6 +31,8 @@ export function previewServer(dir) {
             '.svg': 'image/svg+xml',
             '.woff2': 'font/woff2',
             '.png': 'image/png',
+            '.webp': 'image/webp',
+            '.vtt': 'text/vtt',
             '.jpg': 'image/jpeg',
             '.json': 'application/json',
             '.mp4': 'video/mp4',
