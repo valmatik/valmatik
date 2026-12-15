@@ -4,8 +4,9 @@
 
 ## Documentation
 
-- [Validation guide](https://valmatik.com/docs/): UBL and CII, EN 16931, Peppol, XRechnung, PINT-AE, BR-CO-10 and inspection limits.
-- [X-Ray playground](https://valmatik.com/#playground): Inspect local invoices or synthetic samples.
+- [Validation guide](https://valmatik.com/docs/): UBL and CII, EN 16931, Peppol, XRechnung, PINT-AE, X-Ray Reasoner (coupled contradictions, counterfactual dry-run, 164-BT / 33-BG XML field guide), BR-CO-10 and inspection limits.
+- [X-Ray playground](https://valmatik.com/#playground): Inspect local invoices or synthetic samples in browser WebAssembly (~1.10 MiB, safe-only).
 - [Rule pack metadata](https://valmatik.com/packs/ui_manifest.json): Deployed versions, syntax mappings and policy data.
+- [EN 16931 Business Term Registry v2.0](https://valmatik.com/packs/bt_registry.json): 164 business terms, 33 business groups in six languages, trigger code decoders and W3C XSD element ordering for UBL 2.1 and CII D16B.
 - [Community Edition](https://github.com/valmatik/valmatik): Source, license, CLI examples and reproducible tests.
 - [Benchmarks](https://valmatik.com/#benchmarks): Workloads, measured results and comparison conditions.
