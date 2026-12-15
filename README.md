@@ -13,13 +13,13 @@
 [![CI](https://github.com/valmatik/valmatik/actions/workflows/ci.yml/badge.svg)](https://github.com/valmatik/valmatik/actions/workflows/ci.yml)
 [![License: Apache-2.0 OR MIT](https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-slate?style=flat-square)](LICENSE)
 
-[Website](https://valmatik.com) | [Validation guide](https://valmatik.com/docs/) | [Contact](https://valmatik.com/#contact) | [Live WASM Playground](https://valmatik.com/#playground) | [60s Launch Film](https://valmatik.com/#overview) | [Benchmarks](#benchmarks-valmatik-vs-saxon-he-131-and-saxonjs-270) | [Competitor Comparison](#comparison-with-other-validation-engines) | [128K Conformance](#128466-document-conformance-and-throughput) | [Quickstart](#quickstart) | [X-Ray Inspector](#valmatik-x-ray-inspector) | [Workspace](#4-crate-open-core-workspace)
+[Website](https://valmatik.com) | [Validation guide](https://valmatik.com/docs/) | [Contact](https://valmatik.com/#contact) | [Live WASM Playground](https://valmatik.com/#playground) | [90s Launch Film](https://valmatik.com/#overview) | [Benchmarks](#benchmarks-valmatik-vs-saxon-he-131-and-saxonjs-270) | [Competitor Comparison](#comparison-with-other-validation-engines) | [128K Conformance](#128466-document-conformance-and-throughput) | [Quickstart](#quickstart) | [X-Ray Inspector](#valmatik-x-ray-inspector) | [Workspace](#4-crate-open-core-workspace)
 
 </div>
 
 **ValMatik 1.0.0** is a zero-dependency Rust 2024 and WebAssembly validation engine for electronic invoicing (`EN 16931` and `Peppol BIS 3.0 / 3.1`). It implements W3C XML 1.0 well-formedness checking, W3C XSD 1.0 validation, and an ISO Schematron (`queryBinding="xslt2"`) 16-byte bytecode VM in four crates with zero third-party Rust dependencies.
 
-It compiles natively for Linux, macOS, and Windows, targets `wasm32-unknown-unknown` for offline browser inspection, and builds under `#![forbid(unsafe_code)]` via `--features safe-only`. Try the zero-upload WebAssembly inspector or watch the 60-second launch film at **[valmatik.com](https://valmatik.com)**.
+It compiles natively for Linux, macOS, and Windows, targets `wasm32-unknown-unknown` for offline browser inspection, and builds under `#![forbid(unsafe_code)]` via `--features safe-only`. Try the zero-upload WebAssembly inspector or watch the 90-second launch film at **[valmatik.com](https://valmatik.com)**.
 
 <div align="center">
   <img src="assets/brand/architecture-pipeline.png" alt="ValMatik 4-stage validation pipeline" width="880">

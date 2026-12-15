@@ -94,6 +94,34 @@ const SAMPLES = [
     defaultPack: 'xray-demo',
     fileName: 'xray-br-co-10.xml',
   },
+  {
+    id: 'peppol-31-math',
+    label: 'Peppol BIS 3.1: Line total mismatch',
+    url: '/samples/peppol-31-math.xml',
+    defaultPack: 'peppol-bis-3-1',
+    fileName: 'peppol-31-math.xml',
+  },
+  {
+    id: 'germany-xrechnung-cii',
+    label: 'Germany XRechnung 3.0: CII invoice',
+    url: '/samples/germany-xrechnung-cii.xml',
+    defaultPack: 'germany-xrechnung-cii',
+    fileName: 'germany-xrechnung-cii.xml',
+  },
+  {
+    id: 'en16931-ubl-math',
+    label: 'EN 16931 UBL: Line total mismatch',
+    url: '/samples/en16931-ubl-math.xml',
+    defaultPack: 'en16931-ubl',
+    fileName: 'en16931-ubl-math.xml',
+  },
+  {
+    id: 'preview-invoice',
+    label: 'JSON: Invoice preview',
+    url: '/samples/preview-invoice.json',
+    defaultPack: 'preview',
+    fileName: 'preview-invoice.json',
+  },
 ];
 
 const MAX_FILE_BYTES = 16 * 1024 * 1024;
@@ -867,9 +895,22 @@ function receive(result, rev, scroll) {
   if (!parse) showEnvelope(rev, scroll);
 }
 
+// The empty value represents a user document. Never replace it on pack changes.
+function showDocumentName(name) {
+  const selector = $('sample');
+  const label = selector.labels[0];
+  label.dataset.i = name ? 'source' : 'sample';
+  label.textContent = tLabel(label.dataset.i);
+  if (selector.options[0]) selector.options[0].textContent = name || '—';
+  selector.title = name;
+  if (name) selector.value = '';
+}
+
 async function loadSample() {
   const sample = SAMPLES.find((s) => s.id === $('sample').value);
   if (!sample) return;
+  showDocumentName('');
+  $('pack').value = sample.defaultPack;
   clearBatch();
   const rev = startLoad();
   try {
@@ -877,7 +918,6 @@ async function loadSample() {
     if (!r.ok) throw Error('HTTP ' + r.status);
     const f = await readFile(new File([await r.blob()], sample.fileName));
     if (rev !== state.revision) return;
-    $('pack').value = sample.defaultPack;
     await loadFile(f, rev);
   } catch (e) {
     loadError(rev, e);
@@ -1565,6 +1605,7 @@ function renderBatch() {
   $('files').replaceChildren(...buttons);
 }
 async function openItem(item) {
+  showDocumentName(item.file.name);
   if (state.file?.item) state.file.item.current = text();
   const rev = startLoad();
   try {
@@ -1615,7 +1656,6 @@ async function processBatch(id) {
 async function openFiles(files) {
   if (!files.length) return;
   clearBatch();
-  $('sample').value = '';
   if (files.length > 50) return loadError(startLoad(), Error('Max. 50'));
   state.files = files.map((file) => ({ file, phase: 'validating' }));
   renderBatch();
@@ -1675,14 +1715,27 @@ $('root').addEventListener(
   true,
 );
 $('sample').onchange = loadSample;
-$('pack').onchange = $('policy').onchange = () => {
+$('pack').onchange = () => {
+  const match = SAMPLES.find((sample) => sample.defaultPack === $('pack').value);
+  if ($('sample').value && match) {
+    if (!state.file || text() === state.file.original) {
+      $('sample').value = match.id;
+      return loadSample();
+    }
+    // Keep work on an edited sample as a local copy.
+    showDocumentName(state.file.name);
+  }
+  recheckDocument();
+};
+$('policy').onchange = recheckDocument;
+function recheckDocument() {
   recheck();
   if (state.files.length > 1) {
     for (const item of state.files) item.phase = 'validating';
     renderBatch();
     processBatch(++state.batchId);
   }
-};
+}
 for (const choice of languages) choice.onclick = async () => {
   closePop('languages');
   lang = choice.dataset.lang;
@@ -1816,10 +1869,14 @@ async function init() {
   }
   for (const p of catalog.packs) $('pack').add(new Option(p.displayName, p.packId));
   $('pack').add(new Option(tLabel('preview'), 'preview'));
-  $('sample').add(new Option('—', ''));
+  $('sample').add(Object.assign(new Option('—', ''), { disabled: true, hidden: true }));
   for (const s of SAMPLES) $('sample').add(new Option(s.label, s.id));
-  $('sample').value = SAMPLES[0].id;
-  if (!state.file) await loadSample();
+  if (!state.file && !state.files.length) {
+    $('sample').value = SAMPLES[0].id;
+    await loadSample();
+  } else {
+    showDocumentName(state.file?.name || state.files[0].file.name);
+  }
 }
 
 let initializing;

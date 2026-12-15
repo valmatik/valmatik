@@ -122,6 +122,33 @@ try {
 
   await p.goto(url + '/#playground', { waitUntil: 'domcontentloaded' });
   await phase('invalid');
+  for (const [packId, sampleId] of [
+    ['xray-demo', 'xray-br-co-10'],
+    ['uae-pint-ae-2026-11', 'uae-pint-ae-invalid'],
+    ['germany-xrechnung-ubl', 'germany-xrechnung-brde-errors'],
+    ['germany-xrechnung-cii', 'germany-xrechnung-cii'],
+    ['peppol-bis-3-1', 'peppol-31-math'],
+    ['en16931-ubl', 'en16931-ubl-math'],
+    ['en16931-cii', 'en16931-cii-sample'],
+    ['preview', 'preview-invoice'],
+    ['peppol-bis-3-0', 'peppol-math-mismatch'],
+  ]) {
+    await loc('#pg-pack').selectOption(packId);
+    await loc('#pg-file-badge').filter({ hasText: sampleId + '.' }).waitFor();
+    assert.equal(await loc('#pg-sample').inputValue(), sampleId);
+    assert.equal(await loc('#pg-drift').isVisible(), false);
+  }
+  const customName = 'Invoice-1042.xml';
+  await upload(customName, readFileSync(resolve(dir, 'samples/peppol-math-mismatch.xml')));
+  await loc('#pg-file-badge').filter({ hasText: customName }).waitFor();
+  assert.equal(await txt('#pg-sample option:checked'), customName);
+  assert.equal(await txt('label[for=pg-sample]'), 'Source');
+  await loc('#pg-pack').selectOption('uae-pint-ae-2026-11');
+  await loc('#pg-drift button').waitFor();
+  assert.equal(await txt('#pg-sample option:checked'), customName);
+  await loc('#pg-sample').selectOption('peppol-math-mismatch');
+  await phase('invalid');
+  assert.equal(await txt('label[for=pg-sample]'), 'Sample');
   const modal = p.getByRole('dialog', { name: 'X-Ray' });
   await modal.waitFor();
   await p.keyboard.press('Escape');
@@ -285,6 +312,8 @@ try {
   );
   await loc('#pg-files button').nth(1).filter({ hasText: 'Checks passed' }).waitFor();
   await loc('#pg-files button').nth(9).filter({ hasText: 'Check failed' }).waitFor();
+  await loc('#pg-files button').nth(1).click();
+  assert.equal(await txt('#pg-sample option:checked'), 'peppol-valid.xml');
   await loc('#pg-filter').check();
   assert.equal(await loc('#pg-files button').filter({ hasText: 'peppol-valid' }).count(), 0);
   await loc('#pg-sample').selectOption('xray-br-co-10');

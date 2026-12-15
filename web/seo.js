@@ -49,11 +49,11 @@ export function seo(docs = false) {
           "@type": "VideoObject",
           name: "Introducing ValMatik 1.0",
           description:
-            "Trace a €50 discrepancy to XML line 79 with X-Ray, compare benchmark results and see which checks were skipped in official Schematron files.",
-          thumbnailUrl: base + "assets/video-poster.jpg?v=3",
-          contentUrl: base + "assets/introducing-valmatik-1080p.mp4?v=3",
+            "See how invoices stay on your own systems, how X-Ray explains an incorrect subtotal and why two GST checks were skipped in PINT-SG.",
+          thumbnailUrl: base + "assets/video-poster.jpg?v=4",
+          contentUrl: base + "assets/introducing-valmatik-1080p.mp4?v=4",
           uploadDate: "2026-12-15",
-          duration: "PT1M",
+          duration: "PT1M30S",
         },
       ];
   return [

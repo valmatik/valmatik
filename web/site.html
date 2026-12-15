@@ -6,7 +6,7 @@
   <!-- seo -->
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <script src="/assets/theme-init.js?v=25"></script>
-  <link rel="stylesheet" href="/assets/site.css?v=24">
+  <link rel="stylesheet" href="/assets/site.css?v=25">
   <link rel="stylesheet" href="/assets/workbench.css?v=22">
 </head>
 <body>
@@ -48,7 +48,7 @@
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#playground">Open Browser Playground</a>
-        <a class="btn" href="#overview">Watch 60s Launch Film</a>
+        <a class="btn" href="#overview">Watch 90s Launch Film</a>
         <a class="btn" href="https://github.com/valmatik/valmatik">GitHub Repository</a>
         <a class="btn" href="/docs/">Validation Guide</a>
       </div>
@@ -74,19 +74,19 @@
     </div>
   </div>
 
-  <!-- 60-SECOND LAUNCH OVERVIEW FILM -->
+  <!-- 90-SECOND LAUNCH OVERVIEW FILM -->
   <section id="overview" class="film-section">
     <div class="wrap">
       <div class="film-head">
         <div>
-          <h2>Where did the extra €50 come from?</h2>
+          <h2>Where does your invoice data go?</h2>
           <p class="sub">
-            Follow a €50 discrepancy to XML line 79, try a fix on a copy and see how ValMatik uncovered checks that never ran in official Schematron files.
+            Run validation on your own Linux server or in the browser. See X-Ray trace a €50 discrepancy to line 79 and find out why two tax checks never ran.
           </p>
         </div>
         <div class="film-badges">
-          <span class="film-pill">1080p · 60s · Self-Hosted MP4</span>
-          <a class="btn" href="/assets/introducing-valmatik-1080p.mp4?v=3" download="introducing-valmatik-1080p.mp4">Download MP4 (10.3 MB)</a>
+          <span class="film-pill">1080p · 90s · Self-Hosted MP4</span>
+          <a class="btn" href="/assets/introducing-valmatik-1080p.mp4?v=4" download="introducing-valmatik-1080p.mp4">Download MP4 (13.0 MB)</a>
         </div>
       </div>
 
@@ -98,28 +98,31 @@
           playsinline
           loading="lazy"
           preload="none"
-          poster="/assets/video-poster.jpg?v=3"
+          poster="/assets/video-poster.jpg?v=4"
           aria-details="film-transcript"
           width="1920"
           height="1080"
         >
-          <source src="/assets/introducing-valmatik-1080p.mp4?v=3" type="video/mp4">
-          <track kind="captions" src="/assets/introducing-valmatik-en.vtt?v=3" srclang="en" label="English">
-          Your browser does not support native HTML5 MP4 video playback. <a href="/assets/introducing-valmatik-1080p.mp4?v=3">Download the 1080p launch film</a>.
+          <source src="/assets/introducing-valmatik-1080p.mp4?v=4" type="video/mp4">
+          <track kind="captions" src="/assets/introducing-valmatik-en.vtt?v=4" srclang="en" label="English">
+          Your browser does not support native HTML5 MP4 video playback. <a href="/assets/introducing-valmatik-1080p.mp4?v=4">Download the 1080p launch film</a>.
         </video>
       </div>
 
       <details id="film-transcript" class="film-transcript">
         <summary>Read the film transcript</summary>
         <div class="film-transcript-body">
-          <p>Two invoice lines. Sixty euros and forty euros. The subtotal says a hundred and fifty. Where did the extra fifty come from?</p>
+          <p>Europe’s push for digital sovereignty raises a practical question. When you check an electronic invoice, where does the data go?</p>
+          <p>For teams working under the GDPR, why send an invoice to the cloud if it can be checked on your own Linux server?</p>
           <p>Introducing ValMatik. A complete open-source engine built for servers, ERPs, tax portals, and offline browsers.</p>
-          <p>X-Ray explains over two thousand rules in six languages.</p>
-          <p>Here’s the mismatch on line seventy-nine. Try the fix on a copy. Your invoice stays on your device.</p>
           <p>Think of a national portal checking one billion invoices a year.</p>
-          <p>In our benchmark, ValMatik used eighty-two percent less CPU time and ninety-six percent less memory.</p>
+          <p>ValMatik used eighty-two percent less CPU time in our test. That can lower energy use.</p>
+          <p>Choose a rule pack and a matching example opens. Open your own file, and it stays in place as you switch packs.</p>
+          <p>X-Ray explains over two thousand rules in six languages.</p>
+          <p>Sixty plus forty makes a hundred. Line seventy-nine says a hundred and fifty. Try the fix on a copy.</p>
+          <p>ValMatik compared the rules in order. In Singapore’s file, an earlier match blocked two decimal checks.</p>
           <p>Errors in official Schematron files were detected using ValMatik. Fixes were proposed for Europe and France. Singapore’s issue was reported.</p>
-          <p>The core is written in Rust with zero third-party dependencies. It also compiles to WebAssembly.</p>
+          <p>From XML parsing to Schematron bytecode, the engine is written in Rust with zero third-party dependencies. WebAssembly brings it to your browser.</p>
           <p>Try it at ValMatik dot com, or explore the open-source code on GitHub.</p>
         </div>
       </details>
@@ -131,7 +134,7 @@
         </div>
         <div class="film-hl">
           <strong>Projected CPU time</strong>
-          <span>At the measured rates, one billion invoices would take about 738 CPU hours with ValMatik and 4,194 with Saxon-HE.</span>
+          <span>For one billion invoices, the benchmark projects 738 CPU hours with ValMatik and 4,194 with Saxon-HE 13.1 and SchXslt 1.10.1. Energy use was not measured.</span>
         </div>
         <div class="film-hl">
           <strong>Schematron findings</strong>
@@ -341,7 +344,7 @@
           <ul>
             <li><strong>EU CEN EN 16931 CII:</strong> <code>CII-SR-039</code> to <code>CII-SR-044</code> and <code>CII-DT-010</code> to <code>CII-DT-012</code> shadowed in <code>EN16931-CII-Syntax</code> (<a href="https://github.com/ConnectingEurope/eInvoicing-EN16931/pull/559">PR #559</a>).</li>
             <li><strong>France FNFE-MPE RFE:</strong> Fatal shadowed rules across CDAR (<code>BR-FR-CDV-07_MDT-38_no</code> + <code>DFH</code> tautology), Flux2 CII, and Flux2 UBL (<code>BR-FR-16_BT-103</code>, <code>BR-FR-DEC-01_BT-111</code>) (<a href="https://github.com/fnfempe/France_RFE/issues/130">Issue #130</a>, <a href="https://github.com/fnfempe/France_RFE/pull/131">PR #131</a>).</li>
-            <li><strong>Singapore PINT-SG (1.2.0-1.5.0):</strong> Fatal GST decimal checks <code>BR-DEC-19-SG</code> and <code>BR-DEC-20-SG</code> shadowed by an earlier <code>cac:TaxSubtotal</code> rule (<a href="https://github.com/phax/phive-rules/issues/117">phive-rules#117</a>).</li>
+            <li><strong>Singapore PINT-SG (1.2.0-1.5.0):</strong> Fatal GST decimal checks <code>BR-DEC-19-SG</code> and <code>BR-DEC-20-SG</code> shadowed by an earlier <code>cac:TaxSubtotal</code> rule (<a href="https://github.com/phax/phive-rules/issues/117">phive-rules#117</a>). In the <a href="https://github.com/phax/phive-rules/blob/a1753dc2cb90c52c82bc114b4dfd6d96edf5ac37/phive-rules-peppol-pint/src/main/resources/external/schematron/pint-sg/1.5.0/xslt/PINT-jurisdiction-aligned-rules.xslt#L1839-L1860">distributed 1.5.0 XSLT</a>, the general rule has higher priority. Separating the rules in a local test made both checks flag the four-decimal amounts.</li>
           </ul>
         </div>
       </div>
@@ -411,6 +414,6 @@ cargo build --locked --release --bin valmatik</pre>
   </div>
 </footer>
 
-<script type="module" src="/assets/playground.js?v=23"></script>
+<script type="module" src="/assets/playground.js?v=24"></script>
 </body>
 </html>

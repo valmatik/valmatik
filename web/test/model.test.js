@@ -237,5 +237,6 @@ test('film metadata matches the download, player, poster and captions', async ()
   assert.ok(html.includes('href="' + video + '" download'));
   assert.ok(html.includes('introducing-valmatik-en.vtt?' + version));
   assert.ok(poster.endsWith('?' + version));
+  assert.ok(head.includes('"duration":"PT1M30S"') && html.includes('90s Launch Film'));
   assert.ok(head.includes(video) && head.includes(poster));
 });
