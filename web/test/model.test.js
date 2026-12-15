@@ -112,3 +112,117 @@ test('every UI phrase covers all six locales', () => {
   for (const row of Object.values(dictionary))
     for (const key of ['ar', 'de', 'en', 'fr', 'pl', 'tr']) assert(row[key]);
 });
+test('164-term EN 16931 BT registry extracts populated and missing terms including attribute BTs', () => {
+  const btRegistry = JSON.parse(readFileSync(new URL('bt_registry.json', base)));
+  assert.equal(btRegistry.termCount, 164);
+  const source =
+    '<Invoice><cbc:ID>INV-1</cbc:ID><cac:InvoiceLine><cbc:ID>1</cbc:ID><cbc:InvoicedQuantity unitCode="C62">2</cbc:InvoicedQuantity></cac:InvoiceLine></Invoice>';
+  const idPos = Buffer.from(source).indexOf('INV-1');
+  const lineIdPos = Buffer.from(source).indexOf('>1<') + 1;
+  const qtyPos = Buffer.from(source).indexOf('>2<') + 1;
+  const data = {
+    sourceKind: 'XML',
+    profile: {
+      syntax: 'ubl',
+      ids: [],
+      root: 'Invoice',
+      nodes: [
+        ['Invoice', 4294967295, 0, 0],
+        ['ID', 0, idPos, 5],
+        ['InvoiceLine', 0, 0, 0],
+        ['ID', 2, lineIdPos, 1],
+        ['InvoicedQuantity', 2, qtyPos, 1, '', 'C62'],
+      ],
+    },
+    report: { isValid: true, errors: { fatal: [], warning: [], info: [] } },
+    proofs: [],
+  };
+  const view = canonicalDocumentView(data, source, catalog, ubl, 'strict', btRegistry);
+  assert(view.fields.some((f) => f.bt === 'BT-1' && f.value === 'INV-1'));
+  assert(view.fields.some((f) => f.bt === 'BT-129' && f.value === '2'));
+  assert(view.fields.some((f) => f.bt === 'BT-130' && f.value === 'C62'));
+  assert(view.missingTerms.length > 100);
+  assert(view.missingTerms.some((m) => m.bt === 'BT-2' && m.mandatory));
+});
+test('Rust math proofs sort root causes ahead of cascaded rules and expose safe working-copy spans', () => {
+  const source =
+    '<Invoice><cac:LegalMonetaryTotal><cbc:LineExtensionAmount currencyID="EUR">100.00</cbc:LineExtensionAmount><cbc:TaxExclusiveAmount currencyID="EUR">150.00</cbc:TaxExclusiveAmount><cbc:PayableAmount currencyID="EUR">169.00</cbc:PayableAmount></cac:LegalMonetaryTotal></Invoice>';
+  const s106 = Buffer.from(source).indexOf('100.00');
+  const s109 = Buffer.from(source).indexOf('150.00');
+  const s115 = Buffer.from(source).indexOf('169.00');
+  const data = {
+    sourceKind: 'XML',
+    profile: {
+      syntax: 'ubl',
+      ids: [],
+      root: 'Invoice',
+      nodes: [
+        ['Invoice', 4294967295, 0, 0],
+        ['LegalMonetaryTotal', 0, 0, 0],
+        ['LineExtensionAmount', 1, s106, 6, '', 'EUR'],
+        ['TaxExclusiveAmount', 1, s109, 6, '', 'EUR'],
+        ['PayableAmount', 1, s115, 6, '', 'EUR'],
+      ],
+    },
+    report: {
+      isValid: false,
+      errors: {
+        fatal: [
+          {
+            id: 'BR-CO-16',
+            node_id: 4,
+            value_span: { byte_start: s115, byte_end: s115 + 6 },
+            expectedValue: '119.00',
+          },
+          {
+            id: 'BR-CO-13',
+            node_id: 3,
+            value_span: { byte_start: s109, byte_end: s109 + 6 },
+            expectedValue: '100.00',
+          },
+        ],
+      },
+    },
+    proofs: [
+      {
+        violationIndex: 0,
+        ruleId: 'BR-CO-16',
+        formula: 'BT-115 = BT-112 - BT-113 + BT-114',
+        target: { bt: 'BT-115', label: 'Amount due', value: '169.00', nodeId: 4, line: 1 },
+        terms: [],
+        computed: '119.00',
+        delta: '+50.00',
+        currency: 'EUR',
+        rootCause: false,
+        causedBy: ['BR-CO-13'],
+        cascadesTo: [],
+      },
+      {
+        violationIndex: 1,
+        ruleId: 'BR-CO-13',
+        formula: 'BT-109 = BT-106 - BT-107 + BT-108',
+        target: { bt: 'BT-109', label: 'Total without VAT', value: '150.00', nodeId: 3, line: 1 },
+        terms: [
+          { op: '+', bt: 'BT-106', label: 'Sum of line net amounts', value: '100.00', nodeId: 2, line: 1, present: true },
+          { op: '-', bt: 'BT-107', label: 'Document allowances', value: '0.00', nodeId: null, line: null, present: false },
+          { op: '+', bt: 'BT-108', label: 'Document charges', value: '0.00', nodeId: null, line: null, present: false },
+        ],
+        computed: '100.00',
+        delta: '+50.00',
+        currency: 'EUR',
+        rootCause: true,
+        causedBy: [],
+        cascadesTo: ['BR-CO-16'],
+      },
+    ],
+  };
+  const view = canonicalDocumentView(data, source, catalog, ubl, 'strict');
+  assert.equal(view.issues[0].id, 'BR-CO-13');
+  assert.equal(view.equations[0].proof.ruleId, 'BR-CO-13');
+  assert.equal(view.equations[0].proof.rootCause, true);
+  assert.deepEqual(view.equations[0].proof.cascadesTo, ['BR-CO-16']);
+  assert.equal(view.issues[1].id, 'BR-CO-16');
+  assert.equal(view.equations[1].proof.rootCause, false);
+  assert.equal(view.equations[0].quickFixTarget.value, '150.00');
+  assert.equal(view.equations[0].expectedValue, '100.00');
+});

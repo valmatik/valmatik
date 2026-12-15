@@ -1423,7 +1423,17 @@ impl<'a> EvalEnv<'a> {
             match local_fn {
                 "slack" if args.len() == 3 => {
                     let exp = self.eval(&args[0], focus, locals, trace.as_deref_mut());
-                    let val = self.eval(&args[1], focus, locals, None);
+                    let mut rhs_trace = BlameTrace::default();
+                    let val = self.eval(
+                        &args[1],
+                        focus,
+                        locals,
+                        if trace.is_some() {
+                            Some(&mut rhs_trace)
+                        } else {
+                            None
+                        },
+                    );
                     let slk = self.eval(&args[2], focus, locals, None);
                     let orig = exp.first().and_then(|x| x.origin_elem());
                     if let (Some(de), Some(dv)) = (
@@ -1438,6 +1448,9 @@ impl<'a> EvalEnv<'a> {
                             && de.checked_sub(ds).map(|lo| lo <= dv).unwrap_or(false);
                         if !ok {
                             if let Some(tr) = trace {
+                                tr.contributors.extend(rhs_trace.contributors);
+                                tr.contributors
+                                    .extend(val.iter().filter_map(XItem::origin_elem));
                                 if let Some(oe) = orig {
                                     tr.focal_elem = Some(oe);
                                 }
@@ -1454,6 +1467,9 @@ impl<'a> EvalEnv<'a> {
                         !e.is_nan() && !v.is_nan() && (e + s >= v - 1e-9) && (e - s <= v + 1e-9);
                     if !ok {
                         if let Some(tr) = trace {
+                            tr.contributors.extend(rhs_trace.contributors);
+                            tr.contributors
+                                .extend(val.iter().filter_map(XItem::origin_elem));
                             if let Some(oe) = orig {
                                 tr.focal_elem = Some(oe);
                             }

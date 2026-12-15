@@ -50,7 +50,8 @@ execFileSync(
   { cwd: "..", stdio: "inherit" },
 );
 await build({
-  entryPoints: ["playground.js", "validator.worker.js", "workbench.css"],
+  absWorkingDir: process.cwd(),
+  entryPoints: ["./playground.js", "./validator.worker.js", "./workbench.css"],
   bundle: true,
   format: "esm",
   target: "es2022",
@@ -68,5 +69,15 @@ copyFileSync(
   "../crates/valmatik/src/ui_manifest.json",
   path("packs/ui_manifest.json"),
 );
+copyFileSync(
+  "../crates/valmatik/src/bt_registry.json",
+  path("packs/bt_registry.json"),
+);
+mkdirSync(path("packs/i18n"), { recursive: true });
+for (const loc of ["en", "tr", "de", "fr", "pl", "ar"]) {
+  copyFileSync(`i18n/rules.${loc}.json`, path(`packs/i18n/rules.${loc}.json`));
+}
 mkdirSync(path("docs"), { recursive: true });
-publish(read, (file, content) => writeFileSync(path(file), content), catalog);
+if (process.env.SKIP_SEO_PUBLISH !== "1") {
+  publish(read, (file, content) => writeFileSync(path(file), content), catalog);
+}

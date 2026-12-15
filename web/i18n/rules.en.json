@@ -1,0 +1,4177 @@
+{
+  "BR-01": {
+    "c": "profile",
+    "t": "Invoice must include a Specification identifier (BT-24)",
+    "h": "Add the Specification identifier (BT-24) matching the applicable standard profile, such as EN 16931 or Peppol BIS."
+  },
+  "BR-02": {
+    "c": "mandatory",
+    "t": "Invoice must include an Invoice number (BT-1)",
+    "h": "Enter a unique Invoice number (BT-1) for the document."
+  },
+  "BR-03": {
+    "c": "mandatory",
+    "t": "Invoice must include an Invoice issue date (BT-2)",
+    "h": "Provide the Invoice issue date (BT-2) in the required date format."
+  },
+  "BR-04": {
+    "c": "code",
+    "t": "Invoice must include an Invoice type code (BT-3)",
+    "h": "Set the Invoice type code (BT-3) using a valid UNTDID 1001 code such as 380 for commercial invoice or 381 for credit note."
+  },
+  "BR-05": {
+    "c": "code",
+    "t": "Invoice must include an Invoice currency code (BT-5)",
+    "h": "Specify the Invoice currency code (BT-5) as a valid three-letter ISO 4217 currency code."
+  },
+  "BR-06": {
+    "c": "mandatory",
+    "t": "Invoice must include the Seller name (BT-27)",
+    "h": "Add the Seller's legal or business name in the Seller name field (BT-27)."
+  },
+  "BR-07": {
+    "c": "mandatory",
+    "t": "Invoice must include the Buyer name (BT-44)",
+    "h": "Add the Buyer's legal or business name in the Buyer name field (BT-44)."
+  },
+  "BR-08": {
+    "c": "mandatory",
+    "t": "Invoice must include the Seller postal address (BG-5)",
+    "h": "Populate the Seller postal address group (BG-5) with the seller's address details."
+  },
+  "BR-09": {
+    "c": "mandatory",
+    "t": "Seller postal address must include a country code (BT-40)",
+    "h": "Add a valid ISO 3166-1 alpha-2 country code in the Seller country code field (BT-40)."
+  },
+  "BR-10": {
+    "c": "mandatory",
+    "t": "Invoice must include the Buyer postal address (BG-8)",
+    "h": "Populate the Buyer postal address group (BG-8) with the buyer's address details."
+  },
+  "BR-11": {
+    "c": "mandatory",
+    "t": "Buyer postal address must include a country code (BT-55)",
+    "h": "Add a valid ISO 3166-1 alpha-2 country code in the Buyer country code field (BT-55)."
+  },
+  "BR-12": {
+    "c": "mandatory",
+    "t": "Invoice must include the Sum of line net amounts (BT-106)",
+    "h": "Provide the Sum of Invoice line net amount (BT-106) equal to the total of all line net amounts."
+  },
+  "BR-13": {
+    "c": "mandatory",
+    "t": "Invoice must include Total amount without VAT (BT-109)",
+    "h": "Provide the Invoice total amount without VAT (BT-109) in the document totals."
+  },
+  "BR-14": {
+    "c": "mandatory",
+    "t": "Invoice must include Total amount with VAT (BT-112)",
+    "h": "Provide the Invoice total amount with VAT (BT-112) in the document totals."
+  },
+  "BR-15": {
+    "c": "mandatory",
+    "t": "Invoice must include the Amount due for payment (BT-115)",
+    "h": "Provide the Amount due for payment (BT-115) in the document totals."
+  },
+  "BR-16": {
+    "c": "mandatory",
+    "t": "Invoice must contain at least one Invoice line (BG-25)",
+    "h": "Add at least one Invoice line (BG-25) with quantity, price, net amount, and item details."
+  },
+  "BR-17": {
+    "c": "mandatory",
+    "t": "Payee name (BT-59) is required when Payee differs from Seller",
+    "h": "Enter the Payee name (BT-59) in the Payee group (BG-10) whenever a separate payee is specified."
+  },
+  "BR-18": {
+    "c": "mandatory",
+    "t": "Seller tax representative name (BT-62) is required when declared",
+    "h": "Provide the Seller tax representative name (BT-62) inside the Seller tax representative party group (BG-11)."
+  },
+  "BR-19": {
+    "c": "mandatory",
+    "t": "Seller tax representative postal address (BG-12) is required",
+    "h": "Add the Seller tax representative postal address (BG-12) inside the Seller tax representative group (BG-11)."
+  },
+  "BR-20": {
+    "c": "mandatory",
+    "t": "Seller tax representative address must include country code (BT-69)",
+    "h": "Set the Tax representative country code (BT-69) in the Seller tax representative postal address (BG-12)."
+  },
+  "BR-21": {
+    "c": "mandatory",
+    "t": "Each Invoice line must have a line identifier (BT-126)",
+    "h": "Assign a unique Invoice line identifier (BT-126) to every Invoice line (BG-25)."
+  },
+  "BR-22": {
+    "c": "mandatory",
+    "t": "Each Invoice line must specify an Invoiced quantity (BT-129)",
+    "h": "Enter a numeric Invoiced quantity (BT-129) on every Invoice line (BG-25)."
+  },
+  "BR-23": {
+    "c": "code",
+    "t": "Each Invoice line must specify a quantity unit code (BT-130)",
+    "h": "Add a valid UN/ECE Recommendation 20 or 21 unit of measure code (BT-130) to each Invoice line."
+  },
+  "BR-24": {
+    "c": "mandatory",
+    "t": "Each Invoice line must include a line net amount (BT-131)",
+    "h": "Provide the Invoice line net amount (BT-131) on every Invoice line (BG-25)."
+  },
+  "BR-25": {
+    "c": "mandatory",
+    "t": "Each Invoice line must include an Item name (BT-153)",
+    "h": "Add a descriptive Item name (BT-153) for the product or service on each Invoice line (BG-25)."
+  },
+  "BR-26": {
+    "c": "mandatory",
+    "t": "Each Invoice line must include an Item net price (BT-146)",
+    "h": "Specify the Item net price (BT-146) on every Invoice line (BG-25)."
+  },
+  "BR-27": {
+    "c": "math",
+    "t": "Item net price (BT-146) must not be negative",
+    "h": "Change the Item net price (BT-146) to zero or a positive amount and adjust quantity or allowances for credits."
+  },
+  "BR-28": {
+    "c": "math",
+    "t": "Item gross price (BT-148) must not be negative",
+    "h": "Change the Item gross price (BT-148) to zero or a positive amount."
+  },
+  "BR-29": {
+    "c": "format",
+    "t": "Invoicing period end date (BT-74) must not precede start date (BT-73)",
+    "h": "Set the Invoicing period end date (BT-74) to the same date as or later than the start date (BT-73)."
+  },
+  "BR-30": {
+    "c": "format",
+    "t": "Line period end date (BT-135) must not precede start date (BT-134)",
+    "h": "Set the Invoice line period end date (BT-135) to the same date as or later than the start date (BT-134)."
+  },
+  "BR-31": {
+    "c": "mandatory",
+    "t": "Each Document level allowance must have an amount (BT-92)",
+    "h": "Specify the Document level allowance amount (BT-92) on every Document level allowance (BG-20)."
+  },
+  "BR-32": {
+    "c": "vat",
+    "t": "Each Document level allowance must have a VAT category code (BT-95)",
+    "h": "Add the Document level allowance VAT category code (BT-95) to every Document level allowance (BG-20)."
+  },
+  "BR-33": {
+    "c": "mandatory",
+    "t": "Document allowance must include a reason (BT-97) or code (BT-98)",
+    "h": "Provide either a Document level allowance reason (BT-97) or reason code (BT-98) in each allowance (BG-20)."
+  },
+  "BR-36": {
+    "c": "mandatory",
+    "t": "Each Document level charge must have an amount (BT-99)",
+    "h": "Specify the Document level charge amount (BT-99) on every Document level charge (BG-21)."
+  },
+  "BR-37": {
+    "c": "vat",
+    "t": "Each Document level charge must have a VAT category code (BT-102)",
+    "h": "Add the Document level charge VAT category code (BT-102) to every Document level charge (BG-21)."
+  },
+  "BR-38": {
+    "c": "mandatory",
+    "t": "Document charge must include a reason (BT-104) or code (BT-105)",
+    "h": "Provide either a Document level charge reason (BT-104) or reason code (BT-105) in each charge (BG-21)."
+  },
+  "BR-41": {
+    "c": "mandatory",
+    "t": "Each Invoice line allowance must have an amount (BT-136)",
+    "h": "Specify the Invoice line allowance amount (BT-136) on every Invoice line allowance (BG-27)."
+  },
+  "BR-42": {
+    "c": "mandatory",
+    "t": "Line allowance must include a reason (BT-139) or code (BT-140)",
+    "h": "Provide either an Invoice line allowance reason (BT-139) or reason code (BT-140) in each line allowance (BG-27)."
+  },
+  "BR-43": {
+    "c": "mandatory",
+    "t": "Each Invoice line charge must have an amount (BT-141)",
+    "h": "Specify the Invoice line charge amount (BT-141) on every Invoice line charge (BG-28)."
+  },
+  "BR-44": {
+    "c": "mandatory",
+    "t": "Line charge must include a reason (BT-144) or code (BT-145)",
+    "h": "Provide either an Invoice line charge reason (BT-144) or reason code (BT-145) in each line charge (BG-28)."
+  },
+  "BR-45": {
+    "c": "vat",
+    "t": "Each VAT breakdown must include a taxable amount (BT-116)",
+    "h": "Enter the VAT category taxable amount (BT-116) on every VAT breakdown entry (BG-23)."
+  },
+  "BR-46": {
+    "c": "vat",
+    "t": "Each VAT breakdown must include a VAT tax amount (BT-117)",
+    "h": "Enter the VAT category tax amount (BT-117) on every VAT breakdown entry (BG-23)."
+  },
+  "BR-47": {
+    "c": "vat",
+    "t": "Each VAT breakdown must specify a VAT category code (BT-118)",
+    "h": "Set the VAT category code (BT-118) on every VAT breakdown entry (BG-23)."
+  },
+  "BR-48": {
+    "c": "vat",
+    "t": "Each VAT breakdown must specify a VAT rate (BT-119) unless outside VAT",
+    "h": "Provide the VAT category rate (BT-119) in the VAT breakdown (BG-23), unless the category is Not subject to VAT (O)."
+  },
+  "BR-49": {
+    "c": "payment",
+    "t": "Payment instructions must specify a payment means type code (BT-81)",
+    "h": "Add a valid UNTDID 4461 Payment means type code (BT-81) to the Payment instructions group (BG-16)."
+  },
+  "BR-50": {
+    "c": "payment",
+    "t": "Credit transfer requires a Payment account identifier (BT-84)",
+    "h": "Provide the Payment account identifier (BT-84), such as an IBAN, inside the Credit transfer group (BG-17)."
+  },
+  "BR-51": {
+    "c": "payment",
+    "t": "Card PAN (BT-87) must be masked to at most first 6 and last 4 digits",
+    "h": "Mask the Payment card primary account number (BT-87) so only up to the first 6 and last 4 digits are visible."
+  },
+  "BR-52": {
+    "c": "mandatory",
+    "t": "Each Additional supporting document must have a reference (BT-122)",
+    "h": "Add a Supporting document reference (BT-122) to each Additional supporting document (BG-24)."
+  },
+  "BR-53": {
+    "c": "vat",
+    "t": "Total VAT in accounting currency (BT-111) required when BT-6 is set",
+    "h": "Provide the Invoice total VAT amount in accounting currency (BT-111) or remove the VAT accounting currency code (BT-6)."
+  },
+  "BR-54": {
+    "c": "mandatory",
+    "t": "Each Item attribute must include both name (BT-160) and value (BT-161)",
+    "h": "Fill in both the Item attribute name (BT-160) and Item attribute value (BT-161) for every entry in BG-32."
+  },
+  "BR-55": {
+    "c": "mandatory",
+    "t": "Each Preceding invoice reference must have a number (BT-25)",
+    "h": "Enter the Preceding Invoice reference number (BT-25) in every Preceding Invoice reference group (BG-3)."
+  },
+  "BR-56": {
+    "c": "id",
+    "t": "Seller tax representative must include a VAT identifier (BT-63)",
+    "h": "Provide the Seller tax representative VAT identifier (BT-63) inside the Seller tax representative party group (BG-11)."
+  },
+  "BR-57": {
+    "c": "mandatory",
+    "t": "Deliver to address must include a Deliver to country code (BT-80)",
+    "h": "Add a valid ISO 3166-1 alpha-2 country code in the Deliver to country code field (BT-80) inside BG-15."
+  },
+  "BR-61": {
+    "c": "payment",
+    "t": "Credit transfer payment means requires Payment account ID (BT-84)",
+    "h": "Provide the Payment account identifier (BT-84) whenever Payment means type code (BT-81) indicates a credit transfer."
+  },
+  "BR-62": {
+    "c": "id",
+    "t": "Seller electronic address (BT-34) must include a scheme identifier",
+    "h": "Add a valid EAS scheme identifier attribute to the Seller electronic address (BT-34)."
+  },
+  "BR-63": {
+    "c": "id",
+    "t": "Buyer electronic address (BT-49) must include a scheme identifier",
+    "h": "Add a valid EAS scheme identifier attribute to the Buyer electronic address (BT-49)."
+  },
+  "BR-64": {
+    "c": "id",
+    "t": "Item standard identifier (BT-157) must include a scheme identifier",
+    "h": "Add a valid ISO 6523 ICD scheme identifier attribute to the Item standard identifier (BT-157)."
+  },
+  "BR-65": {
+    "c": "id",
+    "t": "Item classification identifier (BT-158) must include a scheme ID",
+    "h": "Add a valid item classification scheme identifier attribute to the Item classification identifier (BT-158)."
+  },
+  "BR-AE-01": {
+    "c": "vat",
+    "t": "Reverse charge items require one Reverse charge VAT breakdown (BG-23)",
+    "h": "Add a single VAT breakdown (BG-23) with VAT category code (BT-118) set to AE when any line, allowance, or charge uses AE."
+  },
+  "BR-AE-02": {
+    "c": "vat",
+    "t": "Reverse charge line requires Seller and Buyer tax or legal IDs",
+    "h": "Provide Seller VAT/tax ID (BT-31, BT-32, or BT-63) and Buyer VAT or legal registration ID (BT-48 or BT-47)."
+  },
+  "BR-AE-03": {
+    "c": "vat",
+    "t": "Reverse charge allowance requires Seller and Buyer tax or legal IDs",
+    "h": "Provide Seller VAT/tax ID (BT-31, BT-32, or BT-63) and Buyer VAT or legal registration ID (BT-48 or BT-47)."
+  },
+  "BR-AE-04": {
+    "c": "vat",
+    "t": "Reverse charge charge requires Seller and Buyer tax or legal IDs",
+    "h": "Provide Seller VAT/tax ID (BT-31, BT-32, or BT-63) and Buyer VAT or legal registration ID (BT-48 or BT-47)."
+  },
+  "BR-AE-05": {
+    "c": "vat",
+    "t": "Reverse charge line item VAT rate (BT-152) must be 0",
+    "h": "Set the Invoiced item VAT rate (BT-152) to 0 on every line with VAT category code AE."
+  },
+  "BR-AE-06": {
+    "c": "vat",
+    "t": "Reverse charge document allowance VAT rate (BT-96) must be 0",
+    "h": "Set the Document level allowance VAT rate (BT-96) to 0 on every allowance with VAT category code AE."
+  },
+  "BR-AE-07": {
+    "c": "vat",
+    "t": "Reverse charge document charge VAT rate (BT-103) must be 0",
+    "h": "Set the Document level charge VAT rate (BT-103) to 0 on every charge with VAT category code AE."
+  },
+  "BR-AE-08": {
+    "c": "math",
+    "t": "Reverse charge taxable amount (BT-116) must match AE net total",
+    "h": "Recalculate Reverse charge VAT taxable amount (BT-116) as AE line nets (BT-131) minus AE allowances (BT-92) plus AE charges (BT-99)."
+  },
+  "BR-AE-09": {
+    "c": "vat",
+    "t": "Reverse charge VAT breakdown tax amount (BT-117) must be 0",
+    "h": "Set the VAT category tax amount (BT-117) to 0 in the Reverse charge VAT breakdown (BG-23)."
+  },
+  "BR-AE-10": {
+    "c": "vat",
+    "t": "Reverse charge VAT breakdown needs exemption reason (BT-120/BT-121)",
+    "h": "Add a VAT exemption reason code (BT-121) or text (BT-120) stating Reverse charge in the AE VAT breakdown."
+  },
+  "BR-B-01": {
+    "c": "vat",
+    "t": "Split payment VAT category (B) is restricted to domestic Italian invoices",
+    "h": "Use Split payment VAT category code B only when both Seller (BT-40) and Buyer (BT-55) country codes are IT."
+  },
+  "BR-B-02": {
+    "c": "vat",
+    "t": "Split payment (B) cannot be mixed with Standard rated (S) VAT",
+    "h": "Remove either Split payment (B) or Standard rated (S) VAT codes so both do not appear in the same invoice."
+  },
+  "BR-CO-03": {
+    "c": "vat",
+    "t": "VAT point date (BT-7) and date code (BT-8) cannot both be present",
+    "h": "Keep either the Value added tax point date (BT-7) or the VAT point date code (BT-8) and remove the other."
+  },
+  "BR-CO-04": {
+    "c": "vat",
+    "t": "Each Invoice line must have a VAT category code (BT-151)",
+    "h": "Assign an Invoiced item VAT category code (BT-151) to every Invoice line (BG-25)."
+  },
+  "BR-CO-05": {
+    "c": "code",
+    "t": "Document allowance reason (BT-97) and code (BT-98) must align",
+    "h": "Ensure the Document level allowance reason (BT-97) and reason code (BT-98) describe the same allowance type."
+  },
+  "BR-CO-06": {
+    "c": "code",
+    "t": "Document charge reason (BT-104) and code (BT-105) must align",
+    "h": "Ensure the Document level charge reason (BT-104) and reason code (BT-105) describe the same charge type."
+  },
+  "BR-CO-07": {
+    "c": "code",
+    "t": "Line allowance reason (BT-139) and code (BT-140) must align",
+    "h": "Ensure the Invoice line allowance reason (BT-139) and reason code (BT-140) describe the same allowance type."
+  },
+  "BR-CO-08": {
+    "c": "code",
+    "t": "Line charge reason (BT-144) and code (BT-145) must align",
+    "h": "Ensure the Invoice line charge reason (BT-144) and reason code (BT-145) describe the same charge type."
+  },
+  "BR-CO-09": {
+    "c": "id",
+    "t": "VAT identifiers (BT-31, BT-63, BT-48) must start with a country prefix",
+    "h": "Prefix Seller (BT-31), Tax representative (BT-63), and Buyer (BT-48) VAT IDs with an ISO 3166-1 alpha-2 code or EL for Greece."
+  },
+  "BR-CO-10": {
+    "c": "math",
+    "t": "Sum of line net amounts (BT-106) must equal sum of BT-131",
+    "h": "Recalculate Sum of Invoice line net amount (BT-106) so it equals the exact sum of all Invoice line net amounts (BT-131)."
+  },
+  "BR-CO-11": {
+    "c": "math",
+    "t": "Sum of document allowances (BT-107) must equal sum of BT-92",
+    "h": "Recalculate Sum of allowances on document level (BT-107) to match the sum of all Document level allowance amounts (BT-92)."
+  },
+  "BR-CO-12": {
+    "c": "math",
+    "t": "Sum of document charges (BT-108) must equal sum of BT-99",
+    "h": "Recalculate Sum of charges on document level (BT-108) to match the sum of all Document level charge amounts (BT-99)."
+  },
+  "BR-CO-13": {
+    "c": "math",
+    "t": "Total without VAT (BT-109) must equal lines minus allowances plus charges",
+    "h": "Set Invoice total without VAT (BT-109) to Sum of line net amounts (BT-106) minus allowances (BT-107) plus charges (BT-108)."
+  },
+  "BR-CO-14": {
+    "c": "math",
+    "t": "Invoice total VAT amount (BT-110) must equal sum of BT-117",
+    "h": "Recalculate Invoice total VAT amount (BT-110) so it equals the sum of all VAT category tax amounts (BT-117)."
+  },
+  "BR-CO-15": {
+    "c": "math",
+    "t": "Total with VAT (BT-112) must equal total without VAT plus total VAT",
+    "h": "Set Invoice total amount with VAT (BT-112) to Total without VAT (BT-109) plus Total VAT amount (BT-110)."
+  },
+  "BR-CO-16": {
+    "c": "math",
+    "t": "Amount due (BT-115) must equal BT-112 minus paid plus rounding",
+    "h": "Set Amount due for payment (BT-115) to Total with VAT (BT-112) minus Paid amount (BT-113) plus Rounding amount (BT-114)."
+  },
+  "BR-CO-17": {
+    "c": "math",
+    "t": "VAT tax amount (BT-117) must equal taxable amount times VAT rate",
+    "h": "Recalculate VAT category tax amount (BT-117) as Taxable amount (BT-116) multiplied by VAT rate (BT-119) divided by 100, rounded to 2 decimals."
+  },
+  "BR-CO-18": {
+    "c": "vat",
+    "t": "Invoice must include at least one VAT breakdown group (BG-23)",
+    "h": "Add at least one VAT breakdown group (BG-23) summarizing taxable amounts, category code, rate, and VAT amount."
+  },
+  "BR-CO-19": {
+    "c": "mandatory",
+    "t": "Invoicing period (BG-14) requires a start date (BT-73) or end date (BT-74)",
+    "h": "Provide either Invoicing period start date (BT-73), end date (BT-74), or both whenever BG-14 is included."
+  },
+  "BR-CO-20": {
+    "c": "mandatory",
+    "t": "Line period (BG-26) requires a start date (BT-134) or end date (BT-135)",
+    "h": "Provide either Invoice line period start date (BT-134), end date (BT-135), or both whenever BG-26 is included."
+  },
+  "BR-CO-21": {
+    "c": "mandatory",
+    "t": "Document allowance requires a reason (BT-97) or reason code (BT-98)",
+    "h": "Enter a Document level allowance reason (BT-97), reason code (BT-98), or both in each allowance (BG-20)."
+  },
+  "BR-CO-22": {
+    "c": "mandatory",
+    "t": "Document charge requires a reason (BT-104) or reason code (BT-105)",
+    "h": "Enter a Document level charge reason (BT-104), reason code (BT-105), or both in each charge (BG-21)."
+  },
+  "BR-CO-23": {
+    "c": "mandatory",
+    "t": "Line allowance requires a reason (BT-139) or reason code (BT-140)",
+    "h": "Enter an Invoice line allowance reason (BT-139), reason code (BT-140), or both in each line allowance (BG-27)."
+  },
+  "BR-CO-24": {
+    "c": "mandatory",
+    "t": "Line charge requires a reason (BT-144) or reason code (BT-145)",
+    "h": "Enter an Invoice line charge reason (BT-144), reason code (BT-145), or both in each line charge (BG-28)."
+  },
+  "BR-CO-25": {
+    "c": "payment",
+    "t": "Positive amount due requires Payment due date (BT-9) or terms (BT-20)",
+    "h": "Provide either a Payment due date (BT-9) or Payment terms (BT-20) whenever Amount due for payment (BT-115) is greater than zero."
+  },
+  "BR-CO-26": {
+    "c": "id",
+    "t": "Seller must include BT-29, legal registration (BT-30), or VAT ID (BT-31)",
+    "h": "Provide at least one Seller identifier: Seller ID (BT-29), legal registration ID (BT-30), or VAT identifier (BT-31)."
+  },
+  "BR-DE-1": {
+    "c": "payment",
+    "t": "Invoice must include Payment instructions (BG-16)",
+    "h": "Add a Payment instructions group (BG-16) specifying how the invoice should be paid."
+  },
+  "BR-DE-10": {
+    "c": "mandatory",
+    "t": "Deliver to city (BT-77) is required when delivery address (BG-15) is used",
+    "h": "Provide the Deliver to city (BT-77) whenever the Deliver to address group (BG-15) is included."
+  },
+  "BR-DE-11": {
+    "c": "mandatory",
+    "t": "Deliver to post code (BT-78) is required when BG-15 is used",
+    "h": "Provide the Deliver to post code (BT-78) whenever the Deliver to address group (BG-15) is included."
+  },
+  "BR-DE-14": {
+    "c": "vat",
+    "t": "VAT breakdown must include VAT category rate (BT-119)",
+    "h": "Enter the VAT category rate (BT-119) on every VAT breakdown entry (BG-23)."
+  },
+  "BR-DE-15": {
+    "c": "mandatory",
+    "t": "Invoice must include a Buyer reference (BT-10)",
+    "h": "Provide the Buyer reference (BT-10), such as a German Leitweg-ID or internal routing reference."
+  },
+  "BR-DE-16": {
+    "c": "vat",
+    "t": "Tax categories S, Z, E, AE, K, G, L, or M require Seller tax ID",
+    "h": "Provide Seller VAT ID (BT-31), Seller tax registration ID (BT-32), or a Seller tax representative (BG-11)."
+  },
+  "BR-DE-17": {
+    "c": "code",
+    "t": "Invoice type code (BT-3) must be an allowed XRechnung UNTDID 1001 code",
+    "h": "Set Invoice type code (BT-3) to one of 326, 380, 381, 384, 389, 875, 876, or 877."
+  },
+  "BR-DE-18": {
+    "c": "format",
+    "t": "Early payment discount (Skonto) in BT-20 must follow XRechnung format",
+    "h": "Format each Skonto line in Payment terms (BT-20) as #SKONTO#TAGE=n#PROZENT=n.nn# (plus optional #BASISBETRAG=n#) in uppercase ending with a newline and no extra whitespace."
+  },
+  "BR-DE-19": {
+    "c": "payment",
+    "t": "SEPA credit transfer (BT-81=58) requires a valid IBAN in BT-84",
+    "h": "Enter a syntactically valid IBAN in Payment account identifier (BT-84) when Payment means type code (BT-81) is 58."
+  },
+  "BR-DE-2": {
+    "c": "mandatory",
+    "t": "Invoice must include Seller contact details (BG-6)",
+    "h": "Add the Seller contact group (BG-6) with contact point, phone number, and email address."
+  },
+  "BR-DE-20": {
+    "c": "payment",
+    "t": "SEPA direct debit (BT-81=59) requires a valid IBAN in BT-91",
+    "h": "Enter a syntactically valid IBAN in Debited account identifier (BT-91) when Payment means type code (BT-81) is 59."
+  },
+  "BR-DE-21": {
+    "c": "profile",
+    "t": "Specification identifier (BT-24) must match an XRechnung URN",
+    "h": "Set Specification identifier (BT-24) to the official XRechnung specification identifier string."
+  },
+  "BR-DE-22": {
+    "c": "format",
+    "t": "Embedded attachment filenames (BT-125) must all be unique",
+    "h": "Give each embedded binary object attachment (BT-125) a distinct filename attribute."
+  },
+  "BR-DE-23-a": {
+    "c": "payment",
+    "t": "Credit transfer codes (30, 58) require Credit transfer details (BG-17)",
+    "h": "Add the Credit transfer group (BG-17) when Payment means type code (BT-81) is 30 or 58."
+  },
+  "BR-DE-23-b": {
+    "c": "payment",
+    "t": "Credit transfer (30, 58) cannot include card (BG-18) or debit (BG-19)",
+    "h": "Remove Payment card information (BG-18) and Direct debit (BG-19) when Payment means type code (BT-81) is 30 or 58."
+  },
+  "BR-DE-24-a": {
+    "c": "payment",
+    "t": "Card payment codes (48, 54, 55) require Card information (BG-18)",
+    "h": "Provide exactly one Payment card information group (BG-18) when Payment means type code (BT-81) is 48, 54, or 55."
+  },
+  "BR-DE-24-b": {
+    "c": "payment",
+    "t": "Card payment (48, 54, 55) cannot include BG-17 or BG-19",
+    "h": "Remove Credit transfer (BG-17) and Direct debit (BG-19) when Payment means type code (BT-81) is 48, 54, or 55."
+  },
+  "BR-DE-25-a": {
+    "c": "payment",
+    "t": "Direct debit code (59) requires Direct debit details (BG-19)",
+    "h": "Provide exactly one Direct debit group (BG-19) when Payment means type code (BT-81) is 59."
+  },
+  "BR-DE-25-b": {
+    "c": "payment",
+    "t": "Direct debit (59) cannot include transfer (BG-17) or card (BG-18)",
+    "h": "Remove Credit transfer (BG-17) and Payment card information (BG-18) when Payment means type code (BT-81) is 59."
+  },
+  "BR-DE-26": {
+    "c": "mandatory",
+    "t": "Corrected invoice (BT-3=384) requires Preceding invoice reference (BG-3)",
+    "h": "Add at least one Preceding invoice reference (BG-3) when Invoice type code (BT-3) is 384."
+  },
+  "BR-DE-27": {
+    "c": "format",
+    "t": "Seller contact telephone (BT-42) must contain at least three digits",
+    "h": "Update the Seller contact telephone number (BT-42) so it includes at least three numeric digits."
+  },
+  "BR-DE-28": {
+    "c": "format",
+    "t": "Seller contact email (BT-43) must be a valid email format",
+    "h": "Correct Seller contact email address (BT-43) to have one @ flanked by at least two characters each, no spaces, and no leading or trailing dot."
+  },
+  "BR-DE-3": {
+    "c": "mandatory",
+    "t": "Invoice must include the Seller city (BT-37)",
+    "h": "Provide the Seller city (BT-37) inside the Seller postal address (BG-5)."
+  },
+  "BR-DE-30": {
+    "c": "payment",
+    "t": "Direct debit (BG-19) requires Bank assigned creditor ID (BT-90)",
+    "h": "Enter the Bank assigned creditor identifier (BT-90) whenever Direct debit (BG-19) is present."
+  },
+  "BR-DE-31": {
+    "c": "payment",
+    "t": "Direct debit (BG-19) requires Debited account identifier (BT-91)",
+    "h": "Enter the Debited account identifier (BT-91) whenever Direct debit (BG-19) is present."
+  },
+  "BR-DE-4": {
+    "c": "mandatory",
+    "t": "Invoice must include the Seller post code (BT-38)",
+    "h": "Provide the Seller post code (BT-38) inside the Seller postal address (BG-5)."
+  },
+  "BR-DE-5": {
+    "c": "mandatory",
+    "t": "Invoice must include the Seller contact point (BT-41)",
+    "h": "Provide the Seller contact point name or department (BT-41) inside Seller contact (BG-6)."
+  },
+  "BR-DE-6": {
+    "c": "mandatory",
+    "t": "Invoice must include the Seller contact telephone number (BT-42)",
+    "h": "Provide the Seller contact telephone number (BT-42) inside Seller contact (BG-6)."
+  },
+  "BR-DE-7": {
+    "c": "mandatory",
+    "t": "Invoice must include the Seller contact email address (BT-43)",
+    "h": "Provide the Seller contact email address (BT-43) inside Seller contact (BG-6)."
+  },
+  "BR-DE-8": {
+    "c": "mandatory",
+    "t": "Invoice must include the Buyer city (BT-52)",
+    "h": "Provide the Buyer city (BT-52) inside the Buyer postal address (BG-8)."
+  },
+  "BR-DE-9": {
+    "c": "mandatory",
+    "t": "Invoice must include the Buyer post code (BT-53)",
+    "h": "Provide the Buyer post code (BT-53) inside the Buyer postal address (BG-8)."
+  },
+  "BR-DE-CVD-01": {
+    "c": "mandatory",
+    "t": "Clean Vehicles invoice must include Contract reference (BT-12)",
+    "h": "Provide the Contract reference (BT-12) required for German Clean Vehicles Directive reporting."
+  },
+  "BR-DE-CVD-02": {
+    "c": "mandatory",
+    "t": "Clean Vehicles invoice must include Tender or lot reference (BT-17)",
+    "h": "Provide the Tender or lot reference (BT-17) required for German Clean Vehicles Directive reporting."
+  },
+  "BR-DE-CVD-03": {
+    "c": "profile",
+    "t": "At least one line must have CVD classification and cva item attribute",
+    "h": "Add at least one Invoice line (BG-25) with Item classification scheme 'CVD' (BT-158) and Item attribute name 'cva' (BT-160)."
+  },
+  "BR-DE-CVD-04": {
+    "c": "code",
+    "t": "CVD classification ID (BT-158) must use an allowed vehicle category",
+    "h": "Set the Item classification identifier (BT-158) with scheme 'CVD' to an allowed Clean Vehicles Directive vehicle category code."
+  },
+  "BR-DE-CVD-05": {
+    "c": "code",
+    "t": "Attribute value (BT-161) for cva must be an allowed CVD vehicle code",
+    "h": "Set the Item attribute value (BT-161) to a permitted Clean Vehicles Directive emission category when Item attribute name (BT-160) is 'cva'."
+  },
+  "BR-DE-CVD-06-a": {
+    "c": "profile",
+    "t": "Line with CVD classification (BT-158) needs one cva attribute (BT-160)",
+    "h": "Add exactly one Item attribute name (BT-160) with value 'cva' on any line that specifies Item classification scheme 'CVD'."
+  },
+  "BR-DE-CVD-06-b": {
+    "c": "profile",
+    "t": "Line with cva attribute (BT-160) needs one CVD classification (BT-158)",
+    "h": "Add exactly one Item classification identifier (BT-158) with scheme 'CVD' on any line that includes Item attribute name 'cva'."
+  },
+  "BR-DE-TMP-32": {
+    "c": "mandatory",
+    "t": "Invoice should specify delivery date (BT-72) or invoicing period",
+    "h": "Provide Actual delivery date (BT-72), Invoicing period (BG-14), or Invoice line period (BG-26) on every line."
+  },
+  "BR-DEX-01": {
+    "c": "code",
+    "t": "Attached document (BT-125) MIME code must be allowed in XRechnung",
+    "h": "Set the Attached document (BT-125) MIME code to a standard allowed binary media type or application/xml for XRechnung Extension."
+  },
+  "BR-DEX-02": {
+    "c": "math",
+    "t": "Line net amount (BT-131) must equal sum of direct sub-line amounts",
+    "h": "Set the parent Invoice line (BG-25) or Sub invoice line (BG-DEX-01) net amount (BT-131) to the sum of its direct child sub-line net amounts."
+  },
+  "BR-DEX-03": {
+    "c": "vat",
+    "t": "Sub invoice line (BG-DEX-01) must have one VAT group (BG-DEX-06)",
+    "h": "Include exactly one Sub invoice line VAT information group (BG-DEX-06) inside each Sub invoice line (BG-DEX-01)."
+  },
+  "BR-DEX-04": {
+    "c": "code",
+    "t": "Party identifier scheme ID must belong to ISO 6523 ICD code list",
+    "h": "Update the scheme identifier on the party identifier to a valid code from the ISO 6523 ICD list."
+  },
+  "BR-DEX-05": {
+    "c": "code",
+    "t": "Legal identifier scheme ID must belong to ISO 6523 ICD code list",
+    "h": "Update the scheme identifier on the legal registration identifier to a valid code from the ISO 6523 ICD list."
+  },
+  "BR-DEX-06": {
+    "c": "code",
+    "t": "Bank/item identifier scheme ID must belong to ISO 6523 ICD code list",
+    "h": "Update the scheme identifier to a valid code from the ISO 6523 ICD list."
+  },
+  "BR-DEX-07": {
+    "c": "code",
+    "t": "Endpoint identifier scheme ID must belong to the CEF EAS code list",
+    "h": "Set the electronic address Endpoint identifier scheme attribute to a valid code from the CEF EAS code list."
+  },
+  "BR-DEX-08": {
+    "c": "code",
+    "t": "Delivery location ID scheme must belong to ISO 6523 ICD code list",
+    "h": "Set the Delivery location identifier scheme attribute to a valid code from the ISO 6523 ICD list."
+  },
+  "BR-DEX-09": {
+    "c": "math",
+    "t": "Amount due (BT-115) must account for third-party payments",
+    "h": "Set Amount due (BT-115) to Total with VAT (BT-112) minus Paid (BT-113) plus Rounding (BT-114) plus sum of Third-party payment amounts (BT-DEX-002)."
+  },
+  "BR-DEX-10": {
+    "c": "mandatory",
+    "t": "Third-party payment type (BT-DEX-001) required when BG-DEX-09 is used",
+    "h": "Provide the Third-party payment type (BT-DEX-001) whenever the Third-party payment group (BG-DEX-09) is included."
+  },
+  "BR-DEX-11": {
+    "c": "mandatory",
+    "t": "Third-party payment amount (BT-DEX-002) required when BG-DEX-09 is used",
+    "h": "Provide the Third-party payment amount (BT-DEX-002) whenever the Third-party payment group (BG-DEX-09) is included."
+  },
+  "BR-DEX-12": {
+    "c": "mandatory",
+    "t": "Third-party payment description (BT-DEX-003) required in BG-DEX-09",
+    "h": "Provide the Third-party payment description (BT-DEX-003) whenever the Third-party payment group (BG-DEX-09) is included."
+  },
+  "BR-DEX-13": {
+    "c": "format",
+    "t": "Third-party payment amount (BT-DEX-002) allows at most 2 decimals",
+    "h": "Round the Third-party payment amount (BT-DEX-002) to at most two decimal places."
+  },
+  "BR-DEX-14": {
+    "c": "code",
+    "t": "Third-party payment currency must match Invoice currency (BT-5)",
+    "h": "Set the currency attribute on Third-party payment amount (BT-DEX-002) to match the Invoice currency code (BT-5)."
+  },
+  "BR-DEX-15": {
+    "c": "profile",
+    "t": "Standard XRechnung CII profile does not support Sub Invoice Lines",
+    "h": "Remove CII Sub Invoice Lines or validate against the XRechnung Extension specification identifier instead of core XRechnung."
+  },
+  "BR-E-01": {
+    "c": "vat",
+    "t": "VAT-exempt items require one Exempt from VAT breakdown (BG-23)",
+    "h": "Add a single VAT breakdown (BG-23) with VAT category code (BT-118) set to E when any line, allowance, or charge uses E."
+  },
+  "BR-E-02": {
+    "c": "vat",
+    "t": "VAT-exempt line requires a Seller VAT or tax identifier",
+    "h": "Provide Seller VAT ID (BT-31), Seller tax registration ID (BT-32), or Seller tax representative VAT ID (BT-63)."
+  },
+  "BR-E-03": {
+    "c": "vat",
+    "t": "VAT-exempt document allowance requires a Seller VAT or tax identifier",
+    "h": "Provide Seller VAT ID (BT-31), Seller tax registration ID (BT-32), or Seller tax representative VAT ID (BT-63)."
+  },
+  "BR-E-04": {
+    "c": "vat",
+    "t": "VAT-exempt document charge requires a Seller VAT or tax identifier",
+    "h": "Provide Seller VAT ID (BT-31), Seller tax registration ID (BT-32), or Seller tax representative VAT ID (BT-63)."
+  },
+  "BR-E-05": {
+    "c": "vat",
+    "t": "VAT-exempt line item VAT rate (BT-152) must be 0",
+    "h": "Set the Invoiced item VAT rate (BT-152) to 0 on every line with VAT category code E."
+  },
+  "BR-E-06": {
+    "c": "vat",
+    "t": "VAT-exempt document allowance VAT rate (BT-96) must be 0",
+    "h": "Set the Document level allowance VAT rate (BT-96) to 0 on every allowance with VAT category code E."
+  },
+  "BR-E-07": {
+    "c": "vat",
+    "t": "VAT-exempt document charge VAT rate (BT-103) must be 0",
+    "h": "Set the Document level charge VAT rate (BT-103) to 0 on every charge with VAT category code E."
+  },
+  "BR-E-08": {
+    "c": "math",
+    "t": "VAT-exempt taxable amount (BT-116) must match E net total",
+    "h": "Recalculate Exempt from VAT taxable amount (BT-116) as E line nets (BT-131) minus E allowances (BT-92) plus E charges (BT-99)."
+  },
+  "BR-E-09": {
+    "c": "vat",
+    "t": "VAT-exempt breakdown tax amount (BT-117) must be 0",
+    "h": "Set the VAT category tax amount (BT-117) to 0 in the Exempt from VAT breakdown (BG-23)."
+  },
+  "BR-E-10": {
+    "c": "vat",
+    "t": "VAT-exempt breakdown requires exemption reason (BT-120 or BT-121)",
+    "h": "Add a VAT exemption reason code (BT-121) or exemption reason text (BT-120) to the E VAT breakdown (BG-23)."
+  },
+  "BR-G-01": {
+    "c": "vat",
+    "t": "Non-EU export items require one Export VAT breakdown (BG-23)",
+    "h": "Add a single VAT breakdown (BG-23) with VAT category code (BT-118) set to G when any line, allowance, or charge uses G."
+  },
+  "BR-G-02": {
+    "c": "vat",
+    "t": "Non-EU export line requires Seller or representative VAT ID",
+    "h": "Provide either the Seller VAT identifier (BT-31) or the Seller tax representative VAT identifier (BT-63)."
+  },
+  "BR-G-03": {
+    "c": "vat",
+    "t": "Non-EU export allowance requires Seller or representative VAT ID",
+    "h": "Provide either the Seller VAT identifier (BT-31) or the Seller tax representative VAT identifier (BT-63)."
+  },
+  "BR-G-04": {
+    "c": "vat",
+    "t": "Non-EU export charge requires Seller or representative VAT ID",
+    "h": "Provide either the Seller VAT identifier (BT-31) or the Seller tax representative VAT identifier (BT-63)."
+  },
+  "BR-G-05": {
+    "c": "vat",
+    "t": "Non-EU export line item VAT rate (BT-152) must be 0",
+    "h": "Set the Invoiced item VAT rate (BT-152) to 0 on every line with VAT category code G."
+  },
+  "BR-G-06": {
+    "c": "vat",
+    "t": "Non-EU export document allowance VAT rate (BT-96) must be 0",
+    "h": "Set the Document level allowance VAT rate (BT-96) to 0 on every allowance with VAT category code G."
+  },
+  "BR-G-07": {
+    "c": "vat",
+    "t": "Non-EU export document charge VAT rate (BT-103) must be 0",
+    "h": "Set the Document level charge VAT rate (BT-103) to 0 on every charge with VAT category code G."
+  },
+  "BR-G-08": {
+    "c": "math",
+    "t": "Non-EU export taxable amount (BT-116) must match G net total",
+    "h": "Recalculate Export outside EU taxable amount (BT-116) as G line nets (BT-131) minus G allowances (BT-92) plus G charges (BT-99)."
+  },
+  "BR-G-09": {
+    "c": "vat",
+    "t": "Non-EU export VAT breakdown tax amount (BT-117) must be 0",
+    "h": "Set the VAT category tax amount (BT-117) to 0 in the Export outside the EU VAT breakdown (BG-23)."
+  },
+  "BR-G-10": {
+    "c": "vat",
+    "t": "Non-EU export VAT breakdown needs exemption reason (BT-120/BT-121)",
+    "h": "Add a VAT exemption reason code (BT-121) or text (BT-120) indicating Export outside the EU in the G VAT breakdown."
+  },
+  "BR-IC-01": {
+    "c": "vat",
+    "t": "Intra-community items require one Intra-community VAT breakdown",
+    "h": "Add a single VAT breakdown (BG-23) with VAT category code (BT-118) set to K when any line, allowance, or charge uses K."
+  },
+  "BR-IC-02": {
+    "c": "vat",
+    "t": "Intra-community line requires Seller and Buyer VAT identifiers",
+    "h": "Provide Seller VAT ID (BT-31) or tax representative VAT ID (BT-63), together with Buyer VAT ID (BT-48)."
+  },
+  "BR-IC-03": {
+    "c": "vat",
+    "t": "Intra-community allowance requires Seller and Buyer VAT identifiers",
+    "h": "Provide Seller VAT ID (BT-31) or tax representative VAT ID (BT-63), together with Buyer VAT ID (BT-48)."
+  },
+  "BR-IC-04": {
+    "c": "vat",
+    "t": "Intra-community charge requires Seller and Buyer VAT identifiers",
+    "h": "Provide Seller VAT ID (BT-31) or tax representative VAT ID (BT-63), together with Buyer VAT ID (BT-48)."
+  },
+  "BR-IC-05": {
+    "c": "vat",
+    "t": "Intra-community line item VAT rate (BT-152) must be 0",
+    "h": "Set the Invoiced item VAT rate (BT-152) to 0 on every line with VAT category code K."
+  },
+  "BR-IC-06": {
+    "c": "vat",
+    "t": "Intra-community document allowance VAT rate (BT-96) must be 0",
+    "h": "Set the Document level allowance VAT rate (BT-96) to 0 on every allowance with VAT category code K."
+  },
+  "BR-IC-07": {
+    "c": "vat",
+    "t": "Intra-community document charge VAT rate (BT-103) must be 0",
+    "h": "Set the Document level charge VAT rate (BT-103) to 0 on every charge with VAT category code K."
+  },
+  "BR-IC-08": {
+    "c": "math",
+    "t": "Intra-community taxable amount (BT-116) must match K net total",
+    "h": "Recalculate Intra-community taxable amount (BT-116) as K line nets (BT-131) minus K allowances (BT-92) plus K charges (BT-99)."
+  },
+  "BR-IC-09": {
+    "c": "vat",
+    "t": "Intra-community VAT breakdown tax amount (BT-117) must be 0",
+    "h": "Set the VAT category tax amount (BT-117) to 0 in the Intra-community supply VAT breakdown (BG-23)."
+  },
+  "BR-IC-10": {
+    "c": "vat",
+    "t": "Intra-community breakdown needs exemption reason (BT-120/BT-121)",
+    "h": "Add a VAT exemption reason code (BT-121) or text (BT-120) indicating Intra-community supply in the K VAT breakdown."
+  },
+  "BR-IC-11": {
+    "c": "vat",
+    "t": "Intra-community supply needs delivery date (BT-72) or period (BG-14)",
+    "h": "Provide a non-blank Actual delivery date (BT-72) or Invoicing period (BG-14) when VAT breakdown includes category code K."
+  },
+  "BR-IC-12": {
+    "c": "vat",
+    "t": "Intra-community supply requires Deliver to country code (BT-80)",
+    "h": "Provide a non-blank Deliver to country code (BT-80) inside BG-15 when VAT breakdown includes category code K."
+  },
+  "BR-IG-01": {
+    "c": "vat",
+    "t": "IGIC items require at least one IGIC VAT breakdown (BG-23)",
+    "h": "Add a VAT breakdown (BG-23) with VAT category code (BT-118) set to L when any line, allowance, or charge uses IGIC (L)."
+  },
+  "BR-IG-02": {
+    "c": "vat",
+    "t": "IGIC line requires a Seller VAT or tax identifier",
+    "h": "Provide Seller VAT ID (BT-31), Seller tax registration ID (BT-32), or Seller tax representative VAT ID (BT-63)."
+  },
+  "BR-IG-03": {
+    "c": "vat",
+    "t": "IGIC document allowance requires a Seller VAT or tax identifier",
+    "h": "Provide Seller VAT ID (BT-31), Seller tax registration ID (BT-32), or Seller tax representative VAT ID (BT-63)."
+  },
+  "BR-IG-04": {
+    "c": "vat",
+    "t": "IGIC document charge requires a Seller VAT or tax identifier",
+    "h": "Provide Seller VAT ID (BT-31), Seller tax registration ID (BT-32), or Seller tax representative VAT ID (BT-63)."
+  },
+  "BR-IG-05": {
+    "c": "vat",
+    "t": "IGIC line item VAT rate (BT-152) must be zero or positive",
+    "h": "Set the Invoiced item VAT rate (BT-152) to 0 or a positive percentage on lines with VAT category code L."
+  },
+  "BR-IG-06": {
+    "c": "vat",
+    "t": "IGIC document allowance VAT rate (BT-96) must be zero or positive",
+    "h": "Set the Document level allowance VAT rate (BT-96) to 0 or a positive percentage on allowances with VAT category code L."
+  },
+  "BR-IG-07": {
+    "c": "vat",
+    "t": "IGIC document charge VAT rate (BT-103) must be zero or positive",
+    "h": "Set the Document level charge VAT rate (BT-103) to 0 or a positive percentage on charges with VAT category code L."
+  },
+  "BR-IG-08": {
+    "c": "math",
+    "t": "IGIC taxable amount (BT-116) must match net total for each rate",
+    "h": "Recalculate IGIC taxable amount (BT-116) per VAT rate (BT-119) as L line nets (BT-131) plus L charges (BT-99) minus L allowances (BT-92)."
+  },
+  "BR-IG-09": {
+    "c": "math",
+    "t": "IGIC tax amount (BT-117) must equal taxable amount times rate",
+    "h": "Recalculate IGIC VAT category tax amount (BT-117) as Taxable amount (BT-116) multiplied by VAT rate (BT-119)."
+  },
+  "BR-IG-10": {
+    "c": "vat",
+    "t": "IGIC VAT breakdown must not have exemption reason (BT-120/BT-121)",
+    "h": "Remove VAT exemption reason code (BT-121) and exemption reason text (BT-120) from any IGIC (L) VAT breakdown."
+  },
+  "BR-IP-01": {
+    "c": "vat",
+    "t": "IPSI items require at least one IPSI VAT breakdown (BG-23)",
+    "h": "Add a VAT breakdown (BG-23) with VAT category code (BT-118) set to M when any line, allowance, or charge uses IPSI (M)."
+  },
+  "BR-IP-02": {
+    "c": "vat",
+    "t": "IPSI line requires a Seller VAT or tax identifier",
+    "h": "Provide Seller VAT ID (BT-31), Seller tax registration ID (BT-32), or Seller tax representative VAT ID (BT-63)."
+  },
+  "BR-IP-03": {
+    "c": "vat",
+    "t": "IPSI document allowance requires a Seller VAT or tax identifier",
+    "h": "Provide Seller VAT ID (BT-31), Seller tax registration ID (BT-32), or Seller tax representative VAT ID (BT-63)."
+  },
+  "BR-IP-04": {
+    "c": "vat",
+    "t": "IPSI document charge requires a Seller VAT or tax identifier",
+    "h": "Provide Seller VAT ID (BT-31), Seller tax registration ID (BT-32), or Seller tax representative VAT ID (BT-63)."
+  },
+  "BR-IP-05": {
+    "c": "vat",
+    "t": "IPSI line item VAT rate (BT-152) must be zero or positive",
+    "h": "Set the Invoiced item VAT rate (BT-152) to 0 or a positive percentage on lines with VAT category code M."
+  },
+  "BR-IP-06": {
+    "c": "vat",
+    "t": "IPSI document allowance VAT rate (BT-96) must be zero or positive",
+    "h": "Set the Document level allowance VAT rate (BT-96) to 0 or a positive percentage on allowances with VAT category code M."
+  },
+  "BR-IP-07": {
+    "c": "vat",
+    "t": "IPSI document charge VAT rate (BT-103) must be zero or positive",
+    "h": "Set the Document level charge VAT rate (BT-103) to 0 or a positive percentage on charges with VAT category code M."
+  },
+  "BR-IP-08": {
+    "c": "math",
+    "t": "IPSI taxable amount (BT-116) must match net total for each rate",
+    "h": "Recalculate IPSI taxable amount (BT-116) per VAT rate (BT-119) as M line nets (BT-131) plus M charges (BT-99) minus M allowances (BT-92)."
+  },
+  "BR-IP-09": {
+    "c": "math",
+    "t": "IPSI tax amount (BT-117) must equal taxable amount times rate",
+    "h": "Recalculate IPSI VAT category tax amount (BT-117) as Taxable amount (BT-116) multiplied by VAT rate (BT-119)."
+  },
+  "BR-IP-10": {
+    "c": "vat",
+    "t": "IPSI VAT breakdown must not have exemption reason (BT-120/BT-121)",
+    "h": "Remove VAT exemption reason code (BT-121) and exemption reason text (BT-120) from any IPSI (M) VAT breakdown."
+  },
+  "BR-O-01": {
+    "c": "vat",
+    "t": "Not-subject-to-VAT items require one category O breakdown (BG-23)",
+    "h": "Add a single VAT breakdown (BG-23) with VAT category code (BT-118) set to O when any line, allowance, or charge uses O."
+  },
+  "BR-O-02": {
+    "c": "vat",
+    "t": "Not-subject-to-VAT line forbids Seller and Buyer VAT identifiers",
+    "h": "Remove Seller VAT ID (BT-31), Seller tax representative VAT ID (BT-63), and Buyer VAT ID (BT-48) when a line uses VAT category O."
+  },
+  "BR-O-03": {
+    "c": "vat",
+    "t": "Not-subject-to-VAT allowance forbids Seller and Buyer VAT IDs",
+    "h": "Remove Seller VAT ID (BT-31), Seller tax representative VAT ID (BT-63), and Buyer VAT ID (BT-48) when an allowance uses VAT category O."
+  },
+  "BR-O-04": {
+    "c": "vat",
+    "t": "Not-subject-to-VAT charge forbids Seller and Buyer VAT IDs",
+    "h": "Remove Seller VAT ID (BT-31), Seller tax representative VAT ID (BT-63), and Buyer VAT ID (BT-48) when a charge uses VAT category O."
+  },
+  "BR-O-05": {
+    "c": "vat",
+    "t": "Not-subject-to-VAT line must omit Invoiced item VAT rate (BT-152)",
+    "h": "Remove the Invoiced item VAT rate (BT-152) from any Invoice line (BG-25) with VAT category code O."
+  },
+  "BR-O-06": {
+    "c": "vat",
+    "t": "Not-subject-to-VAT allowance must omit VAT rate (BT-96)",
+    "h": "Remove the Document level allowance VAT rate (BT-96) from any allowance (BG-20) with VAT category code O."
+  },
+  "BR-O-07": {
+    "c": "vat",
+    "t": "Not-subject-to-VAT charge must omit VAT rate (BT-103)",
+    "h": "Remove the Document level charge VAT rate (BT-103) from any charge (BG-21) with VAT category code O."
+  },
+  "BR-O-08": {
+    "c": "math",
+    "t": "Not-subject-to-VAT taxable amount (BT-116) must match O net total",
+    "h": "Recalculate Not subject to VAT taxable amount (BT-116) as O line nets (BT-131) minus O allowances (BT-92) plus O charges (BT-99)."
+  },
+  "BR-O-09": {
+    "c": "vat",
+    "t": "Not-subject-to-VAT breakdown tax amount (BT-117) must be 0",
+    "h": "Set the VAT category tax amount (BT-117) to 0 in the Not subject to VAT breakdown (BG-23)."
+  },
+  "BR-O-10": {
+    "c": "vat",
+    "t": "\"Not subject to VAT\" breakdown (BG-23) requires exemption reason (BT-120/BT-121)",
+    "h": "Add VAT exemption reason code (BT-121) or reason text (BT-120) stating \"Not subject to VAT\" to the VAT breakdown (BG-23)."
+  },
+  "BR-O-11": {
+    "c": "vat",
+    "t": "\"Not subject to VAT\" breakdown (BG-23) cannot be combined with other VAT groups",
+    "h": "Remove all other VAT breakdown groups (BG-23) when a \"Not subject to VAT\" (O) breakdown is present."
+  },
+  "BR-O-12": {
+    "c": "vat",
+    "t": "Invoice lines (BG-25) must use \"Not subject to VAT\" when breakdown is \"O\" (BT-151)",
+    "h": "Set every invoice line VAT category code (BT-151) to \"Not subject to VAT\" (O) or remove the O breakdown."
+  },
+  "BR-O-13": {
+    "c": "vat",
+    "t": "Document allowances (BG-20) must use \"Not subject to VAT\" when breakdown is \"O\"",
+    "h": "Set every document-level allowance VAT category code (BT-95) to \"Not subject to VAT\" (O)."
+  },
+  "BR-O-14": {
+    "c": "vat",
+    "t": "Document charges (BG-21) must use \"Not subject to VAT\" when breakdown is \"O\"",
+    "h": "Set every document-level charge VAT category code (BT-102) to \"Not subject to VAT\" (O)."
+  },
+  "BR-S-01": {
+    "c": "vat",
+    "t": "Standard-rated items or allowances/charges require a \"Standard rated\" VAT group (BG-23)",
+    "h": "Add at least one VAT breakdown group (BG-23) with VAT category code (BT-118) set to \"Standard rated\" (S)."
+  },
+  "BR-S-02": {
+    "c": "vat",
+    "t": "Standard-rated invoice lines (BG-25) require a Seller VAT or tax identifier",
+    "h": "Provide Seller VAT identifier (BT-31), tax registration ID (BT-32), or tax representative VAT ID (BT-63)."
+  },
+  "BR-S-03": {
+    "c": "vat",
+    "t": "Standard-rated allowances (BG-20) require a Seller VAT or tax identifier",
+    "h": "Provide Seller VAT identifier (BT-31), tax registration ID (BT-32), or tax representative VAT ID (BT-63)."
+  },
+  "BR-S-04": {
+    "c": "vat",
+    "t": "Standard-rated charges (BG-21) require a Seller VAT or tax identifier",
+    "h": "Provide Seller VAT identifier (BT-31), tax registration ID (BT-32), or tax representative VAT ID (BT-63)."
+  },
+  "BR-S-05": {
+    "c": "vat",
+    "t": "Standard-rated invoice line (BG-25) VAT rate (BT-152) must be greater than zero",
+    "h": "Enter a positive VAT rate above 0 in the invoiced item VAT rate (BT-152) or change the VAT category."
+  },
+  "BR-S-06": {
+    "c": "vat",
+    "t": "Standard-rated allowance (BG-20) VAT rate (BT-96) must be greater than zero",
+    "h": "Enter a positive VAT rate above 0 in the document allowance VAT rate (BT-96) or change the VAT category."
+  },
+  "BR-S-07": {
+    "c": "vat",
+    "t": "Standard-rated charge (BG-21) VAT rate (BT-103) must be greater than zero",
+    "h": "Enter a positive VAT rate above 0 in the document charge VAT rate (BT-103) or change the VAT category."
+  },
+  "BR-S-08": {
+    "c": "math",
+    "t": "Standard-rated taxable base (BT-116) must equal matching lines plus charges minus allowances",
+    "h": "Recalculate VAT category taxable amount (BT-116) for each Standard-rated rate (BT-119) as lines plus charges minus allowances."
+  },
+  "BR-S-09": {
+    "c": "math",
+    "t": "Standard-rated VAT tax amount (BT-117) must equal taxable amount times VAT rate",
+    "h": "Recalculate VAT category tax amount (BT-117) as taxable amount (BT-116) multiplied by the VAT rate (BT-119) divided by 100."
+  },
+  "BR-S-10": {
+    "c": "vat",
+    "t": "Standard-rated VAT breakdown (BG-23) must not contain an exemption reason",
+    "h": "Remove the VAT exemption reason code (BT-121) and reason text (BT-120) from the Standard-rated VAT breakdown (BG-23)."
+  },
+  "BR-TMP-2": {
+    "c": "format",
+    "t": "External document location (BT-124) must be an absolute URL with a valid scheme",
+    "h": "Update External document location (BT-124) to a complete absolute URL including a valid scheme such as https://."
+  },
+  "BR-TMP-3": {
+    "c": "math",
+    "t": "Gross and net item base quantities (BT-149) and units (BT-150) must match",
+    "h": "Ensure Item price base quantity (BT-149) and unit code (BT-150) match between gross and net item price blocks."
+  },
+  "BR-TMP-4": {
+    "c": "schema",
+    "t": "Supporting document description (BT-123) may appear only once per document (BG-24)",
+    "h": "Keep at most one Supporting document description (BT-123) inside each Additional supporting documents group (BG-24)."
+  },
+  "BR-TMP-5": {
+    "c": "schema",
+    "t": "Attached document binary (BT-125) may appear only once per supporting document (BG-24)",
+    "h": "Keep at most one Attached document (BT-125) inside each Additional supporting documents group (BG-24)."
+  },
+  "BR-TMP-6": {
+    "c": "format",
+    "t": "UBL invoice dates must use YYYY-MM-DD format",
+    "h": "Reformat all UBL date fields to ISO YYYY-MM-DD notation."
+  },
+  "BR-TMP-7": {
+    "c": "format",
+    "t": "CII invoice dates must use YYYYMMDD format with format attribute \"102\"",
+    "h": "Format all UN/CEFACT CII date strings as YYYYMMDD and set their format attribute to \"102\"."
+  },
+  "BR-TMP-CVD-01": {
+    "c": "code",
+    "t": "Item classification scheme (BT-158) must come from UNTDID 7143 code list",
+    "h": "Set the scheme identifier for Item classification identifier (BT-158) to a valid UNTDID 7143 code."
+  },
+  "BR-Z-01": {
+    "c": "vat",
+    "t": "Zero-rated items or allowances/charges require one \"Zero rated\" VAT group (BG-23)",
+    "h": "Add exactly one VAT breakdown group (BG-23) with VAT category code (BT-118) set to \"Zero rated\" (Z)."
+  },
+  "BR-Z-02": {
+    "c": "vat",
+    "t": "Zero-rated invoice lines (BG-25) require a Seller VAT or tax identifier",
+    "h": "Provide Seller VAT identifier (BT-31), tax registration ID (BT-32), or tax representative VAT ID (BT-63)."
+  },
+  "BR-Z-03": {
+    "c": "vat",
+    "t": "Zero-rated allowances (BG-20) require a Seller VAT or tax identifier",
+    "h": "Provide Seller VAT identifier (BT-31), tax registration ID (BT-32), or tax representative VAT ID (BT-63)."
+  },
+  "BR-Z-04": {
+    "c": "vat",
+    "t": "Zero-rated charges (BG-21) require a Seller VAT or tax identifier",
+    "h": "Provide Seller VAT identifier (BT-31), tax registration ID (BT-32), or tax representative VAT ID (BT-63)."
+  },
+  "BR-Z-05": {
+    "c": "vat",
+    "t": "Zero-rated invoice line (BG-25) VAT rate (BT-152) must equal 0",
+    "h": "Set Invoiced item VAT rate (BT-152) to 0 for every Zero-rated invoice line (BG-25)."
+  },
+  "BR-Z-06": {
+    "c": "vat",
+    "t": "Zero-rated allowance (BG-20) VAT rate (BT-96) must equal 0",
+    "h": "Set Document level allowance VAT rate (BT-96) to 0 for every Zero-rated allowance (BG-20)."
+  },
+  "BR-Z-07": {
+    "c": "vat",
+    "t": "Zero-rated charge (BG-21) VAT rate (BT-103) must equal 0",
+    "h": "Set Document level charge VAT rate (BT-103) to 0 for every Zero-rated charge (BG-21)."
+  },
+  "BR-Z-08": {
+    "c": "math",
+    "t": "Zero-rated taxable amount (BT-116) must equal lines plus charges minus allowances",
+    "h": "Recalculate Zero-rated taxable amount (BT-116) as Zero-rated line net amounts plus charges minus allowances."
+  },
+  "BR-Z-09": {
+    "c": "math",
+    "t": "Zero-rated VAT tax amount (BT-117) must equal 0",
+    "h": "Set VAT category tax amount (BT-117) to 0 in the Zero-rated VAT breakdown (BG-23)."
+  },
+  "BR-Z-10": {
+    "c": "vat",
+    "t": "Zero-rated VAT breakdown (BG-23) must not contain an exemption reason",
+    "h": "Remove the VAT exemption reason code (BT-121) and reason text (BT-120) from the Zero-rated VAT breakdown (BG-23)."
+  },
+  "DE-R-001": {
+    "c": "mandatory",
+    "t": "Payment instructions (BG-16) are mandatory for German invoices",
+    "h": "Add the Payment instructions group (BG-16) with payment means and settlement details."
+  },
+  "DE-R-002": {
+    "c": "mandatory",
+    "t": "Seller contact group (BG-6) is mandatory for German invoices",
+    "h": "Provide the Seller contact group (BG-6) with contact name, phone number, and email address."
+  },
+  "DE-R-003": {
+    "c": "mandatory",
+    "t": "Seller city (BT-37) is mandatory for German invoices",
+    "h": "Enter the Seller city (BT-37) in the seller postal address."
+  },
+  "DE-R-004": {
+    "c": "mandatory",
+    "t": "Seller post code (BT-38) is mandatory for German invoices",
+    "h": "Enter the Seller post code (BT-38) in the seller postal address."
+  },
+  "DE-R-005": {
+    "c": "mandatory",
+    "t": "Seller contact point (BT-41) is mandatory for German invoices",
+    "h": "Provide a Seller contact point name or department (BT-41) inside Seller contact (BG-6)."
+  },
+  "DE-R-006": {
+    "c": "mandatory",
+    "t": "Seller contact telephone number (BT-42) is mandatory for German invoices",
+    "h": "Provide a Seller contact telephone number (BT-42) inside Seller contact (BG-6)."
+  },
+  "DE-R-007": {
+    "c": "mandatory",
+    "t": "Seller contact email address (BT-43) is mandatory for German invoices",
+    "h": "Provide a Seller contact email address (BT-43) inside Seller contact (BG-6)."
+  },
+  "DE-R-008": {
+    "c": "mandatory",
+    "t": "Buyer city (BT-52) is mandatory for German invoices",
+    "h": "Enter the Buyer city (BT-52) in the buyer postal address."
+  },
+  "DE-R-009": {
+    "c": "mandatory",
+    "t": "Buyer post code (BT-53) is mandatory for German invoices",
+    "h": "Enter the Buyer post code (BT-53) in the buyer postal address."
+  },
+  "DE-R-010": {
+    "c": "mandatory",
+    "t": "Deliver to city (BT-77) is required when delivery address (BG-15) is present",
+    "h": "Enter Deliver to city (BT-77) whenever the Deliver to address group (BG-15) is included."
+  },
+  "DE-R-011": {
+    "c": "mandatory",
+    "t": "Deliver to post code (BT-78) is required when delivery address (BG-15) is present",
+    "h": "Enter Deliver to post code (BT-78) whenever the Deliver to address group (BG-15) is included."
+  },
+  "DE-R-014": {
+    "c": "mandatory",
+    "t": "VAT category rate (BT-119) is mandatory in VAT breakdown (BG-23)",
+    "h": "Provide the VAT category rate percentage (BT-119) in every VAT breakdown group (BG-23)."
+  },
+  "DE-R-015": {
+    "c": "mandatory",
+    "t": "Buyer reference / Leitweg-ID (BT-10) is mandatory for German invoices",
+    "h": "Provide Buyer reference (BT-10), such as the German Leitweg-ID or internal routing reference."
+  },
+  "DE-R-016": {
+    "c": "vat",
+    "t": "Taxable or exempt VAT codes require a Seller VAT ID, tax ID, or representative",
+    "h": "Provide Seller VAT identifier (BT-31), tax registration ID (BT-32), or tax representative party (BG-11) when using VAT codes S, Z, E, AE, K, G, L, or M."
+  },
+  "DE-R-017": {
+    "c": "code",
+    "t": "Invoice type code (BT-3) must be a valid German XRechnung UNTDID 1001 code",
+    "h": "Set Invoice type code (BT-3) to one of the supported values: 326, 380, 381, 384, 389, 875, 876, or 877."
+  },
+  "DE-R-018": {
+    "c": "format",
+    "t": "Cash discount (Skonto) in Payment terms (BT-20) must follow XRechnung syntax",
+    "h": "Format Skonto in Payment terms (BT-20) strictly in uppercase as #SKONTO#TAGE=N#PROZENT=N.NN# (plus optional BASISBETRAG=N#) ending with a newline and no extra spaces."
+  },
+  "DE-R-019": {
+    "c": "payment",
+    "t": "SEPA credit transfer (code 58) requires a valid IBAN in Payment account (BT-84)",
+    "h": "Enter a valid IBAN in Payment account identifier (BT-84) when Payment means type code (BT-81) is 58."
+  },
+  "DE-R-020": {
+    "c": "payment",
+    "t": "SEPA direct debit (code 59) requires a valid IBAN in Debited account (BT-91)",
+    "h": "Enter a valid IBAN in Debited account identifier (BT-91) when Payment means type code (BT-81) is 59."
+  },
+  "DE-R-022": {
+    "c": "id",
+    "t": "Attached supporting documents (BG-24) must have unique filenames (BT-125)",
+    "h": "Assign a distinct, case-insensitively unique filename to each Attached document (BT-125) in BG-24."
+  },
+  "DE-R-023-1": {
+    "c": "payment",
+    "t": "Credit transfer payment code (30 or 58) requires Credit transfer group (BG-17)",
+    "h": "Add the Credit transfer group (BG-17) when Payment means type code (BT-81) is 30 or 58."
+  },
+  "DE-R-023-2": {
+    "c": "payment",
+    "t": "Credit transfer code (30 or 58) cannot include card (BG-18) or debit (BG-19)",
+    "h": "Remove Payment card information (BG-18) and Direct debit (BG-19) when Payment means code (BT-81) is 30 or 58."
+  },
+  "DE-R-024-1": {
+    "c": "payment",
+    "t": "Payment card code (48, 54, or 55) requires Payment card group (BG-18)",
+    "h": "Add the Payment card information group (BG-18) when Payment means type code (BT-81) is 48, 54, or 55."
+  },
+  "DE-R-024-2": {
+    "c": "payment",
+    "t": "Payment card code (48, 54, or 55) cannot include transfer (BG-17) or debit (BG-19)",
+    "h": "Remove Credit transfer (BG-17) and Direct debit (BG-19) when Payment means code (BT-81) is 48, 54, or 55."
+  },
+  "DE-R-025-1": {
+    "c": "payment",
+    "t": "Direct debit payment code (59) requires Direct debit group (BG-19)",
+    "h": "Add the Direct debit group (BG-19) when Payment means type code (BT-81) is 59."
+  },
+  "DE-R-025-2": {
+    "c": "payment",
+    "t": "Direct debit code (59) cannot include transfer (BG-17) or card (BG-18)",
+    "h": "Remove Credit transfer (BG-17) and Payment card information (BG-18) when Payment means code (BT-81) is 59."
+  },
+  "DE-R-026": {
+    "c": "mandatory",
+    "t": "Corrected invoice (BT-3 = 384) requires Preceding invoice reference (BG-3)",
+    "h": "Add at least one Preceding invoice reference (BG-3) when Invoice type code (BT-3) is 384."
+  },
+  "DE-R-027": {
+    "c": "format",
+    "t": "Seller contact telephone (BT-42) must contain at least 3 digits",
+    "h": "Update Seller contact telephone number (BT-42) so it contains at least 3 numeric digits."
+  },
+  "DE-R-028": {
+    "c": "format",
+    "t": "Seller contact email (BT-43) must be a valid email address",
+    "h": "Enter a valid email in Seller contact email address (BT-43) with one \"@\" sign, at least two characters per side, and no surrounding spaces or dots."
+  },
+  "DE-R-030": {
+    "c": "payment",
+    "t": "Direct debit (BG-19) requires Bank assigned creditor identifier (BT-90)",
+    "h": "Provide Bank assigned creditor identifier (BT-90) inside the Direct debit group (BG-19)."
+  },
+  "DE-R-031": {
+    "c": "payment",
+    "t": "Direct debit (BG-19) requires Debited account identifier (BT-91)",
+    "h": "Provide Debited account identifier (BT-91) inside the Direct debit group (BG-19)."
+  },
+  "DE-R-T02": {
+    "c": "format",
+    "t": "External document location (BT-124) must be an absolute URL for domestic German trade",
+    "h": "Update External document location (BT-124) to an absolute URL with a valid scheme when both parties are in Germany."
+  },
+  "DK-R-002": {
+    "c": "id",
+    "t": "Danish suppliers must provide a legal entity CVR number",
+    "h": "Add the Danish supplier legal entity CVR identifier in Seller legal registration identifier (BT-30)."
+  },
+  "DK-R-003": {
+    "c": "code",
+    "t": "Danish suppliers using ItemClassification must use UNSPSC 19.05.01 or 26.08.01",
+    "h": "Set the item classification list version to UNSPSC 19.05.01 or 26.08.01 when classifying items for Danish suppliers."
+  },
+  "DK-R-004": {
+    "c": "code",
+    "t": "Danish non-VAT taxes require AllowanceChargeReasonCode \"ZZZ\" and formatted reason",
+    "h": "Set AllowanceChargeReasonCode to \"ZZZ\" and provide either the 4-digit tax category or a \"#\" separator (not at start or end) in the reason."
+  },
+  "DK-R-005": {
+    "c": "payment",
+    "t": "Danish suppliers must use an allowed Payment means code",
+    "h": "Set Payment means type code (BT-81) to an allowed Danish code: 1, 10, 31, 42, 48, 49, 50, 58, 59, 93, or 97."
+  },
+  "DK-R-006": {
+    "c": "payment",
+    "t": "Payment means 31 or 42 requires Danish supplier bank and registration account",
+    "h": "Provide both the payee bank account identifier (BT-84) and bank registration account details when Payment means code is 31 or 42."
+  },
+  "DK-R-007": {
+    "c": "payment",
+    "t": "Payment means 49 requires mandate ID and payer financial account ID",
+    "h": "Provide both Mandate reference identifier (BT-89) and Debited account identifier (BT-91) when Payment means code is 49."
+  },
+  "DK-R-008": {
+    "c": "payment",
+    "t": "Giro payment (code 50) requires valid PaymentID prefix and 7-8 digit account",
+    "h": "Prefix PaymentID (BT-83) with 01#, 04#, or 15# and enter a 7- or 8-digit Giro account number in Payee financial account (BT-84)."
+  },
+  "DK-R-009": {
+    "c": "payment",
+    "t": "Giro PaymentID starting with 04# or 15# must include 16-digit instruction ID",
+    "h": "Append the 16-digit instruction ID after 04# or 15# in PaymentID (BT-83) when Payment means code is 50."
+  },
+  "DK-R-010": {
+    "c": "payment",
+    "t": "FIK payment (code 93) requires 71#/73#/75# PaymentID and 8-char account ID",
+    "h": "Prefix PaymentID (BT-83) with 71#, 73#, or 75# and set Payee financial account (BT-84) to exactly 8 characters."
+  },
+  "DK-R-011": {
+    "c": "payment",
+    "t": "FIK PaymentID starting with 71# or 75# must include 15-16 digit instruction ID",
+    "h": "Append the 15- or 16-digit instruction ID after 71# or 75# in PaymentID (BT-83) when Payment means code is 93."
+  },
+  "DK-R-013": {
+    "c": "id",
+    "t": "Danish suppliers must specify schemeID on buyer or seller party identifiers",
+    "h": "Add the schemeID attribute whenever a party identifier (BT-29 or BT-46) is provided for a Danish supplier or buyer."
+  },
+  "DK-R-014": {
+    "c": "id",
+    "t": "Danish supplier legal entity ID must use schemeID \"0184\" (CVR)",
+    "h": "Set schemeID=\"0184\" on the Danish supplier legal registration identifier (BT-30)."
+  },
+  "DK-R-016": {
+    "c": "math",
+    "t": "Danish supplier credit notes cannot have a negative payable amount (BT-115)",
+    "h": "Ensure Amount due for payment (BT-115) is zero or positive on credit notes issued by Danish suppliers."
+  },
+  "DK-R-017": {
+    "c": "id",
+    "t": "Danish customer legal entity ID must use schemeID \"0184\" (CVR)",
+    "h": "Set schemeID=\"0184\" on the Danish buyer legal registration identifier (BT-47)."
+  },
+  "GR-R-001-1": {
+    "c": "format",
+    "t": "Greek supplier Invoice ID (BT-1) must consist of 6 segments",
+    "h": "Format the Greek supplier Invoice number (BT-1) as 6 dash-separated segments per myDATA conventions."
+  },
+  "GR-R-001-2": {
+    "c": "id",
+    "t": "Greek Invoice ID first segment must match supplier or tax rep TIN",
+    "h": "Set the first segment of Invoice number (BT-1) to a valid TIN matching the supplier or tax representative TIN."
+  },
+  "GR-R-001-3": {
+    "c": "format",
+    "t": "Greek Invoice ID second segment must match the Issue Date (BT-2)",
+    "h": "Set the second segment of Invoice number (BT-1) to a valid date matching the Invoice issue date (BT-2)."
+  },
+  "GR-R-001-4": {
+    "c": "format",
+    "t": "Greek Invoice ID third segment must be a non-negative integer",
+    "h": "Set the third segment of Invoice number (BT-1) to a valid non-negative integer."
+  },
+  "GR-R-001-5": {
+    "c": "code",
+    "t": "Greek Invoice ID fourth segment must be a valid Greek document type",
+    "h": "Set the fourth segment of Invoice number (BT-1) to an authorized Greek myDATA document type code."
+  },
+  "GR-R-001-6": {
+    "c": "mandatory",
+    "t": "Greek Invoice ID fifth segment must not be empty",
+    "h": "Populate the fifth segment of the Greek Invoice number (BT-1) with a non-empty value."
+  },
+  "GR-R-001-7": {
+    "c": "mandatory",
+    "t": "Greek Invoice ID sixth segment must not be empty",
+    "h": "Populate the sixth segment of the Greek Invoice number (BT-1) with a non-empty value."
+  },
+  "GR-R-002": {
+    "c": "mandatory",
+    "t": "Greek suppliers must provide their registered full legal name (BT-27)",
+    "h": "Enter the Greek supplier full name (BT-27) exactly as registered in the Greek Business Registry or Tax Registry."
+  },
+  "GR-R-003": {
+    "c": "id",
+    "t": "Greek supplier VAT number (BT-31) must start with \"EL\" and be a valid TIN",
+    "h": "Enter a valid Greek TIN prefixed with \"EL\" in Seller VAT identifier (BT-31)."
+  },
+  "GR-R-004-1": {
+    "c": "mandatory",
+    "t": "Greek supplier invoices must include exactly one myDATA MARK number",
+    "h": "Provide exactly one myDATA MARK reference number on invoices issued by a Greek supplier."
+  },
+  "GR-R-004-2": {
+    "c": "format",
+    "t": "Greek myDATA MARK number must be a positive integer",
+    "h": "Update the myDATA MARK number to a valid positive integer."
+  },
+  "GR-R-005": {
+    "c": "mandatory",
+    "t": "Greek suppliers must provide the buyer full legal name (BT-44)",
+    "h": "Enter the full registered name of the buyer in Buyer name (BT-44)."
+  },
+  "GR-R-006": {
+    "c": "vat",
+    "t": "Greek suppliers must provide Greek buyer VAT number (BT-48)",
+    "h": "Enter the Greek buyer VAT identifier (BT-48) when both supplier and buyer are in Greece."
+  },
+  "GR-R-008-2": {
+    "c": "schema",
+    "t": "Greek suppliers may provide at most one invoice URL reference",
+    "h": "Remove duplicate invoice URL document references so at most one is included."
+  },
+  "GR-R-008-3": {
+    "c": "mandatory",
+    "t": "Greek invoice URL document reference requires an External Reference URI",
+    "h": "Add the External document location URI (BT-124) inside the INVOICE URL supporting document reference."
+  },
+  "GR-R-009": {
+    "c": "id",
+    "t": "Greek Peppol supplier electronic address must use valid TIN with schemeID 9933",
+    "h": "Set Seller electronic address (BT-34) to a valid Greek TIN with schemeID=\"9933\"."
+  },
+  "GR-R-010": {
+    "c": "id",
+    "t": "Greek Peppol buyer electronic address must use valid TIN with schemeID 9933",
+    "h": "Set Buyer electronic address (BT-49) to a valid Greek TIN with schemeID=\"9933\"."
+  },
+  "GR-S-008-1": {
+    "c": "mandatory",
+    "t": "Greek suppliers should provide an invoice URL document reference",
+    "h": "Add an INVOICE URL supporting document reference (BG-24) with its external URI (BT-124)."
+  },
+  "GR-S-011": {
+    "c": "id",
+    "t": "Greek suppliers must provide Seller tax registration ID with country prefix",
+    "h": "Prefix the Seller tax registration identifier (BT-32) with the country code."
+  },
+  "IS-R-001": {
+    "c": "code",
+    "t": "Icelandic sellers should use invoice type code 380 or 381 (BT-3)",
+    "h": "Set Invoice type code (BT-3) to 380 (Commercial invoice) or 381 (Credit note) for Icelandic sellers."
+  },
+  "IS-R-002": {
+    "c": "id",
+    "t": "Icelandic sellers must provide their Icelandic legal ID / Kennitala (BT-30)",
+    "h": "Enter the Icelandic seller 10-digit Kennitala in Seller legal registration identifier (BT-30)."
+  },
+  "IS-R-003": {
+    "c": "mandatory",
+    "t": "Icelandic seller address must include street name (BT-35) and post code (BT-38)",
+    "h": "Provide both Seller address line 1 (BT-35) and Seller post code (BT-38) for Icelandic sellers."
+  },
+  "IS-R-004": {
+    "c": "id",
+    "t": "Icelandic domestic trade requires buyer Icelandic legal ID / Kennitala (BT-47)",
+    "h": "Enter the buyer 10-digit Kennitala in Buyer legal registration identifier (BT-47) when both parties are in Iceland."
+  },
+  "IS-R-005": {
+    "c": "mandatory",
+    "t": "Icelandic domestic buyer address must include street (BT-50) and post code (BT-53)",
+    "h": "Provide both Buyer address line 1 (BT-50) and Buyer post code (BT-53) when both seller and buyer are in Iceland."
+  },
+  "IS-R-006": {
+    "c": "payment",
+    "t": "Icelandic payment means code 9 requires a 12-digit bank account ID (BT-84)",
+    "h": "Enter a 12-digit Icelandic bank, ledger 66, and account number in Payment account identifier (BT-84) when Payment means code (BT-81) is 9."
+  },
+  "IS-R-007": {
+    "c": "payment",
+    "t": "Icelandic payment means code 42 requires a 12-digit bank account ID (BT-84)",
+    "h": "Enter a 12-digit Icelandic bank account number in Payment account identifier (BT-84) when Payment means code (BT-81) is 42."
+  },
+  "IS-R-008": {
+    "c": "format",
+    "t": "Icelandic EINDAGI final due date reference (BT-122) must use YYYY-MM-DD format",
+    "h": "Format the supporting document identifier (BT-122) as YYYY-MM-DD when its description is \"EINDAGI\"."
+  },
+  "IS-R-009": {
+    "c": "mandatory",
+    "t": "Icelandic invoices with EINDAGI reference must include Payment due date (BT-9)",
+    "h": "Provide Payment due date (BT-9) whenever a supporting document with description \"EINDAGI\" is included."
+  },
+  "IS-R-010": {
+    "c": "format",
+    "t": "Icelandic EINDAGI final due date (BT-122) must not precede Payment due date (BT-9)",
+    "h": "Set the EINDAGI date in supporting document ID (BT-122) on or after Payment due date (BT-9)."
+  },
+  "IT-R-001": {
+    "c": "format",
+    "t": "Italian seller tax registration ID (BT-32) must be 11 to 16 characters long",
+    "h": "Update Seller tax registration identifier (BT-32) for Italian suppliers to 11-16 characters."
+  },
+  "IT-R-002": {
+    "c": "mandatory",
+    "t": "Italian suppliers must provide Seller address line 1 (BT-35)",
+    "h": "Enter the street address in Seller address line 1 (BT-35) for Italian suppliers."
+  },
+  "IT-R-003": {
+    "c": "mandatory",
+    "t": "Italian suppliers must provide Seller city (BT-37)",
+    "h": "Enter the city name in Seller city (BT-37) for Italian suppliers."
+  },
+  "IT-R-004": {
+    "c": "mandatory",
+    "t": "Italian suppliers must provide Seller post code (BT-38)",
+    "h": "Enter the postal code (CAP) in Seller post code (BT-38) for Italian suppliers."
+  },
+  "NL-R-001": {
+    "c": "mandatory",
+    "t": "Dutch supplier credit notes must reference a preceding invoice (BT-25)",
+    "h": "Add a Preceding invoice reference (BG-3 / BT-25) on credit notes issued by suppliers in the Netherlands."
+  },
+  "NL-R-002": {
+    "c": "mandatory",
+    "t": "Dutch supplier address must include street (BT-35), city (BT-37), and post code (BT-38)",
+    "h": "Provide street name (BT-35), city (BT-37), and post code (BT-38) in the Dutch supplier postal address."
+  },
+  "NL-R-003": {
+    "c": "id",
+    "t": "Dutch supplier legal ID (BT-30) must be a KVK (0106) or OIN (0190) number",
+    "h": "Set Seller legal registration identifier (BT-30) schemeID to \"0106\" (KVK) or \"0190\" (OIN) for Dutch suppliers."
+  },
+  "NL-R-004": {
+    "c": "mandatory",
+    "t": "Dutch domestic buyer address must include street (BT-50), city (BT-52), and post code",
+    "h": "Provide street name (BT-50), city (BT-52), and post code (BT-53) in the buyer postal address for Dutch domestic trade."
+  },
+  "NL-R-005": {
+    "c": "id",
+    "t": "Dutch domestic buyer legal ID (BT-47) must be a KVK (0106) or OIN (0190) number",
+    "h": "Set Buyer legal registration identifier (BT-47) schemeID to \"0106\" (KVK) or \"0190\" (OIN) when both parties are in the Netherlands."
+  },
+  "NL-R-006": {
+    "c": "mandatory",
+    "t": "Dutch tax representative address must include street (BT-64), city (BT-66), and post code",
+    "h": "Provide street name (BT-64), city (BT-66), and post code (BT-67) in the tax representative postal address."
+  },
+  "NL-R-007": {
+    "c": "payment",
+    "t": "Dutch suppliers must provide payment means (BG-16) when payment is due",
+    "h": "Add Payment instructions (BG-16) with Payment means type code (BT-81) when the customer pays the supplier."
+  },
+  "NL-R-008": {
+    "c": "payment",
+    "t": "Dutch domestic trade payment means code (BT-81) must be 30, 48, 49, 57, 58, or 59",
+    "h": "Set Payment means type code (BT-81) to 30, 48, 49, 57, 58, or 59 when both supplier and customer are in the Netherlands."
+  },
+  "NL-R-009": {
+    "c": "mandatory",
+    "t": "Line-level order reference (BT-132) requires document-level order reference (BT-13)",
+    "h": "Provide Purchase order reference (BT-13) at the document level whenever an invoice line references an order line (BT-132)."
+  },
+  "NO-R-001": {
+    "c": "id",
+    "t": "Norwegian VAT number must be \"NO\" + 9-digit organization number + \"MVA\"",
+    "h": "Format the Norwegian Seller VAT identifier (BT-31) as \"NO\" followed by 9 digits and \"MVA\"."
+  },
+  "NO-R-002": {
+    "c": "mandatory",
+    "t": "Norwegian companies must include \"Foretaksregisteret\" on the invoice",
+    "h": "Include the word \"Foretaksregisteret\" in the Seller legal details or invoice note for Norwegian registered companies."
+  },
+  "PEPPOL-COMMON-R040": {
+    "c": "format",
+    "t": "GS1 Global Location Number (GLN) must have a valid format and check digit",
+    "h": "Verify that the GS1 Global Location Number (schemeID 0088) has 13 digits and a valid check digit."
+  },
+  "PEPPOL-COMMON-R041": {
+    "c": "format",
+    "t": "Norwegian organization number (0192) must follow the official format",
+    "h": "Enter a valid 9-digit Norwegian organization number with a valid Modulus 11 check digit."
+  },
+  "PEPPOL-COMMON-R042": {
+    "c": "format",
+    "t": "Danish CVR organization number (0184) must follow the official format",
+    "h": "Enter a valid 8-digit Danish CVR number (or DK-prefixed CVR where applicable) with a valid check digit."
+  },
+  "PEPPOL-COMMON-R043": {
+    "c": "format",
+    "t": "Belgian enterprise number (0208) must follow the official format",
+    "h": "Enter a valid 10-digit Belgian enterprise number (KBO/BCE) with a valid Modulo 97 check digit."
+  },
+  "PEPPOL-COMMON-R044": {
+    "c": "format",
+    "t": "Italian IPA Codice Univoco (0201) must follow the official format",
+    "h": "Enter a valid 6-character alphanumeric Italian IPA office code (Codice Univoco Ufficio)."
+  },
+  "PEPPOL-COMMON-R045": {
+    "c": "format",
+    "t": "Italian Tax Code / Codice Fiscale (0210) must follow the official format",
+    "h": "Enter a valid 16-character alphanumeric or 11-digit Italian Codice Fiscale."
+  },
+  "PEPPOL-COMMON-R046": {
+    "c": "format",
+    "t": "Italian Tax Code (Codice Fiscale) must follow the official format",
+    "h": "Enter a valid 16-character alphanumeric or 11-digit Italian Codice Fiscale."
+  },
+  "PEPPOL-COMMON-R047": {
+    "c": "format",
+    "t": "Italian VAT code / Partita IVA (0211) must follow the official format",
+    "h": "Enter a valid Italian Partita IVA formatted as \"IT\" followed by 11 digits."
+  },
+  "PEPPOL-COMMON-R048": {
+    "c": "format",
+    "t": "Italian VAT code (Partita IVA) must follow the official format",
+    "h": "Enter a valid Italian Partita IVA formatted as \"IT\" followed by 11 digits."
+  },
+  "PEPPOL-COMMON-R049": {
+    "c": "format",
+    "t": "Swedish organization number (0007) must follow the official format",
+    "h": "Enter a valid 10-digit Swedish organization number (Organisationsnummer) with a valid Luhn check digit."
+  },
+  "PEPPOL-COMMON-R050": {
+    "c": "format",
+    "t": "Australian Business Number / ABN (0151) must follow the official format",
+    "h": "Enter a valid 11-digit Australian Business Number (ABN) passing the official weighting check."
+  },
+  "PEPPOL-COMMON-R052": {
+    "c": "format",
+    "t": "Danish P-number (production unit) must follow the official format",
+    "h": "Enter a valid 10-digit Danish Chamber of Commerce P-number."
+  },
+  "PEPPOL-COMMON-R053": {
+    "c": "format",
+    "t": "Danish SE-number (ERSTORG) must follow the official format",
+    "h": "Enter a valid 8-digit Danish SE-number (or DK-prefixed SE-number)."
+  },
+  "PEPPOL-COMMON-R054": {
+    "c": "format",
+    "t": "Dutch KVK number (0106) must be formatted as 8 digits",
+    "h": "Format the Dutch Chamber of Commerce (KVK) number (schemeID 0106) as 8 digits without spaces."
+  },
+  "PEPPOL-COMMON-R055": {
+    "c": "format",
+    "t": "Dutch OIN number (0190) must be formatted as 20 digits",
+    "h": "Format the Dutch organization identification number (OIN, schemeID 0190) as 20 digits."
+  },
+  "PEPPOL-COMMON-R056-1": {
+    "c": "format",
+    "t": "Dutch VAT number (9944) must match NL123456789B12 format",
+    "h": "Format the Dutch VAT number (schemeID 9944) as \"NL\", 9 digits, \"B\", and 2 digits."
+  },
+  "PEPPOL-COMMON-R056-2": {
+    "c": "format",
+    "t": "Dutch VAT number must match NL123456789B12 format",
+    "h": "Format the Dutch VAT number as \"NL\", 9 digits, \"B\", and 2 digits."
+  },
+  "PEPPOL-COMMON-R057": {
+    "c": "format",
+    "t": "Dutch KVK Establishment number (0217) must be 12 digits",
+    "h": "Format the Dutch Chamber of Commerce Establishment number (schemeID 0217) as 12 digits."
+  },
+  "PEPPOL-COMMON-R058": {
+    "c": "format",
+    "t": "Luxembourg VAT number must follow the official format",
+    "h": "Format the Luxembourg VAT number as \"LU\" followed by 8 digits with valid check digits."
+  },
+  "PEPPOL-COMMON-R059": {
+    "c": "format",
+    "t": "Luxembourg Matricule legal ID must follow the official format",
+    "h": "Enter a valid Luxembourg Register of Legal Persons number (Matricule)."
+  },
+  "PEPPOL-COMMON-R062": {
+    "c": "format",
+    "t": "Belgian VAT number must follow the official format",
+    "h": "Format the Belgian VAT number as \"BE\" followed by 10 digits with a valid Modulo 97 check."
+  },
+  "PEPPOL-EN16931-F001": {
+    "c": "format",
+    "t": "All dates in Peppol BIS 3.0 must use YYYY-MM-DD format",
+    "h": "Reformat the date value to ISO YYYY-MM-DD format without timestamps or timezone offsets."
+  },
+  "PEPPOL-EN16931-P0100": {
+    "c": "profile",
+    "t": "Invoice type code (BT-3) must match allowed Peppol BIS invoice codes",
+    "h": "Set Invoice type code (BT-3) to a profile-compliant invoice code such as 380."
+  },
+  "PEPPOL-EN16931-P0101": {
+    "c": "profile",
+    "t": "Credit note type code (BT-3) must match allowed Peppol BIS credit note codes",
+    "h": "Set Credit note type code (BT-3) to a profile-compliant credit note code such as 381."
+  },
+  "PEPPOL-EN16931-P0104": {
+    "c": "vat",
+    "t": "Exemption code VATEX-EU-G requires VAT category G (Export outside EU)",
+    "h": "Set VAT category code (BT-118) to \"G\" when using VAT exemption reason code VATEX-EU-G."
+  },
+  "PEPPOL-EN16931-P0105": {
+    "c": "vat",
+    "t": "Exemption code VATEX-EU-O requires VAT category O (Not subject to VAT)",
+    "h": "Set VAT category code (BT-118) to \"O\" when using VAT exemption reason code VATEX-EU-O."
+  },
+  "PEPPOL-EN16931-P0106": {
+    "c": "vat",
+    "t": "Exemption code VATEX-EU-IC requires VAT category K (Intra-EU supply)",
+    "h": "Set VAT category code (BT-118) to \"K\" when using VAT exemption reason code VATEX-EU-IC."
+  },
+  "PEPPOL-EN16931-P0107": {
+    "c": "vat",
+    "t": "Exemption code VATEX-EU-AE requires VAT category AE (Reverse charge)",
+    "h": "Set VAT category code (BT-118) to \"AE\" when using VAT exemption reason code VATEX-EU-AE."
+  },
+  "PEPPOL-EN16931-P0108": {
+    "c": "vat",
+    "t": "Exemption code VATEX-EU-D requires VAT category E (Exempt from tax)",
+    "h": "Set VAT category code (BT-118) to \"E\" when using VAT exemption reason code VATEX-EU-D."
+  },
+  "PEPPOL-EN16931-P0109": {
+    "c": "vat",
+    "t": "Exemption code VATEX-EU-F requires VAT category E (Exempt from tax)",
+    "h": "Set VAT category code (BT-118) to \"E\" when using VAT exemption reason code VATEX-EU-F."
+  },
+  "PEPPOL-EN16931-P0110": {
+    "c": "vat",
+    "t": "Exemption code VATEX-EU-I requires VAT category E (Exempt from tax)",
+    "h": "Set VAT category code (BT-118) to \"E\" when using VAT exemption reason code VATEX-EU-I."
+  },
+  "PEPPOL-EN16931-P0111": {
+    "c": "vat",
+    "t": "Exemption code VATEX-EU-J requires VAT category E (Exempt from tax)",
+    "h": "Set VAT category code (BT-118) to \"E\" when using VAT exemption reason code VATEX-EU-J."
+  },
+  "PEPPOL-EN16931-P0112": {
+    "c": "profile",
+    "t": "Invoice type codes 326 and 384 are restricted to German domestic invoices",
+    "h": "Change Invoice type code (BT-3) away from 326 or 384 unless both seller and buyer are German organizations."
+  },
+  "PEPPOL-EN16931-R001": {
+    "c": "profile",
+    "t": "Business process type (BT-23) must be provided",
+    "h": "Provide the Peppol Business process type identifier (BT-23)."
+  },
+  "PEPPOL-EN16931-R002": {
+    "c": "profile",
+    "t": "At most one document-level note (BG-1) is allowed outside German domestic trade",
+    "h": "Consolidate document-level invoice notes (BG-1 / BT-22) into a single note unless both parties are German organizations."
+  },
+  "PEPPOL-EN16931-R003": {
+    "c": "mandatory",
+    "t": "Buyer reference (BT-10) or Purchase order reference (BT-13) is mandatory",
+    "h": "Provide either Buyer reference (BT-10) or Purchase order reference (BT-13)."
+  },
+  "PEPPOL-EN16931-R004": {
+    "c": "profile",
+    "t": "Specification ID (BT-24) must match Peppol BIS Billing 3.0 URN",
+    "h": "Set Specification identifier (BT-24) to \"urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0\"."
+  },
+  "PEPPOL-EN16931-R005": {
+    "c": "code",
+    "t": "VAT accounting currency (BT-6) must differ from Invoice currency (BT-5)",
+    "h": "Remove VAT accounting currency code (BT-6) or set it to a currency different from Invoice currency code (BT-5)."
+  },
+  "PEPPOL-EN16931-R007": {
+    "c": "profile",
+    "t": "Business process (BT-23) must match Peppol billing process URN format",
+    "h": "Set Business process type (BT-23) to \"urn:fdc:peppol.eu:2017:poacc:billing:NN:1.0\" with the 2-digit process number NN."
+  },
+  "PEPPOL-EN16931-R008": {
+    "c": "schema",
+    "t": "Invoice XML must not contain any empty elements",
+    "h": "Remove all empty XML elements or populate them with valid values."
+  },
+  "PEPPOL-EN16931-R010": {
+    "c": "mandatory",
+    "t": "Buyer electronic address (BT-49) must be provided",
+    "h": "Provide the Buyer electronic address (BT-49) with its schemeID attribute."
+  },
+  "PEPPOL-EN16931-R020": {
+    "c": "mandatory",
+    "t": "Seller electronic address (BT-34) must be provided",
+    "h": "Provide the Seller electronic address (BT-34) with its schemeID attribute."
+  },
+  "PEPPOL-EN16931-R040": {
+    "c": "math",
+    "t": "Allowance or charge amount must equal base amount times percentage",
+    "h": "Recalculate the allowance or charge amount as base amount multiplied by percentage divided by 100."
+  },
+  "PEPPOL-EN16931-R041": {
+    "c": "mandatory",
+    "t": "Allowance or charge base amount is required when percentage is given",
+    "h": "Provide the allowance or charge base amount (BT-93, BT-100, BT-137, or BT-142) whenever a percentage is specified."
+  },
+  "PEPPOL-EN16931-R042": {
+    "c": "mandatory",
+    "t": "Allowance or charge percentage is required when base amount is given",
+    "h": "Provide the allowance or charge percentage (BT-94, BT-101, BT-138, or BT-143) whenever a base amount is specified."
+  },
+  "PEPPOL-EN16931-R043": {
+    "c": "code",
+    "t": "Allowance/charge ChargeIndicator must be strictly \"true\" or \"false\"",
+    "h": "Set the AllowanceCharge ChargeIndicator value strictly to lowercase \"true\" (charge) or \"false\" (allowance)."
+  },
+  "PEPPOL-EN16931-R043-1": {
+    "c": "code",
+    "t": "Document allowance/charge ChargeIndicator must be \"true\" or \"false\"",
+    "h": "Set the document-level AllowanceCharge ChargeIndicator strictly to \"true\" or \"false\"."
+  },
+  "PEPPOL-EN16931-R043-2": {
+    "c": "code",
+    "t": "Line allowance/charge ChargeIndicator must be \"true\" or \"false\"",
+    "h": "Set the line-level AllowanceCharge ChargeIndicator strictly to \"true\" or \"false\"."
+  },
+  "PEPPOL-EN16931-R044": {
+    "c": "code",
+    "t": "Price-level charges are prohibited; ChargeIndicator must be \"false\"",
+    "h": "Set the price-level AllowanceCharge ChargeIndicator to \"false\" (only price discounts/allowances are permitted)."
+  },
+  "PEPPOL-EN16931-R046": {
+    "c": "math",
+    "t": "Item net price (BT-146) must equal gross price (BT-148) minus allowance (BT-147)",
+    "h": "Recalculate Item net price (BT-146) as Item gross price (BT-148) minus Item price discount (BT-147)."
+  },
+  "PEPPOL-EN16931-R051": {
+    "c": "code",
+    "t": "All currency attributes must match BT-5 except accounting VAT (BT-111)",
+    "h": "Set every currencyID attribute to match Invoice currency code (BT-5), except on Invoice total VAT amount in accounting currency (BT-111)."
+  },
+  "PEPPOL-EN16931-R053": {
+    "c": "schema",
+    "t": "Provide only one TaxTotal block containing VAT subtotals (BG-23)",
+    "h": "Keep exactly one TaxTotal block containing TaxSubtotal entries (BG-23) in the invoice currency."
+  },
+  "PEPPOL-EN16931-R054": {
+    "c": "schema",
+    "t": "Provide one TaxTotal without subtotals when VAT currency (BT-6) is used",
+    "h": "Include exactly one secondary TaxTotal block without TaxSubtotal entries when VAT accounting currency code (BT-6) is provided."
+  },
+  "PEPPOL-EN16931-R055": {
+    "c": "math",
+    "t": "Total VAT (BT-110) and accounting-currency VAT (BT-111) must share sign",
+    "h": "Ensure Invoice total VAT amount (BT-110) and accounting-currency VAT amount (BT-111) are both positive, both negative, or both zero."
+  },
+  "PEPPOL-EN16931-R061": {
+    "c": "payment",
+    "t": "Direct debit payment requires Mandate reference identifier (BT-89)",
+    "h": "Provide Mandate reference identifier (BT-89) inside the Direct debit group (BG-19)."
+  },
+  "PEPPOL-EN16931-R080": {
+    "c": "schema",
+    "t": "Only one Project reference (BT-11) is allowed at document level",
+    "h": "Remove extra Project reference elements so at most one Project reference (BT-11) appears at the document level."
+  },
+  "PEPPOL-EN16931-R100": {
+    "c": "schema",
+    "t": "Only one Invoiced object identifier (BT-128) is allowed per line",
+    "h": "Keep at most one Invoiced object identifier (BT-128) per invoice line (BG-25)."
+  },
+  "PEPPOL-EN16931-R101": {
+    "c": "code",
+    "t": "Line-level Document reference (BT-128) may only reference an invoiced object",
+    "h": "Set DocumentTypeCode to \"130\" on line-level DocumentReference so it represents an Invoiced object identifier (BT-128)."
+  },
+  "PEPPOL-EN16931-R110": {
+    "c": "format",
+    "t": "Line period start date (BT-134) must fall within invoice period (BG-14)",
+    "h": "Adjust Invoice line period start date (BT-134) so it is on or after Invoicing period start date (BT-73)."
+  },
+  "PEPPOL-EN16931-R111": {
+    "c": "format",
+    "t": "Line period end date (BT-135) must fall within invoice period (BG-14)",
+    "h": "Adjust Invoice line period end date (BT-135) so it is on or before Invoicing period end date (BT-74)."
+  },
+  "PEPPOL-EN16931-R120": {
+    "c": "math",
+    "t": "Line net amount (BT-131) must equal quantity times net price plus line charges/allowances",
+    "h": "Recalculate Invoice line net amount (BT-131) as Invoiced quantity (BT-129) * (Item net price (BT-146) / Base quantity (BT-149)) + line charges - line allowances."
+  },
+  "PEPPOL-EN16931-R121": {
+    "c": "math",
+    "t": "Item price base quantity (BT-149) must be greater than zero",
+    "h": "Set Item price base quantity (BT-149) to a positive number strictly greater than zero."
+  },
+  "PEPPOL-EN16931-R130": {
+    "c": "code",
+    "t": "Price base quantity unit (BT-150) must match invoiced quantity unit (BT-130)",
+    "h": "Set the Item price base quantity unit code (BT-150) to match the Invoiced quantity unit of measure code (BT-130)."
+  },
+  "PEPPOL-EN16931-R141": {
+    "c": "schema",
+    "t": "Credit note Buyer (BG-7) must contain exactly one party block",
+    "h": "Ensure the Credit note Buyer group (BG-7) contains exactly one party details element."
+  },
+  "PEPPOL-EN16931-R142": {
+    "c": "schema",
+    "t": "Credit note Buyer (BG-7) must contain exactly one legal entity block",
+    "h": "Ensure the Buyer party block (BG-7) contains exactly one legal entity group."
+  },
+  "PEPPOL-EN16931-R143": {
+    "c": "mandatory",
+    "t": "Credit note Buyer legal entity must contain exactly one Buyer name (BT-44)",
+    "h": "Provide exactly one Buyer name (BT-44) inside the Buyer legal entity block on the credit note."
+  },
+  "PEPPOL-EN16931-R144": {
+    "c": "mandatory",
+    "t": "Credit note Buyer tax scheme must contain exactly one scheme ID",
+    "h": "Provide exactly one tax scheme identifier (such as \"VAT\") inside the Buyer party tax scheme on the credit note."
+  },
+  "PEPPOL-EN16931-R145": {
+    "c": "mandatory",
+    "t": "Credit note Buyer tax scheme must contain exactly one Buyer VAT ID (BT-48)",
+    "h": "Provide exactly one Buyer VAT identifier (BT-48) inside the Buyer tax scheme on the credit note."
+  },
+  "PEPPOL-EN16931-R146": {
+    "c": "mandatory",
+    "t": "Credit note Buyer (BG-7) must contain exactly one postal address (BG-8)",
+    "h": "Provide exactly one Buyer postal address (BG-8) on the credit note."
+  },
+  "PEPPOL-EN16931-R148": {
+    "c": "mandatory",
+    "t": "Credit note Buyer postal address (BG-8) must contain exactly one country",
+    "h": "Provide exactly one country group inside the Buyer postal address (BG-8) on the credit note."
+  },
+  "PEPPOL-EN16931-R149": {
+    "c": "mandatory",
+    "t": "Credit note Buyer address must contain one Buyer country code (BT-55)",
+    "h": "Provide exactly one ISO Buyer country code (BT-55) inside the Buyer postal address on the credit note."
+  },
+  "PEPPOL-EN16931-R150": {
+    "c": "mandatory",
+    "t": "Credit note Buyer (BG-7) must contain one electronic address (BT-49)",
+    "h": "Provide exactly one Buyer electronic address (BT-49) on the credit note."
+  },
+  "PEPPOL-EN16931-R151": {
+    "c": "schema",
+    "t": "Credit note Seller (BG-4) must contain exactly one party block",
+    "h": "Ensure the Credit note Seller group (BG-4) contains exactly one party details element."
+  },
+  "PEPPOL-EN16931-R152": {
+    "c": "schema",
+    "t": "Credit note Seller (BG-4) must contain exactly one legal entity block",
+    "h": "Ensure the Seller party block (BG-4) contains exactly one legal entity group."
+  },
+  "PEPPOL-EN16931-R153": {
+    "c": "mandatory",
+    "t": "Credit note Seller legal entity must contain one Seller name (BT-27)",
+    "h": "Provide exactly one Seller name (BT-27) inside the Seller legal entity block on the credit note."
+  },
+  "PEPPOL-EN16931-R154": {
+    "c": "mandatory",
+    "t": "Credit note Seller tax scheme must contain exactly one scheme ID",
+    "h": "Provide exactly one tax scheme identifier (such as \"VAT\") inside the Seller party tax scheme on the credit note."
+  },
+  "PEPPOL-EN16931-R155": {
+    "c": "mandatory",
+    "t": "Credit note Seller tax scheme must contain one VAT or tax ID (BT-31/BT-32)",
+    "h": "Provide exactly one Seller VAT identifier (BT-31) or tax registration ID (BT-32) inside the Seller tax scheme on the credit note."
+  },
+  "PEPPOL-EN16931-R156": {
+    "c": "mandatory",
+    "t": "Credit note Seller (BG-4) must contain exactly one postal address (BG-5)",
+    "h": "Provide exactly one Seller postal address (BG-5) on the credit note."
+  },
+  "PEPPOL-EN16931-R158": {
+    "c": "mandatory",
+    "t": "Credit note Seller postal address (BG-5) must contain one country",
+    "h": "Provide exactly one country group inside the Seller postal address (BG-5) on the credit note."
+  },
+  "PEPPOL-EN16931-R159": {
+    "c": "mandatory",
+    "t": "Credit note Seller address must contain one Seller country code (BT-40)",
+    "h": "Provide exactly one ISO Seller country code (BT-40) inside the Seller postal address on the credit note."
+  },
+  "PEPPOL-EN16931-R160": {
+    "c": "mandatory",
+    "t": "Credit note Seller (BG-4) must contain one electronic address (BT-34)",
+    "h": "Provide exactly one Seller electronic address (BT-34) on the credit note."
+  },
+  "PEPPOL-EN16931-R161": {
+    "c": "mandatory",
+    "t": "Credit note supporting document external reference must contain one URI (BT-124)",
+    "h": "Provide exactly one External document location URI (BT-124) inside each external attachment reference on the credit note."
+  },
+  "PEPPOL-EN16931-R162": {
+    "c": "vat",
+    "t": "Credit note document allowance/charge must have one VAT category group",
+    "h": "Provide exactly one VAT category block inside each document-level allowance or charge (BG-20/BG-21) on the credit note."
+  },
+  "PEPPOL-EN16931-R164": {
+    "c": "vat",
+    "t": "Credit note allowance/charge VAT category must contain one tax scheme ID",
+    "h": "Provide exactly one tax scheme identifier (such as \"VAT\") inside each document allowance/charge VAT category on the credit note."
+  },
+  "PEPPOL-EN16931-R165": {
+    "c": "vat",
+    "t": "Credit note allowance/charge must contain one VAT category code (BT-95/BT-102)",
+    "h": "Provide exactly one VAT category code (BT-95 or BT-102) inside each document allowance or charge on the credit note."
+  },
+  "PEPPOL-EN16931-R166": {
+    "c": "schema",
+    "t": "Credit note billing reference (BG-3) must contain one invoice reference",
+    "h": "Ensure each Preceding invoice reference group (BG-3) on the credit note contains exactly one invoice document reference."
+  },
+  "PEPPOL-EN16931-R167": {
+    "c": "mandatory",
+    "t": "Credit note line object reference must contain one document type code",
+    "h": "Provide exactly one document type code (such as \"130\") inside each credit note line object reference."
+  },
+  "PEPPOL-EN16931-R168": {
+    "c": "mandatory",
+    "t": "Each credit note line (BG-25) must contain exactly one item block (BG-31)",
+    "h": "Ensure every credit note line (BG-25) contains exactly one Item information group (BG-31)."
+  },
+  "PEPPOL-EN16931-R169": {
+    "c": "schema",
+    "t": "Credit note item property must have one value (BT-161)",
+    "h": "Ensure each Additional Item Property block on a credit note line contains exactly one property value (BT-161)."
+  },
+  "PEPPOL-EN16931-R170": {
+    "c": "vat",
+    "t": "Credit note line must have one VAT category (BG-30)",
+    "h": "Add exactly one Line VAT Information group (BG-30) to each credit note line item."
+  },
+  "PEPPOL-EN16931-R172": {
+    "c": "vat",
+    "t": "Credit note line tax category needs one tax scheme ID",
+    "h": "Include exactly one tax scheme identifier (such as VAT) inside each credit note line VAT category."
+  },
+  "PEPPOL-EN16931-R173": {
+    "c": "vat",
+    "t": "Credit note line needs one VAT category code (BT-151)",
+    "h": "Specify exactly one VAT category code (BT-151) on each credit note line item."
+  },
+  "PEPPOL-EN16931-R174": {
+    "c": "code",
+    "t": "Credit note item classification needs one code (BT-158)",
+    "h": "Provide exactly one Item Classification identifier (BT-158) inside each credit note commodity classification."
+  },
+  "PEPPOL-EN16931-R175": {
+    "c": "code",
+    "t": "Credit note item origin country needs one code (BT-159)",
+    "h": "Enter exactly one ISO country code (BT-159) inside the credit note item origin country block."
+  },
+  "PEPPOL-EN16931-R176": {
+    "c": "schema",
+    "t": "Credit note line item must have one name (BT-153)",
+    "h": "Provide exactly one Item Name (BT-153) for every credit note line."
+  },
+  "PEPPOL-EN16931-R177": {
+    "c": "schema",
+    "t": "Credit note line must have one price group (BG-29)",
+    "h": "Include exactly one Price Details block (BG-29) on every credit note line."
+  },
+  "PEPPOL-EN16931-R178": {
+    "c": "schema",
+    "t": "Credit note line must have one quantity (BT-129)",
+    "h": "Provide exactly one Credited Quantity (BT-129) on each credit note line."
+  },
+  "PEPPOL-EN16931-R179": {
+    "c": "schema",
+    "t": "Credit note line needs one net amount (BT-131)",
+    "h": "Include exactly one Line Net Amount (BT-131) on every credit note line."
+  },
+  "PEPPOL-EN16931-R181": {
+    "c": "schema",
+    "t": "Credit note delivery address needs one country (BG-15)",
+    "h": "Ensure the credit note delivery address (BG-15) contains exactly one country element."
+  },
+  "PEPPOL-EN16931-R182": {
+    "c": "code",
+    "t": "Credit note delivery address needs country code (BT-80)",
+    "h": "Provide exactly one Deliver-to Country Code (BT-80) inside the credit note delivery address."
+  },
+  "PEPPOL-EN16931-R183": {
+    "c": "schema",
+    "t": "Credit note delivery party needs one name (BT-70)",
+    "h": "Include exactly one Deliver-to Party Name (BT-70) inside the credit note delivery party block."
+  },
+  "PEPPOL-EN16931-R184": {
+    "c": "schema",
+    "t": "Credit note totals need one line net sum (BT-106)",
+    "h": "Ensure the credit note document totals (BG-22) contain exactly one Sum of Line Net Amounts (BT-106)."
+  },
+  "PEPPOL-EN16931-R185": {
+    "c": "schema",
+    "t": "Credit note totals need one tax-exclusive total (BT-109)",
+    "h": "Ensure the credit note document totals (BG-22) contain exactly one Total Without VAT (BT-109)."
+  },
+  "PEPPOL-EN16931-R186": {
+    "c": "schema",
+    "t": "Credit note totals need one tax-inclusive total (BT-112)",
+    "h": "Ensure the credit note document totals (BG-22) contain exactly one Total With VAT (BT-112)."
+  },
+  "PEPPOL-EN16931-R187": {
+    "c": "payment",
+    "t": "Credit note payee legal entity needs one ID (BT-61)",
+    "h": "Provide exactly one Payee Legal Registration ID (BT-61) inside the credit note payee legal entity."
+  },
+  "PEPPOL-EN16931-R188": {
+    "c": "payment",
+    "t": "Credit note payee party needs one name (BT-59)",
+    "h": "Ensure the credit note Payee section (BG-10) contains exactly one Payee Name (BT-59)."
+  },
+  "PEPPOL-EN16931-R189": {
+    "c": "payment",
+    "t": "Credit note payment branch needs one ID (BT-86)",
+    "h": "Provide exactly one Payment Service Provider ID or BIC (BT-86) in the credit note payee account branch."
+  },
+  "PEPPOL-EN16931-R190": {
+    "c": "payment",
+    "t": "Credit note payee account needs one ID (BT-84)",
+    "h": "Specify exactly one Payment Account Identifier or IBAN (BT-84) in the credit note payee financial account."
+  },
+  "PEPPOL-EN16931-R191": {
+    "c": "payment",
+    "t": "Credit note payer account needs one ID (BT-91)",
+    "h": "Provide exactly one Debited Account Identifier (BT-91) inside the credit note direct debit mandate."
+  },
+  "PEPPOL-EN16931-R192": {
+    "c": "payment",
+    "t": "Credit note payment terms need one note (BT-20)",
+    "h": "Ensure the credit note payment terms block contains exactly one Payment Terms text note (BT-20)."
+  },
+  "PEPPOL-EN16931-R193": {
+    "c": "schema",
+    "t": "Credit note tax representative needs one name (BT-62)",
+    "h": "Provide exactly one Seller Tax Representative Name (BT-62) when a tax representative (BG-11) is present."
+  },
+  "PEPPOL-EN16931-R194": {
+    "c": "vat",
+    "t": "Credit note tax representative needs one tax scheme",
+    "h": "Include exactly one tax scheme block inside the credit note Seller Tax Representative party (BG-11)."
+  },
+  "PEPPOL-EN16931-R195": {
+    "c": "vat",
+    "t": "Credit note tax representative needs one tax scheme ID",
+    "h": "Provide exactly one tax scheme ID (such as VAT) for the credit note Seller Tax Representative."
+  },
+  "PEPPOL-EN16931-R196": {
+    "c": "vat",
+    "t": "Credit note tax representative needs one VAT ID (BT-63)",
+    "h": "Enter exactly one Seller Tax Representative VAT Identifier (BT-63) on the credit note."
+  },
+  "PEPPOL-EN16931-R197": {
+    "c": "schema",
+    "t": "Credit note tax representative needs one address (BG-12)",
+    "h": "Include exactly one Postal Address block (BG-12) for the credit note Seller Tax Representative."
+  },
+  "PEPPOL-EN16931-R199": {
+    "c": "schema",
+    "t": "Credit note tax rep address needs one country (BG-12)",
+    "h": "Ensure the credit note Seller Tax Representative address (BG-12) contains exactly one country element."
+  },
+  "PEPPOL-EN16931-R200": {
+    "c": "code",
+    "t": "Credit note tax rep address needs country code (BT-69)",
+    "h": "Provide exactly one Tax Representative Country Code (BT-69) inside the credit note tax representative address."
+  },
+  "PEPPOL-EN16931-R202": {
+    "c": "vat",
+    "t": "Credit note VAT breakdown needs one tax scheme ID",
+    "h": "Specify exactly one tax scheme ID (VAT) inside each credit note VAT breakdown category."
+  },
+  "PEPPOL-EN16931-R203": {
+    "c": "vat",
+    "t": "Credit note VAT breakdown needs one code (BT-118)",
+    "h": "Provide exactly one VAT Category Code (BT-118) inside each credit note VAT breakdown group (BG-23)."
+  },
+  "PEPPOL-EN16931-R204": {
+    "c": "vat",
+    "t": "Credit note VAT breakdown needs taxable amount (BT-116)",
+    "h": "Include exactly one VAT Category Taxable Amount (BT-116) in each credit note VAT breakdown (BG-23)."
+  },
+  "PEPPOL-EN16931-R205": {
+    "c": "code",
+    "t": "Credit note must have one document type code (BT-3)",
+    "h": "Ensure the credit note header contains exactly one Credit Note Type Code (BT-3)."
+  },
+  "PEPPOL-EN16931-R206": {
+    "c": "profile",
+    "t": "Credit note must have one specification ID (BT-24)",
+    "h": "Include exactly one Specification Identifier (BT-24) at the root of the credit note."
+  },
+  "PEPPOL-EN16931-R207": {
+    "c": "code",
+    "t": "Credit note must have one currency code (BT-5)",
+    "h": "Provide exactly one Document Currency Code (BT-5) at the root of the credit note."
+  },
+  "PEPPOL-EN16931-R208": {
+    "c": "profile",
+    "t": "Credit note must have one business process ID (BT-23)",
+    "h": "Include exactly one Business Process Type identifier (BT-23) at the root of the credit note."
+  },
+  "PEPPOL-EN16931-R210": {
+    "c": "schema",
+    "t": "Invoice buyer section must contain one party (BG-7)",
+    "h": "Ensure the Invoice Accounting Customer section contains exactly one Buyer Party block (BG-7)."
+  },
+  "PEPPOL-EN16931-R211": {
+    "c": "schema",
+    "t": "Invoice buyer must have one legal entity block (BG-7)",
+    "h": "Include exactly one Party Legal Entity block inside the Buyer Party section (BG-7)."
+  },
+  "PEPPOL-EN16931-R212": {
+    "c": "schema",
+    "t": "Invoice buyer legal entity needs one name (BT-44)",
+    "h": "Provide exactly one Buyer Registration Name (BT-44) inside the Buyer Party legal entity."
+  },
+  "PEPPOL-EN16931-R213": {
+    "c": "vat",
+    "t": "Invoice buyer tax block must have one tax scheme ID",
+    "h": "Specify exactly one tax scheme ID (such as VAT) inside the Buyer tax registration block."
+  },
+  "PEPPOL-EN16931-R214": {
+    "c": "vat",
+    "t": "Invoice buyer tax block must have one VAT ID (BT-48)",
+    "h": "Provide exactly one Buyer VAT Identifier (BT-48) inside the Buyer tax registration block."
+  },
+  "PEPPOL-EN16931-R215": {
+    "c": "schema",
+    "t": "Invoice buyer must have one postal address (BG-8)",
+    "h": "Include exactly one Buyer Postal Address block (BG-8) inside the Buyer Party section."
+  },
+  "PEPPOL-EN16931-R217": {
+    "c": "schema",
+    "t": "Invoice buyer address must have one country (BG-8)",
+    "h": "Ensure the Buyer Postal Address (BG-8) contains exactly one country element."
+  },
+  "PEPPOL-EN16931-R218": {
+    "c": "code",
+    "t": "Invoice buyer address needs one country code (BT-55)",
+    "h": "Enter exactly one Buyer Country Code (BT-55) inside the Buyer Postal Address."
+  },
+  "PEPPOL-EN16931-R219": {
+    "c": "id",
+    "t": "Invoice buyer must have one electronic address (BT-49)",
+    "h": "Provide exactly one Buyer Electronic Address (BT-49) with its scheme attribute."
+  },
+  "PEPPOL-EN16931-R220": {
+    "c": "schema",
+    "t": "Invoice seller section must contain one party (BG-4)",
+    "h": "Ensure the Invoice Accounting Supplier section contains exactly one Seller Party block (BG-4)."
+  },
+  "PEPPOL-EN16931-R221": {
+    "c": "schema",
+    "t": "Invoice seller must have one legal entity block (BG-4)",
+    "h": "Include exactly one Party Legal Entity block inside the Seller Party section (BG-4)."
+  },
+  "PEPPOL-EN16931-R222": {
+    "c": "schema",
+    "t": "Invoice seller legal entity needs one name (BT-27)",
+    "h": "Provide exactly one Seller Registration Name (BT-27) inside the Seller Party legal entity."
+  },
+  "PEPPOL-EN16931-R223": {
+    "c": "vat",
+    "t": "Invoice seller tax block must have one tax scheme ID",
+    "h": "Specify exactly one tax scheme ID (VAT or local tax) inside each Seller tax registration block."
+  },
+  "PEPPOL-EN16931-R224": {
+    "c": "vat",
+    "t": "Invoice seller tax block needs one ID (BT-31 / BT-32)",
+    "h": "Provide exactly one Seller VAT or Tax Registration ID (BT-31 or BT-32) per Seller tax block."
+  },
+  "PEPPOL-EN16931-R225": {
+    "c": "schema",
+    "t": "Invoice seller must have one postal address (BG-5)",
+    "h": "Include exactly one Seller Postal Address block (BG-5) inside the Seller Party section."
+  },
+  "PEPPOL-EN16931-R227": {
+    "c": "schema",
+    "t": "Invoice seller address must have one country (BG-5)",
+    "h": "Ensure the Seller Postal Address (BG-5) contains exactly one country element."
+  },
+  "PEPPOL-EN16931-R228": {
+    "c": "code",
+    "t": "Invoice seller address needs one country code (BT-40)",
+    "h": "Enter exactly one Seller Country Code (BT-40) inside the Seller Postal Address."
+  },
+  "PEPPOL-EN16931-R229": {
+    "c": "id",
+    "t": "Invoice seller must have one electronic address (BT-34)",
+    "h": "Provide exactly one Seller Electronic Address (BT-34) with its scheme attribute."
+  },
+  "PEPPOL-EN16931-R230": {
+    "c": "schema",
+    "t": "Invoice external attachment needs one URI (BT-124)",
+    "h": "Provide exactly one External Document Location URI (BT-124) inside each external attachment reference."
+  },
+  "PEPPOL-EN16931-R231": {
+    "c": "vat",
+    "t": "Invoice allowance or charge needs one VAT category",
+    "h": "Ensure every document-level Allowance (BG-20) or Charge (BG-21) contains exactly one VAT category group."
+  },
+  "PEPPOL-EN16931-R233": {
+    "c": "vat",
+    "t": "Invoice allowance/charge VAT needs one tax scheme ID",
+    "h": "Specify exactly one tax scheme ID (VAT) inside each document-level allowance or charge VAT category."
+  },
+  "PEPPOL-EN16931-R234": {
+    "c": "vat",
+    "t": "Invoice allowance/charge needs VAT code (BT-95/102)",
+    "h": "Provide exactly one VAT category code (BT-95 or BT-102) on each document-level allowance or charge."
+  },
+  "PEPPOL-EN16931-R235": {
+    "c": "schema",
+    "t": "Invoice billing reference needs one document ref (BG-3)",
+    "h": "Include exactly one Invoice Document Reference inside each Preceding Invoice Reference block (BG-3)."
+  },
+  "PEPPOL-EN16931-R237": {
+    "c": "schema",
+    "t": "Invoice delivery address must have one country (BG-15)",
+    "h": "Ensure the invoice delivery address (BG-15) contains exactly one country element."
+  },
+  "PEPPOL-EN16931-R238": {
+    "c": "code",
+    "t": "Invoice delivery address needs country code (BT-80)",
+    "h": "Provide exactly one Deliver-to Country Code (BT-80) inside the invoice delivery address."
+  },
+  "PEPPOL-EN16931-R239": {
+    "c": "schema",
+    "t": "Invoice delivery party must have one name (BT-70)",
+    "h": "Include exactly one Deliver-to Party Name (BT-70) inside the invoice delivery party block."
+  },
+  "PEPPOL-EN16931-R240": {
+    "c": "code",
+    "t": "Invoice line document ref needs one type code (BT-128)",
+    "h": "Specify exactly one Document Type Code inside each invoice line document reference."
+  },
+  "PEPPOL-EN16931-R241": {
+    "c": "schema",
+    "t": "Invoice line item property needs one value (BT-161)",
+    "h": "Ensure each Additional Item Property block on an invoice line contains exactly one property value (BT-161)."
+  },
+  "PEPPOL-EN16931-R242": {
+    "c": "vat",
+    "t": "Invoice line item must have one VAT category (BG-30)",
+    "h": "Add exactly one Line VAT Information group (BG-30) to each invoice line item."
+  },
+  "PEPPOL-EN16931-R244": {
+    "c": "vat",
+    "t": "Invoice line VAT category needs one tax scheme ID",
+    "h": "Include exactly one tax scheme identifier (VAT) inside each invoice line VAT category."
+  },
+  "PEPPOL-EN16931-R245": {
+    "c": "vat",
+    "t": "Invoice line needs one VAT category code (BT-151)",
+    "h": "Specify exactly one VAT category code (BT-151) on each invoice line item."
+  },
+  "PEPPOL-EN16931-R246": {
+    "c": "code",
+    "t": "Invoice line item classification needs one code (BT-158)",
+    "h": "Provide exactly one Item Classification identifier (BT-158) inside each invoice commodity classification."
+  },
+  "PEPPOL-EN16931-R247": {
+    "c": "code",
+    "t": "Invoice line origin country needs one code (BT-159)",
+    "h": "Enter exactly one ISO country code (BT-159) inside the invoice line item origin country block."
+  },
+  "PEPPOL-EN16931-R248": {
+    "c": "schema",
+    "t": "Invoice line item must have one name (BT-153)",
+    "h": "Provide exactly one Item Name (BT-153) for every invoice line."
+  },
+  "PEPPOL-EN16931-R249": {
+    "c": "schema",
+    "t": "Invoice line must have one price group (BG-29)",
+    "h": "Include exactly one Price Details block (BG-29) on every invoice line."
+  },
+  "PEPPOL-EN16931-R250": {
+    "c": "schema",
+    "t": "Invoice line must have one invoiced quantity (BT-129)",
+    "h": "Provide exactly one Invoiced Quantity (BT-129) on each invoice line."
+  },
+  "PEPPOL-EN16931-R252": {
+    "c": "schema",
+    "t": "Invoice totals need one line net sum (BT-106)",
+    "h": "Ensure the invoice document totals (BG-22) contain exactly one Sum of Line Net Amounts (BT-106)."
+  },
+  "PEPPOL-EN16931-R253": {
+    "c": "schema",
+    "t": "Invoice totals need one tax-exclusive total (BT-109)",
+    "h": "Ensure the invoice document totals (BG-22) contain exactly one Total Without VAT (BT-109)."
+  },
+  "PEPPOL-EN16931-R254": {
+    "c": "schema",
+    "t": "Invoice totals need one tax-inclusive total (BT-112)",
+    "h": "Ensure the invoice document totals (BG-22) contain exactly one Total With VAT (BT-112)."
+  },
+  "PEPPOL-EN16931-R255": {
+    "c": "payment",
+    "t": "Invoice payee legal entity needs one ID (BT-61)",
+    "h": "Provide exactly one Payee Legal Registration ID (BT-61) inside the invoice payee legal entity."
+  },
+  "PEPPOL-EN16931-R256": {
+    "c": "payment",
+    "t": "Invoice payee party must have one name (BT-59)",
+    "h": "Ensure the invoice Payee section (BG-10) contains exactly one Payee Name (BT-59)."
+  },
+  "PEPPOL-EN16931-R257": {
+    "c": "payment",
+    "t": "Invoice payment account branch needs one ID (BT-86)",
+    "h": "Provide exactly one Payment Service Provider ID or BIC (BT-86) in the invoice payee account branch."
+  },
+  "PEPPOL-EN16931-R258": {
+    "c": "payment",
+    "t": "Invoice payee financial account needs one ID (BT-84)",
+    "h": "Specify exactly one Payment Account Identifier or IBAN (BT-84) in the invoice payee financial account."
+  },
+  "PEPPOL-EN16931-R259": {
+    "c": "payment",
+    "t": "Invoice payer financial account needs one ID (BT-91)",
+    "h": "Provide exactly one Debited Account Identifier (BT-91) inside the invoice direct debit mandate."
+  },
+  "PEPPOL-EN16931-R260": {
+    "c": "payment",
+    "t": "Invoice payment terms must have one note (BT-20)",
+    "h": "Ensure the invoice payment terms block contains exactly one Payment Terms text note (BT-20)."
+  },
+  "PEPPOL-EN16931-R261": {
+    "c": "schema",
+    "t": "Invoice tax representative needs one name (BT-62)",
+    "h": "Provide exactly one Seller Tax Representative Name (BT-62) when a tax representative (BG-11) is present."
+  },
+  "PEPPOL-EN16931-R262": {
+    "c": "vat",
+    "t": "Invoice tax representative needs one tax scheme",
+    "h": "Include exactly one tax scheme block inside the invoice Seller Tax Representative party (BG-11)."
+  },
+  "PEPPOL-EN16931-R263": {
+    "c": "vat",
+    "t": "Invoice tax representative needs one tax scheme ID",
+    "h": "Provide exactly one tax scheme ID (such as VAT) for the invoice Seller Tax Representative."
+  },
+  "PEPPOL-EN16931-R264": {
+    "c": "vat",
+    "t": "Invoice tax representative needs one VAT ID (BT-63)",
+    "h": "Enter exactly one Seller Tax Representative VAT Identifier (BT-63) on the invoice."
+  },
+  "PEPPOL-EN16931-R265": {
+    "c": "schema",
+    "t": "Invoice tax representative needs one address (BG-12)",
+    "h": "Include exactly one Postal Address block (BG-12) for the invoice Seller Tax Representative."
+  },
+  "PEPPOL-EN16931-R267": {
+    "c": "schema",
+    "t": "Invoice tax rep address needs one country (BG-12)",
+    "h": "Ensure the invoice Seller Tax Representative address (BG-12) contains exactly one country element."
+  },
+  "PEPPOL-EN16931-R268": {
+    "c": "code",
+    "t": "Invoice tax rep address needs one country code (BT-69)",
+    "h": "Provide exactly one Tax Representative Country Code (BT-69) inside the invoice tax representative address."
+  },
+  "PEPPOL-EN16931-R270": {
+    "c": "vat",
+    "t": "Invoice VAT breakdown needs one tax scheme ID",
+    "h": "Specify exactly one tax scheme ID (VAT) inside each invoice VAT breakdown category."
+  },
+  "PEPPOL-EN16931-R271": {
+    "c": "vat",
+    "t": "Invoice VAT breakdown needs one code (BT-118)",
+    "h": "Provide exactly one VAT Category Code (BT-118) inside each invoice VAT breakdown group (BG-23)."
+  },
+  "PEPPOL-EN16931-R272": {
+    "c": "vat",
+    "t": "Invoice VAT breakdown needs taxable amount (BT-116)",
+    "h": "Include exactly one VAT Category Taxable Amount (BT-116) in each invoice VAT breakdown (BG-23)."
+  },
+  "PEPPOL-EN16931-R273": {
+    "c": "profile",
+    "t": "Invoice must have one specification ID (BT-24)",
+    "h": "Include exactly one Specification Identifier (BT-24) at the root of the invoice."
+  },
+  "PEPPOL-EN16931-R274": {
+    "c": "code",
+    "t": "Invoice must have one currency code (BT-5)",
+    "h": "Provide exactly one Document Currency Code (BT-5) at the root of the invoice."
+  },
+  "PEPPOL-EN16931-R275": {
+    "c": "code",
+    "t": "Invoice must have one document type code (BT-3)",
+    "h": "Ensure the invoice header contains exactly one Invoice Type Code (BT-3)."
+  },
+  "PEPPOL-EN16931-R276": {
+    "c": "profile",
+    "t": "Invoice must have one business process ID (BT-23)",
+    "h": "Include exactly one Business Process Type identifier (BT-23) at the root of the invoice."
+  },
+  "SE-R-001": {
+    "c": "id",
+    "t": "Swedish supplier VAT number must be 14 characters",
+    "h": "Format the Swedish Seller VAT number (BT-31) as 14 characters starting with SE followed by 12 digits."
+  },
+  "SE-R-002": {
+    "c": "id",
+    "t": "Swedish VAT number must end with 12 numeric digits",
+    "h": "Ensure the last 12 characters of the Swedish Seller VAT number (BT-31) are all numeric digits."
+  },
+  "SE-R-003": {
+    "c": "id",
+    "t": "Swedish organization number must be numeric",
+    "h": "Remove any hyphens or letters from the Swedish organization number (BT-30) so it contains only digits."
+  },
+  "SE-R-004": {
+    "c": "id",
+    "t": "Swedish organization number must be 10 digits",
+    "h": "Enter the Swedish Seller legal registration number (BT-30) as exactly 10 digits without separators."
+  },
+  "SE-R-005": {
+    "c": "vat",
+    "t": "Swedish supplier tax ID must state 'Godkänd för F-skatt'",
+    "h": "Set the Seller tax registration identifier (BT-32) to 'Godkänd för F-skatt' when registering Swedish F-tax."
+  },
+  "SE-R-006": {
+    "c": "vat",
+    "t": "Swedish supplier standard VAT rate must be 6, 12, or 25%",
+    "h": "Change any standard-rated VAT percentage for a Swedish supplier to 6, 12, or 25."
+  },
+  "SE-R-007": {
+    "c": "payment",
+    "t": "Swedish Plusgiro account ID must be numeric",
+    "h": "Remove hyphens and spaces from the Swedish Plusgiro account ID (BT-84) so only digits remain."
+  },
+  "SE-R-008": {
+    "c": "payment",
+    "t": "Swedish Bankgiro account ID must be numeric",
+    "h": "Remove hyphens and spaces from the Swedish Bankgiro account ID (BT-84) so only digits remain."
+  },
+  "SE-R-009": {
+    "c": "payment",
+    "t": "Swedish Bankgiro account ID must be 7-8 digits",
+    "h": "Provide a valid 7- or 8-digit numeric Swedish Bankgiro account number in BT-84."
+  },
+  "SE-R-010": {
+    "c": "payment",
+    "t": "Swedish Plusgiro account ID must be 2-8 digits",
+    "h": "Provide a valid 2- to 8-digit numeric Swedish Plusgiro account number in BT-84."
+  },
+  "SE-R-011": {
+    "c": "payment",
+    "t": "Swedish Bankgiro/Plusgiro requires code 30 and branch ID",
+    "h": "Set Payment Means Code (BT-81) to 30 and Financial Institution Branch ID (BT-86) to SE:BANKGIRO or SE:PLUSGIRO."
+  },
+  "SE-R-012": {
+    "c": "payment",
+    "t": "Domestic Swedish credit transfer must use code 30",
+    "h": "Use Payment Means Code 30 (BT-81) for credit transfers between Swedish domestic trading partners."
+  },
+  "SE-R-013": {
+    "c": "id",
+    "t": "Swedish organization number check digit must pass Luhn",
+    "h": "Verify and correct the 10-digit Swedish organization number (BT-30) so its final Luhn check digit is valid."
+  },
+  "SK-R-001": {
+    "c": "mandatory",
+    "t": "Slovak corrected invoice should cite prior invoice (BG-3)",
+    "h": "Add at least one Preceding Invoice Reference (BG-3) when both parties are in Slovakia and type code (BT-3) is 384."
+  },
+  "SK-R-002": {
+    "c": "mandatory",
+    "t": "Slovak domestic invoice requires seller street (BT-35)",
+    "h": "Enter the Seller Address Line 1 / Street Name (BT-35) for domestic Slovak transactions."
+  },
+  "SK-R-003": {
+    "c": "mandatory",
+    "t": "Slovak domestic invoice requires seller city (BT-37)",
+    "h": "Enter the Seller City (BT-37) for domestic Slovak transactions."
+  },
+  "SK-R-004": {
+    "c": "mandatory",
+    "t": "Slovak domestic invoice requires seller postcode (BT-38)",
+    "h": "Enter the Seller Post Code (BT-38) for domestic Slovak transactions."
+  },
+  "SK-R-005": {
+    "c": "mandatory",
+    "t": "Slovak domestic invoice requires buyer street (BT-50)",
+    "h": "Enter the Buyer Address Line 1 / Street Name (BT-50) for domestic Slovak transactions."
+  },
+  "SK-R-006": {
+    "c": "mandatory",
+    "t": "Slovak domestic invoice requires buyer city (BT-52)",
+    "h": "Enter the Buyer City (BT-52) for domestic Slovak transactions."
+  },
+  "SK-R-007": {
+    "c": "mandatory",
+    "t": "Slovak domestic invoice requires buyer postcode (BT-53)",
+    "h": "Enter the Buyer Post Code (BT-53) for domestic Slovak transactions."
+  },
+  "aligned-ibrp-001-ae": {
+    "c": "profile",
+    "t": "PINT-AE specification ID (IBT-024) has invalid prefix",
+    "h": "Set the Specification Identifier (IBT-024) to start with 'urn:peppol:pint:billing-1@ae-1' or 'urn:peppol:pint:selfbilling-1@ae-1'."
+  },
+  "aligned-ibrp-002-ae": {
+    "c": "profile",
+    "t": "PINT-AE business process (IBT-023) format is invalid",
+    "h": "Set the Business Process Type (IBT-023) to 'urn:peppol:bis:billing' or 'urn:peppol:bis:selfbilling'."
+  },
+  "aligned-ibrp-004": {
+    "c": "math",
+    "t": "Item net price must equal gross minus discount (IBT-146)",
+    "h": "Recalculate Item Net Price (IBT-146) so it equals Item Gross Price (IBT-148) minus Price Discount (IBT-147)."
+  },
+  "aligned-ibrp-032": {
+    "c": "vat",
+    "t": "Document allowance needs a VAT category code (IBT-095)",
+    "h": "Assign a VAT Category Code (IBT-095) to every Document-Level Allowance (IBG-20)."
+  },
+  "aligned-ibrp-037": {
+    "c": "vat",
+    "t": "Document charge needs a VAT category code (IBT-102)",
+    "h": "Assign a VAT Category Code (IBT-102) to every Document-Level Charge (IBG-21)."
+  },
+  "aligned-ibrp-045": {
+    "c": "vat",
+    "t": "VAT breakdown requires a taxable amount (IBT-116)",
+    "h": "Provide the VAT Category Taxable Amount (IBT-116) for each VAT Breakdown entry (IBG-23)."
+  },
+  "aligned-ibrp-046": {
+    "c": "vat",
+    "t": "VAT breakdown requires a tax amount (IBT-117)",
+    "h": "Provide the VAT Category Tax Amount (IBT-117) for each VAT Breakdown entry (IBG-23)."
+  },
+  "aligned-ibrp-047": {
+    "c": "vat",
+    "t": "VAT breakdown requires a VAT category code (IBT-118)",
+    "h": "Specify the VAT Category Code (IBT-118) for each VAT Breakdown entry (IBG-23)."
+  },
+  "aligned-ibrp-048": {
+    "c": "vat",
+    "t": "VAT breakdown requires a VAT category rate (IBT-119)",
+    "h": "Enter the VAT Category Rate (IBT-119) on every VAT Breakdown entry (IBG-23) unless the category is Exempt or Not Subject to VAT."
+  },
+  "aligned-ibrp-057": {
+    "c": "math",
+    "t": "Allowance base amount and percentage must pair (IBT-093/94)",
+    "h": "Provide both Allowance Base Amount (IBT-093) and Allowance Percentage (IBT-094) together, or omit both."
+  },
+  "aligned-ibrp-058": {
+    "c": "math",
+    "t": "Charge base amount and percentage must pair (IBT-100/101)",
+    "h": "Provide both Charge Base Amount (IBT-100) and Charge Percentage (IBT-101) together, or omit both."
+  },
+  "aligned-ibrp-ae-01-ae": {
+    "c": "vat",
+    "t": "Reverse-charge items require Reverse Charge in VAT breakdown",
+    "h": "Add a VAT Breakdown group (IBG-23) with VAT Category Code 'AE' (Reverse Charge) in IBT-118."
+  },
+  "aligned-ibrp-ae-05-ae": {
+    "c": "vat",
+    "t": "Reverse-charge line requires an item VAT rate (IBT-152)",
+    "h": "Provide the applicable Invoiced Item VAT Rate (IBT-152) on every line marked with Reverse Charge (IBT-151)."
+  },
+  "aligned-ibrp-ae-06": {
+    "c": "vat",
+    "t": "Reverse-charge allowance VAT rate must be zero (IBT-096)",
+    "h": "Set the Document-Level Allowance VAT Rate (IBT-096) to 0 when its VAT category (IBT-095) is Reverse Charge."
+  },
+  "aligned-ibrp-ae-07": {
+    "c": "vat",
+    "t": "Reverse-charge charge VAT rate must be zero (IBT-103)",
+    "h": "Set the Document-Level Charge VAT Rate (IBT-103) to 0 when its VAT category (IBT-102) is Reverse Charge."
+  },
+  "aligned-ibrp-ae-08-ae": {
+    "c": "math",
+    "t": "Reverse-charge taxable amount mismatches line/charge sum",
+    "h": "Recalculate Reverse Charge VAT Taxable Amount (IBT-116) per rate as Reverse Charge lines plus charges minus allowances."
+  },
+  "aligned-ibrp-ae-09-ae": {
+    "c": "vat",
+    "t": "Reverse-charge VAT tax amount must be zero (IBT-117)",
+    "h": "Set the VAT Category Tax Amount (IBT-117) to 0 in the Reverse Charge VAT Breakdown group (IBG-23)."
+  },
+  "aligned-ibrp-e-01": {
+    "c": "vat",
+    "t": "Exempt items require an Exempt VAT breakdown (IBG-23)",
+    "h": "Include exactly one VAT Breakdown group (IBG-23) with VAT Category Code 'E' (Exempt from VAT) in IBT-118."
+  },
+  "aligned-ibrp-e-05": {
+    "c": "vat",
+    "t": "VAT-exempt line must not include a VAT rate (IBT-152)",
+    "h": "Remove the Invoiced Item VAT Rate (IBT-152) from any invoice line whose VAT Category Code (IBT-151) is Exempt."
+  },
+  "aligned-ibrp-e-06": {
+    "c": "vat",
+    "t": "VAT-exempt allowance VAT rate must be zero (IBT-096)",
+    "h": "Set the Document-Level Allowance VAT Rate (IBT-096) to 0 when its VAT category (IBT-095) is Exempt from VAT."
+  },
+  "aligned-ibrp-e-07": {
+    "c": "vat",
+    "t": "VAT-exempt charge VAT rate must be zero (IBT-103)",
+    "h": "Set the Document-Level Charge VAT Rate (IBT-103) to 0 when its VAT category (IBT-102) is Exempt from VAT."
+  },
+  "aligned-ibrp-e-08": {
+    "c": "math",
+    "t": "Exempt VAT taxable amount mismatches line/charge sum",
+    "h": "Recalculate the Exempt VAT Taxable Amount (IBT-116) to equal Exempt line net amounts plus charges minus allowances."
+  },
+  "aligned-ibrp-e-09": {
+    "c": "vat",
+    "t": "Exempt VAT category tax amount must be zero (IBT-117)",
+    "h": "Set the VAT Category Tax Amount (IBT-117) to 0 in the Exempt from VAT breakdown group (IBG-23)."
+  },
+  "aligned-ibrp-o-01": {
+    "c": "vat",
+    "t": "Out-of-scope items require Not Subject VAT breakdown",
+    "h": "Include exactly one VAT Breakdown group (IBG-23) with VAT Category Code 'O' (Not subject to VAT) in IBT-118."
+  },
+  "aligned-ibrp-o-05": {
+    "c": "vat",
+    "t": "Out-of-scope line must not include a VAT rate (IBT-152)",
+    "h": "Remove the Invoiced Item VAT Rate (IBT-152) from any line marked 'O' (Not subject to VAT) in IBT-151."
+  },
+  "aligned-ibrp-o-06": {
+    "c": "vat",
+    "t": "Out-of-scope allowance must omit VAT rate (IBT-096)",
+    "h": "Remove the VAT Rate (IBT-096) from any document allowance marked 'O' (Not subject to VAT) in IBT-095."
+  },
+  "aligned-ibrp-o-07": {
+    "c": "vat",
+    "t": "Out-of-scope charge must omit VAT rate (IBT-103)",
+    "h": "Remove the VAT Rate (IBT-103) from any document charge marked 'O' (Not subject to VAT) in IBT-102."
+  },
+  "aligned-ibrp-o-08": {
+    "c": "math",
+    "t": "Out-of-scope taxable amount mismatches line/charge sum",
+    "h": "Recalculate the Not Subject to VAT Taxable Amount (IBT-116) as matching lines plus charges minus allowances."
+  },
+  "aligned-ibrp-o-09": {
+    "c": "vat",
+    "t": "Out-of-scope VAT tax amount must be zero (IBT-117)",
+    "h": "Set the VAT Category Tax Amount (IBT-117) to 0 in the Not Subject to VAT breakdown group (IBG-23)."
+  },
+  "aligned-ibrp-o-11-ae": {
+    "c": "vat",
+    "t": "Out-of-scope VAT breakdown must omit VAT rate (IBT-119)",
+    "h": "Remove the VAT Category Rate (IBT-119) from the VAT Breakdown group (IBG-23) where VAT category (IBT-118) is 'O'."
+  },
+  "aligned-ibrp-s-01": {
+    "c": "vat",
+    "t": "Standard-rated items need Standard VAT breakdown",
+    "h": "Add at least one VAT Breakdown group (IBG-23) with VAT Category Code 'S' (Standard rated) in IBT-118."
+  },
+  "aligned-ibrp-s-05": {
+    "c": "vat",
+    "t": "Standard-rated line VAT rate must exceed zero (IBT-152)",
+    "h": "Enter a VAT rate greater than 0 in IBT-152 on every line whose VAT Category Code (IBT-151) is Standard rated."
+  },
+  "aligned-ibrp-s-06": {
+    "c": "vat",
+    "t": "Standard-rated allowance VAT rate must exceed zero",
+    "h": "Enter a VAT rate greater than 0 in IBT-096 for any document allowance categorized as Standard rated."
+  },
+  "aligned-ibrp-s-07": {
+    "c": "vat",
+    "t": "Standard-rated charge VAT rate must exceed zero",
+    "h": "Enter a VAT rate greater than 0 in IBT-103 for any document charge categorized as Standard rated."
+  },
+  "aligned-ibrp-s-08": {
+    "c": "math",
+    "t": "Standard VAT taxable amount mismatches line/charge sum",
+    "h": "Recalculate each Standard-rated VAT Taxable Amount (IBT-116) per rate as matching lines plus charges minus allowances."
+  },
+  "aligned-ibrp-s-09": {
+    "c": "math",
+    "t": "Standard VAT tax amount must equal taxable times rate",
+    "h": "Recalculate the VAT Category Tax Amount (IBT-117) so it equals Taxable Amount (IBT-116) multiplied by VAT Rate (IBT-119)."
+  },
+  "aligned-ibrp-s-10": {
+    "c": "vat",
+    "t": "Standard-rated VAT breakdown cannot have exemption reason",
+    "h": "Remove the VAT Exemption Reason Code (IBT-186) and Reason Text (IBT-185) from Standard-rated VAT breakdown entries."
+  },
+  "aligned-ibrp-sr-12": {
+    "c": "vat",
+    "t": "Seller tax identifier (IBT-031) can appear only once",
+    "h": "Remove duplicate Seller Tax Identifier elements (IBT-031) so at most one is provided."
+  },
+  "aligned-ibrp-z-01": {
+    "c": "vat",
+    "t": "Zero-rated items require a Zero-rated VAT breakdown",
+    "h": "Include exactly one VAT Breakdown group (IBG-23) with VAT Category Code 'Z' (Zero rated) in IBT-118."
+  },
+  "aligned-ibrp-z-05": {
+    "c": "vat",
+    "t": "Zero-rated line VAT rate must equal zero (IBT-152)",
+    "h": "Set the Invoiced Item VAT Rate (IBT-152) to 0 on every line with VAT Category Code 'Z' (Zero rated)."
+  },
+  "aligned-ibrp-z-06": {
+    "c": "vat",
+    "t": "Zero-rated allowance VAT rate must be zero (IBT-096)",
+    "h": "Set the Document-Level Allowance VAT Rate (IBT-096) to 0 when its VAT category (IBT-095) is Zero rated."
+  },
+  "aligned-ibrp-z-07": {
+    "c": "vat",
+    "t": "Zero-rated charge VAT rate must be zero (IBT-103)",
+    "h": "Set the Document-Level Charge VAT Rate (IBT-103) to 0 when its VAT category (IBT-102) is Zero rated."
+  },
+  "aligned-ibrp-z-08": {
+    "c": "math",
+    "t": "Zero-rated taxable amount mismatches line/charge sum",
+    "h": "Recalculate the Zero-rated VAT Taxable Amount (IBT-116) as Zero-rated lines plus charges minus allowances."
+  },
+  "aligned-ibrp-z-09": {
+    "c": "vat",
+    "t": "Zero-rated VAT tax amount must equal zero (IBT-117)",
+    "h": "Set the VAT Category Tax Amount (IBT-117) to 0 in the Zero-rated VAT Breakdown group (IBG-23)."
+  },
+  "ibr-001": {
+    "c": "profile",
+    "t": "Invoice must include a specification ID (IBT-024)",
+    "h": "Add the Specification Identifier (IBT-024) to the document header."
+  },
+  "ibr-001-ae": {
+    "c": "code",
+    "t": "UAE credit note reason code must be valid (BTAE-03)",
+    "h": "Select a valid code from the official UAE Credit Note Reason Code list for BTAE-03."
+  },
+  "ibr-002": {
+    "c": "id",
+    "t": "Invoice must have an invoice number (IBT-001)",
+    "h": "Enter a non-empty Invoice or Credit Note Number in IBT-001."
+  },
+  "ibr-002-ae": {
+    "c": "format",
+    "t": "Currency exchange rate limited to 6 decimals (BTAE-04)",
+    "h": "Round the Currency Exchange Rate (BTAE-04) to at most 6 decimal places."
+  },
+  "ibr-003": {
+    "c": "mandatory",
+    "t": "Invoice must have an issue date (IBT-002)",
+    "h": "Provide the Invoice Issue Date (IBT-002) in YYYY-MM-DD format."
+  },
+  "ibr-004": {
+    "c": "code",
+    "t": "Document must have an invoice or credit type (IBT-003)",
+    "h": "Specify the Invoice or Credit Note Type Code (IBT-003) in the document header."
+  },
+  "ibr-005": {
+    "c": "code",
+    "t": "Invoice must have a document currency code (IBT-005)",
+    "h": "Enter a valid 3-letter ISO 4217 currency code in IBT-005."
+  },
+  "ibr-005-ae": {
+    "c": "code",
+    "t": "Billing frequency must use valid UAE code (BTAE-06)",
+    "h": "Select a valid code from the UAE Frequency of Billing code list for BTAE-06."
+  },
+  "ibr-006": {
+    "c": "mandatory",
+    "t": "Invoice must include the seller name (IBT-027)",
+    "h": "Enter the Seller Name (IBT-027) in the Seller section (IBG-04)."
+  },
+  "ibr-006-ae": {
+    "c": "vat",
+    "t": "UAE reverse-charge line needs RCM goods code (BTAE-09)",
+    "h": "Select a valid code from the UAE Goods or Services Subject to RCM list in BTAE-09 for reverse-charge lines."
+  },
+  "ibr-007": {
+    "c": "mandatory",
+    "t": "Invoice must include the buyer name (IBT-044)",
+    "h": "Enter the Buyer Name (IBT-044) in the Buyer section (IBG-07)."
+  },
+  "ibr-007-ae": {
+    "c": "id",
+    "t": "Free trade zone invoice needs Beneficiary ID (BTAE-01)",
+    "h": "Provide the Beneficiary ID (BTAE-01) whenever Invoice Transaction Type Code (BTAE-02) indicates a Free Trade Zone (1XXXXXXX)."
+  },
+  "ibr-008": {
+    "c": "mandatory",
+    "t": "Invoice must include seller postal address (IBG-05)",
+    "h": "Add the Seller Postal Address group (IBG-05) to the Seller party section."
+  },
+  "ibr-009": {
+    "c": "code",
+    "t": "Seller address must include a country code (IBT-040)",
+    "h": "Provide a valid ISO 3166-1 country code in Seller Country Code (IBT-040)."
+  },
+  "ibr-010": {
+    "c": "mandatory",
+    "t": "Invoice must include buyer postal address (IBG-08)",
+    "h": "Add the Buyer Postal Address group (IBG-08) to the Buyer party section."
+  },
+  "ibr-010-ae": {
+    "c": "id",
+    "t": "Buyer passport ID requires issuing country (BTAE-19)",
+    "h": "Provide the Passport Issuing Country Code (BTAE-19) when Buyer Legal Registration ID Type (BTAE-16) is Passport."
+  },
+  "ibr-011": {
+    "c": "code",
+    "t": "Buyer address must include a country code (IBT-055)",
+    "h": "Provide a valid ISO 3166-1 country code in Buyer Country Code (IBT-055)."
+  },
+  "ibr-011-ae": {
+    "c": "code",
+    "t": "Buyer passport country must use ISO 3166-1 (BTAE-19)",
+    "h": "Replace Buyer Passport Issuing Country Code (BTAE-19) with a valid ISO 3166-1 alpha-2 country code."
+  },
+  "ibr-012": {
+    "c": "mandatory",
+    "t": "Invoice must have sum of line net amounts (IBT-106)",
+    "h": "Provide the Sum of Invoice Line Net Amounts (IBT-106) in Document Totals (IBG-22)."
+  },
+  "ibr-012-ae": {
+    "c": "id",
+    "t": "Seller passport ID requires issuing country (BTAE-18)",
+    "h": "Provide the Passport Issuing Country Code (BTAE-18) when Seller Legal Registration ID Type (BTAE-15) is Passport."
+  },
+  "ibr-013": {
+    "c": "mandatory",
+    "t": "Invoice must have total without tax (IBT-109)",
+    "h": "Provide the Invoice Total Amount Without Tax (IBT-109) in Document Totals (IBG-22)."
+  },
+  "ibr-013-ae": {
+    "c": "code",
+    "t": "Seller passport country must use ISO 3166-1 (BTAE-18)",
+    "h": "Replace Seller Passport Issuing Country Code (BTAE-18) with a valid ISO 3166-1 alpha-2 country code."
+  },
+  "ibr-014": {
+    "c": "mandatory",
+    "t": "Invoice must have total with tax (IBT-112)",
+    "h": "Provide the Invoice Total Amount With Tax (IBT-112) in Document Totals (IBG-22)."
+  },
+  "ibr-015": {
+    "c": "mandatory",
+    "t": "Invoice must have amount due for payment (IBT-115)",
+    "h": "Provide the Amount Due for Payment (IBT-115) in Document Totals (IBG-22)."
+  },
+  "ibr-016": {
+    "c": "mandatory",
+    "t": "Invoice must contain at least one line item (IBG-25)",
+    "h": "Add at least one Invoice Line (IBG-25) to the document."
+  },
+  "ibr-017": {
+    "c": "payment",
+    "t": "Payee name (IBT-059) required when payee differs",
+    "h": "Enter the Payee Name (IBT-059) whenever a separate Payee party (IBG-10) is specified."
+  },
+  "ibr-018": {
+    "c": "mandatory",
+    "t": "Seller tax representative needs a name (IBT-062)",
+    "h": "Provide the Seller Tax Representative Name (IBT-062) when a tax representative (IBG-11) is present."
+  },
+  "ibr-019": {
+    "c": "mandatory",
+    "t": "Seller tax representative needs an address (IBG-12)",
+    "h": "Provide the Seller Tax Representative Postal Address (IBG-12) when a tax representative (IBG-11) is present."
+  },
+  "ibr-020": {
+    "c": "code",
+    "t": "Tax representative address needs country code (IBT-069)",
+    "h": "Enter a valid ISO 3166-1 country code in Tax Representative Country Code (IBT-069)."
+  },
+  "ibr-021": {
+    "c": "id",
+    "t": "Each invoice line needs a line identifier (IBT-126)",
+    "h": "Assign a unique Invoice Line Identifier (IBT-126) to every invoice line (IBG-25)."
+  },
+  "ibr-022": {
+    "c": "mandatory",
+    "t": "Each invoice line needs a quantity (IBT-129)",
+    "h": "Enter the Invoiced Quantity (IBT-129) on every invoice line (IBG-25)."
+  },
+  "ibr-023": {
+    "c": "code",
+    "t": "Invoice line quantity needs unit code (IBT-130)",
+    "h": "Specify a valid UN/ECE unit of measure code (IBT-130) for each invoice line quantity."
+  },
+  "ibr-024": {
+    "c": "mandatory",
+    "t": "Each invoice line needs a net amount (IBT-131)",
+    "h": "Provide the Invoice Line Net Amount (IBT-131) on every invoice line (IBG-25)."
+  },
+  "ibr-025": {
+    "c": "mandatory",
+    "t": "Each invoice line must include an item name (IBT-153)",
+    "h": "Enter the Item Name (IBT-153) on every invoice line (IBG-25)."
+  },
+  "ibr-026": {
+    "c": "mandatory",
+    "t": "Each invoice line must have an item net price (IBT-146)",
+    "h": "Provide the Item Net Price (IBT-146) on every invoice line (IBG-25)."
+  },
+  "ibr-027": {
+    "c": "format",
+    "t": "Item net price cannot be negative (IBT-146)",
+    "h": "Change Item Net Price (IBT-146) to zero or a positive number, and represent deductions via negative quantity or allowances."
+  },
+  "ibr-028": {
+    "c": "format",
+    "t": "Item gross price cannot be negative (IBT-148)",
+    "h": "Set Item Gross Price (IBT-148) to zero or a positive value."
+  },
+  "ibr-029": {
+    "c": "format",
+    "t": "Invoice period end date precedes start date (IBT-073/74)",
+    "h": "Correct Invoicing Period End Date (IBT-074) so it is on or after Invoicing Period Start Date (IBT-073)."
+  },
+  "ibr-030": {
+    "c": "format",
+    "t": "Line period end date precedes start date (IBT-134/135)",
+    "h": "Correct Invoice Line Period End Date (IBT-135) so it is on or after Invoice Line Period Start Date (IBT-134)."
+  },
+  "ibr-031": {
+    "c": "mandatory",
+    "t": "Document allowance requires an amount (IBT-092)",
+    "h": "Enter the Document-Level Allowance Amount (IBT-092) for each allowance (IBG-20)."
+  },
+  "ibr-033": {
+    "c": "mandatory",
+    "t": "Document allowance needs reason or code (IBT-097/98)",
+    "h": "Provide either a Document-Level Allowance Reason (IBT-097) or Reason Code (IBT-098) on each allowance."
+  },
+  "ibr-036": {
+    "c": "mandatory",
+    "t": "Document charge requires an amount (IBT-099)",
+    "h": "Enter the Document-Level Charge Amount (IBT-099) for each charge (IBG-21)."
+  },
+  "ibr-038": {
+    "c": "mandatory",
+    "t": "Document charge needs reason or code (IBT-104/105)",
+    "h": "Provide either a Document-Level Charge Reason (IBT-104) or Reason Code (IBT-105) on each charge."
+  },
+  "ibr-041": {
+    "c": "mandatory",
+    "t": "Line allowance requires an amount (IBT-136)",
+    "h": "Enter the Invoice Line Allowance Amount (IBT-136) for each line allowance (IBG-27)."
+  },
+  "ibr-042": {
+    "c": "mandatory",
+    "t": "Line allowance needs reason or code (IBT-139/140)",
+    "h": "Provide either an Invoice Line Allowance Reason (IBT-139) or Reason Code (IBT-140) on each line allowance."
+  },
+  "ibr-043": {
+    "c": "mandatory",
+    "t": "Line charge requires an amount (IBT-141)",
+    "h": "Enter the Invoice Line Charge Amount (IBT-141) for each line charge (IBG-28)."
+  },
+  "ibr-044": {
+    "c": "mandatory",
+    "t": "Line charge needs reason or code (IBT-144/145)",
+    "h": "Provide either an Invoice Line Charge Reason (IBT-144) or Reason Code (IBT-145) on each line charge."
+  },
+  "ibr-049": {
+    "c": "payment",
+    "t": "Payment instruction needs a means type code (IBT-081)",
+    "h": "Specify a valid Payment Means Type Code (IBT-081) in each Payment Instructions group (IBG-16)."
+  },
+  "ibr-052": {
+    "c": "id",
+    "t": "Supporting document needs a reference ID (IBT-122)",
+    "h": "Provide a Supporting Document Reference ID (IBT-122) for each Additional Supporting Document (IBG-24)."
+  },
+  "ibr-053": {
+    "c": "vat",
+    "t": "Tax currency requires total tax in accounting currency",
+    "h": "Provide Invoice Total Tax Amount in Accounting Currency (IBT-111) whenever Tax Accounting Currency Code (IBT-006) is set."
+  },
+  "ibr-054": {
+    "c": "mandatory",
+    "t": "Item attribute must include name and value (IBG-32)",
+    "h": "Add both an item attribute name (IBT-160) and value (IBT-161) to every item attribute group (IBG-32)."
+  },
+  "ibr-055": {
+    "c": "mandatory",
+    "t": "Preceding invoice group needs reference ID (IBT-025)",
+    "h": "Enter the preceding invoice reference number (IBT-025) inside each preceding invoice reference group (IBG-03)."
+  },
+  "ibr-055-ae": {
+    "c": "mandatory",
+    "t": "Credit notes require preceding invoice reference (IBG-03)",
+    "h": "Provide a preceding invoice reference (IBG-03) on credit notes (IBT-003 is 381 or 81) unless the reason code (BTAE-03) is 'VD'."
+  },
+  "ibr-056": {
+    "c": "mandatory",
+    "t": "Seller tax representative needs tax ID (IBT-063)",
+    "h": "Provide the seller tax representative tax identifier (IBT-063) whenever a tax representative party (IBG-11) is included."
+  },
+  "ibr-057": {
+    "c": "mandatory",
+    "t": "Delivery address requires country code (IBT-080)",
+    "h": "Add a valid deliver-to country code (IBT-080) inside each delivery address block (IBG-15)."
+  },
+  "ibr-062": {
+    "c": "id",
+    "t": "Seller electronic address needs scheme ID (IBT-034)",
+    "h": "Specify the electronic address scheme identifier attribute on the seller electronic address (IBT-034)."
+  },
+  "ibr-063": {
+    "c": "id",
+    "t": "Buyer electronic address needs scheme ID (IBT-049)",
+    "h": "Specify the electronic address scheme identifier attribute on the buyer electronic address (IBT-049)."
+  },
+  "ibr-064": {
+    "c": "id",
+    "t": "Item standard identifier needs scheme ID (IBT-157)",
+    "h": "Add the identification scheme attribute to every item standard identifier (IBT-157)."
+  },
+  "ibr-065": {
+    "c": "id",
+    "t": "Item classification needs scheme ID (IBT-158)",
+    "h": "Add the classification scheme identifier attribute to every item classification identifier (IBT-158)."
+  },
+  "ibr-066": {
+    "c": "payment",
+    "t": "Invoice allows at most one payment card account (IBG-18)",
+    "h": "Remove duplicate payment card account blocks (IBG-18) so at most one card account appears on the invoice."
+  },
+  "ibr-067": {
+    "c": "payment",
+    "t": "Invoice allows at most one payment mandate (IBG-19)",
+    "h": "Remove extra payment mandate blocks (IBG-19) so no more than one mandate is present on the invoice."
+  },
+  "ibr-068": {
+    "c": "id",
+    "t": "GLN identifiers must match GS1 format rules",
+    "h": "Correct the Global Location Number (GLN) check digit and 13-digit GS1 format in all party, endpoint, and legal ID fields."
+  },
+  "ibr-069": {
+    "c": "id",
+    "t": "Norwegian organization number format is invalid",
+    "h": "Enter a valid 9-digit Norwegian organization number passing the Mod-11 check in all party, endpoint, and legal ID fields."
+  },
+  "ibr-070": {
+    "c": "id",
+    "t": "Danish CVR organization number format is invalid",
+    "h": "Enter a valid 8-digit Danish CVR number in the affected endpoint, party, or legal registration identifier field."
+  },
+  "ibr-071": {
+    "c": "schema",
+    "t": "Additional document cannot mix object ID and attachment",
+    "h": "Split the invoiced object identifier (IBT-018) and binary attachment (IBT-125) into separate supporting document entries (IBG-24)."
+  },
+  "ibr-072": {
+    "c": "schema",
+    "t": "Additional document cannot mix object ID and description",
+    "h": "Separate the invoiced object identifier (IBT-018) and document description (IBT-123) into distinct supporting document entries (IBG-24)."
+  },
+  "ibr-073": {
+    "c": "format",
+    "t": "Invoice dates must use YYYY-MM-DD format",
+    "h": "Reformat every date field (such as issue, due, tax point, and period dates) to strict YYYY-MM-DD ISO 8601 format."
+  },
+  "ibr-074": {
+    "c": "format",
+    "t": "Attached binary object requires MIME type (IBT-125-1)",
+    "h": "Add a valid MIME media type attribute (IBT-125-1) to every embedded binary attachment (IBT-125)."
+  },
+  "ibr-075": {
+    "c": "format",
+    "t": "Attached binary object requires filename (IBT-125-2)",
+    "h": "Provide a filename attribute (IBT-125-2) on every embedded binary attachment element (IBT-125)."
+  },
+  "ibr-076": {
+    "c": "profile",
+    "t": "Business process identifier is required (IBT-023)",
+    "h": "Add the business process type identifier (IBT-023) to the invoice header."
+  },
+  "ibr-077": {
+    "c": "vat",
+    "t": "Tax accounting currency must differ from invoice currency",
+    "h": "Remove tax accounting currency (IBT-006) or set it to a currency code different from invoice currency (IBT-005)."
+  },
+  "ibr-078": {
+    "c": "schema",
+    "t": "Only one document-level invoiced object ID allowed",
+    "h": "Keep at most one document-level invoiced object identifier (IBT-018) and remove any duplicates."
+  },
+  "ibr-079": {
+    "c": "format",
+    "t": "Document must not contain empty XML elements",
+    "h": "Populate every empty element with a valid value or remove unused empty tags from the invoice."
+  },
+  "ibr-080": {
+    "c": "mandatory",
+    "t": "Buyer electronic address is required (IBT-049)",
+    "h": "Provide the buyer electronic address (IBT-049) along with its scheme identifier."
+  },
+  "ibr-081": {
+    "c": "mandatory",
+    "t": "Seller electronic address is required (IBT-034)",
+    "h": "Provide the seller electronic address and its scheme identifier in the supplier party block."
+  },
+  "ibr-082": {
+    "c": "format",
+    "t": "Allowance or charge indicator must be true or false",
+    "h": "Set the charge indicator on every allowance or charge element strictly to lowercase 'true' or 'false'."
+  },
+  "ibr-083": {
+    "c": "math",
+    "t": "Price-level charge is not permitted (IBT-147)",
+    "h": "Set the price-level allowance/charge indicator to 'false' and model any surcharges as line or document charges instead."
+  },
+  "ibr-084": {
+    "c": "math",
+    "t": "Tax totals in both currencies must share the same sign",
+    "h": "Ensure invoice total tax amount (IBT-110) and tax amount in accounting currency (IBT-111) are both positive or both negative."
+  },
+  "ibr-085": {
+    "c": "format",
+    "t": "Line period start must fall within invoice period",
+    "h": "Adjust the invoice line period start date (IBT-134) so it falls on or within the header invoicing period (IBG-14)."
+  },
+  "ibr-086": {
+    "c": "format",
+    "t": "Line period end must fall within invoice period",
+    "h": "Adjust the invoice line period end date (IBT-135) so it falls on or within the header invoicing period (IBG-14)."
+  },
+  "ibr-087": {
+    "c": "math",
+    "t": "Item price base quantity must be greater than zero",
+    "h": "Set the item price base quantity (IBT-149) to a positive number strictly greater than zero."
+  },
+  "ibr-088": {
+    "c": "code",
+    "t": "Price base unit must match invoiced quantity unit",
+    "h": "Align the item price base quantity unit code (IBT-150) with the invoiced quantity unit code (IBT-130) on the line."
+  },
+  "ibr-089": {
+    "c": "schema",
+    "t": "Only one invoiced object ID allowed per line (IBG-25)",
+    "h": "Remove duplicate line-level invoiced object identifiers (IBT-128) so each invoice line (IBG-25) has at most one."
+  },
+  "ibr-090": {
+    "c": "schema",
+    "t": "Only one document-level project reference allowed",
+    "h": "Remove duplicate project references (IBT-011) so at most one appears at the document level."
+  },
+  "ibr-091": {
+    "c": "format",
+    "t": "Amount due for payment allows max two decimals (IBT-115)",
+    "h": "Round the payable amount due (IBT-115) to at most two decimal places."
+  },
+  "ibr-092": {
+    "c": "schema",
+    "t": "Cannot mix line and header despatch advice references",
+    "h": "Remove either the document-level despatch advice reference (IBT-016) or the line-level references (IBT-184) so only one level is used."
+  },
+  "ibr-093": {
+    "c": "payment",
+    "t": "Total paid amount required when line paid amount exists",
+    "h": "Provide the total prepaid or paid amount (IBT-113) at document level whenever a paid amount (IBT-180) is present."
+  },
+  "ibr-094": {
+    "c": "schema",
+    "t": "Contract reference may appear at most once (IBT-012)",
+    "h": "Remove duplicate contract references (IBT-012) so no more than one is present."
+  },
+  "ibr-095": {
+    "c": "schema",
+    "t": "Receiving advice reference may appear once (IBT-015)",
+    "h": "Remove duplicate receiving advice references (IBT-015) so at most one is included."
+  },
+  "ibr-096": {
+    "c": "schema",
+    "t": "Despatch advice reference may appear once (IBT-016)",
+    "h": "Remove duplicate despatch advice references (IBT-016) so at most one is included."
+  },
+  "ibr-097": {
+    "c": "schema",
+    "t": "Invoicing period block may appear at most once (IBG-14)",
+    "h": "Consolidate or remove duplicate document-level invoicing period blocks (IBG-14) so at most one exists."
+  },
+  "ibr-098": {
+    "c": "schema",
+    "t": "Seller name may appear at most once (IBT-027)",
+    "h": "Remove duplicate seller name elements (IBT-027) so only one seller name is present."
+  },
+  "ibr-099": {
+    "c": "schema",
+    "t": "Seller trading name may appear at most once (IBT-028)",
+    "h": "Remove duplicate seller trading name elements (IBT-028) so at most one is present."
+  },
+  "ibr-100": {
+    "c": "schema",
+    "t": "Seller legal registration ID allowed once (IBT-030)",
+    "h": "Remove extra seller legal registration identifiers (IBT-030) so at most one appears."
+  },
+  "ibr-101": {
+    "c": "schema",
+    "t": "Seller additional legal info allowed once (IBT-033)",
+    "h": "Combine or remove extra seller additional legal information fields (IBT-033) so at most one is present."
+  },
+  "ibr-101-ae": {
+    "c": "mandatory",
+    "t": "Buyer trade license requires authority name (BTAE-11)",
+    "h": "Provide the issuing authority name (BTAE-11) whenever the buyer legal registration type (BTAE-16) is Commercial/Trade license."
+  },
+  "ibr-102": {
+    "c": "schema",
+    "t": "Buyer name may appear at most once (IBT-044)",
+    "h": "Remove duplicate buyer name elements (IBT-044) so only one buyer name is present."
+  },
+  "ibr-102-ae": {
+    "c": "vat",
+    "t": "Margin scheme VAT taxable base must match line sum",
+    "h": "Set VAT category taxable amount (IBT-116) for 'Standard rate additional VAT' (IBT-118) equal to the matching line net amounts (IBT-131)."
+  },
+  "ibr-103": {
+    "c": "schema",
+    "t": "Buyer legal registration ID allowed once (IBT-047)",
+    "h": "Remove duplicate buyer legal registration identifiers (IBT-047) so at most one appears."
+  },
+  "ibr-103-ae": {
+    "c": "vat",
+    "t": "Reverse charge lines require Buyer VAT ID (IBT-048)",
+    "h": "Enter the buyer VAT registration number (IBT-048) when any invoice line uses VAT reverse charge (IBT-151)."
+  },
+  "ibr-104": {
+    "c": "schema",
+    "t": "Buyer tax identifier may appear at most once (IBT-048)",
+    "h": "Remove duplicate buyer tax identifiers (IBT-048) so at most one is present."
+  },
+  "ibr-104-ae": {
+    "c": "mandatory",
+    "t": "Line VAT block requires AED line and VAT amounts",
+    "h": "Provide both the invoice line amount in AED (BTAE-10) and VAT line amount in AED (BTAE-08) when line VAT info (IBG-30) is present."
+  },
+  "ibr-105": {
+    "c": "schema",
+    "t": "Payee identifier may appear at most once (IBT-060)",
+    "h": "Remove duplicate payee identifiers (IBT-060) when the payee (IBG-10) differs from the seller (IBG-04)."
+  },
+  "ibr-105-ae": {
+    "c": "vat",
+    "t": "Margin scheme lines need one VAT breakdown group (IBG-23)",
+    "h": "Include exactly one VAT breakdown group (IBG-23) with VAT category code 'Standard rate additional VAT' (IBT-118) when used on lines."
+  },
+  "ibr-106": {
+    "c": "schema",
+    "t": "Payee legal identifier may appear once (IBT-061)",
+    "h": "Remove duplicate payee legal identifiers (IBT-061) when the payee (IBG-10) differs from the seller (IBG-04)."
+  },
+  "ibr-107": {
+    "c": "schema",
+    "t": "Delivery information block allowed once (IBG-13)",
+    "h": "Consolidate delivery details into a single delivery information block (IBG-13) and remove duplicates."
+  },
+  "ibr-108": {
+    "c": "schema",
+    "t": "Deliver-to party name may appear once (IBT-070)",
+    "h": "Remove duplicate deliver-to party names (IBT-070) so at most one is present."
+  },
+  "ibr-108-ae": {
+    "c": "vat",
+    "t": "Margin scheme VAT breakdown tax amount must be zero",
+    "h": "Set the VAT category tax amount (IBT-117) to 0 in the 'Standard rate additional VAT' VAT breakdown group (IBG-23)."
+  },
+  "ibr-109": {
+    "c": "schema",
+    "t": "Referenced PO line ID may appear once per line (IBT-132)",
+    "h": "Remove duplicate referenced purchase order line identifiers (IBT-132) so each line has at most one."
+  },
+  "ibr-110": {
+    "c": "schema",
+    "t": "Invoice line period block allowed once (IBG-26)",
+    "h": "Remove duplicate invoice line period blocks (IBG-26) so each line has at most one."
+  },
+  "ibr-111": {
+    "c": "schema",
+    "t": "Item price discount may appear at most once (IBT-147)",
+    "h": "Remove duplicate item price discount elements (IBT-147) so at most one appears per line price."
+  },
+  "ibr-111-ae": {
+    "c": "vat",
+    "t": "Margin scheme line VAT rate cannot be zero (IBT-152)",
+    "h": "Set a non-zero invoiced item VAT rate (IBT-152) on lines categorized as 'Standard rate additional VAT' (IBT-151)."
+  },
+  "ibr-112": {
+    "c": "schema",
+    "t": "Buyer trading name may appear at most once (IBT-045)",
+    "h": "Remove duplicate buyer trading name elements (IBT-045) so at most one is present."
+  },
+  "ibr-113": {
+    "c": "id",
+    "t": "Belgian enterprise number format is invalid",
+    "h": "Enter a valid 10-digit Belgian enterprise number (starting with 0 or 1 and passing Mod-97) in the affected identifier field."
+  },
+  "ibr-114": {
+    "c": "id",
+    "t": "Italian IPA organizational code format is invalid",
+    "h": "Enter a valid 6-character alphanumeric Italian IPA code (Codice Univoco Unita Organizzativa) in the affected identifier field."
+  },
+  "ibr-114-ae": {
+    "c": "vat",
+    "t": "Document charge cannot use margin scheme VAT (IBT-102)",
+    "h": "Change the document-level charge VAT category code (IBT-102) to a valid category other than 'Standard rate additional VAT'."
+  },
+  "ibr-115": {
+    "c": "id",
+    "t": "Italian tax code (Codice Fiscale) format is invalid",
+    "h": "Enter a valid Italian Codice Fiscale (16 alphanumeric characters for individuals or 11 digits for entities)."
+  },
+  "ibr-115-ae": {
+    "c": "vat",
+    "t": "Document allowance cannot use margin scheme VAT (IBT-095)",
+    "h": "Change the document-level allowance VAT category code (IBT-095) to a valid category other than 'Standard rate additional VAT'."
+  },
+  "ibr-116": {
+    "c": "id",
+    "t": "Italian VAT code (Partita IVA) format is invalid",
+    "h": "Enter a valid 11-digit Italian Partita IVA number in the affected endpoint, party, or legal identifier field."
+  },
+  "ibr-116-ae": {
+    "c": "vat",
+    "t": "Margin scheme transaction needs margin VAT code (IBT-151)",
+    "h": "Set the line VAT category code (IBT-151) to 'Standard rate additional VAT' when transaction type (BTAE-02) is XX1XXXXX."
+  },
+  "ibr-119": {
+    "c": "format",
+    "t": "Invoice issue time must use hh:mm:ss format (IBT-168)",
+    "h": "Format the invoice issue time (IBT-168) as hh:mm:ss with optional fractional seconds and timezone offset."
+  },
+  "ibr-119-ae": {
+    "c": "vat",
+    "t": "VAT breakdown requires rate unless exempt or out-of-scope",
+    "h": "Provide the VAT category rate (IBT-119) in each VAT breakdown (IBG-23) unless the category is Exempt or Not subject to VAT."
+  },
+  "ibr-120": {
+    "c": "id",
+    "t": "Australian Business Number (ABN) format is invalid",
+    "h": "Enter a valid 11-digit Australian Business Number passing the ABN checksum in the affected identifier field."
+  },
+  "ibr-120-ae": {
+    "c": "vat",
+    "t": "Zero-rated VAT breakdown must have 0% rate (IBT-119)",
+    "h": "Set the VAT category rate (IBT-119) to 0 in every VAT breakdown (IBG-23) where VAT category code (IBT-118) is Zero Rated."
+  },
+  "ibr-121": {
+    "c": "format",
+    "t": "Total document allowances allow max two decimals (IBT-107)",
+    "h": "Round the sum of document-level allowances (IBT-107) to at most two decimal places."
+  },
+  "ibr-121-ae": {
+    "c": "vat",
+    "t": "Exempt VAT breakdown must omit VAT rate (IBT-119)",
+    "h": "Remove the VAT category rate (IBT-119) from any VAT breakdown (IBG-23) whose VAT category code (IBT-118) is Exempt from VAT."
+  },
+  "ibr-122": {
+    "c": "format",
+    "t": "Total document charges allow max two decimals (IBT-108)",
+    "h": "Round the sum of document-level charges (IBT-108) to at most two decimal places."
+  },
+  "ibr-122-ae": {
+    "c": "vat",
+    "t": "Out-of-scope document restricts VAT categories",
+    "h": "Use only Exempt, Not subject to VAT, or Zero rated for IBT-095, IBT-102, and IBT-151 on out-of-scope documents (IBT-003)."
+  },
+  "ibr-123": {
+    "c": "format",
+    "t": "Invoice net total allows max two decimals (IBT-109)",
+    "h": "Round the invoice total amount without tax (IBT-109) to at most two decimal places."
+  },
+  "ibr-123-ae": {
+    "c": "mandatory",
+    "t": "Line VAT info (IBG-30) required once unless out-of-scope",
+    "h": "Include exactly one line VAT information group (IBG-30) per line unless the document type (IBT-003) is out of scope of VAT."
+  },
+  "ibr-124": {
+    "c": "format",
+    "t": "Invoice total tax allows max two decimals (IBT-110)",
+    "h": "Round the invoice total tax amount (IBT-110) to at most two decimal places."
+  },
+  "ibr-124-ae": {
+    "c": "vat",
+    "t": "Credit notes must not include VAT point date (IBT-007)",
+    "h": "Remove the VAT point date (IBT-007) when invoice type code (IBT-003) is a credit note."
+  },
+  "ibr-125": {
+    "c": "format",
+    "t": "Invoice gross total allows max two decimals (IBT-112)",
+    "h": "Round the invoice total amount with tax (IBT-112) to at most two decimal places."
+  },
+  "ibr-125-ae": {
+    "c": "mandatory",
+    "t": "Item description is required on every line (IBT-154)",
+    "h": "Provide a clear item description (IBT-154) inside item information (IBG-31) for every invoice line."
+  },
+  "ibr-126": {
+    "c": "math",
+    "t": "All currency attributes must match invoice currency",
+    "h": "Set every currencyID attribute to match the invoice currency code (IBT-005), except amounts reported in tax accounting currency (IBT-006)."
+  },
+  "ibr-126-ae": {
+    "c": "mandatory",
+    "t": "Price details require base qty and gross price (IBG-29)",
+    "h": "Provide both item price base quantity (IBT-149) and item gross price (IBT-148) in price details (IBG-29)."
+  },
+  "ibr-127": {
+    "c": "id",
+    "t": "Swedish organization number format is invalid",
+    "h": "Enter a valid 10-digit Swedish organization number passing the Luhn check in the affected identifier field."
+  },
+  "ibr-127-ae": {
+    "c": "payment",
+    "t": "Payment due date required when balance is positive (IBT-009)",
+    "h": "Provide the payment due date (IBT-009) whenever amount due (IBT-115) exceeds zero, except on credit notes or deemed supplies."
+  },
+  "ibr-128-ae": {
+    "c": "code",
+    "t": "UAE address requires valid Emirate subdivision code",
+    "h": "Set the country subdivision code (IBT-039, IBT-054, IBT-068, or IBT-079) to AUH, DXB, SHJ, UAQ, FUJ, AJM, or RAK when country is 'AE'."
+  },
+  "ibr-131-ae": {
+    "c": "math",
+    "t": "Allowance amount must equal base times percentage",
+    "h": "Recalculate the allowance amount (IBT-092 or IBT-136) so it equals base amount times percentage divided by 100."
+  },
+  "ibr-132-ae": {
+    "c": "id",
+    "t": "UAE VAT TRN must be 15 digits starting 1, ending 03",
+    "h": "Correct the UAE VAT TRN in IBT-031, IBT-048, IBT-063, or BTAE-14 to a 15-digit number starting with '1' and ending with '03'."
+  },
+  "ibr-133-ae": {
+    "c": "vat",
+    "t": "Tax scheme code must be 'VAT' unless TIN used",
+    "h": "Set the tax scheme identifier to 'VAT' on VAT category and identifier fields unless seller tax registration ID (IBT-032) is supplied."
+  },
+  "ibr-134-ae": {
+    "c": "mandatory",
+    "t": "Seller VAT identifier is required (IBT-031)",
+    "h": "Provide the seller VAT identifier (IBT-031) unless the document type (IBT-003) is out of scope of VAT."
+  },
+  "ibr-135-ae": {
+    "c": "id",
+    "t": "Non-export UAE B2B/B2G invoice needs Buyer ID or VAT ID",
+    "h": "Provide either buyer identifier (IBT-046) or buyer VAT identifier (IBT-048) for domestic UAE Peppol (0235) non-B2C invoices."
+  },
+  "ibr-136-ae": {
+    "c": "mandatory",
+    "t": "Out-of-scope invoice needs Buyer legal ID (IBT-047)",
+    "h": "Provide the buyer legal registration identifier (IBT-047) when invoice type code (IBT-003) is out of scope of VAT."
+  },
+  "ibr-137-ae": {
+    "c": "mandatory",
+    "t": "Disclosed agent billing requires Principal ID (BTAE-14)",
+    "h": "Provide the principal ID (BTAE-14) whenever invoice transaction type (BTAE-02) has the Disclosed Agent flag (XXXXX1XX)."
+  },
+  "ibr-138-ae": {
+    "c": "mandatory",
+    "t": "Summary invoice requires invoicing period (IBG-14)",
+    "h": "Add the invoicing period (IBG-14) with start and/or end dates when transaction type (BTAE-02) is Summary invoice (XXX1XXXX)."
+  },
+  "ibr-139-ae": {
+    "c": "code",
+    "t": "Tax category codes must use aligned UAE code list",
+    "h": "Select valid aligned tax category codes for IBT-095, IBT-102, IBT-118, and IBT-151."
+  },
+  "ibr-140-ae": {
+    "c": "vat",
+    "t": "Tax accounting currency must be AED when present (IBT-006)",
+    "h": "Set the tax accounting currency code (IBT-006) to 'AED' or remove it if the invoice is already in AED."
+  },
+  "ibr-141-ae": {
+    "c": "vat",
+    "t": "VAT point date must precede invoice issue date (IBT-007)",
+    "h": "Ensure the VAT point date (IBT-007) is earlier than the invoice issue date (IBT-002)."
+  },
+  "ibr-142-ae": {
+    "c": "mandatory",
+    "t": "E-commerce supply requires full delivery address (IBG-13)",
+    "h": "Fill in deliver-to address line 1 (IBT-075), city (IBT-077), and Emirate (IBT-079) when transaction type (BTAE-02) is E-commerce (XXXXXX1X)."
+  },
+  "ibr-143-ae": {
+    "c": "mandatory",
+    "t": "Seller address requires street, city, and Emirate (IBG-05)",
+    "h": "Provide seller address line 1 (IBT-035), city (IBT-037), and country subdivision (IBT-039) in seller postal address (IBG-05)."
+  },
+  "ibr-144-ae": {
+    "c": "mandatory",
+    "t": "Buyer address requires street, city, and Emirate (IBG-08)",
+    "h": "Provide buyer address line 1 (IBT-050), city (IBT-052), and country subdivision (IBT-054) in buyer postal address (IBG-08)."
+  },
+  "ibr-145-ae": {
+    "c": "vat",
+    "t": "Every line needs an item VAT category code (IBT-151)",
+    "h": "Assign a valid invoiced item VAT category code (IBT-151) to every invoice line (IBG-25)."
+  },
+  "ibr-146-ae": {
+    "c": "math",
+    "t": "Charge amount must equal base times percentage",
+    "h": "Recalculate the charge amount (IBT-099 or IBT-141) so it equals base amount times percentage divided by 100."
+  },
+  "ibr-147-ae": {
+    "c": "math",
+    "t": "Line net amount must match qty, price, and adjustments",
+    "h": "Recalculate invoice line net amount (IBT-131) as (IBT-129 * IBT-146 / IBT-149) + line charges (IBT-141) - line allowances (IBT-136)."
+  },
+  "ibr-148-ae": {
+    "c": "id",
+    "t": "Seller TIN must be 10 digits starting with 1 (IBT-032)",
+    "h": "Format the seller tax registration identifier (IBT-032) as a 10-digit numeric TIN starting with '1'."
+  },
+  "ibr-149-ae": {
+    "c": "mandatory",
+    "t": "UAE Peppol buyer requires legal registration ID (IBT-047)",
+    "h": "Provide the buyer legal registration identifier (IBT-047) when scheme is '0235' and endpoint (IBT-049) is not 1XXXXXXXXX or 9XXXXXXXXX."
+  },
+  "ibr-150-ae": {
+    "c": "mandatory",
+    "t": "UAE Peppol seller requires legal registration ID (IBT-030)",
+    "h": "Provide the seller legal registration identifier (IBT-030) whenever the seller endpoint scheme identifier (IBT-034-1) is '0235'."
+  },
+  "ibr-151-ae": {
+    "c": "vat",
+    "t": "Standard invoice cannot use only exempt/out-of-scope VAT",
+    "h": "Include at least one taxable or zero-rated line or switch invoice type (IBT-003) if all lines are Exempt or Not subject to VAT."
+  },
+  "ibr-152-ae": {
+    "c": "mandatory",
+    "t": "Export requires non-AE delivery address details (IBG-13)",
+    "h": "Provide delivery street (IBT-075), city (IBT-077), subdivision (IBT-079), and a non-AE country (IBT-080) for exports (XXXXXXX1)."
+  },
+  "ibr-153-ae": {
+    "c": "math",
+    "t": "FX rate currencies must convert invoice currency to AED",
+    "h": "Set the exchange rate source currency to invoice currency (IBT-005) and target currency to 'AED' (IBT-006) when BTAE-04 is present."
+  },
+  "ibr-154-ae": {
+    "c": "code",
+    "t": "Transaction type must be 8-bit binary string (BTAE-02)",
+    "h": "Provide the invoice transaction-type code (BTAE-02) as a valid string of up to eight '0' and '1' flags per the UAE code list."
+  },
+  "ibr-157-ae": {
+    "c": "profile",
+    "t": "Out-of-scope invoice disallows special transaction flags",
+    "h": "Clear Summary (XXX1XXXX), Deemed supply (X1XXXXXX), and Margin scheme (XX1XXXXX) flags in BTAE-02 on out-of-scope documents."
+  },
+  "ibr-158-ae": {
+    "c": "mandatory",
+    "t": "Credit note requires credit note reason code (BTAE-03)",
+    "h": "Provide a valid credit note reason code (BTAE-03) whenever the invoice type code (IBT-003) is Credit note."
+  },
+  "ibr-159-ae": {
+    "c": "math",
+    "t": "Foreign currency invoice needs exchange rate (BTAE-04)",
+    "h": "Specify the currency exchange rate to AED (BTAE-04) whenever the invoice currency code (IBT-005) is not 'AED'."
+  },
+  "ibr-160-ae": {
+    "c": "mandatory",
+    "t": "Billing frequency 'Others' requires invoice note (IBT-022)",
+    "h": "Enter an explanation in the invoice note (IBT-022) whenever frequency of billing (BTAE-06) is set to 'Others'."
+  },
+  "ibr-162-ae": {
+    "c": "vat",
+    "t": "Reverse charge line VAT amount in AED must be zero",
+    "h": "Set the VAT line amount in AED (BTAE-08) to 0 for any invoice line whose VAT category code (IBT-151) is Reverse charge."
+  },
+  "ibr-163-ae": {
+    "c": "vat",
+    "t": "Exempt line must omit VAT line amount in AED (BTAE-08)",
+    "h": "Remove the VAT line amount in AED (BTAE-08) from any line whose VAT category code (IBT-151) is Exempt."
+  },
+  "ibr-165-ae": {
+    "c": "vat",
+    "t": "Zero-rated line VAT amount in AED must be zero (BTAE-08)",
+    "h": "Set the VAT line amount in AED (BTAE-08) to 0 for any line whose VAT category code (IBT-151) is Zero Rated."
+  },
+  "ibr-166-ae": {
+    "c": "vat",
+    "t": "Reverse charge line needs goods/services type (BTAE-09)",
+    "h": "Specify the type of goods or services (BTAE-09) in item information (IBG-31) for every Reverse charge VAT line (IBT-151)."
+  },
+  "ibr-167-ae": {
+    "c": "vat",
+    "t": "Exempt line requires VAT exemption reason code (IBT-186)",
+    "h": "Add a valid VAT exemption reason code (IBT-186) to line VAT information (IBG-30) when VAT category (IBT-151) is Exempt from VAT."
+  },
+  "ibr-168-ae": {
+    "c": "vat",
+    "t": "Exempt allowance needs exemption reason code (IBT-196)",
+    "h": "Provide a document-level allowance VAT exemption reason code (IBT-196) when allowance VAT category (IBT-095) is Exempt from VAT."
+  },
+  "ibr-169-ae": {
+    "c": "vat",
+    "t": "Exempt charge needs exemption reason code (IBT-198)",
+    "h": "Provide a document-level charge VAT exemption reason code (IBT-198) when charge VAT category (IBT-102) is Exempt from VAT."
+  },
+  "ibr-172-ae": {
+    "c": "mandatory",
+    "t": "Seller trade license needs authority name (BTAE-12)",
+    "h": "Provide the issuing authority name (BTAE-12) whenever seller legal registration identifier type (BTAE-15) is Commercial/Trade license."
+  },
+  "ibr-173-ae": {
+    "c": "code",
+    "t": "UAE seller registration type must use allowed list (BTAE-15)",
+    "h": "Set seller legal registration identifier type (BTAE-15) to Commercial/Trade license, Emirates ID, Passport, or Cabinet decision."
+  },
+  "ibr-174-ae": {
+    "c": "id",
+    "t": "Reverse charge line needs HS item ID with scheme 0160",
+    "h": "Provide the item standard identifier (IBT-157) with scheme identifier '0160' (IBT-157-1) on Reverse charge VAT lines."
+  },
+  "ibr-175-ae": {
+    "c": "vat",
+    "t": "Non-AED invoice requires AED VAT and gross totals",
+    "h": "Provide both total VAT in AED (IBT-111) and total amount with VAT in AED (BTAE-20) when invoice currency (IBT-005) is not AED."
+  },
+  "ibr-176-ae": {
+    "c": "id",
+    "t": "Disclosed agent Seller VAT ID cannot match Principal ID",
+    "h": "Ensure the seller VAT identifier (IBT-031) and principal ID (BTAE-14) are different values for Disclosed agent billing."
+  },
+  "ibr-177-ae": {
+    "c": "mandatory",
+    "t": "Seller TIN or VAT identifier must be provided",
+    "h": "Provide either the seller tax registration identifier (IBT-032) or the seller VAT identifier (IBT-031)."
+  },
+  "ibr-178-ae": {
+    "c": "vat",
+    "t": "Seller tax scheme cannot be 'VAT' when TIN is present",
+    "h": "Change or omit the 'VAT' tax scheme code on IBT-031-1 when the seller tax registration identifier (IBT-032) is provided."
+  },
+  "ibr-179-ae": {
+    "c": "schema",
+    "t": "Buyer VAT identifier may appear at most once (IBT-048)",
+    "h": "Remove duplicate buyer VAT identifiers (IBT-048) so at most one appears on the invoice."
+  },
+  "ibr-180-ae": {
+    "c": "mandatory",
+    "t": "UAE buyer legal ID requires registration type (BTAE-16)",
+    "h": "Provide buyer legal registration identifier type (BTAE-16) whenever buyer legal ID (IBT-047) is present under scheme '0235'."
+  },
+  "ibr-181-ae": {
+    "c": "mandatory",
+    "t": "UAE seller legal ID requires registration type (BTAE-15)",
+    "h": "Provide seller legal registration identifier type (BTAE-15) whenever seller legal ID (IBT-030) is present under scheme '0235'."
+  },
+  "ibr-183-ae": {
+    "c": "code",
+    "t": "UAE buyer registration type must use allowed list (BTAE-16)",
+    "h": "Set buyer legal registration identifier type (BTAE-16) to Commercial/Trade license, Emirates ID, Passport, or Cabinet decision."
+  },
+  "ibr-184-ae": {
+    "c": "mandatory",
+    "t": "Item type 'Goods' requires classification code (IBT-158)",
+    "h": "Provide an item classification identifier (IBT-158) whenever the item type (BTAE-13) is set to 'Goods'."
+  },
+  "ibr-185-ae": {
+    "c": "mandatory",
+    "t": "Item type 'Services' requires SAC code (BTAE-17)",
+    "h": "Provide a service accounting code (BTAE-17) whenever the item type (BTAE-13) is set to 'Services'."
+  },
+  "ibr-186-ae": {
+    "c": "mandatory",
+    "t": "Item type 'Both' requires both HS and SAC codes",
+    "h": "Provide both item classification identifier (IBT-158) and service accounting code (BTAE-17) when item type (BTAE-13) is 'Both'."
+  },
+  "ibr-187-ae": {
+    "c": "format",
+    "t": "Item HS and SAC codes must meet minimum digit length",
+    "h": "Enter at least the required minimum number of digits in item classification identifier (IBT-158) and service accounting code (BTAE-17)."
+  },
+  "ibr-188-ae": {
+    "c": "code",
+    "t": "Item classification scheme must be 'HS' (IBT-158-1)",
+    "h": "Set the item classification scheme identifier (IBT-158-1) to 'HS' whenever an item classification identifier (IBT-158) is provided."
+  },
+  "ibr-189-ae": {
+    "c": "code",
+    "t": "Service accounting code scheme must be 'SAC' (BTAE-17-1)",
+    "h": "Set the service accounting code scheme identifier (BTAE-17-1) to 'SAC' whenever a service accounting code (BTAE-17) is provided."
+  },
+  "ibr-190-ae": {
+    "c": "vat",
+    "t": "Standard UAE VAT rate must be 5.00%",
+    "h": "Set the VAT rate (IBT-152, IBT-096, or IBT-103) to 5.00 wherever the VAT category code is Standard rated."
+  },
+  "ibr-191-ae": {
+    "c": "payment",
+    "t": "Payment means code required except credit/deemed (IBT-081)",
+    "h": "Provide payment means type code (IBT-081) unless the document is a credit note or a Deemed supply (X1XXXXXX)."
+  },
+  "ibr-192-ae": {
+    "c": "payment",
+    "t": "Credit transfer requires payment account ID (IBT-084)",
+    "h": "Provide the payment account identifier (IBT-084) whenever payment means type code (IBT-081) indicates credit transfer."
+  },
+  "ibr-193-ae": {
+    "c": "mandatory",
+    "t": "Unique invoice identifier number is required (BTAE-07)",
+    "h": "Populate the UAE unique identifier number (BTAE-07) on the invoice."
+  },
+  "ibr-194-ae": {
+    "c": "mandatory",
+    "t": "Invoice line amount in AED is required (BTAE-10)",
+    "h": "Provide the invoice line amount in AED (BTAE-10) on every invoice line."
+  },
+  "ibr-196-ae": {
+    "c": "mandatory",
+    "t": "Incoterms code is required on the invoice (BTAE-22)",
+    "h": "Provide the applicable Incoterms value (BTAE-22) on the invoice."
+  },
+  "ibr-cl-01": {
+    "c": "code",
+    "t": "Document type code must use UNTDID 1001 list (IBT-003)",
+    "h": "Replace the invoice type code (IBT-003) with a valid invoice or credit note code from UNTDID 1001."
+  },
+  "ibr-cl-03": {
+    "c": "code",
+    "t": "Amount currency attributes must use ISO 4217 codes",
+    "h": "Set every currencyID attribute to a valid 3-letter uppercase ISO 4217 currency code."
+  },
+  "ibr-cl-04": {
+    "c": "code",
+    "t": "Invoice currency must use ISO 4217 alpha-3 (IBT-005)",
+    "h": "Replace the invoice currency code (IBT-005) with a valid 3-letter ISO 4217 code such as EUR, USD, or AED."
+  },
+  "ibr-cl-05": {
+    "c": "code",
+    "t": "Tax currency must use ISO 4217 alpha-3 (IBT-006)",
+    "h": "Replace the tax accounting currency code (IBT-006) with a valid 3-letter ISO 4217 currency code."
+  },
+  "ibr-cl-07": {
+    "c": "code",
+    "t": "Object ID scheme must use UNTDID 1153 subset",
+    "h": "Use a valid UNTDID 1153 scheme code for document (IBT-018-1) or line (IBT-128-1) invoiced object identifiers."
+  },
+  "ibr-cl-10": {
+    "c": "code",
+    "t": "Party ID scheme must use ISO 6523 ICD code list",
+    "h": "Set the scheme identifier on buyer (IBT-046-1) or payee (IBT-060-1) party IDs to a valid ISO 6523 ICD code."
+  },
+  "ibr-cl-11": {
+    "c": "code",
+    "t": "Legal registration scheme must use ISO 6523 ICD list",
+    "h": "Set the scheme identifier on legal registration IDs (IBT-030-1, IBT-047-1, IBT-061-1) to a valid ISO 6523 ICD code."
+  },
+  "ibr-cl-13": {
+    "c": "code",
+    "t": "Item classification scheme must use UNTDID 7143 list",
+    "h": "Use a valid UNTDID 7143 scheme identifier (IBT-158-1) on every item classification identifier."
+  },
+  "ibr-cl-14": {
+    "c": "code",
+    "t": "Party and delivery country codes must use ISO 3166-1",
+    "h": "Replace invalid country codes in party or delivery addresses (IBT-040, IBT-055, IBT-069, IBT-080, IBT-175) with valid ISO 3166-1 alpha-2 codes."
+  },
+  "ibr-cl-15": {
+    "c": "code",
+    "t": "Item origin country code must use ISO 3166-1 (IBT-159)",
+    "h": "Replace the item country of origin code (IBT-159) with a valid 2-letter ISO 3166-1 alpha-2 code."
+  },
+  "ibr-cl-16": {
+    "c": "code",
+    "t": "Payment means code must use UNCL 4461 list (IBT-081)",
+    "h": "Use a valid payment means type code from UNCL 4461 in IBT-081."
+  },
+  "ibr-cl-19": {
+    "c": "code",
+    "t": "Allowance reason code must use UNCL 5189 list",
+    "h": "Replace document (IBT-098) or line (IBT-140) allowance reason codes with valid entries from UNCL 5189."
+  },
+  "ibr-cl-20": {
+    "c": "code",
+    "t": "Charge reason code must use UNCL 7161 list",
+    "h": "Replace document (IBT-105) or line (IBT-145) charge reason codes with valid entries from UNCL 7161."
+  },
+  "ibr-cl-21": {
+    "c": "code",
+    "t": "Item standard ID scheme must use ISO 6523 ICD (IBT-157)",
+    "h": "Set the scheme identifier on item standard identifier (IBT-157) to a valid ISO 6523 ICD code."
+  },
+  "ibr-cl-23": {
+    "c": "code",
+    "t": "Unit codes must use UN/ECE Rec 20 / Rec 21 list",
+    "h": "Use a valid unit of measure code from UN/ECE Recommendation 20 (or Rec 21) for invoiced (IBT-130) and base (IBT-150) quantities."
+  },
+  "ibr-cl-24": {
+    "c": "code",
+    "t": "Attachment MIME code must use allowed IANA list",
+    "h": "Set the binary attachment MIME code (IBT-125-1) to a supported media type from the allowed IANA subset."
+  },
+  "ibr-cl-25": {
+    "c": "code",
+    "t": "Electronic endpoint scheme must use CEF EAS list",
+    "h": "Set the seller (IBT-034-1) and buyer (IBT-049-1) electronic address scheme attributes to valid CEF EAS codes."
+  },
+  "ibr-cl-26": {
+    "c": "code",
+    "t": "Delivery location ID scheme must use ISO 6523 ICD",
+    "h": "Set the delivery location identifier scheme attribute (IBT-071-1) to a valid ISO 6523 ICD code."
+  },
+  "ibr-co-10": {
+    "c": "math",
+    "t": "Sum of line net amounts must match line total (IBT-106)",
+    "h": "Recalculate the sum of invoice line net amount (IBT-106) so it equals the exact total of all line net amounts (IBT-131)."
+  },
+  "ibr-co-11": {
+    "c": "math",
+    "t": "Sum of document allowances must match header total (IBT-107)",
+    "h": "Recalculate total document allowances (IBT-107) to equal the sum of all document-level allowance amounts (IBT-092)."
+  },
+  "ibr-co-12": {
+    "c": "math",
+    "t": "Sum of document charges must match header total (IBT-108)",
+    "h": "Recalculate total document charges (IBT-108) to equal the sum of all document-level charge amounts (IBT-099)."
+  },
+  "ibr-co-13": {
+    "c": "math",
+    "t": "Invoice net total must balance lines, allowances, charges",
+    "h": "Recalculate invoice total without tax (IBT-109) as sum of line net amounts (IBT-131) minus allowances (IBT-107) plus charges (IBT-108)."
+  },
+  "ibr-co-14": {
+    "c": "math",
+    "t": "Invoice total tax must equal sum of VAT breakdown taxes",
+    "h": "Recalculate invoice total tax amount (IBT-110) so it equals the sum of all tax category tax amounts (IBT-117)."
+  },
+  "ibr-co-15": {
+    "c": "math",
+    "t": "Invoice total with tax must equal net total plus tax",
+    "h": "Recalculate invoice total amount with tax (IBT-112) as total without tax (IBT-109) plus total tax amount (IBT-110)."
+  },
+  "ibr-co-16": {
+    "c": "math",
+    "t": "Amount due must equal gross total minus paid plus rounding",
+    "h": "Recalculate amount due for payment (IBT-115) as gross total (IBT-112) minus paid amount (IBT-113) plus rounding amount (IBT-114)."
+  },
+  "ibr-co-19": {
+    "c": "mandatory",
+    "t": "Invoicing period requires start date, end date, or both",
+    "h": "Fill in the invoicing period start date (IBT-073), end date (IBT-074), or both whenever the invoicing period block (IBG-14) is present."
+  },
+  "ibr-co-20": {
+    "c": "mandatory",
+    "t": "Line period requires start date, end date, or both",
+    "h": "Fill in the line period start date (IBT-134), end date (IBT-135), or both whenever the line period block (IBG-26) is present."
+  },
+  "ibr-co-26": {
+    "c": "mandatory",
+    "t": "Seller needs identifier, legal ID, or tax identifier",
+    "h": "Provide at least one of seller identifier (IBT-029), seller legal registration ID (IBT-030), or seller tax ID (IBT-031)."
+  },
+  "ibr-sr-05": {
+    "c": "schema",
+    "t": "Payment terms text may appear at most once (IBT-020)",
+    "h": "Combine multiple payment terms into a single payment terms element (IBT-020)."
+  },
+  "ibr-sr-06": {
+    "c": "schema",
+    "t": "Preceding invoice reference allowed once (IBT-025)",
+    "h": "Keep only one preceding invoice reference number (IBT-025) inside a preceding invoice reference block."
+  },
+  "ibr-sr-07": {
+    "c": "mandatory",
+    "t": "Preceding invoice block needs invoice number (IBT-025)",
+    "h": "Enter the preceding invoice number (IBT-025) inside every preceding invoice reference block (IBG-03)."
+  },
+  "ibr-sr-16": {
+    "c": "schema",
+    "t": "Buyer identifier may appear at most once (IBT-046)",
+    "h": "Remove duplicate buyer identifiers (IBT-046) so at most one is present."
+  },
+  "ibr-sr-19": {
+    "c": "schema",
+    "t": "Payee name may appear at most once (IBT-059)",
+    "h": "Remove duplicate payee name elements (IBT-059) when the payee differs from the seller."
+  },
+  "ibr-sr-22": {
+    "c": "schema",
+    "t": "Seller tax representative name allowed once (IBT-062)",
+    "h": "Remove duplicate seller tax representative names (IBT-062) so at most one appears."
+  },
+  "ibr-sr-23": {
+    "c": "schema",
+    "t": "Seller tax representative tax ID allowed once (IBT-063)",
+    "h": "Remove duplicate seller tax representative tax identifiers (IBT-063) so at most one appears."
+  },
+  "ibr-sr-27": {
+    "c": "schema",
+    "t": "Payment means code may appear at most once (IBT-081)",
+    "h": "Remove duplicate payment means codes (IBT-081) within the payment instructions block."
+  },
+  "ibr-sr-28": {
+    "c": "schema",
+    "t": "Mandate reference ID may appear at most once (IBT-089)",
+    "h": "Remove duplicate mandate reference identifiers (IBT-089) so at most one appears."
+  },
+  "ibr-sr-30": {
+    "c": "schema",
+    "t": "Allowance reason text may appear at most once (IBT-097)",
+    "h": "Combine or remove duplicate allowance reason texts (IBT-097) so at most one appears per allowance."
+  },
+  "ibr-sr-31": {
+    "c": "schema",
+    "t": "Charge reason text may appear at most once (IBT-104)",
+    "h": "Combine or remove duplicate charge reason texts (IBT-104) so at most one appears per charge."
+  },
+  "ibr-sr-32": {
+    "c": "schema",
+    "t": "VAT exemption reason text allowed once (IBT-120)",
+    "h": "Combine or remove duplicate VAT exemption reason texts (IBT-120) per VAT breakdown group."
+  },
+  "ibr-sr-33": {
+    "c": "schema",
+    "t": "Supporting document description allowed once (IBT-123)",
+    "h": "Keep at most one supporting document description (IBT-123) per additional document reference."
+  },
+  "ibr-sr-34": {
+    "c": "schema",
+    "t": "Invoice line note may appear at most once (IBT-127)",
+    "h": "Merge multiple line notes into a single invoice line note element (IBT-127) per line."
+  },
+  "ibr-sr-38": {
+    "c": "schema",
+    "t": "Line tax exemption reason text allowed once (IBT-185)",
+    "h": "Keep at most one invoiced item tax exemption reason text (IBT-185) per invoice line."
+  },
+  "ibr-sr-39": {
+    "c": "schema",
+    "t": "Project reference may appear at most once (IBT-011)",
+    "h": "Remove duplicate project reference elements (IBT-011) so at most one is present."
+  },
+  "ibr-sr-42": {
+    "c": "schema",
+    "t": "Seller party tax scheme allowed at most twice",
+    "h": "Limit seller party tax scheme entries to at most two (e.g., one for VAT and one for local tax registration)."
+  },
+  "ibr-sr-46": {
+    "c": "schema",
+    "t": "Payment means text may appear at most once (IBT-082)",
+    "h": "Combine or remove duplicate payment means explanation texts (IBT-082) per payment means block."
+  },
+  "ibr-sr-49": {
+    "c": "schema",
+    "t": "Tax point date may appear at most once (IBT-007)",
+    "h": "Remove duplicate tax point date elements (IBT-007) so at most one date is provided."
+  },
+  "ibr-sr-50": {
+    "c": "schema",
+    "t": "Item description may appear at most once (IBT-154)",
+    "h": "Combine multiple description lines into a single item description element (IBT-154) per invoice line."
+  },
+  "ibr-sr-51": {
+    "c": "schema",
+    "t": "Invoice note text may appear at most once (IBT-022)",
+    "h": "Merge separate note values into a single note element (IBT-022) per note block."
+  },
+  "ibr-sr-52": {
+    "c": "schema",
+    "t": "Tender or lot reference may appear at most once (IBT-017)",
+    "h": "Remove duplicate tender or lot reference elements (IBT-017) so at most one appears."
+  },
+  "ibr-sr-53": {
+    "c": "schema",
+    "t": "Seller additional address line allowed once (IBT-162)",
+    "h": "Keep at most one additional street address line (IBT-162) in the seller postal address."
+  },
+  "ibr-sr-54": {
+    "c": "schema",
+    "t": "Buyer additional address line allowed once (IBT-163)",
+    "h": "Keep at most one additional street address line (IBT-163) in the buyer postal address."
+  },
+  "ibr-sr-55": {
+    "c": "schema",
+    "t": "Tax representative extra address line allowed once (IBT-164)",
+    "h": "Keep at most one additional street address line (IBT-164) in the seller tax representative address."
+  },
+  "ibr-sr-56": {
+    "c": "schema",
+    "t": "Delivery additional address line allowed once (IBT-165)",
+    "h": "Keep at most one additional street address line (IBT-165) in the delivery address."
+  },
+  "ibr-sr-57": {
+    "c": "mandatory",
+    "t": "Company ID is required in party tax scheme block",
+    "h": "Provide the company tax identifier inside every party tax scheme block."
+  },
+  "ibr-sr-58": {
+    "c": "mandatory",
+    "t": "Line item tax category code is required (IBT-151)",
+    "h": "Add the invoiced item tax category code (IBT-151) to every invoice line."
+  },
+  "ibr-sr-59": {
+    "c": "schema",
+    "t": "Payee additional address line allowed once (IBT-174)",
+    "h": "Keep at most one additional street address line (IBT-174) in the payee postal address."
+  },
+  "ibr-sr-60": {
+    "c": "schema",
+    "t": "Payment instruction ID may appear once (IBT-187)",
+    "h": "Remove duplicate payment instruction identifiers (IBT-187) so at most one appears per payment means."
+  },
+  "ibr-sr-61": {
+    "c": "schema",
+    "t": "Allowance/charge exemption reason allowed once",
+    "h": "Keep at most one tax exemption reason text per document-level allowance (IBT-197) or charge (IBT-199)."
+  },
+  "ibr-sr-62": {
+    "c": "schema",
+    "t": "Line despatch advice reference allowed once (IBT-184)",
+    "h": "Remove duplicate line-level despatch advice references (IBT-184) so each line has at most one."
+  },
+  "ibr-sr-63": {
+    "c": "profile",
+    "t": "Specification ID must not contain wildcards (IBT-024)",
+    "h": "Replace any wildcard characters like '*' in the specification identifier (IBT-024) with the exact profile URN."
+  }
+}

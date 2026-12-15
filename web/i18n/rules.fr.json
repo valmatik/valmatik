@@ -1,0 +1,2147 @@
+{
+  "BR-01": {
+    "c": "profile",
+    "t": "La facture doit inclure un identifiant de spécification (BT-24)",
+    "h": "Ajoutez l'identifiant de spécification (BT-24) correspondant au profil standard applicable, tel que EN 16931 ou Peppol BIS."
+  },
+  "BR-02": {
+    "c": "mandatory",
+    "t": "La facture doit inclure un numéro de facture (BT-1)",
+    "h": "Saisissez un numéro de facture (BT-1) unique pour le document."
+  },
+  "BR-03": {
+    "c": "mandatory",
+    "t": "La facture doit inclure une date d'émission (BT-2)",
+    "h": "Renseignez la date d'émission de la facture (BT-2) au format de date requis."
+  },
+  "BR-04": {
+    "c": "code",
+    "t": "La facture doit inclure un code de type de facture (BT-3)",
+    "h": "Définissez le code de type de facture (BT-3) avec un code UNTDID 1001 valide, tel que 380 pour une facture commerciale ou 381 pour un avoir."
+  },
+  "BR-05": {
+    "c": "code",
+    "t": "La facture doit inclure un code de devise (BT-5)",
+    "h": "Indiquez le code de devise de la facture (BT-5) sous la forme d'un code ISO 4217 valide à trois lettres."
+  },
+  "BR-06": {
+    "c": "mandatory",
+    "t": "La facture doit inclure le nom du vendeur (BT-27)",
+    "h": "Ajoutez la raison sociale ou le nom commercial du vendeur dans le champ nom du vendeur (BT-27)."
+  },
+  "BR-07": {
+    "c": "mandatory",
+    "t": "La facture doit inclure le nom de l'acheteur (BT-44)",
+    "h": "Ajoutez la raison sociale ou le nom commercial de l'acheteur dans le champ nom de l'acheteur (BT-44)."
+  },
+  "BR-08": {
+    "c": "mandatory",
+    "t": "La facture doit inclure l'adresse postale du vendeur (BG-5)",
+    "h": "Renseignez le groupe adresse postale du vendeur (BG-5) avec les coordonnées postales du vendeur."
+  },
+  "BR-09": {
+    "c": "mandatory",
+    "t": "L'adresse postale du vendeur doit inclure un code pays (BT-40)",
+    "h": "Ajoutez un code pays ISO 3166-1 alpha-2 valide dans le champ code pays du vendeur (BT-40)."
+  },
+  "BR-10": {
+    "c": "mandatory",
+    "t": "La facture doit inclure l'adresse postale de l'acheteur (BG-8)",
+    "h": "Renseignez le groupe adresse postale de l'acheteur (BG-8) avec les coordonnées postales de l'acheteur."
+  },
+  "BR-11": {
+    "c": "mandatory",
+    "t": "L'adresse postale de l'acheteur doit inclure un code pays (BT-55)",
+    "h": "Ajoutez un code pays ISO 3166-1 alpha-2 valide dans le champ code pays de l'acheteur (BT-55)."
+  },
+  "BR-12": {
+    "c": "mandatory",
+    "t": "La facture doit inclure la somme des montants nets des lignes (BT-106)",
+    "h": "Renseignez la somme des montants nets des lignes de facture (BT-106) égale au total de tous les montants nets de ligne."
+  },
+  "BR-13": {
+    "c": "mandatory",
+    "t": "La facture doit inclure le montant total hors TVA (BT-109)",
+    "h": "Renseignez le montant total de la facture hors TVA (BT-109) dans les totaux du document."
+  },
+  "BR-14": {
+    "c": "mandatory",
+    "t": "La facture doit inclure le montant total TVA comprise (BT-112)",
+    "h": "Renseignez le montant total de la facture TVA comprise (BT-112) dans les totaux du document."
+  },
+  "BR-15": {
+    "c": "mandatory",
+    "t": "La facture doit inclure le montant net à payer (BT-115)",
+    "h": "Renseignez le montant net à payer (BT-115) dans les totaux du document."
+  },
+  "BR-16": {
+    "c": "mandatory",
+    "t": "La facture doit contenir au moins une ligne de facture (BG-25)",
+    "h": "Ajoutez au moins une ligne de facture (BG-25) comportant la quantité, le prix, le montant net et les détails de l'article."
+  },
+  "BR-17": {
+    "c": "mandatory",
+    "t": "Le nom du bénéficiaire (BT-59) est requis lorsqu'il diffère du vendeur",
+    "h": "Saisissez le nom du bénéficiaire (BT-59) dans le groupe bénéficiaire (BG-10) dès qu'un bénéficiaire distinct est précisé."
+  },
+  "BR-18": {
+    "c": "mandatory",
+    "t": "Le nom du représentant fiscal du vendeur (BT-62) est requis s'il est déclaré",
+    "h": "Renseignez le nom du représentant fiscal du vendeur (BT-62) dans le groupe représentant fiscal du vendeur (BG-11)."
+  },
+  "BR-19": {
+    "c": "mandatory",
+    "t": "L'adresse postale du représentant fiscal du vendeur (BG-12) est requise",
+    "h": "Ajoutez l'adresse postale du représentant fiscal du vendeur (BG-12) dans le groupe représentant fiscal du vendeur (BG-11)."
+  },
+  "BR-20": {
+    "c": "mandatory",
+    "t": "L'adresse du représentant fiscal doit inclure un code pays (BT-69)",
+    "h": "Définissez le code pays du représentant fiscal (BT-69) dans l'adresse postale du représentant fiscal du vendeur (BG-12)."
+  },
+  "BR-21": {
+    "c": "mandatory",
+    "t": "Chaque ligne de facture doit avoir un identifiant de ligne (BT-126)",
+    "h": "Attribuez un identifiant de ligne de facture (BT-126) unique à chaque ligne de facture (BG-25)."
+  },
+  "BR-22": {
+    "c": "mandatory",
+    "t": "Chaque ligne de facture doit indiquer une quantité facturée (BT-129)",
+    "h": "Saisissez une quantité facturée (BT-129) numérique sur chaque ligne de facture (BG-25)."
+  },
+  "BR-23": {
+    "c": "code",
+    "t": "Chaque ligne de facture doit indiquer un code d'unité de quantité (BT-130)",
+    "h": "Ajoutez un code d'unité de mesure valide issu des Recommandations UN/ECE 20 ou 21 (BT-130) sur chaque ligne de facture."
+  },
+  "BR-24": {
+    "c": "mandatory",
+    "t": "Chaque ligne de facture doit inclure un montant net de ligne (BT-131)",
+    "h": "Renseignez le montant net de la ligne de facture (BT-131) sur chaque ligne de facture (BG-25)."
+  },
+  "BR-25": {
+    "c": "mandatory",
+    "t": "Chaque ligne de facture doit inclure un nom d'article (BT-153)",
+    "h": "Ajoutez un nom d'article (BT-153) descriptif pour le produit ou le service sur chaque ligne de facture (BG-25)."
+  },
+  "BR-26": {
+    "c": "mandatory",
+    "t": "Chaque ligne de facture doit inclure un prix net unitaire (BT-146)",
+    "h": "Indiquez le prix net de l'article (BT-146) sur chaque ligne de facture (BG-25)."
+  },
+  "BR-27": {
+    "c": "math",
+    "t": "Le prix net de l'article (BT-146) ne doit pas être négatif",
+    "h": "Remplacez le prix net de l'article (BT-146) par zéro ou un montant positif et ajustez la quantité ou les remises pour les avoirs et déductions."
+  },
+  "BR-28": {
+    "c": "math",
+    "t": "Le prix brut de l'article (BT-148) ne doit pas être négatif",
+    "h": "Remplacez le prix brut de l'article (BT-148) par zéro ou un montant positif."
+  },
+  "BR-29": {
+    "c": "format",
+    "t": "La fin de période de facturation (BT-74) ne doit pas précéder le début (BT-73)",
+    "h": "Définissez la date de fin de période de facturation (BT-74) égale ou postérieure à la date de début (BT-73)."
+  },
+  "BR-30": {
+    "c": "format",
+    "t": "La fin de période de ligne (BT-135) ne doit pas précéder le début (BT-134)",
+    "h": "Définissez la date de fin de période de la ligne de facture (BT-135) égale ou postérieure à la date de début (BT-134)."
+  },
+  "BR-31": {
+    "c": "mandatory",
+    "t": "Chaque remise au niveau du document doit avoir un montant (BT-92)",
+    "h": "Indiquez le montant de la remise au niveau du document (BT-92) sur chaque remise au niveau du document (BG-20)."
+  },
+  "BR-32": {
+    "c": "vat",
+    "t": "Chaque remise au niveau du document doit avoir un code de TVA (BT-95)",
+    "h": "Ajoutez le code de catégorie de TVA de la remise au niveau du document (BT-95) sur chaque remise au niveau du document (BG-20)."
+  },
+  "BR-33": {
+    "c": "mandatory",
+    "t": "La remise au niveau du document doit inclure un motif (BT-97) ou un code (BT-98)",
+    "h": "Renseignez soit un motif de remise au niveau du document (BT-97), soit un code de motif (BT-98) dans chaque remise (BG-20)."
+  },
+  "BR-36": {
+    "c": "mandatory",
+    "t": "Chaque majoration au niveau du document doit avoir un montant (BT-99)",
+    "h": "Indiquez le montant des frais supplémentaires au niveau du document (BT-99) sur chaque majoration au niveau du document (BG-21)."
+  },
+  "BR-37": {
+    "c": "vat",
+    "t": "Chaque majoration au niveau du document doit avoir un code de TVA (BT-102)",
+    "h": "Ajoutez le code de catégorie de TVA des frais supplémentaires (BT-102) sur chaque majoration au niveau du document (BG-21)."
+  },
+  "BR-38": {
+    "c": "mandatory",
+    "t": "La majoration au niveau du document doit inclure un motif (BT-104) ou un code (BT-105)",
+    "h": "Renseignez soit un motif de frais supplémentaires au niveau du document (BT-104), soit un code de motif (BT-105) dans chaque majoration (BG-21)."
+  },
+  "BR-41": {
+    "c": "mandatory",
+    "t": "Chaque remise sur ligne de facture doit avoir un montant (BT-136)",
+    "h": "Indiquez le montant de la remise sur ligne de facture (BT-136) sur chaque remise de ligne (BG-27)."
+  },
+  "BR-42": {
+    "c": "mandatory",
+    "t": "La remise sur ligne doit inclure un motif (BT-139) ou un code (BT-140)",
+    "h": "Renseignez soit un motif de remise sur ligne de facture (BT-139), soit un code de motif (BT-140) dans chaque remise de ligne (BG-27)."
+  },
+  "BR-43": {
+    "c": "mandatory",
+    "t": "Chaque majoration sur ligne de facture doit avoir un montant (BT-141)",
+    "h": "Indiquez le montant des frais supplémentaires sur ligne de facture (BT-141) sur chaque majoration de ligne (BG-28)."
+  },
+  "BR-44": {
+    "c": "mandatory",
+    "t": "La majoration sur ligne doit inclure un motif (BT-144) ou un code (BT-145)",
+    "h": "Renseignez soit un motif de frais supplémentaires sur ligne de facture (BT-144), soit un code de motif (BT-145) dans chaque majoration de ligne (BG-28)."
+  },
+  "BR-45": {
+    "c": "vat",
+    "t": "Chaque ventilation de TVA doit inclure une base imposable (BT-116)",
+    "h": "Saisissez la base imposable de la catégorie de TVA (BT-116) sur chaque entrée de ventilation de la TVA (BG-23)."
+  },
+  "BR-46": {
+    "c": "vat",
+    "t": "Chaque ventilation de TVA doit inclure un montant de TVA (BT-117)",
+    "h": "Saisissez le montant de TVA de la catégorie (BT-117) sur chaque entrée de ventilation de la TVA (BG-23)."
+  },
+  "BR-47": {
+    "c": "vat",
+    "t": "Chaque ventilation de TVA doit indiquer un code de catégorie de TVA (BT-118)",
+    "h": "Définissez le code de catégorie de TVA (BT-118) sur chaque entrée de ventilation de la TVA (BG-23)."
+  },
+  "BR-48": {
+    "c": "vat",
+    "t": "Chaque ventilation de TVA doit indiquer un taux (BT-119) sauf hors champ TVA",
+    "h": "Renseignez le taux de TVA de la catégorie (BT-119) dans la ventilation de la TVA (BG-23), sauf si la catégorie est Hors champ de la TVA (O)."
+  },
+  "BR-49": {
+    "c": "payment",
+    "t": "Les instructions de paiement doivent indiquer un code de moyen de paiement (BT-81)",
+    "h": "Ajoutez un code de moyen de paiement UNTDID 4461 valide (BT-81) dans le groupe instructions de paiement (BG-16)."
+  },
+  "BR-50": {
+    "c": "payment",
+    "t": "Un virement requiert un identifiant de compte de paiement (BT-84)",
+    "h": "Renseignez l'identifiant du compte de paiement (BT-84), tel qu'un IBAN, dans le groupe virement bancaire (BG-17)."
+  },
+  "BR-51": {
+    "c": "payment",
+    "t": "Le numéro PAN de carte (BT-87) doit être masqué aux 6 premiers et 4 derniers chiffres maximum",
+    "h": "Masquez le numéro principal de compte de la carte de paiement (BT-87) afin que seuls les 6 premiers et 4 derniers chiffres au maximum restent visibles."
+  },
+  "BR-52": {
+    "c": "mandatory",
+    "t": "Chaque pièce justificative complémentaire doit avoir une référence (BT-122)",
+    "h": "Ajoutez une référence de pièce justificative (BT-122) à chaque pièce justificative complémentaire (BG-24)."
+  },
+  "BR-53": {
+    "c": "vat",
+    "t": "La TVA totale en devise comptable (BT-111) est requise lorsque BT-6 est renseigné",
+    "h": "Renseignez le montant total de TVA en devise comptable (BT-111) ou supprimez le code de devise de comptabilisation de la TVA (BT-6)."
+  },
+  "BR-54": {
+    "c": "mandatory",
+    "t": "Chaque attribut d'article doit inclure un nom (BT-160) et une valeur (BT-161)",
+    "h": "Remplissez à la fois le nom d'attribut d'article (BT-160) et la valeur d'attribut d'article (BT-161) pour chaque entrée de BG-32."
+  },
+  "BR-55": {
+    "c": "mandatory",
+    "t": "Chaque référence à une facture antérieure doit avoir un numéro (BT-25)",
+    "h": "Saisissez le numéro de référence de la facture antérieure (BT-25) dans chaque groupe de référence à une facture antérieure (BG-3)."
+  },
+  "BR-56": {
+    "c": "id",
+    "t": "Le représentant fiscal du vendeur doit inclure un identifiant TVA (BT-63)",
+    "h": "Renseignez l'identifiant TVA du représentant fiscal du vendeur (BT-63) dans le groupe représentant fiscal du vendeur (BG-11)."
+  },
+  "BR-57": {
+    "c": "mandatory",
+    "t": "L'adresse de livraison doit inclure un code pays de livraison (BT-80)",
+    "h": "Ajoutez un code pays ISO 3166-1 alpha-2 valide dans le champ code pays de livraison (BT-80) au sein de BG-15."
+  },
+  "BR-61": {
+    "c": "payment",
+    "t": "Un paiement par virement requiert l'identifiant du compte de paiement (BT-84)",
+    "h": "Renseignez l'identifiant du compte de paiement (BT-84) chaque fois que le code de moyen de paiement (BT-81) indique un virement."
+  },
+  "BR-62": {
+    "c": "id",
+    "t": "L'adresse électronique du vendeur (BT-34) doit inclure un identifiant de schéma",
+    "h": "Ajoutez un attribut d'identifiant de schéma EAS valide à l'adresse électronique du vendeur (BT-34)."
+  },
+  "BR-63": {
+    "c": "id",
+    "t": "L'adresse électronique de l'acheteur (BT-49) doit inclure un identifiant de schéma",
+    "h": "Ajoutez un attribut d'identifiant de schéma EAS valide à l'adresse électronique de l'acheteur (BT-49)."
+  },
+  "BR-64": {
+    "c": "id",
+    "t": "L'identifiant standard de l'article (BT-157) doit inclure un identifiant de schéma",
+    "h": "Ajoutez un attribut d'identifiant de schéma ISO 6523 ICD valide à l'identifiant standard de l'article (BT-157)."
+  },
+  "BR-65": {
+    "c": "id",
+    "t": "L'identifiant de classification d'article (BT-158) doit inclure un code de schéma",
+    "h": "Ajoutez un attribut d'identifiant de schéma de classification valide à l'identifiant de classification de l'article (BT-158)."
+  },
+  "BR-AE-01": {
+    "c": "vat",
+    "t": "Les éléments en autoliquidation requièrent une ventilation de TVA AE (BG-23)",
+    "h": "Ajoutez une unique ventilation de la TVA (BG-23) avec le code de catégorie de TVA (BT-118) défini sur AE lorsqu'une ligne, une remise ou une majoration utilise AE."
+  },
+  "BR-AE-02": {
+    "c": "vat",
+    "t": "Une ligne en autoliquidation requiert les identifiants fiscaux ou légaux du vendeur et de l'acheteur",
+    "h": "Renseignez l'identifiant TVA ou fiscal du vendeur (BT-31, BT-32 ou BT-63) ainsi que l'identifiant TVA ou légal de l'acheteur (BT-48 ou BT-47)."
+  },
+  "BR-AE-03": {
+    "c": "vat",
+    "t": "Une remise en autoliquidation requiert les identifiants fiscaux ou légaux du vendeur et de l'acheteur",
+    "h": "Renseignez l'identifiant TVA ou fiscal du vendeur (BT-31, BT-32 ou BT-63) ainsi que l'identifiant TVA ou légal de l'acheteur (BT-48 ou BT-47)."
+  },
+  "BR-AE-04": {
+    "c": "vat",
+    "t": "Une majoration en autoliquidation requiert les identifiants fiscaux ou légaux du vendeur et de l'acheteur",
+    "h": "Renseignez l'identifiant TVA ou fiscal du vendeur (BT-31, BT-32 ou BT-63) ainsi que l'identifiant TVA ou légal de l'acheteur (BT-48 ou BT-47)."
+  },
+  "BR-AE-05": {
+    "c": "vat",
+    "t": "Le taux de TVA de la ligne en autoliquidation (BT-152) doit être égal à 0",
+    "h": "Définissez le taux de TVA de l'article facturé (BT-152) sur 0 pour chaque ligne de facture portant le code de catégorie de TVA AE."
+  },
+  "BR-AE-06": {
+    "c": "vat",
+    "t": "Le taux de TVA d'une remise en autoliquidation (BT-96) doit être égal à 0",
+    "h": "Définissez le taux de TVA de la remise au niveau du document (BT-96) sur 0 pour chaque remise portant le code de catégorie de TVA AE."
+  },
+  "BR-AE-07": {
+    "c": "vat",
+    "t": "Le taux de TVA d'une majoration en autoliquidation (BT-103) doit être égal à 0",
+    "h": "Définissez le taux de TVA des frais supplémentaires au niveau du document (BT-103) sur 0 pour chaque majoration portant le code de catégorie de TVA AE."
+  },
+  "BR-AE-08": {
+    "c": "math",
+    "t": "La base imposable en autoliquidation (BT-116) doit correspondre au total net AE",
+    "h": "Recalculez la base imposable en autoliquidation (BT-116) comme la somme des montants nets des lignes AE (BT-131) moins les remises AE (BT-92) plus les frais supplémentaires AE (BT-99)."
+  },
+  "BR-AE-09": {
+    "c": "vat",
+    "t": "Le montant de TVA en autoliquidation (BT-117) doit être égal à 0",
+    "h": "Définissez le montant de TVA de la catégorie (BT-117) sur 0 dans la ventilation de la TVA en autoliquidation (BG-23)."
+  },
+  "BR-AE-10": {
+    "c": "vat",
+    "t": "La ventilation en autoliquidation requiert un motif d'exonération (BT-120/BT-121)",
+    "h": "Ajoutez un code de motif d'exonération de TVA (BT-121) ou un texte (BT-120) indiquant l'autoliquidation dans la ventilation de TVA AE."
+  },
+  "BR-B-01": {
+    "c": "vat",
+    "t": "La catégorie de TVA paiement scindé (B) est réservée aux factures domestiques italiennes",
+    "h": "Utilisez le code de catégorie de TVA paiement scindé B uniquement lorsque les codes pays du vendeur (BT-40) et de l'acheteur (BT-55) sont tous deux IT."
+  },
+  "BR-B-02": {
+    "c": "vat",
+    "t": "Le paiement scindé (B) ne peut pas être combiné avec le taux normal (S)",
+    "h": "Supprimez soit le code de TVA paiement scindé (B), soit le code taux normal (S) afin qu'ils ne figurent pas ensemble sur la même facture."
+  },
+  "BR-CO-03": {
+    "c": "vat",
+    "t": "La date d'exigibilité de la TVA (BT-7) et son code (BT-8) sont mutuellement exclusifs",
+    "h": "Conservez soit la date d'exigibilité de la TVA (BT-7), soit le code de date d'exigibilité de la TVA (BT-8) et supprimez l'autre champ."
+  },
+  "BR-CO-04": {
+    "c": "vat",
+    "t": "Chaque ligne de facture doit avoir un code de catégorie de TVA (BT-151)",
+    "h": "Attribuez un code de catégorie de TVA de l'article facturé (BT-151) à chaque ligne de facture (BG-25)."
+  },
+  "BR-CO-05": {
+    "c": "code",
+    "t": "Le motif (BT-97) et le code de motif (BT-98) de remise document doivent concorder",
+    "h": "Vérifiez que le motif de remise au niveau du document (BT-97) et le code de motif (BT-98) décrivent le même type de remise."
+  },
+  "BR-CO-06": {
+    "c": "code",
+    "t": "Le motif (BT-104) et le code de motif (BT-105) de majoration document doivent concorder",
+    "h": "Vérifiez que le motif de frais supplémentaires au niveau du document (BT-104) et le code de motif (BT-105) décrivent le même type de majoration."
+  },
+  "BR-CO-07": {
+    "c": "code",
+    "t": "Le motif (BT-139) et le code de motif (BT-140) de remise sur ligne doivent concorder",
+    "h": "Vérifiez que le motif de remise sur ligne de facture (BT-139) et le code de motif (BT-140) décrivent le même type de remise."
+  },
+  "BR-CO-08": {
+    "c": "code",
+    "t": "Le motif (BT-144) et le code de motif (BT-145) de majoration sur ligne doivent concorder",
+    "h": "Vérifiez que le motif de frais supplémentaires sur ligne de facture (BT-144) et le code de motif (BT-145) décrivent le même type de majoration."
+  },
+  "BR-CO-09": {
+    "c": "id",
+    "t": "Les identifiants TVA (BT-31, BT-63, BT-48) doivent commencer par un préfixe pays",
+    "h": "Préfixez les identifiants TVA du vendeur (BT-31), du représentant fiscal (BT-63) et de l'acheteur (BT-48) avec un code ISO 3166-1 alpha-2 ou EL pour la Grèce."
+  },
+  "BR-CO-10": {
+    "c": "math",
+    "t": "La somme des montants nets des lignes (BT-106) doit égaler la somme des BT-131",
+    "h": "Recalculez la somme des montants nets des lignes de facture (BT-106) afin qu'elle corresponde exactement à la somme de tous les montants nets de ligne (BT-131)."
+  },
+  "BR-CO-11": {
+    "c": "math",
+    "t": "La somme des remises du document (BT-107) doit égaler la somme des BT-92",
+    "h": "Recalculez la somme des remises au niveau du document (BT-107) pour qu'elle corresponde à la somme de tous les montants de remise au niveau du document (BT-92)."
+  },
+  "BR-CO-12": {
+    "c": "math",
+    "t": "La somme des frais supplémentaires du document (BT-108) doit égaler la somme des BT-99",
+    "h": "Recalculez la somme des frais supplémentaires au niveau du document (BT-108) pour qu'elle corresponde à la somme de tous les montants de majoration du document (BT-99)."
+  },
+  "BR-CO-13": {
+    "c": "math",
+    "t": "Le total hors TVA (BT-109) doit égaler les lignes moins les remises plus les majorations",
+    "h": "Calculez le montant total hors TVA (BT-109) comme la somme des montants nets des lignes (BT-106) moins les remises (BT-107) plus les frais supplémentaires (BT-108)."
+  },
+  "BR-CO-14": {
+    "c": "math",
+    "t": "Le montant total de TVA (BT-110) doit égaler la somme des BT-117",
+    "h": "Recalculez le montant total de TVA de la facture (BT-110) afin qu'il égale la somme de tous les montants de TVA par catégorie (BT-117)."
+  },
+  "BR-CO-15": {
+    "c": "math",
+    "t": "Le total TVA comprise (BT-112) doit égaler le total hors TVA plus la TVA totale",
+    "h": "Définissez le montant total TVA comprise (BT-112) comme la somme du total hors TVA (BT-109) et du montant total de TVA (BT-110)."
+  },
+  "BR-CO-16": {
+    "c": "math",
+    "t": "Le montant net à payer (BT-115) doit égaler BT-112 moins le payé plus l'arrondi",
+    "h": "Définissez le montant net à payer (BT-115) comme le total TVA comprise (BT-112) moins le montant déjà payé (BT-113) plus le montant d'arrondi (BT-114)."
+  },
+  "BR-CO-17": {
+    "c": "math",
+    "t": "Le montant de TVA (BT-117) doit égaler la base imposable multipliée par le taux de TVA",
+    "h": "Recalculez le montant de TVA de la catégorie (BT-117) comme la base imposable (BT-116) multipliée par le taux de TVA (BT-119) divisé par 100, arrondi à 2 décimales."
+  },
+  "BR-CO-18": {
+    "c": "vat",
+    "t": "La facture doit inclure au moins un groupe de ventilation de la TVA (BG-23)",
+    "h": "Ajoutez au moins un groupe de ventilation de la TVA (BG-23) récapitulant la base imposable, le code de catégorie, le taux et le montant de TVA."
+  },
+  "BR-CO-19": {
+    "c": "mandatory",
+    "t": "La période de facturation (BG-14) requiert une date de début (BT-73) ou de fin (BT-74)",
+    "h": "Renseignez soit la date de début de période de facturation (BT-73), soit la date de fin (BT-74), ou les deux dès que BG-14 est présent."
+  },
+  "BR-CO-20": {
+    "c": "mandatory",
+    "t": "La période de ligne (BG-26) requiert une date de début (BT-134) ou de fin (BT-135)",
+    "h": "Renseignez soit la date de début de période de ligne (BT-134), soit la date de fin (BT-135), ou les deux dès que BG-26 est présent."
+  },
+  "BR-CO-21": {
+    "c": "mandatory",
+    "t": "Une remise document requiert un motif (BT-97) ou un code de motif (BT-98)",
+    "h": "Saisissez un motif de remise au niveau du document (BT-97), un code de motif (BT-98), ou les deux dans chaque remise (BG-20)."
+  },
+  "BR-CO-22": {
+    "c": "mandatory",
+    "t": "Une majoration document requiert un motif (BT-104) ou un code de motif (BT-105)",
+    "h": "Saisissez un motif de frais supplémentaires au niveau du document (BT-104), un code de motif (BT-105), ou les deux dans chaque majoration (BG-21)."
+  },
+  "BR-CO-23": {
+    "c": "mandatory",
+    "t": "Une remise sur ligne requiert un motif (BT-139) ou un code de motif (BT-140)",
+    "h": "Saisissez un motif de remise sur ligne de facture (BT-139), un code de motif (BT-140), ou les deux dans chaque remise de ligne (BG-27)."
+  },
+  "BR-CO-24": {
+    "c": "mandatory",
+    "t": "Une majoration sur ligne requiert un motif (BT-144) ou un code de motif (BT-145)",
+    "h": "Saisissez un motif de frais supplémentaires sur ligne de facture (BT-144), un code de motif (BT-145), ou les deux dans chaque majoration de ligne (BG-28)."
+  },
+  "BR-CO-25": {
+    "c": "payment",
+    "t": "Un montant à payer positif requiert une date d'échéance (BT-9) ou des conditions (BT-20)",
+    "h": "Renseignez soit une date d'échéance du paiement (BT-9), soit des conditions de paiement (BT-20) dès que le montant net à payer (BT-115) est supérieur à zéro."
+  },
+  "BR-CO-26": {
+    "c": "id",
+    "t": "Le vendeur doit inclure BT-29, un identifiant légal (BT-30) ou un identifiant TVA (BT-31)",
+    "h": "Renseignez au moins un identifiant du vendeur : identifiant vendeur (BT-29), identifiant légal (BT-30) ou identifiant TVA (BT-31)."
+  },
+  "BR-DE-1": {
+    "c": "payment",
+    "t": "La facture doit inclure des instructions de paiement (BG-16)",
+    "h": "Ajoutez un groupe instructions de paiement (BG-16) précisant les modalités de règlement de la facture."
+  },
+  "BR-DE-10": {
+    "c": "mandatory",
+    "t": "La ville de livraison (BT-77) est requise lorsque l'adresse de livraison (BG-15) est utilisée",
+    "h": "Renseignez la ville de livraison (BT-77) chaque fois que le groupe adresse de livraison (BG-15) est inclus."
+  },
+  "BR-DE-11": {
+    "c": "mandatory",
+    "t": "Le code postal de livraison (BT-78) est requis lorsque BG-15 est utilisé",
+    "h": "Renseignez le code postal de livraison (BT-78) chaque fois que le groupe adresse de livraison (BG-15) est inclus."
+  },
+  "BR-DE-14": {
+    "c": "vat",
+    "t": "La ventilation de la TVA doit inclure le taux de catégorie de TVA (BT-119)",
+    "h": "Saisissez le taux de TVA de la catégorie (BT-119) sur chaque entrée de ventilation de la TVA (BG-23)."
+  },
+  "BR-DE-15": {
+    "c": "mandatory",
+    "t": "La facture doit inclure une référence acheteur (BT-10)",
+    "h": "Renseignez la référence acheteur (BT-10), telle qu'une Leitweg-ID allemande ou une référence d'acheminement interne."
+  },
+  "BR-DE-16": {
+    "c": "vat",
+    "t": "Les catégories de TVA S, Z, E, AE, K, G, L ou M requièrent un identifiant fiscal du vendeur",
+    "h": "Renseignez l'identifiant TVA du vendeur (BT-31), l'identifiant fiscal du vendeur (BT-32) ou un représentant fiscal du vendeur (BG-11)."
+  },
+  "BR-DE-17": {
+    "c": "code",
+    "t": "Le code de type de facture (BT-3) doit être un code UNTDID 1001 autorisé par XRechnung",
+    "h": "Définissez le code de type de facture (BT-3) sur l'une des valeurs autorisées : 326, 380, 381, 384, 389, 875, 876 ou 877."
+  },
+  "BR-DE-18": {
+    "c": "format",
+    "t": "L'escompte (SKONTO) dans BT-20 doit respecter le format XRechnung",
+    "h": "Formatez chaque ligne d'escompte dans les conditions de paiement (BT-20) en majuscules selon #SKONTO#TAGE=n#PROZENT=n.nn# (avec #BASISBETRAG=n# facultatif), terminée par un saut de ligne et sans espace superflu."
+  },
+  "BR-DE-19": {
+    "c": "payment",
+    "t": "Un virement SEPA (BT-81=58) requiert un IBAN valide dans BT-84",
+    "h": "Saisissez un IBAN syntaxiquement valide dans l'identifiant du compte de paiement (BT-84) lorsque le code de moyen de paiement (BT-81) est 58."
+  },
+  "BR-DE-2": {
+    "c": "mandatory",
+    "t": "La facture doit inclure les coordonnées de contact du vendeur (BG-6)",
+    "h": "Ajoutez le groupe contact du vendeur (BG-6) avec le point de contact, le numéro de téléphone et l'adresse e-mail."
+  },
+  "BR-DE-20": {
+    "c": "payment",
+    "t": "Un prélèvement SEPA (BT-81=59) requiert un IBAN valide dans BT-91",
+    "h": "Saisissez un IBAN syntaxiquement valide dans l'identifiant du compte débité (BT-91) lorsque le code de moyen de paiement (BT-81) est 59."
+  },
+  "BR-DE-21": {
+    "c": "profile",
+    "t": "L'identifiant de spécification (BT-24) doit correspondre à un URN XRechnung",
+    "h": "Définissez l'identifiant de spécification (BT-24) sur la chaîne officielle d'identifiant de spécification XRechnung."
+  },
+  "BR-DE-22": {
+    "c": "format",
+    "t": "Les noms de fichiers des pièces jointes intégrées (BT-125) doivent tous être uniques",
+    "h": "Attribuez un nom de fichier distinct à chaque pièce jointe binaire intégrée (BT-125)."
+  },
+  "BR-DE-23-a": {
+    "c": "payment",
+    "t": "Les codes de virement (30, 58) requièrent les détails de virement (BG-17)",
+    "h": "Ajoutez le groupe virement bancaire (BG-17) lorsque le code de moyen de paiement (BT-81) est 30 ou 58."
+  },
+  "BR-DE-23-b": {
+    "c": "payment",
+    "t": "Un virement (30, 58) ne peut pas inclure de carte (BG-18) ni de prélèvement (BG-19)",
+    "h": "Supprimez les informations de carte de paiement (BG-18) et de prélèvement bancaire (BG-19) lorsque le code de moyen de paiement (BT-81) est 30 ou 58."
+  },
+  "BR-DE-24-a": {
+    "c": "payment",
+    "t": "Les codes de paiement par carte (48, 54, 55) requièrent les données de carte (BG-18)",
+    "h": "Renseignez exactement un groupe informations de carte de paiement (BG-18) lorsque le code de moyen de paiement (BT-81) est 48, 54 ou 55."
+  },
+  "BR-DE-24-b": {
+    "c": "payment",
+    "t": "Un paiement par carte (48, 54, 55) ne peut pas inclure BG-17 ni BG-19",
+    "h": "Supprimez les groupes virement bancaire (BG-17) et prélèvement bancaire (BG-19) lorsque le code de moyen de paiement (BT-81) est 48, 54 ou 55."
+  },
+  "BR-DE-25-a": {
+    "c": "payment",
+    "t": "Le code de prélèvement bancaire (59) requiert les données de prélèvement (BG-19)",
+    "h": "Renseignez exactement un groupe prélèvement bancaire (BG-19) lorsque le code de moyen de paiement (BT-81) est 59."
+  },
+  "BR-DE-25-b": {
+    "c": "payment",
+    "t": "Un prélèvement (59) ne peut pas inclure de virement (BG-17) ni de carte (BG-18)",
+    "h": "Supprimez les groupes virement bancaire (BG-17) et informations de carte de paiement (BG-18) lorsque le code de moyen de paiement (BT-81) est 59."
+  },
+  "BR-DE-26": {
+    "c": "mandatory",
+    "t": "Une facture rectificative (BT-3=384) requiert une référence de facture antérieure (BG-3)",
+    "h": "Ajoutez au moins une référence à une facture antérieure (BG-3) lorsque le code de type de facture (BT-3) est 384."
+  },
+  "BR-DE-27": {
+    "c": "format",
+    "t": "Le téléphone du contact vendeur (BT-42) doit contenir au moins trois chiffres",
+    "h": "Mettez à jour le numéro de téléphone du contact vendeur (BT-42) afin qu'il comporte au moins trois chiffres numériques."
+  },
+  "BR-DE-28": {
+    "c": "format",
+    "t": "L'adresse e-mail du contact vendeur (BT-43) doit respecter un format d'e-mail valide",
+    "h": "Corrigez l'adresse e-mail du contact vendeur (BT-43) afin qu'elle contienne un unique @ encadré d'au moins deux caractères de chaque côté, sans espace et sans point au début ou à la fin."
+  },
+  "BR-DE-3": {
+    "c": "mandatory",
+    "t": "La facture doit inclure la ville du vendeur (BT-37)",
+    "h": "Renseignez la ville du vendeur (BT-37) dans l'adresse postale du vendeur (BG-5)."
+  },
+  "BR-DE-30": {
+    "c": "payment",
+    "t": "Un prélèvement (BG-19) requiert l'identifiant créancier bancaire (BT-90)",
+    "h": "Saisissez l'identifiant créancier attribué par la banque (BT-90) dès que le groupe prélèvement bancaire (BG-19) est présent."
+  },
+  "BR-DE-31": {
+    "c": "payment",
+    "t": "Un prélèvement (BG-19) requiert l'identifiant du compte débité (BT-91)",
+    "h": "Saisissez l'identifiant du compte débité (BT-91) dès que le groupe prélèvement bancaire (BG-19) est présent."
+  },
+  "BR-DE-4": {
+    "c": "mandatory",
+    "t": "La facture doit inclure le code postal du vendeur (BT-38)",
+    "h": "Renseignez le code postal du vendeur (BT-38) dans l'adresse postale du vendeur (BG-5)."
+  },
+  "BR-DE-5": {
+    "c": "mandatory",
+    "t": "La facture doit inclure le point de contact du vendeur (BT-41)",
+    "h": "Renseignez le nom ou le service du point de contact du vendeur (BT-41) dans le groupe contact du vendeur (BG-6)."
+  },
+  "BR-DE-6": {
+    "c": "mandatory",
+    "t": "La facture doit inclure le numéro de téléphone du contact vendeur (BT-42)",
+    "h": "Renseignez le numéro de téléphone du contact vendeur (BT-42) dans le groupe contact du vendeur (BG-6)."
+  },
+  "BR-DE-7": {
+    "c": "mandatory",
+    "t": "La facture doit inclure l'adresse e-mail du contact vendeur (BT-43)",
+    "h": "Renseignez l'adresse e-mail du contact vendeur (BT-43) dans le groupe contact du vendeur (BG-6)."
+  },
+  "BR-DE-8": {
+    "c": "mandatory",
+    "t": "La facture doit inclure la ville de l'acheteur (BT-52)",
+    "h": "Renseignez la ville de l'acheteur (BT-52) dans l'adresse postale de l'acheteur (BG-8)."
+  },
+  "BR-DE-9": {
+    "c": "mandatory",
+    "t": "La facture doit inclure le code postal de l'acheteur (BT-53)",
+    "h": "Renseignez le code postal de l'acheteur (BT-53) dans l'adresse postale de l'acheteur (BG-8)."
+  },
+  "BR-DE-CVD-01": {
+    "c": "mandatory",
+    "t": "Une facture Véhicules propres (CVD) doit inclure une référence de contrat (BT-12)",
+    "h": "Renseignez la référence de contrat (BT-12) exigée pour la déclaration allemande au titre de la directive Véhicules propres."
+  },
+  "BR-DE-CVD-02": {
+    "c": "mandatory",
+    "t": "Une facture Véhicules propres (CVD) doit inclure une référence d'appel d'offres ou de lot (BT-17)",
+    "h": "Renseignez la référence d'appel d'offres ou de lot (BT-17) exigée pour la déclaration allemande au titre de la directive Véhicules propres."
+  },
+  "BR-DE-CVD-03": {
+    "c": "profile",
+    "t": "Au moins une ligne doit porter la classification CVD et l'attribut d'article cva",
+    "h": "Ajoutez au moins une ligne de facture (BG-25) dotée du schéma de classification d'article 'CVD' (BT-158) et du nom d'attribut d'article 'cva' (BT-160)."
+  },
+  "BR-DE-CVD-04": {
+    "c": "code",
+    "t": "L'identifiant de classification CVD (BT-158) doit utiliser une catégorie de véhicule autorisée",
+    "h": "Définissez l'identifiant de classification d'article (BT-158) de schéma 'CVD' sur un code de catégorie de véhicule autorisé par la directive Véhicules propres."
+  },
+  "BR-DE-CVD-05": {
+    "c": "code",
+    "t": "La valeur d'attribut (BT-161) pour cva doit être un code de véhicule CVD autorisé",
+    "h": "Définissez la valeur d'attribut d'article (BT-161) sur une catégorie d'émissions autorisée par la directive Véhicules propres lorsque le nom d'attribut (BT-160) est 'cva'."
+  },
+  "BR-DE-CVD-06-a": {
+    "c": "profile",
+    "t": "Une ligne avec classification CVD (BT-158) requiert un attribut cva (BT-160)",
+    "h": "Ajoutez exactement un nom d'attribut d'article (BT-160) de valeur 'cva' sur toute ligne de facture indiquant le schéma de classification 'CVD'."
+  },
+  "BR-DE-CVD-06-b": {
+    "c": "profile",
+    "t": "Une ligne avec attribut cva (BT-160) requiert une classification CVD (BT-158)",
+    "h": "Ajoutez exactement un identifiant de classification d'article (BT-158) de schéma 'CVD' sur toute ligne de facture incluant le nom d'attribut 'cva'."
+  },
+  "BR-DE-TMP-32": {
+    "c": "mandatory",
+    "t": "La facture doit indiquer une date de livraison (BT-72) ou une période de facturation",
+    "h": "Renseignez la date de livraison effective (BT-72), la période de facturation (BG-14) ou une période de ligne de facture (BG-26) sur chaque ligne."
+  },
+  "BR-DEX-01": {
+    "c": "code",
+    "t": "Le code MIME du document joint (BT-125) doit être autorisé dans XRechnung",
+    "h": "Définissez le code MIME du document joint (BT-125) sur un type de média binaire standard autorisé ou sur application/xml pour l'extension XRechnung."
+  },
+  "BR-DEX-02": {
+    "c": "math",
+    "t": "Le montant net de ligne (BT-131) doit égaler la somme des montants des sous-lignes directes",
+    "h": "Définissez le montant net (BT-131) de la ligne de facture parente (BG-25) ou de la sous-ligne (BG-DEX-01) comme la somme des montants nets de ses sous-lignes enfants directes."
+  },
+  "BR-DEX-03": {
+    "c": "vat",
+    "t": "Chaque sous-ligne de facture (BG-DEX-01) doit comporter un groupe de TVA (BG-DEX-06)",
+    "h": "Incluez exactement un groupe d'informations de TVA de sous-ligne (BG-DEX-06) dans chaque sous-ligne de facture (BG-DEX-01)."
+  },
+  "BR-DEX-04": {
+    "c": "code",
+    "t": "L'identifiant de schéma de l'identifiant de tiers doit appartenir à la liste ISO 6523 ICD",
+    "h": "Remplacez l'identifiant de schéma sur l'identifiant de tiers par un code valide issu de la liste ISO 6523 ICD."
+  },
+  "BR-DEX-05": {
+    "c": "code",
+    "t": "L'identifiant de schéma de l'identifiant légal doit appartenir à la liste ISO 6523 ICD",
+    "h": "Remplacez l'identifiant de schéma sur l'identifiant d'immatriculation légale par un code valide issu de la liste ISO 6523 ICD."
+  },
+  "BR-DEX-06": {
+    "c": "code",
+    "t": "L'identifiant de schéma bancaire ou d'article doit appartenir à la liste ISO 6523 ICD",
+    "h": "Remplacez l'identifiant de schéma par un code valide issu de la liste ISO 6523 ICD."
+  },
+  "BR-DEX-07": {
+    "c": "code",
+    "t": "L'identifiant de schéma d'adresse électronique doit appartenir à la liste CEF EAS",
+    "h": "Définissez l'attribut de schéma de l'identifiant d'adresse électronique sur un code valide issu de la liste CEF EAS."
+  },
+  "BR-DEX-08": {
+    "c": "code",
+    "t": "Le schéma de l'identifiant du lieu de livraison doit appartenir à la liste ISO 6523 ICD",
+    "h": "Définissez l'attribut de schéma de l'identifiant du lieu de livraison sur un code valide issu de la liste ISO 6523 ICD."
+  },
+  "BR-DEX-09": {
+    "c": "math",
+    "t": "Le montant net à payer (BT-115) doit intégrer les paiements par un tiers",
+    "h": "Calculez le montant net à payer (BT-115) comme le total TVA comprise (BT-112) moins le montant payé (BT-113) plus l'arrondi (BT-114) plus la somme des montants payés par un tiers (BT-DEX-002)."
+  },
+  "BR-DEX-10": {
+    "c": "mandatory",
+    "t": "Le type de paiement par un tiers (BT-DEX-001) est requis lorsque BG-DEX-09 est utilisé",
+    "h": "Renseignez le type de paiement par un tiers (BT-DEX-001) chaque fois que le groupe paiement par un tiers (BG-DEX-09) est inclus."
+  },
+  "BR-DEX-11": {
+    "c": "mandatory",
+    "t": "Le montant du paiement par un tiers (BT-DEX-002) est requis lorsque BG-DEX-09 est utilisé",
+    "h": "Renseignez le montant du paiement par un tiers (BT-DEX-002) chaque fois que le groupe paiement par un tiers (BG-DEX-09) est inclus."
+  },
+  "BR-DEX-12": {
+    "c": "mandatory",
+    "t": "La description du paiement par un tiers (BT-DEX-003) est requise dans BG-DEX-09",
+    "h": "Renseignez la description du paiement par un tiers (BT-DEX-003) chaque fois que le groupe paiement par un tiers (BG-DEX-09) est inclus."
+  },
+  "BR-DEX-13": {
+    "c": "format",
+    "t": "Le montant du paiement par un tiers (BT-DEX-002) accepte au maximum 2 décimales",
+    "h": "Arrondissez le montant du paiement par un tiers (BT-DEX-002) à deux décimales au maximum."
+  },
+  "BR-DEX-14": {
+    "c": "code",
+    "t": "La devise du paiement par un tiers doit correspondre à la devise de la facture (BT-5)",
+    "h": "Définissez l'attribut de devise sur le montant du paiement par un tiers (BT-DEX-002) à l'identique du code de devise de la facture (BT-5)."
+  },
+  "BR-DEX-15": {
+    "c": "profile",
+    "t": "Le profil XRechnung CII standard ne prend pas en charge les sous-lignes de facture",
+    "h": "Supprimez les sous-lignes de facture CII ou validez le document avec l'identifiant de spécification XRechnung Extension au lieu du profil XRechnung standard."
+  },
+  "BR-E-01": {
+    "c": "vat",
+    "t": "Les éléments exonérés de TVA requièrent une ventilation de TVA catégorie E (BG-23)",
+    "h": "Ajoutez une unique ventilation de la TVA (BG-23) avec le code de catégorie de TVA (BT-118) défini sur E lorsqu'une ligne, une remise ou une majoration utilise E."
+  },
+  "BR-E-02": {
+    "c": "vat",
+    "t": "Une ligne exonérée de TVA requiert un identifiant TVA ou fiscal du vendeur",
+    "h": "Renseignez l'identifiant TVA du vendeur (BT-31), l'identifiant fiscal du vendeur (BT-32) ou l'identifiant TVA du représentant fiscal du vendeur (BT-63)."
+  },
+  "BR-E-03": {
+    "c": "vat",
+    "t": "Une remise document exonérée de TVA requiert un identifiant TVA ou fiscal du vendeur",
+    "h": "Renseignez l'identifiant TVA du vendeur (BT-31), l'identifiant fiscal du vendeur (BT-32) ou l'identifiant TVA du représentant fiscal du vendeur (BT-63)."
+  },
+  "BR-E-04": {
+    "c": "vat",
+    "t": "Une majoration document exonérée de TVA requiert un identifiant TVA ou fiscal du vendeur",
+    "h": "Renseignez l'identifiant TVA du vendeur (BT-31), l'identifiant fiscal du vendeur (BT-32) ou l'identifiant TVA du représentant fiscal du vendeur (BT-63)."
+  },
+  "BR-E-05": {
+    "c": "vat",
+    "t": "Le taux de TVA d'une ligne exonérée (BT-152) doit être égal à 0",
+    "h": "Définissez le taux de TVA de l'article facturé (BT-152) sur 0 pour chaque ligne de facture portant le code de catégorie de TVA E."
+  },
+  "BR-E-06": {
+    "c": "vat",
+    "t": "Le taux de TVA d'une remise document exonérée (BT-96) doit être égal à 0",
+    "h": "Définissez le taux de TVA de la remise au niveau du document (BT-96) sur 0 pour chaque remise portant le code de catégorie de TVA E."
+  },
+  "BR-E-07": {
+    "c": "vat",
+    "t": "Le taux de TVA d'une majoration document exonérée (BT-103) doit être égal à 0",
+    "h": "Définissez le taux de TVA des frais supplémentaires au niveau du document (BT-103) sur 0 pour chaque majoration portant le code de catégorie de TVA E."
+  },
+  "BR-E-08": {
+    "c": "math",
+    "t": "La base imposable exonérée de TVA (BT-116) doit correspondre au total net E",
+    "h": "Recalculez la base imposable exonérée de TVA (BT-116) comme la somme des montants nets des lignes E (BT-131) moins les remises E (BT-92) plus les frais supplémentaires E (BT-99)."
+  },
+  "BR-E-09": {
+    "c": "vat",
+    "t": "Le montant de TVA de la ventilation exonérée (BT-117) doit être égal à 0",
+    "h": "Définissez le montant de TVA de la catégorie (BT-117) sur 0 dans la ventilation de la TVA exonérée (BG-23)."
+  },
+  "BR-E-10": {
+    "c": "vat",
+    "t": "La ventilation exonérée de TVA requiert un motif d'exonération (BT-120 ou BT-121)",
+    "h": "Ajoutez un code de motif d'exonération de TVA (BT-121) ou un texte de motif d'exonération (BT-120) dans la ventilation de TVA E (BG-23)."
+  },
+  "BR-G-01": {
+    "c": "vat",
+    "t": "Les éléments d'exportation hors UE requièrent une ventilation de TVA G (BG-23)",
+    "h": "Ajoutez une unique ventilation de la TVA (BG-23) avec le code de catégorie de TVA (BT-118) défini sur G lorsqu'une ligne, une remise ou une majoration utilise G."
+  },
+  "BR-G-02": {
+    "c": "vat",
+    "t": "Une ligne d'exportation hors UE requiert l'identifiant TVA du vendeur ou du représentant fiscal",
+    "h": "Renseignez soit l'identifiant TVA du vendeur (BT-31), soit l'identifiant TVA du représentant fiscal du vendeur (BT-63)."
+  },
+  "BR-G-03": {
+    "c": "vat",
+    "t": "Une remise d'exportation hors UE requiert l'identifiant TVA du vendeur ou du représentant fiscal",
+    "h": "Renseignez soit l'identifiant TVA du vendeur (BT-31), soit l'identifiant TVA du représentant fiscal du vendeur (BT-63)."
+  },
+  "BR-G-04": {
+    "c": "vat",
+    "t": "Une majoration d'exportation hors UE requiert l'identifiant TVA du vendeur ou du représentant fiscal",
+    "h": "Renseignez soit l'identifiant TVA du vendeur (BT-31), soit l'identifiant TVA du représentant fiscal du vendeur (BT-63)."
+  },
+  "BR-G-05": {
+    "c": "vat",
+    "t": "Le taux de TVA d'une ligne d'exportation hors UE (BT-152) doit être égal à 0",
+    "h": "Définissez le taux de TVA de l'article facturé (BT-152) sur 0 pour chaque ligne de facture portant le code de catégorie de TVA G."
+  },
+  "BR-G-06": {
+    "c": "vat",
+    "t": "Le taux de TVA d'une remise document d'exportation hors UE (BT-96) doit être égal à 0",
+    "h": "Définissez le taux de TVA de la remise au niveau du document (BT-96) sur 0 pour chaque remise portant le code de catégorie de TVA G."
+  },
+  "BR-G-07": {
+    "c": "vat",
+    "t": "Le taux de TVA d'une majoration document d'exportation hors UE (BT-103) doit être égal à 0",
+    "h": "Définissez le taux de TVA des frais supplémentaires au niveau du document (BT-103) sur 0 pour chaque majoration portant le code de catégorie de TVA G."
+  },
+  "BR-G-08": {
+    "c": "math",
+    "t": "La base imposable d'exportation hors UE (BT-116) doit correspondre au total net G",
+    "h": "Recalculez la base imposable d'exportation hors UE (BT-116) comme la somme des montants nets des lignes G (BT-131) moins les remises G (BT-92) plus les frais supplémentaires G (BT-99)."
+  },
+  "BR-G-09": {
+    "c": "vat",
+    "t": "Le montant de TVA d'exportation hors UE (BT-117) doit être égal à 0",
+    "h": "Définissez le montant de TVA de la catégorie (BT-117) sur 0 dans la ventilation de la TVA pour exportation hors UE (BG-23)."
+  },
+  "BR-G-10": {
+    "c": "vat",
+    "t": "La ventilation d'exportation hors UE requiert un motif d'exonération (BT-120/BT-121)",
+    "h": "Ajoutez un code de motif d'exonération de TVA (BT-121) ou un texte (BT-120) indiquant une exportation hors UE dans la ventilation de TVA G."
+  },
+  "BR-IC-01": {
+    "c": "vat",
+    "t": "Les éléments intracommunautaires requièrent une ventilation de TVA catégorie K",
+    "h": "Ajoutez une unique ventilation de la TVA (BG-23) avec le code de catégorie de TVA (BT-118) défini sur K lorsqu'une ligne, une remise ou une majoration utilise K."
+  },
+  "BR-IC-02": {
+    "c": "vat",
+    "t": "Une ligne intracommunautaire requiert les identifiants TVA du vendeur et de l'acheteur",
+    "h": "Renseignez l'identifiant TVA du vendeur (BT-31) ou celui du représentant fiscal (BT-63), ainsi que l'identifiant TVA de l'acheteur (BT-48)."
+  },
+  "BR-IC-03": {
+    "c": "vat",
+    "t": "Une remise intracommunautaire requiert les identifiants TVA du vendeur et de l'acheteur",
+    "h": "Renseignez l'identifiant TVA du vendeur (BT-31) ou celui du représentant fiscal (BT-63), ainsi que l'identifiant TVA de l'acheteur (BT-48)."
+  },
+  "BR-IC-04": {
+    "c": "vat",
+    "t": "Une majoration intracommunautaire requiert les identifiants TVA du vendeur et de l'acheteur",
+    "h": "Renseignez l'identifiant TVA du vendeur (BT-31) ou celui du représentant fiscal (BT-63), ainsi que l'identifiant TVA de l'acheteur (BT-48)."
+  },
+  "BR-IC-05": {
+    "c": "vat",
+    "t": "Le taux de TVA d'une ligne intracommunautaire (BT-152) doit être égal à 0",
+    "h": "Définissez le taux de TVA de l'article facturé (BT-152) sur 0 pour chaque ligne de facture portant le code de catégorie de TVA K."
+  },
+  "BR-IC-06": {
+    "c": "vat",
+    "t": "Le taux de TVA d'une remise document intracommunautaire (BT-96) doit être égal à 0",
+    "h": "Définissez le taux de TVA de la remise au niveau du document (BT-96) sur 0 pour chaque remise portant le code de catégorie de TVA K."
+  },
+  "BR-IC-07": {
+    "c": "vat",
+    "t": "Le taux de TVA d'une majoration document intracommunautaire (BT-103) doit être égal à 0",
+    "h": "Définissez le taux de TVA des frais supplémentaires au niveau du document (BT-103) sur 0 pour chaque majoration portant le code de catégorie de TVA K."
+  },
+  "BR-IC-08": {
+    "c": "math",
+    "t": "La base imposable intracommunautaire (BT-116) doit correspondre au total net K",
+    "h": "Recalculez la base imposable intracommunautaire (BT-116) comme la somme des montants nets des lignes K (BT-131) moins les remises K (BT-92) plus les frais supplémentaires K (BT-99)."
+  },
+  "BR-IC-09": {
+    "c": "vat",
+    "t": "Le montant de TVA intracommunautaire (BT-117) doit être égal à 0",
+    "h": "Définissez le montant de TVA de la catégorie (BT-117) sur 0 dans la ventilation de la TVA pour livraison intracommunautaire (BG-23)."
+  },
+  "BR-IC-10": {
+    "c": "vat",
+    "t": "La ventilation intracommunautaire requiert un motif d'exonération (BT-120/BT-121)",
+    "h": "Ajoutez un code de motif d'exonération de TVA (BT-121) ou un texte (BT-120) indiquant une livraison intracommunautaire dans la ventilation de TVA K."
+  },
+  "BR-IC-11": {
+    "c": "vat",
+    "t": "Une livraison intracommunautaire requiert une date de livraison (BT-72) ou une période (BG-14)",
+    "h": "Renseignez une date de livraison effective (BT-72) ou une période de facturation (BG-14) non vide lorsque la ventilation de TVA inclut la catégorie K."
+  },
+  "BR-IC-12": {
+    "c": "vat",
+    "t": "Une livraison intracommunautaire requiert le code pays de livraison (BT-80)",
+    "h": "Renseignez un code pays de livraison (BT-80) non vide dans BG-15 lorsque la ventilation de TVA inclut la catégorie K."
+  },
+  "BR-IG-01": {
+    "c": "vat",
+    "t": "Les éléments IGIC requièrent au moins une ventilation de TVA IGIC (BG-23)",
+    "h": "Ajoutez une ventilation de la TVA (BG-23) avec le code de catégorie de TVA (BT-118) défini sur L lorsqu'une ligne, une remise ou une majoration utilise IGIC (L)."
+  },
+  "BR-IG-02": {
+    "c": "vat",
+    "t": "Une ligne IGIC requiert un identifiant TVA ou fiscal du vendeur",
+    "h": "Renseignez l'identifiant TVA du vendeur (BT-31), l'identifiant fiscal du vendeur (BT-32) ou l'identifiant TVA du représentant fiscal du vendeur (BT-63)."
+  },
+  "BR-IG-03": {
+    "c": "vat",
+    "t": "Une remise document IGIC requiert un identifiant TVA ou fiscal du vendeur",
+    "h": "Renseignez l'identifiant TVA du vendeur (BT-31), l'identifiant fiscal du vendeur (BT-32) ou l'identifiant TVA du représentant fiscal du vendeur (BT-63)."
+  },
+  "BR-IG-04": {
+    "c": "vat",
+    "t": "Une majoration document IGIC requiert un identifiant TVA ou fiscal du vendeur",
+    "h": "Renseignez l'identifiant TVA du vendeur (BT-31), l'identifiant fiscal du vendeur (BT-32) ou l'identifiant TVA du représentant fiscal du vendeur (BT-63)."
+  },
+  "BR-IG-05": {
+    "c": "vat",
+    "t": "Le taux de TVA d'une ligne IGIC (BT-152) doit être nul ou positif",
+    "h": "Définissez le taux de TVA de l'article facturé (BT-152) sur 0 ou un pourcentage positif pour les lignes portant le code de catégorie de TVA L."
+  },
+  "BR-IG-06": {
+    "c": "vat",
+    "t": "Le taux de TVA d'une remise document IGIC (BT-96) doit être nul ou positif",
+    "h": "Définissez le taux de TVA de la remise au niveau du document (BT-96) sur 0 ou un pourcentage positif pour les remises portant le code de catégorie de TVA L."
+  },
+  "BR-IG-07": {
+    "c": "vat",
+    "t": "Le taux de TVA d'une majoration document IGIC (BT-103) doit être nul ou positif",
+    "h": "Définissez le taux de TVA des frais supplémentaires au niveau du document (BT-103) sur 0 ou un pourcentage positif pour les majorations portant le code de catégorie de TVA L."
+  },
+  "BR-IG-08": {
+    "c": "math",
+    "t": "La base imposable IGIC (BT-116) doit correspondre au total net pour chaque taux",
+    "h": "Recalculez la base imposable IGIC (BT-116) par taux de TVA (BT-119) comme la somme des montants nets des lignes L (BT-131) plus les frais supplémentaires L (BT-99) moins les remises L (BT-92)."
+  },
+  "BR-IG-09": {
+    "c": "math",
+    "t": "Le montant de taxe IGIC (BT-117) doit égaler la base imposable multipliée par le taux",
+    "h": "Recalculez le montant de TVA IGIC de la catégorie (BT-117) comme la base imposable (BT-116) multipliée par le taux de TVA (BT-119)."
+  },
+  "BR-IG-10": {
+    "c": "vat",
+    "t": "Une ventilation de TVA IGIC ne doit pas comporter de motif d'exonération (BT-120/BT-121)",
+    "h": "Supprimez le code de motif d'exonération de TVA (BT-121) et le texte de motif d'exonération (BT-120) de toute ventilation de TVA IGIC (L)."
+  },
+  "BR-IP-01": {
+    "c": "vat",
+    "t": "Les éléments IPSI requièrent au moins une ventilation de TVA IPSI (BG-23)",
+    "h": "Ajoutez une ventilation de la TVA (BG-23) avec le code de catégorie de TVA (BT-118) défini sur M lorsqu'une ligne, une remise ou une majoration utilise IPSI (M)."
+  },
+  "BR-IP-02": {
+    "c": "vat",
+    "t": "Une ligne IPSI requiert un identifiant TVA ou fiscal du vendeur",
+    "h": "Renseignez l'identifiant TVA du vendeur (BT-31), l'identifiant fiscal du vendeur (BT-32) ou l'identifiant TVA du représentant fiscal du vendeur (BT-63)."
+  },
+  "BR-IP-03": {
+    "c": "vat",
+    "t": "Une remise document IPSI requiert un identifiant TVA ou fiscal du vendeur",
+    "h": "Renseignez l'identifiant TVA du vendeur (BT-31), l'identifiant fiscal du vendeur (BT-32) ou l'identifiant TVA du représentant fiscal du vendeur (BT-63)."
+  },
+  "BR-IP-04": {
+    "c": "vat",
+    "t": "Une majoration document IPSI requiert un identifiant TVA ou fiscal du vendeur",
+    "h": "Renseignez l'identifiant TVA du vendeur (BT-31), l'identifiant fiscal du vendeur (BT-32) ou l'identifiant TVA du représentant fiscal du vendeur (BT-63)."
+  },
+  "BR-IP-05": {
+    "c": "vat",
+    "t": "Le taux de TVA d'une ligne IPSI (BT-152) doit être nul ou positif",
+    "h": "Définissez le taux de TVA de l'article facturé (BT-152) sur 0 ou un pourcentage positif pour les lignes portant le code de catégorie de TVA M."
+  },
+  "BR-IP-06": {
+    "c": "vat",
+    "t": "Le taux de TVA d'une remise document IPSI (BT-96) doit être nul ou positif",
+    "h": "Définissez le taux de TVA de la remise au niveau du document (BT-96) sur 0 ou un pourcentage positif pour les remises portant le code de catégorie de TVA M."
+  },
+  "BR-IP-07": {
+    "c": "vat",
+    "t": "Le taux de TVA d'une majoration document IPSI (BT-103) doit être nul ou positif",
+    "h": "Définissez le taux de TVA des frais supplémentaires au niveau du document (BT-103) sur 0 ou un pourcentage positif pour les majorations portant le code de catégorie de TVA M."
+  },
+  "BR-IP-08": {
+    "c": "math",
+    "t": "La base imposable IPSI (BT-116) doit correspondre au total net pour chaque taux",
+    "h": "Recalculez la base imposable IPSI (BT-116) par taux de TVA (BT-119) comme la somme des montants nets des lignes M (BT-131) plus les frais supplémentaires M (BT-99) moins les remises M (BT-92)."
+  },
+  "BR-IP-09": {
+    "c": "math",
+    "t": "Le montant de taxe IPSI (BT-117) doit égaler la base imposable multipliée par le taux",
+    "h": "Recalculez le montant de TVA IPSI de la catégorie (BT-117) comme la base imposable (BT-116) multipliée par le taux de TVA (BT-119)."
+  },
+  "BR-IP-10": {
+    "c": "vat",
+    "t": "Une ventilation de TVA IPSI ne doit pas comporter de motif d'exonération (BT-120/BT-121)",
+    "h": "Supprimez le code de motif d'exonération de TVA (BT-121) et le texte de motif d'exonération (BT-120) de toute ventilation de TVA IPSI (M)."
+  },
+  "BR-O-01": {
+    "c": "vat",
+    "t": "Les éléments hors champ de la TVA requièrent une ventilation catégorie O (BG-23)",
+    "h": "Ajoutez une unique ventilation de la TVA (BG-23) avec le code de catégorie de TVA (BT-118) défini sur O lorsqu'une ligne, une remise ou une majoration utilise O."
+  },
+  "BR-O-02": {
+    "c": "vat",
+    "t": "Une ligne hors champ de la TVA interdit les identifiants TVA du vendeur et de l'acheteur",
+    "h": "Supprimez l'identifiant TVA du vendeur (BT-31), celui du représentant fiscal (BT-63) et celui de l'acheteur (BT-48) lorsqu'une ligne utilise la catégorie de TVA O."
+  },
+  "BR-O-03": {
+    "c": "vat",
+    "t": "Une remise hors champ de la TVA interdit les identifiants TVA du vendeur et de l'acheteur",
+    "h": "Supprimez l'identifiant TVA du vendeur (BT-31), celui du représentant fiscal (BT-63) et celui de l'acheteur (BT-48) lorsqu'une remise utilise la catégorie de TVA O."
+  },
+  "BR-O-04": {
+    "c": "vat",
+    "t": "Une majoration hors champ de la TVA interdit les identifiants TVA du vendeur et de l'acheteur",
+    "h": "Supprimez l'identifiant TVA du vendeur (BT-31), celui du représentant fiscal (BT-63) et celui de l'acheteur (BT-48) lorsqu'une majoration utilise la catégorie de TVA O."
+  },
+  "BR-O-05": {
+    "c": "vat",
+    "t": "Une ligne hors champ de la TVA doit omettre le taux de TVA de l'article (BT-152)",
+    "h": "Supprimez le taux de TVA de l'article facturé (BT-152) de toute ligne de facture (BG-25) portant le code de catégorie de TVA O."
+  },
+  "BR-O-06": {
+    "c": "vat",
+    "t": "Une remise hors champ de la TVA doit omettre le taux de TVA (BT-96)",
+    "h": "Supprimez le taux de TVA de la remise au niveau du document (BT-96) de toute remise (BG-20) portant le code de catégorie de TVA O."
+  },
+  "BR-O-07": {
+    "c": "vat",
+    "t": "Une majoration hors champ de la TVA doit omettre le taux de TVA (BT-103)",
+    "h": "Supprimez le taux de TVA des frais supplémentaires au niveau du document (BT-103) de toute majoration (BG-21) portant le code de catégorie de TVA O."
+  },
+  "BR-O-08": {
+    "c": "math",
+    "t": "La base imposable hors champ de la TVA (BT-116) doit correspondre au total net O",
+    "h": "Recalculez la base imposable hors champ de la TVA (BT-116) comme la somme des montants nets des lignes O (BT-131) moins les remises O (BT-92) plus les frais supplémentaires O (BT-99)."
+  },
+  "BR-O-09": {
+    "c": "vat",
+    "t": "Le montant de TVA hors champ de la TVA (BT-117) doit être égal à 0",
+    "h": "Définissez le montant de TVA de la catégorie (BT-117) sur 0 dans la ventilation de la TVA hors champ de la TVA (BG-23)."
+  },
+  "BR-O-10": {
+    "c": "vat",
+    "t": "La ventilation « Hors champ de TVA » (BG-23) exige un motif d'exonération (BT-120/BT-121)",
+    "h": "Ajoutez un code de motif d'exonération de TVA (BT-121) ou un texte de motif (BT-120) indiquant « Hors champ de TVA » dans la ventilation de TVA (BG-23)."
+  },
+  "BR-O-11": {
+    "c": "vat",
+    "t": "La ventilation « Hors champ de TVA » (BG-23) ne peut pas coexister avec d'autres groupes de TVA",
+    "h": "Supprimez tous les autres groupes de ventilation de TVA (BG-23) lorsqu'une ventilation « Hors champ de TVA » (O) est présente."
+  },
+  "BR-O-12": {
+    "c": "vat",
+    "t": "Les lignes de facture (BG-25) doivent utiliser « Hors champ de TVA » si la ventilation est \"O\" (BT-151)",
+    "h": "Définissez le code de catégorie de TVA de chaque ligne de facture (BT-151) sur « Hors champ de TVA » (O) ou supprimez la ventilation O."
+  },
+  "BR-O-13": {
+    "c": "vat",
+    "t": "Les remises au niveau du document (BG-20) doivent utiliser « Hors champ de TVA » si la ventilation est \"O\"",
+    "h": "Définissez le code de catégorie de TVA de chaque remise au niveau du document (BT-95) sur « Hors champ de TVA » (O)."
+  },
+  "BR-O-14": {
+    "c": "vat",
+    "t": "Les majorations au niveau du document (BG-21) doivent utiliser « Hors champ de TVA » si la ventilation est \"O\"",
+    "h": "Définissez le code de catégorie de TVA de chaque majoration au niveau du document (BT-102) sur « Hors champ de TVA » (O)."
+  },
+  "BR-S-01": {
+    "c": "vat",
+    "t": "Les articles, remises ou majorations au taux normal exigent un groupe de TVA « Taux normal » (BG-23)",
+    "h": "Ajoutez au moins un groupe de ventilation de TVA (BG-23) avec le code de catégorie de TVA (BT-118) défini sur « Taux normal » (S)."
+  },
+  "BR-S-02": {
+    "c": "vat",
+    "t": "Les lignes de facture (BG-25) au taux normal exigent un identifiant TVA ou fiscal du vendeur",
+    "h": "Renseignez l'identifiant TVA du vendeur (BT-31), son identifiant d'immatriculation fiscale (BT-32) ou l'identifiant TVA de son représentant fiscal (BT-63)."
+  },
+  "BR-S-03": {
+    "c": "vat",
+    "t": "Les remises (BG-20) au taux normal exigent un identifiant TVA ou fiscal du vendeur",
+    "h": "Renseignez l'identifiant TVA du vendeur (BT-31), son identifiant d'immatriculation fiscale (BT-32) ou l'identifiant TVA de son représentant fiscal (BT-63)."
+  },
+  "BR-S-04": {
+    "c": "vat",
+    "t": "Les majorations (BG-21) au taux normal exigent un identifiant TVA ou fiscal du vendeur",
+    "h": "Renseignez l'identifiant TVA du vendeur (BT-31), son identifiant d'immatriculation fiscale (BT-32) ou l'identifiant TVA de son représentant fiscal (BT-63)."
+  },
+  "BR-S-05": {
+    "c": "vat",
+    "t": "Le taux de TVA (BT-152) d'une ligne de facture (BG-25) au taux normal doit être supérieur à zéro",
+    "h": "Saisissez un taux de TVA strictement supérieur à 0 dans le taux de TVA de l'article facturé (BT-152) ou modifiez la catégorie de TVA."
+  },
+  "BR-S-06": {
+    "c": "vat",
+    "t": "Le taux de TVA (BT-96) d'une remise (BG-20) au taux normal doit être supérieur à zéro",
+    "h": "Saisissez un taux de TVA strictement supérieur à 0 dans le taux de TVA de la remise au niveau du document (BT-96) ou modifiez la catégorie de TVA."
+  },
+  "BR-S-07": {
+    "c": "vat",
+    "t": "Le taux de TVA (BT-103) d'une majoration (BG-21) au taux normal doit être supérieur à zéro",
+    "h": "Saisissez un taux de TVA strictement supérieur à 0 dans le taux de TVA de la majoration au niveau du document (BT-103) ou modifiez la catégorie de TVA."
+  },
+  "BR-S-08": {
+    "c": "math",
+    "t": "La base imposable au taux normal (BT-116) doit égaler les lignes plus les majorations moins les remises",
+    "h": "Recalculez la base imposable par catégorie de TVA (BT-116) pour chaque taux normal (BT-119) en additionnant les lignes et les majorations, puis en soustrayant les remises."
+  },
+  "BR-S-09": {
+    "c": "math",
+    "t": "Le montant de TVA au taux normal (BT-117) doit égaler la base imposable multipliée par le taux de TVA",
+    "h": "Recalculez le montant de TVA par catégorie (BT-117) en multipliant la base imposable (BT-116) par le taux de TVA (BT-119) divisé par 100."
+  },
+  "BR-S-10": {
+    "c": "vat",
+    "t": "La ventilation de TVA au taux normal (BG-23) ne doit pas contenir de motif d'exonération",
+    "h": "Supprimez le code de motif d'exonération de TVA (BT-121) et le texte de motif (BT-120) de la ventilation de TVA au taux normal (BG-23)."
+  },
+  "BR-TMP-2": {
+    "c": "format",
+    "t": "L'emplacement du document externe (BT-124) doit être une URL absolue avec un schéma valide",
+    "h": "Remplacez l'emplacement du document externe (BT-124) par une URL absolue complète incluant un schéma valide tel que https://."
+  },
+  "BR-TMP-3": {
+    "c": "math",
+    "t": "Les quantités de base brute et nette (BT-149) ainsi que leurs unités (BT-150) doivent correspondre",
+    "h": "Vérifiez que la quantité de base du prix de l'article (BT-149) et son code d'unité (BT-150) sont identiques entre les blocs de prix brut et de prix net."
+  },
+  "BR-TMP-4": {
+    "c": "schema",
+    "t": "La description de la pièce justificative (BT-123) ne peut apparaître qu'une fois par document (BG-24)",
+    "h": "Conservez au plus une description de pièce justificative (BT-123) dans chaque groupe de pièces justificatives supplémentaires (BG-24)."
+  },
+  "BR-TMP-5": {
+    "c": "schema",
+    "t": "Le fichier binaire joint (BT-125) ne peut apparaître qu'une fois par pièce justificative (BG-24)",
+    "h": "Conservez au plus un document joint (BT-125) dans chaque groupe de pièces justificatives supplémentaires (BG-24)."
+  },
+  "BR-TMP-6": {
+    "c": "format",
+    "t": "Les dates de facture UBL doivent utiliser le format YYYY-MM-DD",
+    "h": "Reformatez tous les champs de date UBL selon la notation ISO YYYY-MM-DD."
+  },
+  "BR-TMP-7": {
+    "c": "format",
+    "t": "Les dates de facture CII doivent utiliser le format YYYYMMDD avec l'attribut de format \"102\"",
+    "h": "Formatez toutes les dates UN/CEFACT CII au format YYYYMMDD et définissez leur attribut de format sur \"102\"."
+  },
+  "BR-TMP-CVD-01": {
+    "c": "code",
+    "t": "Le schéma de classification d'article (BT-158) doit provenir de la liste de codes UNTDID 7143",
+    "h": "Définissez l'identifiant de schéma de l'identifiant de classification d'article (BT-158) sur un code UNTDID 7143 valide."
+  },
+  "BR-Z-01": {
+    "c": "vat",
+    "t": "Les articles, remises ou majorations à taux zéro exigent un groupe de TVA « Taux zéro » (BG-23)",
+    "h": "Ajoutez exactement un groupe de ventilation de TVA (BG-23) avec le code de catégorie de TVA (BT-118) défini sur « Taux zéro » (Z)."
+  },
+  "BR-Z-02": {
+    "c": "vat",
+    "t": "Les lignes de facture (BG-25) à taux zéro exigent un identifiant TVA ou fiscal du vendeur",
+    "h": "Renseignez l'identifiant TVA du vendeur (BT-31), son identifiant d'immatriculation fiscale (BT-32) ou l'identifiant TVA de son représentant fiscal (BT-63)."
+  },
+  "BR-Z-03": {
+    "c": "vat",
+    "t": "Les remises (BG-20) à taux zéro exigent un identifiant TVA ou fiscal du vendeur",
+    "h": "Renseignez l'identifiant TVA du vendeur (BT-31), son identifiant d'immatriculation fiscale (BT-32) ou l'identifiant TVA de son représentant fiscal (BT-63)."
+  },
+  "BR-Z-04": {
+    "c": "vat",
+    "t": "Les majorations (BG-21) à taux zéro exigent un identifiant TVA ou fiscal du vendeur",
+    "h": "Renseignez l'identifiant TVA du vendeur (BT-31), son identifiant d'immatriculation fiscale (BT-32) ou l'identifiant TVA de son représentant fiscal (BT-63)."
+  },
+  "BR-Z-05": {
+    "c": "vat",
+    "t": "Le taux de TVA (BT-152) d'une ligne de facture (BG-25) à taux zéro doit être égal à 0",
+    "h": "Définissez le taux de TVA de l'article facturé (BT-152) sur 0 pour chaque ligne de facture (BG-25) à taux zéro."
+  },
+  "BR-Z-06": {
+    "c": "vat",
+    "t": "Le taux de TVA (BT-96) d'une remise (BG-20) à taux zéro doit être égal à 0",
+    "h": "Définissez le taux de TVA de la remise au niveau du document (BT-96) sur 0 pour chaque remise (BG-20) à taux zéro."
+  },
+  "BR-Z-07": {
+    "c": "vat",
+    "t": "Le taux de TVA (BT-103) d'une majoration (BG-21) à taux zéro doit être égal à 0",
+    "h": "Définissez le taux de TVA de la majoration au niveau du document (BT-103) sur 0 pour chaque majoration (BG-21) à taux zéro."
+  },
+  "BR-Z-08": {
+    "c": "math",
+    "t": "La base imposable à taux zéro (BT-116) doit égaler les lignes plus les majorations moins les remises",
+    "h": "Recalculez la base imposable à taux zéro (BT-116) comme la somme des montants nets des lignes à taux zéro plus les majorations moins les remises."
+  },
+  "BR-Z-09": {
+    "c": "math",
+    "t": "Le montant de TVA à taux zéro (BT-117) doit être égal à 0",
+    "h": "Définissez le montant de TVA par catégorie (BT-117) sur 0 dans la ventilation de TVA à taux zéro (BG-23)."
+  },
+  "BR-Z-10": {
+    "c": "vat",
+    "t": "La ventilation de TVA à taux zéro (BG-23) ne doit pas contenir de motif d'exonération",
+    "h": "Supprimez le code de motif d'exonération de TVA (BT-121) et le texte de motif (BT-120) de la ventilation de TVA à taux zéro (BG-23)."
+  },
+  "DE-R-001": {
+    "c": "mandatory",
+    "t": "Les instructions de paiement (BG-16) sont obligatoires pour les factures allemandes",
+    "h": "Ajoutez le groupe d'instructions de paiement (BG-16) avec le moyen de paiement et les modalités de règlement."
+  },
+  "DE-R-002": {
+    "c": "mandatory",
+    "t": "Le groupe de contact du vendeur (BG-6) est obligatoire pour les factures allemandes",
+    "h": "Renseignez le groupe de contact du vendeur (BG-6) avec le nom du contact, le numéro de téléphone et l'adresse e-mail."
+  },
+  "DE-R-003": {
+    "c": "mandatory",
+    "t": "La ville du vendeur (BT-37) est obligatoire pour les factures allemandes",
+    "h": "Saisissez la ville du vendeur (BT-37) dans l'adresse postale du vendeur."
+  },
+  "DE-R-004": {
+    "c": "mandatory",
+    "t": "Le code postal du vendeur (BT-38) est obligatoire pour les factures allemandes",
+    "h": "Saisissez le code postal du vendeur (BT-38) dans l'adresse postale du vendeur."
+  },
+  "DE-R-005": {
+    "c": "mandatory",
+    "t": "Le point de contact du vendeur (BT-41) est obligatoire pour les factures allemandes",
+    "h": "Renseignez le nom ou le service du point de contact du vendeur (BT-41) dans le groupe de contact du vendeur (BG-6)."
+  },
+  "DE-R-006": {
+    "c": "mandatory",
+    "t": "Le numéro de téléphone du contact vendeur (BT-42) est obligatoire pour les factures allemandes",
+    "h": "Renseignez un numéro de téléphone de contact du vendeur (BT-42) dans le groupe de contact du vendeur (BG-6)."
+  },
+  "DE-R-007": {
+    "c": "mandatory",
+    "t": "L'adresse e-mail du contact vendeur (BT-43) est obligatoire pour les factures allemandes",
+    "h": "Renseignez une adresse e-mail de contact du vendeur (BT-43) dans le groupe de contact du vendeur (BG-6)."
+  },
+  "DE-R-008": {
+    "c": "mandatory",
+    "t": "La ville de l'acheteur (BT-52) est obligatoire pour les factures allemandes",
+    "h": "Saisissez la ville de l'acheteur (BT-52) dans l'adresse postale de l'acheteur."
+  },
+  "DE-R-009": {
+    "c": "mandatory",
+    "t": "Le code postal de l'acheteur (BT-53) est obligatoire pour les factures allemandes",
+    "h": "Saisissez le code postal de l'acheteur (BT-53) dans l'adresse postale de l'acheteur."
+  },
+  "DE-R-010": {
+    "c": "mandatory",
+    "t": "La ville de livraison (BT-77) est obligatoire lorsque l'adresse de livraison (BG-15) est présente",
+    "h": "Saisissez la ville de livraison (BT-77) dès que le groupe d'adresse de livraison (BG-15) est inclus."
+  },
+  "DE-R-011": {
+    "c": "mandatory",
+    "t": "Le code postal de livraison (BT-78) est obligatoire lorsque l'adresse de livraison (BG-15) est présente",
+    "h": "Saisissez le code postal de livraison (BT-78) dès que le groupe d'adresse de livraison (BG-15) est inclus."
+  },
+  "DE-R-014": {
+    "c": "mandatory",
+    "t": "Le taux de TVA par catégorie (BT-119) est obligatoire dans la ventilation de TVA (BG-23)",
+    "h": "Renseignez le pourcentage du taux de TVA par catégorie (BT-119) dans chaque groupe de ventilation de TVA (BG-23)."
+  },
+  "DE-R-015": {
+    "c": "mandatory",
+    "t": "La référence acheteur / Leitweg-ID (BT-10) est obligatoire pour les factures allemandes",
+    "h": "Renseignez la référence acheteur (BT-10), telle que la Leitweg-ID allemande ou une référence de routage interne."
+  },
+  "DE-R-016": {
+    "c": "vat",
+    "t": "Les codes de TVA imposables ou exonérés exigent un identifiant TVA, un identifiant fiscal ou un représentant du vendeur",
+    "h": "Renseignez l'identifiant TVA du vendeur (BT-31), son identifiant d'immatriculation fiscale (BT-32) ou son représentant fiscal (BG-11) pour les codes de TVA S, Z, E, AE, K, G, L ou M."
+  },
+  "DE-R-017": {
+    "c": "code",
+    "t": "Le code de type de facture (BT-3) doit être un code UNTDID 1001 XRechnung valide",
+    "h": "Définissez le code de type de facture (BT-3) sur l'une des valeurs prises en charge : 326, 380, 381, 384, 389, 875, 876 ou 877."
+  },
+  "DE-R-018": {
+    "c": "format",
+    "t": "L'escompte (SKONTO) dans les conditions de paiement (BT-20) doit respecter la syntaxe XRechnung",
+    "h": "Formatez l'escompte (SKONTO) dans les conditions de paiement (BT-20) strictement en majuscules sous la forme #SKONTO#TAGE=N#PROZENT=N.NN# (avec BASISBETRAG=N# en option), terminé par un saut de ligne et sans espaces superflus."
+  },
+  "DE-R-019": {
+    "c": "payment",
+    "t": "Le virement SEPA (code 58) exige un IBAN valide dans le compte de paiement (BT-84)",
+    "h": "Saisissez un IBAN valide dans l'identifiant du compte de paiement (BT-84) lorsque le code du moyen de paiement (BT-81) est 58."
+  },
+  "DE-R-020": {
+    "c": "payment",
+    "t": "Le prélèvement SEPA (code 59) exige un IBAN valide dans le compte débité (BT-91)",
+    "h": "Saisissez un IBAN valide dans l'identifiant du compte débité (BT-91) lorsque le code du moyen de paiement (BT-81) est 59."
+  },
+  "DE-R-022": {
+    "c": "id",
+    "t": "Les pièces justificatives jointes (BG-24) doivent avoir des noms de fichier uniques (BT-125)",
+    "h": "Attribuez un nom de fichier distinct et unique (sans tenir compte de la casse) à chaque document joint (BT-125) dans BG-24."
+  },
+  "DE-R-023-1": {
+    "c": "payment",
+    "t": "Le code de virement (30 ou 58) exige le groupe de virement bancaire (BG-17)",
+    "h": "Ajoutez le groupe de virement bancaire (BG-17) lorsque le code du moyen de paiement (BT-81) est 30 ou 58."
+  },
+  "DE-R-023-2": {
+    "c": "payment",
+    "t": "Le code de virement (30 ou 58) ne peut pas inclure de carte (BG-18) ni de prélèvement (BG-19)",
+    "h": "Supprimez les informations de carte bancaire (BG-18) et de prélèvement bancaire (BG-19) lorsque le code du moyen de paiement (BT-81) est 30 ou 58."
+  },
+  "DE-R-024-1": {
+    "c": "payment",
+    "t": "Le code de carte bancaire (48, 54 ou 55) exige le groupe de carte bancaire (BG-18)",
+    "h": "Ajoutez le groupe d'informations de carte bancaire (BG-18) lorsque le code du moyen de paiement (BT-81) est 48, 54 ou 55."
+  },
+  "DE-R-024-2": {
+    "c": "payment",
+    "t": "Le code de carte bancaire (48, 54 ou 55) ne peut pas inclure de virement (BG-17) ni de prélèvement (BG-19)",
+    "h": "Supprimez le virement bancaire (BG-17) et le prélèvement bancaire (BG-19) lorsque le code du moyen de paiement (BT-81) est 48, 54 ou 55."
+  },
+  "DE-R-025-1": {
+    "c": "payment",
+    "t": "Le code de prélèvement bancaire (59) exige le groupe de prélèvement bancaire (BG-19)",
+    "h": "Ajoutez le groupe de prélèvement bancaire (BG-19) lorsque le code du moyen de paiement (BT-81) est 59."
+  },
+  "DE-R-025-2": {
+    "c": "payment",
+    "t": "Le code de prélèvement bancaire (59) ne peut pas inclure de virement (BG-17) ni de carte (BG-18)",
+    "h": "Supprimez le virement bancaire (BG-17) et les informations de carte bancaire (BG-18) lorsque le code du moyen de paiement (BT-81) est 59."
+  },
+  "DE-R-026": {
+    "c": "mandatory",
+    "t": "Une facture rectificative (BT-3 = 384) exige une référence de facture antérieure (BG-3)",
+    "h": "Ajoutez au moins une référence de facture antérieure (BG-3) lorsque le code de type de facture (BT-3) est 384."
+  },
+  "DE-R-027": {
+    "c": "format",
+    "t": "Le téléphone du contact vendeur (BT-42) doit contenir au moins 3 chiffres",
+    "h": "Modifiez le numéro de téléphone du contact vendeur (BT-42) afin qu'il contienne au moins 3 chiffres."
+  },
+  "DE-R-028": {
+    "c": "format",
+    "t": "L'e-mail du contact vendeur (BT-43) doit être une adresse e-mail valide",
+    "h": "Saisissez une adresse e-mail valide dans le champ e-mail du contact vendeur (BT-43) avec un seul \"@\", au moins deux caractères de chaque côté, et sans espaces ni points aux extrémités."
+  },
+  "DE-R-030": {
+    "c": "payment",
+    "t": "Le prélèvement bancaire (BG-19) exige l'identifiant créancier bancaire (BT-90)",
+    "h": "Renseignez l'identifiant créancier bancaire (BT-90) dans le groupe de prélèvement bancaire (BG-19)."
+  },
+  "DE-R-031": {
+    "c": "payment",
+    "t": "Le prélèvement bancaire (BG-19) exige l'identifiant du compte débité (BT-91)",
+    "h": "Renseignez l'identifiant du compte débité (BT-91) dans le groupe de prélèvement bancaire (BG-19)."
+  },
+  "DE-R-T02": {
+    "c": "format",
+    "t": "L'emplacement du document externe (BT-124) doit être une URL absolue pour les échanges domestiques allemands",
+    "h": "Remplacez l'emplacement du document externe (BT-124) par une URL absolue comportant un schéma valide lorsque les deux parties sont établies en Allemagne."
+  },
+  "DK-R-002": {
+    "c": "id",
+    "t": "Les fournisseurs danois doivent fournir un numéro CVR d'entité légale",
+    "h": "Ajoutez l'identifiant légal CVR du fournisseur danois dans l'identifiant d'enregistrement légal du vendeur (BT-30)."
+  },
+  "DK-R-003": {
+    "c": "code",
+    "t": "Les fournisseurs danois utilisant ItemClassification doivent employer UNSPSC 19.05.01 ou 26.08.01",
+    "h": "Définissez la version de la liste de classification d'articles sur UNSPSC 19.05.01 ou 26.08.01 lors de la classification d'articles pour des fournisseurs danois."
+  },
+  "DK-R-004": {
+    "c": "code",
+    "t": "Les taxes danoises hors TVA exigent AllowanceChargeReasonCode \"ZZZ\" et un motif formaté",
+    "h": "Définissez AllowanceChargeReasonCode sur \"ZZZ\" et indiquez dans le motif soit la catégorie fiscale à 4 chiffres, soit un séparateur \"#\" (ni au début ni à la fin)."
+  },
+  "DK-R-005": {
+    "c": "payment",
+    "t": "Les fournisseurs danois doivent utiliser un code de moyen de paiement autorisé",
+    "h": "Définissez le code du moyen de paiement (BT-81) sur un code danois autorisé : 1, 10, 31, 42, 48, 49, 50, 58, 59, 93 ou 97."
+  },
+  "DK-R-006": {
+    "c": "payment",
+    "t": "Le moyen de paiement 31 ou 42 exige les coordonnées bancaires et le numéro d'enregistrement du fournisseur danois",
+    "h": "Renseignez à la fois l'identifiant du compte bancaire bénéficiaire (BT-84) et les coordonnées d'enregistrement bancaire lorsque le code du moyen de paiement est 31 ou 42."
+  },
+  "DK-R-007": {
+    "c": "payment",
+    "t": "Le moyen de paiement 49 exige l'identifiant du mandat et le compte financier du payeur",
+    "h": "Renseignez à la fois la référence du mandat (BT-89) et l'identifiant du compte débité (BT-91) lorsque le code du moyen de paiement est 49."
+  },
+  "DK-R-008": {
+    "c": "payment",
+    "t": "Le paiement Giro (code 50) exige un préfixe PaymentID valide et un compte de 7 à 8 chiffres",
+    "h": "Préfixez PaymentID (BT-83) par 01#, 04# ou 15# et saisissez un numéro de compte Giro de 7 ou 8 chiffres dans le compte financier bénéficiaire (BT-84)."
+  },
+  "DK-R-009": {
+    "c": "payment",
+    "t": "Un PaymentID Giro commençant par 04# ou 15# doit inclure un identifiant d'instruction à 16 chiffres",
+    "h": "Ajoutez l'identifiant d'instruction à 16 chiffres après 04# ou 15# dans PaymentID (BT-83) lorsque le code du moyen de paiement est 50."
+  },
+  "DK-R-010": {
+    "c": "payment",
+    "t": "Le paiement FIK (code 93) exige un PaymentID en 71#/73#/75# et un compte de 8 caractères",
+    "h": "Préfixez PaymentID (BT-83) par 71#, 73# ou 75# et renseignez exactement 8 caractères dans le compte financier bénéficiaire (BT-84)."
+  },
+  "DK-R-011": {
+    "c": "payment",
+    "t": "Un PaymentID FIK commençant par 71# ou 75# doit inclure un identifiant d'instruction de 15 à 16 chiffres",
+    "h": "Ajoutez l'identifiant d'instruction de 15 ou 16 chiffres après 71# ou 75# dans PaymentID (BT-83) lorsque le code du moyen de paiement est 93."
+  },
+  "DK-R-013": {
+    "c": "id",
+    "t": "Les fournisseurs danois doivent préciser schemeID sur les identifiants de l'acheteur ou du vendeur",
+    "h": "Ajoutez l'attribut schemeID dès qu'un identifiant de partie (BT-29 ou BT-46) est fourni pour un fournisseur ou un acheteur danois."
+  },
+  "DK-R-014": {
+    "c": "id",
+    "t": "L'identifiant légal d'un fournisseur danois doit utiliser schemeID \"0184\" (CVR)",
+    "h": "Définissez schemeID=\"0184\" sur l'identifiant d'enregistrement légal du vendeur danois (BT-30)."
+  },
+  "DK-R-016": {
+    "c": "math",
+    "t": "Les avoirs de fournisseurs danois ne peuvent pas avoir un montant à payer négatif (BT-115)",
+    "h": "Vérifiez que le montant net à payer (BT-115) est nul ou positif sur les avoirs émis par des fournisseurs danois."
+  },
+  "DK-R-017": {
+    "c": "id",
+    "t": "L'identifiant légal d'un client danois doit utiliser schemeID \"0184\" (CVR)",
+    "h": "Définissez schemeID=\"0184\" sur l'identifiant d'enregistrement légal de l'acheteur danois (BT-47)."
+  },
+  "GR-R-001-1": {
+    "c": "format",
+    "t": "Le numéro de facture (BT-1) d'un fournisseur grec doit comporter 6 segments",
+    "h": "Formatez le numéro de facture du fournisseur grec (BT-1) en 6 segments séparés par des tirets conformément aux conventions myDATA."
+  },
+  "GR-R-001-2": {
+    "c": "id",
+    "t": "Le premier segment du numéro de facture grec doit correspondre au TIN du fournisseur ou du représentant fiscal",
+    "h": "Définissez le premier segment du numéro de facture (BT-1) sur un TIN valide correspondant au TIN du fournisseur ou de son représentant fiscal."
+  },
+  "GR-R-001-3": {
+    "c": "format",
+    "t": "Le deuxième segment du numéro de facture grec doit correspondre à la date d'émission (BT-2)",
+    "h": "Définissez le deuxième segment du numéro de facture (BT-1) sur une date valide identique à la date d'émission de la facture (BT-2)."
+  },
+  "GR-R-001-4": {
+    "c": "format",
+    "t": "Le troisième segment du numéro de facture grec doit être un entier positif ou nul",
+    "h": "Définissez le troisième segment du numéro de facture (BT-1) sur un nombre entier positif ou nul valide."
+  },
+  "GR-R-001-5": {
+    "c": "code",
+    "t": "Le quatrième segment du numéro de facture grec doit être un type de document grec valide",
+    "h": "Définissez le quatrième segment du numéro de facture (BT-1) sur un code de type de document myDATA grec autorisé."
+  },
+  "GR-R-001-6": {
+    "c": "mandatory",
+    "t": "Le cinquième segment du numéro de facture grec ne doit pas être vide",
+    "h": "Renseignez une valeur non vide dans le cinquième segment du numéro de facture grec (BT-1)."
+  },
+  "GR-R-001-7": {
+    "c": "mandatory",
+    "t": "Le sixième segment du numéro de facture grec ne doit pas être vide",
+    "h": "Renseignez une valeur non vide dans le sixième segment du numéro de facture grec (BT-1)."
+  },
+  "GR-R-002": {
+    "c": "mandatory",
+    "t": "Les fournisseurs grecs doivent indiquer leur dénomination légale complète enregistrée (BT-27)",
+    "h": "Saisissez la dénomination complète du fournisseur grec (BT-27) telle qu'elle figure au registre du commerce ou au registre fiscal grec."
+  },
+  "GR-R-003": {
+    "c": "id",
+    "t": "Le numéro de TVA du fournisseur grec (BT-31) doit commencer par \"EL\" et contenir un TIN valide",
+    "h": "Saisissez un TIN grec valide préfixé par \"EL\" dans l'identifiant TVA du vendeur (BT-31)."
+  },
+  "GR-R-004-1": {
+    "c": "mandatory",
+    "t": "Les factures de fournisseurs grecs doivent inclure exactement un numéro myDATA MARK",
+    "h": "Renseignez exactement un numéro de référence myDATA MARK sur les factures émises par un fournisseur grec."
+  },
+  "GR-R-004-2": {
+    "c": "format",
+    "t": "Le numéro myDATA MARK grec doit être un entier strictement positif",
+    "h": "Corrigez le numéro myDATA MARK pour qu'il soit un entier strictement positif valide."
+  },
+  "GR-R-005": {
+    "c": "mandatory",
+    "t": "Les fournisseurs grecs doivent indiquer la dénomination légale complète de l'acheteur (BT-44)",
+    "h": "Saisissez la dénomination complète enregistrée de l'acheteur dans le nom de l'acheteur (BT-44)."
+  },
+  "GR-R-006": {
+    "c": "vat",
+    "t": "Les fournisseurs grecs doivent indiquer le numéro de TVA de l'acheteur grec (BT-48)",
+    "h": "Saisissez l'identifiant TVA de l'acheteur grec (BT-48) lorsque le fournisseur et l'acheteur sont tous deux en Grèce."
+  },
+  "GR-R-008-2": {
+    "c": "schema",
+    "t": "Les fournisseurs grecs peuvent fournir au plus une référence URL de facture",
+    "h": "Supprimez les références de document URL de facture en double afin d'en conserver au maximum une."
+  },
+  "GR-R-008-3": {
+    "c": "mandatory",
+    "t": "La référence de document URL de facture grecque exige un URI de référence externe",
+    "h": "Ajoutez l'URI d'emplacement du document externe (BT-124) dans la pièce justificative INVOICE URL."
+  },
+  "GR-R-009": {
+    "c": "id",
+    "t": "L'adresse électronique Peppol du fournisseur grec doit utiliser un TIN valide avec schemeID 9933",
+    "h": "Définissez l'adresse électronique du vendeur (BT-34) sur un TIN grec valide avec schemeID=\"9933\"."
+  },
+  "GR-R-010": {
+    "c": "id",
+    "t": "L'adresse électronique Peppol de l'acheteur grec doit utiliser un TIN valide avec schemeID 9933",
+    "h": "Définissez l'adresse électronique de l'acheteur (BT-49) sur un TIN grec valide avec schemeID=\"9933\"."
+  },
+  "GR-S-008-1": {
+    "c": "mandatory",
+    "t": "Les fournisseurs grecs devraient fournir une référence de document URL de facture",
+    "h": "Ajoutez une pièce justificative INVOICE URL (BG-24) accompagnée de son URI externe (BT-124)."
+  },
+  "GR-S-011": {
+    "c": "id",
+    "t": "Les fournisseurs grecs doivent préfixer l'identifiant fiscal du vendeur par le code pays",
+    "h": "Préfixez l'identifiant d'immatriculation fiscale du vendeur (BT-32) avec le code pays."
+  },
+  "IS-R-001": {
+    "c": "code",
+    "t": "Les vendeurs islandais devraient utiliser le code de type de facture 380 ou 381 (BT-3)",
+    "h": "Définissez le code de type de facture (BT-3) sur 380 (Facture commerciale) ou 381 (Avoir) pour les vendeurs islandais."
+  },
+  "IS-R-002": {
+    "c": "id",
+    "t": "Les vendeurs islandais doivent fournir leur identifiant légal islandais / Kennitala (BT-30)",
+    "h": "Saisissez le Kennitala à 10 chiffres du vendeur islandais dans l'identifiant d'enregistrement légal du vendeur (BT-30)."
+  },
+  "IS-R-003": {
+    "c": "mandatory",
+    "t": "L'adresse du vendeur islandais doit inclure la rue (BT-35) et le code postal (BT-38)",
+    "h": "Renseignez à la fois la ligne d'adresse 1 du vendeur (BT-35) et le code postal du vendeur (BT-38) pour les vendeurs islandais."
+  },
+  "IS-R-004": {
+    "c": "id",
+    "t": "Les échanges domestiques islandais exigent l'identifiant légal / Kennitala de l'acheteur (BT-47)",
+    "h": "Saisissez le Kennitala à 10 chiffres de l'acheteur dans l'identifiant d'enregistrement légal de l'acheteur (BT-47) lorsque les deux parties sont en Islande."
+  },
+  "IS-R-005": {
+    "c": "mandatory",
+    "t": "L'adresse de l'acheteur islandais domestique doit inclure la rue (BT-50) et le code postal (BT-53)",
+    "h": "Renseignez à la fois la ligne d'adresse 1 de l'acheteur (BT-50) et le code postal de l'acheteur (BT-53) lorsque le vendeur et l'acheteur sont en Islande."
+  },
+  "IS-R-006": {
+    "c": "payment",
+    "t": "Le code de moyen de paiement islandais 9 exige un compte bancaire à 12 chiffres (BT-84)",
+    "h": "Saisissez un numéro bancaire islandais à 12 chiffres (banque, registre 66 et numéro de compte) dans l'identifiant du compte de paiement (BT-84) lorsque le code du moyen de paiement (BT-81) est 9."
+  },
+  "IS-R-007": {
+    "c": "payment",
+    "t": "Le code de moyen de paiement islandais 42 exige un compte bancaire à 12 chiffres (BT-84)",
+    "h": "Saisissez un numéro de compte bancaire islandais à 12 chiffres dans l'identifiant du compte de paiement (BT-84) lorsque le code du moyen de paiement (BT-81) est 42."
+  },
+  "IS-R-008": {
+    "c": "format",
+    "t": "La référence de date limite finale islandaise EINDAGI (BT-122) doit utiliser le format YYYY-MM-DD",
+    "h": "Formatez l'identifiant de pièce justificative (BT-122) au format YYYY-MM-DD lorsque sa description est \"EINDAGI\"."
+  },
+  "IS-R-009": {
+    "c": "mandatory",
+    "t": "Les factures islandaises avec référence EINDAGI doivent inclure la date d'échéance de paiement (BT-9)",
+    "h": "Renseignez la date d'échéance de paiement (BT-9) dès qu'une pièce justificative portant la description \"EINDAGI\" est incluse."
+  },
+  "IS-R-010": {
+    "c": "format",
+    "t": "La date limite finale islandaise EINDAGI (BT-122) ne doit pas être antérieure à la date d'échéance (BT-9)",
+    "h": "Définissez la date EINDAGI dans l'identifiant de pièce justificative (BT-122) à une date égale ou postérieure à la date d'échéance de paiement (BT-9)."
+  },
+  "IT-R-001": {
+    "c": "format",
+    "t": "L'identifiant fiscal du vendeur italien (BT-32) doit compter de 11 à 16 caractères",
+    "h": "Modifiez l'identifiant d'immatriculation fiscale du vendeur (BT-32) des fournisseurs italiens pour qu'il comporte entre 11 et 16 caractères."
+  },
+  "IT-R-002": {
+    "c": "mandatory",
+    "t": "Les fournisseurs italiens doivent renseigner la ligne d'adresse 1 du vendeur (BT-35)",
+    "h": "Saisissez l'adresse postale dans la ligne d'adresse 1 du vendeur (BT-35) pour les fournisseurs italiens."
+  },
+  "IT-R-003": {
+    "c": "mandatory",
+    "t": "Les fournisseurs italiens doivent renseigner la ville du vendeur (BT-37)",
+    "h": "Saisissez le nom de la ville dans la ville du vendeur (BT-37) pour les fournisseurs italiens."
+  },
+  "IT-R-004": {
+    "c": "mandatory",
+    "t": "Les fournisseurs italiens doivent renseigner le code postal du vendeur (BT-38)",
+    "h": "Saisissez le code postal (CAP) dans le code postal du vendeur (BT-38) pour les fournisseurs italiens."
+  },
+  "NL-R-001": {
+    "c": "mandatory",
+    "t": "Les avoirs de fournisseurs néerlandais doivent référencer une facture antérieure (BT-25)",
+    "h": "Ajoutez une référence de facture antérieure (BG-3 / BT-25) sur les avoirs émis par des fournisseurs établis aux Pays-Bas."
+  },
+  "NL-R-002": {
+    "c": "mandatory",
+    "t": "L'adresse du fournisseur néerlandais doit inclure la rue (BT-35), la ville (BT-37) et le code postal (BT-38)",
+    "h": "Renseignez la rue (BT-35), la ville (BT-37) et le code postal (BT-38) dans l'adresse postale du fournisseur néerlandais."
+  },
+  "NL-R-003": {
+    "c": "id",
+    "t": "L'identifiant légal du fournisseur néerlandais (BT-30) doit être un numéro KVK (0106) ou OIN (0190)",
+    "h": "Définissez l'attribut schemeID de l'identifiant d'enregistrement légal du vendeur (BT-30) sur \"0106\" (KVK) ou \"0190\" (OIN) pour les fournisseurs néerlandais."
+  },
+  "NL-R-004": {
+    "c": "mandatory",
+    "t": "L'adresse de l'acheteur néerlandais domestique doit inclure la rue (BT-50), la ville (BT-52) et le code postal",
+    "h": "Renseignez la rue (BT-50), la ville (BT-52) et le code postal (BT-53) dans l'adresse postale de l'acheteur pour les échanges domestiques néerlandais."
+  },
+  "NL-R-005": {
+    "c": "id",
+    "t": "L'identifiant légal de l'acheteur néerlandais domestique (BT-47) doit être un numéro KVK (0106) ou OIN (0190)",
+    "h": "Définissez l'attribut schemeID de l'identifiant d'enregistrement légal de l'acheteur (BT-47) sur \"0106\" (KVK) ou \"0190\" (OIN) lorsque les deux parties sont aux Pays-Bas."
+  },
+  "NL-R-006": {
+    "c": "mandatory",
+    "t": "L'adresse du représentant fiscal néerlandais doit inclure la rue (BT-64), la ville (BT-66) et le code postal",
+    "h": "Renseignez la rue (BT-64), la ville (BT-66) et le code postal (BT-67) dans l'adresse postale du représentant fiscal."
+  },
+  "NL-R-007": {
+    "c": "payment",
+    "t": "Les fournisseurs néerlandais doivent fournir un moyen de paiement (BG-16) lorsqu'un paiement est dû",
+    "h": "Ajoutez les instructions de paiement (BG-16) avec le code du moyen de paiement (BT-81) lorsque le client paie le fournisseur."
+  },
+  "NL-R-008": {
+    "c": "payment",
+    "t": "Le code du moyen de paiement (BT-81) pour les échanges domestiques néerlandais doit être 30, 48, 49, 57, 58 ou 59",
+    "h": "Définissez le code du moyen de paiement (BT-81) sur 30, 48, 49, 57, 58 ou 59 lorsque le fournisseur et le client sont tous deux aux Pays-Bas."
+  },
+  "NL-R-009": {
+    "c": "mandatory",
+    "t": "Une référence de ligne de commande (BT-132) exige une référence de bon de commande au niveau du document (BT-13)",
+    "h": "Renseignez la référence du bon de commande (BT-13) au niveau du document dès qu'une ligne de facture référence une ligne de commande (BT-132)."
+  },
+  "NO-R-001": {
+    "c": "id",
+    "t": "Le numéro de TVA norvégien doit respecter le format \"NO\" + numéro d'organisation à 9 chiffres + \"MVA\"",
+    "h": "Formatez l'identifiant TVA du vendeur norvégien (BT-31) avec \"NO\", suivi de 9 chiffres et de \"MVA\"."
+  },
+  "NO-R-002": {
+    "c": "mandatory",
+    "t": "Les sociétés norvégiennes doivent faire figurer \"Foretaksregisteret\" sur la facture",
+    "h": "Incluez la mention \"Foretaksregisteret\" dans les informations légales du vendeur ou dans une note de facture pour les sociétés enregistrées en Norvège."
+  },
+  "PEPPOL-COMMON-R040": {
+    "c": "format",
+    "t": "Le code lieu-fonction GS1 (GLN) doit avoir un format et une clé de contrôle valides",
+    "h": "Vérifiez que le numéro GLN GS1 (schemeID 0088) comporte 13 chiffres et une clé de contrôle valide."
+  },
+  "PEPPOL-COMMON-R041": {
+    "c": "format",
+    "t": "Le numéro d'organisation norvégien (0192) doit respecter le format officiel",
+    "h": "Saisissez un numéro d'organisation norvégien valide à 9 chiffres muni d'une clé de contrôle Modulo 11 valide."
+  },
+  "PEPPOL-COMMON-R042": {
+    "c": "format",
+    "t": "Le numéro d'organisation CVR danois (0184) doit respecter le format officiel",
+    "h": "Saisissez un numéro CVR danois valide à 8 chiffres (ou préfixé par DK le cas échéant) muni d'une clé de contrôle valide."
+  },
+  "PEPPOL-COMMON-R043": {
+    "c": "format",
+    "t": "Le numéro d'entreprise belge (0208) doit respecter le format officiel",
+    "h": "Saisissez un numéro d'entreprise belge (KBO/BCE) valide à 10 chiffres muni d'une clé de contrôle Modulo 97 valide."
+  },
+  "PEPPOL-COMMON-R044": {
+    "c": "format",
+    "t": "Le Codice Univoco IPA italien (0201) doit respecter le format officiel",
+    "h": "Saisissez un code de bureau IPA italien (Codice Univoco Ufficio) alphanumérique valide à 6 caractères."
+  },
+  "PEPPOL-COMMON-R045": {
+    "c": "format",
+    "t": "Le code fiscal italien / Codice Fiscale (0210) doit respecter le format officiel",
+    "h": "Saisissez un Codice Fiscale italien valide composé de 16 caractères alphanumériques ou de 11 chiffres."
+  },
+  "PEPPOL-COMMON-R046": {
+    "c": "format",
+    "t": "Le code fiscal italien (Codice Fiscale) doit respecter le format officiel",
+    "h": "Saisissez un Codice Fiscale italien valide composé de 16 caractères alphanumériques ou de 11 chiffres."
+  },
+  "PEPPOL-COMMON-R047": {
+    "c": "format",
+    "t": "Le numéro de TVA italien / Partita IVA (0211) doit respecter le format officiel",
+    "h": "Saisissez une Partita IVA italienne valide au format \"IT\" suivi de 11 chiffres."
+  },
+  "PEPPOL-COMMON-R048": {
+    "c": "format",
+    "t": "Le numéro de TVA italien (Partita IVA) doit respecter le format officiel",
+    "h": "Saisissez une Partita IVA italienne valide au format \"IT\" suivi de 11 chiffres."
+  },
+  "PEPPOL-COMMON-R049": {
+    "c": "format",
+    "t": "Le numéro d'organisation suédois (0007) doit respecter le format officiel",
+    "h": "Saisissez un numéro d'organisation suédois (Organisationsnummer) valide à 10 chiffres avec une clé de contrôle de Luhn valide."
+  },
+  "PEPPOL-COMMON-R050": {
+    "c": "format",
+    "t": "Le numéro d'entreprise australien / ABN (0151) doit respecter le format officiel",
+    "h": "Saisissez un numéro d'entreprise australien (ABN) valide à 11 chiffres satisfaisant le contrôle officiel de pondération."
+  },
+  "PEPPOL-COMMON-R052": {
+    "c": "format",
+    "t": "Le numéro P danois (unité de production) doit respecter le format officiel",
+    "h": "Saisissez un numéro P danois valide à 10 chiffres de la Chambre de commerce danoise."
+  },
+  "PEPPOL-COMMON-R053": {
+    "c": "format",
+    "t": "Le numéro SE danois (ERSTORG) doit respecter le format officiel",
+    "h": "Saisissez un numéro SE danois valide à 8 chiffres (ou un numéro SE préfixé par DK)."
+  },
+  "PEPPOL-COMMON-R054": {
+    "c": "format",
+    "t": "Le numéro KVK néerlandais (0106) doit comporter 8 chiffres",
+    "h": "Formatez le numéro KVK de la Chambre de commerce néerlandaise (schemeID 0106) sur 8 chiffres sans espaces."
+  },
+  "PEPPOL-COMMON-R055": {
+    "c": "format",
+    "t": "Le numéro OIN néerlandais (0190) doit comporter 20 chiffres",
+    "h": "Formatez le numéro d'identification d'organisation néerlandais (OIN, schemeID 0190) sur 20 chiffres."
+  },
+  "PEPPOL-COMMON-R056-1": {
+    "c": "format",
+    "t": "Le numéro de TVA néerlandais (9944) doit respecter le format NL123456789B12",
+    "h": "Formatez le numéro de TVA néerlandais (schemeID 9944) avec \"NL\", 9 chiffres, \"B\" et 2 chiffres."
+  },
+  "PEPPOL-COMMON-R056-2": {
+    "c": "format",
+    "t": "Le numéro de TVA néerlandais doit respecter le format NL123456789B12",
+    "h": "Formatez le numéro de TVA néerlandais avec \"NL\", 9 chiffres, \"B\" et 2 chiffres."
+  },
+  "PEPPOL-COMMON-R057": {
+    "c": "format",
+    "t": "Le numéro d'établissement KVK néerlandais (0217) doit comporter 12 chiffres",
+    "h": "Formatez le numéro d'établissement de la Chambre de commerce néerlandaise (schemeID 0217) sur 12 chiffres."
+  },
+  "PEPPOL-COMMON-R058": {
+    "c": "format",
+    "t": "Le numéro de TVA luxembourgeois doit respecter le format officiel",
+    "h": "Formatez le numéro de TVA luxembourgeois avec \"LU\" suivi de 8 chiffres munis de chiffres de contrôle valides."
+  },
+  "PEPPOL-COMMON-R059": {
+    "c": "format",
+    "t": "Le Matricule légal luxembourgeois doit respecter le format officiel",
+    "h": "Saisissez un numéro valide du Registre des personnes morales du Luxembourg (Matricule)."
+  },
+  "PEPPOL-COMMON-R062": {
+    "c": "format",
+    "t": "Le numéro de TVA belge doit respecter le format officiel",
+    "h": "Formatez le numéro de TVA belge avec \"BE\" suivi de 10 chiffres munis d'une clé de contrôle Modulo 97 valide."
+  },
+  "PEPPOL-EN16931-F001": {
+    "c": "format",
+    "t": "Toutes les dates Peppol BIS 3.0 doivent utiliser le format YYYY-MM-DD",
+    "h": "Reformatez la date au format ISO YYYY-MM-DD, sans horodatage ni décalage de fuseau horaire."
+  },
+  "PEPPOL-EN16931-P0100": {
+    "c": "profile",
+    "t": "Le code de type de facture (BT-3) doit correspondre aux codes de facture Peppol BIS autorisés",
+    "h": "Définissez le code de type de facture (BT-3) sur un code de facture conforme au profil, tel que 380."
+  },
+  "PEPPOL-EN16931-P0101": {
+    "c": "profile",
+    "t": "Le code de type d'avoir (BT-3) doit correspondre aux codes d'avoir Peppol BIS autorisés",
+    "h": "Définissez le code de type d'avoir (BT-3) sur un code d'avoir conforme au profil, tel que 381."
+  },
+  "PEPPOL-EN16931-P0104": {
+    "c": "vat",
+    "t": "Le code d'exonération VATEX-EU-G exige la catégorie de TVA G (Exportation hors UE)",
+    "h": "Définissez le code de catégorie de TVA (BT-118) sur \"G\" lorsque vous utilisez le code de motif d'exonération VATEX-EU-G."
+  },
+  "PEPPOL-EN16931-P0105": {
+    "c": "vat",
+    "t": "Le code d'exonération VATEX-EU-O exige la catégorie de TVA O (Hors champ de TVA)",
+    "h": "Définissez le code de catégorie de TVA (BT-118) sur \"O\" lorsque vous utilisez le code de motif d'exonération VATEX-EU-O."
+  },
+  "PEPPOL-EN16931-P0106": {
+    "c": "vat",
+    "t": "Le code d'exonération VATEX-EU-IC exige la catégorie de TVA K (Livraison intracommunautaire)",
+    "h": "Définissez le code de catégorie de TVA (BT-118) sur \"K\" lorsque vous utilisez le code de motif d'exonération VATEX-EU-IC."
+  },
+  "PEPPOL-EN16931-P0107": {
+    "c": "vat",
+    "t": "Le code d'exonération VATEX-EU-AE exige la catégorie de TVA AE (Autoliquidation)",
+    "h": "Définissez le code de catégorie de TVA (BT-118) sur \"AE\" lorsque vous utilisez le code de motif d'exonération VATEX-EU-AE."
+  },
+  "PEPPOL-EN16931-P0108": {
+    "c": "vat",
+    "t": "Le code d'exonération VATEX-EU-D exige la catégorie de TVA E (Exonéré de TVA)",
+    "h": "Définissez le code de catégorie de TVA (BT-118) sur \"E\" lorsque vous utilisez le code de motif d'exonération VATEX-EU-D."
+  },
+  "PEPPOL-EN16931-P0109": {
+    "c": "vat",
+    "t": "Le code d'exonération VATEX-EU-F exige la catégorie de TVA E (Exonéré de TVA)",
+    "h": "Définissez le code de catégorie de TVA (BT-118) sur \"E\" lorsque vous utilisez le code de motif d'exonération VATEX-EU-F."
+  },
+  "PEPPOL-EN16931-P0110": {
+    "c": "vat",
+    "t": "Le code d'exonération VATEX-EU-I exige la catégorie de TVA E (Exonéré de TVA)",
+    "h": "Définissez le code de catégorie de TVA (BT-118) sur \"E\" lorsque vous utilisez le code de motif d'exonération VATEX-EU-I."
+  },
+  "PEPPOL-EN16931-P0111": {
+    "c": "vat",
+    "t": "Le code d'exonération VATEX-EU-J exige la catégorie de TVA E (Exonéré de TVA)",
+    "h": "Définissez le code de catégorie de TVA (BT-118) sur \"E\" lorsque vous utilisez le code de motif d'exonération VATEX-EU-J."
+  },
+  "PEPPOL-EN16931-P0112": {
+    "c": "profile",
+    "t": "Les codes de type de facture 326 et 384 sont réservés aux factures domestiques allemandes",
+    "h": "Modifiez le code de type de facture (BT-3) pour ne pas utiliser 326 ni 384, sauf si le vendeur et l'acheteur sont tous deux des entités allemandes."
+  },
+  "PEPPOL-EN16931-R001": {
+    "c": "profile",
+    "t": "Le type de processus métier (BT-23) doit être renseigné",
+    "h": "Renseignez l'identifiant du type de processus métier Peppol (BT-23)."
+  },
+  "PEPPOL-EN16931-R002": {
+    "c": "profile",
+    "t": "Une seule note au niveau du document (BG-1) est autorisée hors échanges domestiques allemands",
+    "h": "Regroupez les notes de facture au niveau du document (BG-1 / BT-22) en une seule note, sauf si les deux parties sont des entités allemandes."
+  },
+  "PEPPOL-EN16931-R003": {
+    "c": "mandatory",
+    "t": "La référence acheteur (BT-10) ou la référence du bon de commande (BT-13) est obligatoire",
+    "h": "Renseignez soit la référence acheteur (BT-10), soit la référence du bon de commande (BT-13)."
+  },
+  "PEPPOL-EN16931-R004": {
+    "c": "profile",
+    "t": "L'identifiant de spécification (BT-24) doit correspondre à l'URN Peppol BIS Billing 3.0",
+    "h": "Définissez l'identifiant de spécification (BT-24) sur \"urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0\"."
+  },
+  "PEPPOL-EN16931-R005": {
+    "c": "code",
+    "t": "La devise comptable de la TVA (BT-6) doit différer de la devise de la facture (BT-5)",
+    "h": "Supprimez le code devise comptable de la TVA (BT-6) ou sélectionnez une devise différente du code devise de la facture (BT-5)."
+  },
+  "PEPPOL-EN16931-R007": {
+    "c": "profile",
+    "t": "Le processus métier (BT-23) doit respecter le format URN de facturation Peppol",
+    "h": "Définissez le type de processus métier (BT-23) sur \"urn:fdc:peppol.eu:2017:poacc:billing:NN:1.0\" avec le numéro de processus NN sur 2 chiffres."
+  },
+  "PEPPOL-EN16931-R008": {
+    "c": "schema",
+    "t": "Le fichier XML de la facture ne doit contenir aucun élément vide",
+    "h": "Supprimez tous les éléments XML vides ou renseignez-les avec des valeurs valides."
+  },
+  "PEPPOL-EN16931-R010": {
+    "c": "mandatory",
+    "t": "L'adresse électronique de l'acheteur (BT-49) doit être renseignée",
+    "h": "Renseignez l'adresse électronique de l'acheteur (BT-49) accompagnée de son attribut schemeID."
+  },
+  "PEPPOL-EN16931-R020": {
+    "c": "mandatory",
+    "t": "L'adresse électronique du vendeur (BT-34) doit être renseignée",
+    "h": "Renseignez l'adresse électronique du vendeur (BT-34) accompagnée de son attribut schemeID."
+  },
+  "PEPPOL-EN16931-R040": {
+    "c": "math",
+    "t": "Le montant d'une remise ou majoration doit égaler le montant de base multiplié par le pourcentage",
+    "h": "Recalculez le montant de la remise ou de la majoration en multipliant le montant de base par le pourcentage divisé par 100."
+  },
+  "PEPPOL-EN16931-R041": {
+    "c": "mandatory",
+    "t": "Le montant de base d'une remise ou majoration est requis lorsqu'un pourcentage est indiqué",
+    "h": "Renseignez le montant de base de la remise ou de la majoration (BT-93, BT-100, BT-137 ou BT-142) dès qu'un pourcentage est spécifié."
+  },
+  "PEPPOL-EN16931-R042": {
+    "c": "mandatory",
+    "t": "Le pourcentage d'une remise ou majoration est requis lorsqu'un montant de base est indiqué",
+    "h": "Renseignez le pourcentage de la remise ou de la majoration (BT-94, BT-101, BT-138 ou BT-143) dès qu'un montant de base est spécifié."
+  },
+  "PEPPOL-EN16931-R043": {
+    "c": "code",
+    "t": "Le ChargeIndicator d'une remise ou majoration doit valoir strictement \"true\" ou \"false\"",
+    "h": "Définissez la valeur ChargeIndicator d'AllowanceCharge strictement en minuscules sur \"true\" (majoration) ou \"false\" (remise)."
+  },
+  "PEPPOL-EN16931-R043-1": {
+    "c": "code",
+    "t": "Le ChargeIndicator d'une remise ou majoration de document doit valoir \"true\" ou \"false\"",
+    "h": "Définissez le ChargeIndicator d'AllowanceCharge au niveau du document strictement sur \"true\" ou \"false\"."
+  },
+  "PEPPOL-EN16931-R043-2": {
+    "c": "code",
+    "t": "Le ChargeIndicator d'une remise ou majoration de ligne doit valoir \"true\" ou \"false\"",
+    "h": "Définissez le ChargeIndicator d'AllowanceCharge au niveau de la ligne strictement sur \"true\" ou \"false\"."
+  },
+  "PEPPOL-EN16931-R044": {
+    "c": "code",
+    "t": "Les majorations au niveau du prix sont interdites ; ChargeIndicator doit valoir \"false\"",
+    "h": "Définissez le ChargeIndicator d'AllowanceCharge au niveau du prix sur \"false\" (seules les remises sur prix sont autorisées)."
+  },
+  "PEPPOL-EN16931-R046": {
+    "c": "math",
+    "t": "Le prix net de l'article (BT-146) doit égaler le prix brut (BT-148) moins la remise (BT-147)",
+    "h": "Recalculez le prix net de l'article (BT-146) en soustrayant la remise sur le prix de l'article (BT-147) du prix brut de l'article (BT-148)."
+  },
+  "PEPPOL-EN16931-R051": {
+    "c": "code",
+    "t": "Tous les attributs de devise doivent correspondre à BT-5 sauf la TVA en devise comptable (BT-111)",
+    "h": "Définissez chaque attribut currencyID pour qu'il corresponde au code devise de la facture (BT-5), sauf pour le montant total de TVA en devise comptable (BT-111)."
+  },
+  "PEPPOL-EN16931-R053": {
+    "c": "schema",
+    "t": "Fournissez un seul bloc TaxTotal contenant les sous-totaux de TVA (BG-23)",
+    "h": "Conservez exactement un bloc TaxTotal contenant les entrées TaxSubtotal (BG-23) dans la devise de la facture."
+  },
+  "PEPPOL-EN16931-R054": {
+    "c": "schema",
+    "t": "Fournissez un bloc TaxTotal sans sous-totaux lorsque la devise comptable de TVA (BT-6) est utilisée",
+    "h": "Incluez exactement un bloc TaxTotal secondaire sans entrées TaxSubtotal lorsque le code devise comptable de la TVA (BT-6) est renseigné."
+  },
+  "PEPPOL-EN16931-R055": {
+    "c": "math",
+    "t": "La TVA totale (BT-110) et la TVA en devise comptable (BT-111) doivent avoir le même signe",
+    "h": "Vérifiez que le montant total de TVA de la facture (BT-110) et le montant de TVA en devise comptable (BT-111) sont tous deux positifs, tous deux négatifs ou tous deux nuls."
+  },
+  "PEPPOL-EN16931-R061": {
+    "c": "payment",
+    "t": "Le paiement par prélèvement bancaire exige une référence de mandat (BT-89)",
+    "h": "Renseignez la référence du mandat (BT-89) dans le groupe de prélèvement bancaire (BG-19)."
+  },
+  "PEPPOL-EN16931-R080": {
+    "c": "schema",
+    "t": "Une seule référence de projet (BT-11) est autorisée au niveau du document",
+    "h": "Supprimez les éléments de référence de projet excédentaires afin qu'au plus une référence de projet (BT-11) figure au niveau du document."
+  },
+  "PEPPOL-EN16931-R100": {
+    "c": "schema",
+    "t": "Un seul identifiant d'objet facturé (BT-128) est autorisé par ligne",
+    "h": "Conservez au plus un identifiant d'objet facturé (BT-128) par ligne de facture (BG-25)."
+  },
+  "PEPPOL-EN16931-R101": {
+    "c": "code",
+    "t": "Une référence de document de ligne (BT-128) ne peut référencer qu'un objet facturé",
+    "h": "Définissez DocumentTypeCode sur \"130\" sur le DocumentReference de niveau ligne afin qu'il désigne un identifiant d'objet facturé (BT-128)."
+  },
+  "PEPPOL-EN16931-R110": {
+    "c": "format",
+    "t": "La date de début de période de ligne (BT-134) doit être comprise dans la période de facturation (BG-14)",
+    "h": "Ajustez la date de début de période de la ligne de facture (BT-134) pour qu'elle soit égale ou postérieure à la date de début de la période de facturation (BT-73)."
+  },
+  "PEPPOL-EN16931-R111": {
+    "c": "format",
+    "t": "La date de fin de période de ligne (BT-135) doit être comprise dans la période de facturation (BG-14)",
+    "h": "Ajustez la date de fin de période de la ligne de facture (BT-135) pour qu'elle soit égale ou antérieure à la date de fin de la période de facturation (BT-74)."
+  },
+  "PEPPOL-EN16931-R120": {
+    "c": "math",
+    "t": "Le montant net de ligne (BT-131) doit égaler quantité × prix net plus majorations et moins remises de ligne",
+    "h": "Recalculez le montant net de la ligne de facture (BT-131) selon la formule : quantité facturée (BT-129) * (prix net de l'article (BT-146) / quantité de base (BT-149)) + majorations de ligne - remises de ligne."
+  },
+  "PEPPOL-EN16931-R121": {
+    "c": "math",
+    "t": "La quantité de base du prix de l'article (BT-149) doit être supérieure à zéro",
+    "h": "Définissez la quantité de base du prix de l'article (BT-149) sur un nombre positif strictement supérieur à zéro."
+  },
+  "PEPPOL-EN16931-R130": {
+    "c": "code",
+    "t": "L'unité de quantité de base du prix (BT-150) doit correspondre à l'unité de quantité facturée (BT-130)",
+    "h": "Définissez le code d'unité de la quantité de base du prix (BT-150) sur la même valeur que le code d'unité de mesure de la quantité facturée (BT-130)."
+  },
+  "PEPPOL-EN16931-R141": {
+    "c": "schema",
+    "t": "L'acheteur de l'avoir (BG-7) doit contenir exactement un bloc de partie",
+    "h": "Vérifiez que le groupe acheteur de l'avoir (BG-7) contient exactement un élément de détails de partie."
+  },
+  "PEPPOL-EN16931-R142": {
+    "c": "schema",
+    "t": "L'acheteur de l'avoir (BG-7) doit contenir exactement un bloc d'entité légale",
+    "h": "Vérifiez que le bloc de partie acheteur (BG-7) contient exactement un groupe d'entité légale."
+  },
+  "PEPPOL-EN16931-R143": {
+    "c": "mandatory",
+    "t": "L'entité légale de l'acheteur de l'avoir doit contenir exactement un nom d'acheteur (BT-44)",
+    "h": "Renseignez exactement un nom de l'acheteur (BT-44) dans le bloc d'entité légale de l'acheteur sur l'avoir."
+  },
+  "PEPPOL-EN16931-R144": {
+    "c": "mandatory",
+    "t": "Le régime fiscal de l'acheteur de l'avoir doit contenir exactement un identifiant de schéma",
+    "h": "Renseignez exactement un identifiant de régime fiscal (tel que \"VAT\") dans le régime fiscal de l'acheteur sur l'avoir."
+  },
+  "PEPPOL-EN16931-R145": {
+    "c": "mandatory",
+    "t": "Le régime fiscal de l'acheteur de l'avoir doit contenir exactement un identifiant TVA acheteur (BT-48)",
+    "h": "Renseignez exactement un identifiant TVA de l'acheteur (BT-48) dans le régime fiscal de l'acheteur sur l'avoir."
+  },
+  "PEPPOL-EN16931-R146": {
+    "c": "mandatory",
+    "t": "L'acheteur de l'avoir (BG-7) doit contenir exactement une adresse postale (BG-8)",
+    "h": "Renseignez exactement une adresse postale de l'acheteur (BG-8) sur l'avoir."
+  },
+  "PEPPOL-EN16931-R148": {
+    "c": "mandatory",
+    "t": "L'adresse postale de l'acheteur de l'avoir (BG-8) doit contenir exactement un pays",
+    "h": "Renseignez exactement un groupe pays dans l'adresse postale de l'acheteur (BG-8) sur l'avoir."
+  },
+  "PEPPOL-EN16931-R149": {
+    "c": "mandatory",
+    "t": "L'adresse de l'acheteur de l'avoir doit contenir un code pays acheteur (BT-55)",
+    "h": "Renseignez exactement un code pays ISO de l'acheteur (BT-55) dans l'adresse postale de l'acheteur sur l'avoir."
+  },
+  "PEPPOL-EN16931-R150": {
+    "c": "mandatory",
+    "t": "L'acheteur de l'avoir (BG-7) doit contenir une adresse électronique (BT-49)",
+    "h": "Renseignez exactement une adresse électronique de l'acheteur (BT-49) sur l'avoir."
+  },
+  "PEPPOL-EN16931-R151": {
+    "c": "schema",
+    "t": "Le vendeur de l'avoir (BG-4) doit contenir exactement un bloc de partie",
+    "h": "Vérifiez que le groupe vendeur de l'avoir (BG-4) contient exactement un élément de détails de partie."
+  },
+  "PEPPOL-EN16931-R152": {
+    "c": "schema",
+    "t": "Le vendeur de l'avoir (BG-4) doit contenir exactement un bloc d'entité légale",
+    "h": "Vérifiez que le bloc de partie vendeur (BG-4) contient exactement un groupe d'entité légale."
+  },
+  "PEPPOL-EN16931-R153": {
+    "c": "mandatory",
+    "t": "L'entité légale du vendeur de l'avoir doit contenir un nom de vendeur (BT-27)",
+    "h": "Renseignez exactement un nom du vendeur (BT-27) dans le bloc d'entité légale du vendeur sur l'avoir."
+  },
+  "PEPPOL-EN16931-R154": {
+    "c": "mandatory",
+    "t": "Le régime fiscal du vendeur de l'avoir doit contenir exactement un identifiant de schéma",
+    "h": "Renseignez exactement un identifiant de régime fiscal (tel que \"VAT\") dans le régime fiscal du vendeur sur l'avoir."
+  },
+  "PEPPOL-EN16931-R155": {
+    "c": "mandatory",
+    "t": "Le régime fiscal du vendeur de l'avoir doit contenir un identifiant TVA ou fiscal (BT-31/BT-32)",
+    "h": "Renseignez exactement un identifiant TVA du vendeur (BT-31) ou un identifiant d'immatriculation fiscale (BT-32) dans le régime fiscal du vendeur sur l'avoir."
+  },
+  "PEPPOL-EN16931-R156": {
+    "c": "mandatory",
+    "t": "Le vendeur de l'avoir (BG-4) doit contenir exactement une adresse postale (BG-5)",
+    "h": "Renseignez exactement une adresse postale du vendeur (BG-5) sur l'avoir."
+  },
+  "PEPPOL-EN16931-R158": {
+    "c": "mandatory",
+    "t": "L'adresse postale du vendeur de l'avoir (BG-5) doit contenir un pays",
+    "h": "Renseignez exactement un groupe pays dans l'adresse postale du vendeur (BG-5) sur l'avoir."
+  },
+  "PEPPOL-EN16931-R159": {
+    "c": "mandatory",
+    "t": "L'adresse du vendeur de l'avoir doit contenir un code pays vendeur (BT-40)",
+    "h": "Renseignez exactement un code pays ISO du vendeur (BT-40) dans l'adresse postale du vendeur sur l'avoir."
+  },
+  "PEPPOL-EN16931-R160": {
+    "c": "mandatory",
+    "t": "Le vendeur de l'avoir (BG-4) doit contenir une adresse électronique (BT-34)",
+    "h": "Renseignez exactement une adresse électronique du vendeur (BT-34) sur l'avoir."
+  },
+  "PEPPOL-EN16931-R161": {
+    "c": "mandatory",
+    "t": "La référence externe d'une pièce justificative de l'avoir doit contenir un URI (BT-124)",
+    "h": "Renseignez exactement un URI d'emplacement du document externe (BT-124) dans chaque référence de pièce jointe externe sur l'avoir."
+  },
+  "PEPPOL-EN16931-R162": {
+    "c": "vat",
+    "t": "Chaque remise ou majoration au niveau du document de l'avoir doit comporter un groupe de catégorie de TVA",
+    "h": "Renseignez exactement un bloc de catégorie de TVA dans chaque remise ou majoration au niveau du document (BG-20/BG-21) sur l'avoir."
+  },
+  "PEPPOL-EN16931-R164": {
+    "c": "vat",
+    "t": "La catégorie de TVA d'une remise ou majoration de l'avoir doit contenir un identifiant de régime fiscal",
+    "h": "Renseignez exactement un identifiant de régime fiscal (tel que \"VAT\") dans la catégorie de TVA de chaque remise ou majoration au niveau du document sur l'avoir."
+  },
+  "PEPPOL-EN16931-R165": {
+    "c": "vat",
+    "t": "Chaque remise ou majoration de l'avoir doit contenir un code de catégorie de TVA (BT-95/BT-102)",
+    "h": "Renseignez exactement un code de catégorie de TVA (BT-95 ou BT-102) dans chaque remise ou majoration au niveau du document sur l'avoir."
+  },
+  "PEPPOL-EN16931-R166": {
+    "c": "schema",
+    "t": "La référence de facturation de l'avoir (BG-3) doit contenir une référence de facture",
+    "h": "Vérifiez que chaque groupe de référence de facture antérieure (BG-3) sur l'avoir contient exactement une référence de facture."
+  },
+  "PEPPOL-EN16931-R167": {
+    "c": "mandatory",
+    "t": "La référence d'objet d'une ligne d'avoir doit contenir un code de type de document",
+    "h": "Renseignez exactement un code de type de document (tel que \"130\") dans chaque référence d'objet de ligne d'avoir."
+  },
+  "PEPPOL-EN16931-R168": {
+    "c": "mandatory",
+    "t": "Chaque ligne d'avoir (BG-25) doit contenir exactement un bloc d'article (BG-31)",
+    "h": "Vérifiez que chaque ligne d'avoir (BG-25) contient exactement un groupe d'informations sur l'article (BG-31)."
+  },
+  "aligned-ibrp-001-ae": {
+    "c": "profile",
+    "t": "Le taux normal de TVA aux EAU doit être de 5 %",
+    "h": "Définissez le taux de la catégorie 'S' sur 5."
+  },
+  "aligned-ibrp-ae-08-ae": {
+    "c": "math",
+    "t": "Vérification requise pour IBT-095, IBT-096",
+    "h": "Vérifiez et corrigez IBT-095, IBT-096 selon la spécification."
+  },
+  "aligned-ibrp-ae-09-ae": {
+    "c": "vat",
+    "t": "Vérification requise pour IBT-117, IBT-118",
+    "h": "Vérifiez et corrigez IBT-117, IBT-118 selon la spécification."
+  },
+  "aligned-ibrp-o-11-ae": {
+    "c": "vat",
+    "t": "Vérification requise pour IBT-118, IBT-119",
+    "h": "Vérifiez et corrigez IBT-118, IBT-119 selon la spécification."
+  },
+  "aligned-ibrp-s-10": {
+    "c": "vat",
+    "t": "Vérification requise pour IBT-185, IBT-186",
+    "h": "Vérifiez et corrigez IBT-185, IBT-186 selon la spécification."
+  },
+  "ibr-001-ae": {
+    "c": "code",
+    "t": "Numéro TRN vendeur EAU invalide",
+    "h": "Saisissez un numéro TRN émirati valide de 15 chiffres commençant par 100."
+  },
+  "ibr-055-ae": {
+    "c": "mandatory",
+    "t": "Vérification requise pour IBT-003",
+    "h": "Vérifiez et corrigez IBT-003 selon la spécification."
+  },
+  "ibr-co-10": {
+    "c": "math",
+    "t": "Total des lignes (IBT-106) différent de la somme des lignes",
+    "h": "Vérifiez IBT-131 et ajustez IBT-106."
+  },
+  "ibr-co-13": {
+    "c": "math",
+    "t": "Total HT (IBT-109) incohérent",
+    "h": "IBT-109 doit être égal à IBT-106 − IBT-107 + IBT-108."
+  },
+  "ibr-co-15": {
+    "c": "math",
+    "t": "Total TTC (IBT-112) différent du total HT + TVA",
+    "h": "IBT-112 doit être égal à IBT-109 + IBT-110."
+  },
+  "ibr-co-16": {
+    "c": "math",
+    "t": "Net à payer (IBT-115) incohérent",
+    "h": "IBT-115 doit être égal à IBT-112 − IBT-113 + IBT-114."
+  }
+}

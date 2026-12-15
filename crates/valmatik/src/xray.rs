@@ -7,6 +7,9 @@
 use super::*;
 #[path = "xray_profile.rs"]
 mod profile;
+#[path = "xray_math.rs"]
+mod math;
+pub use math::{MathProof, ProofTerm};
 pub use profile::detect_profile;
 use std::fmt::Write;
 use valmatik_rules::schematron::json_escape;
@@ -55,6 +58,7 @@ pub struct Inspection {
     pub kind: &'static str,
     pub report: ValidationReportV2,
     pub cells: Vec<Cell>,
+    pub proofs: Vec<MathProof>,
 }
 
 fn label(raw: &[u8], t: &DocumentTape, i: usize) -> String {
@@ -90,68 +94,6 @@ fn label(raw: &[u8], t: &DocumentTape, i: usize) -> String {
         _ => return name.into_owned(),
     }
     .into()
-}
-
-/// Read-only diagnostic provenance for UBL BR-CO-10 (`BT-106 = sum(BT-131)`).
-/// Identifies the header total node, contributing line nodes, and exact decimal sum
-/// without mutating or generating replacement patches.
-fn diagnose_line_total_blame(
-    raw: &[u8],
-    t: &DocumentTape,
-    target: usize,
-) -> Option<(String, Vec<u32>)> {
-    let tag = |i: usize| t.local_name_slice(raw, i);
-    let parent = |i: usize| t.parents[i] as usize;
-    let currency = |i: usize| {
-        let m = t.spans[i];
-        (m.attr_first as usize..m.attr_first as usize + m.attr_count as usize)
-            .find(|&j| t.attr_local_name(raw, j) == b"currencyID")
-            .map(|j| t.attr_string_value(raw, j).into_owned())
-    };
-    if target >= t.len()
-        || tag(target) != b"LineExtensionAmount"
-        || parent(target) >= t.len()
-        || tag(parent(target)) != b"LegalMonetaryTotal"
-        || parent(parent(target)) != 0
-    {
-        return None;
-    }
-    let unit = currency(target);
-    let mut sum = VmDecimal::ZERO;
-    let mut ids = Vec::new();
-    let mut lines = 0;
-    let mut headers = 0;
-    for i in 1..t.len() {
-        let p = parent(i);
-        if p == 0 && matches!(tag(i), b"InvoiceLine" | b"CreditNoteLine") {
-            lines += 1;
-        }
-        if tag(i) != b"LineExtensionAmount" || p >= t.len() {
-            continue;
-        }
-        if tag(p) == b"LegalMonetaryTotal" {
-            headers += 1;
-        }
-        if parent(p) != 0 || !matches!(tag(p), b"InvoiceLine" | b"CreditNoteLine") {
-            continue;
-        }
-        if currency(i) != unit
-            || currency(i).as_deref() == Some("")
-            || ids.last().is_some_and(|&v| parent(v as usize) == p)
-        {
-            return None;
-        }
-        let n = VmDecimal::parse_str(t.element_string_value(raw, i).trim())?;
-        if n.normalize().scale > 2 {
-            return None;
-        }
-        sum = sum.checked_add(n)?;
-        ids.push(i as u32);
-    }
-    if ids.is_empty() || ids.len() != lines || headers != 1 {
-        return None;
-    }
-    Some((sum.format_fixed_2(), ids))
 }
 
 fn syntax(raw: &[u8], t: &DocumentTape, pos: usize, code: &str, msg: &str) -> RichViolation {
@@ -255,27 +197,11 @@ pub fn inspect(p: &ValMatikPipeline, input: &[u8]) -> Result<Inspection, String>
             }
         }
     };
-    if report.node_count > 0 {
-        for v in &mut report.violations {
-            if v.id != "BR-CO-10" {
-                continue;
-            }
-            let Some((target, (expected_sum, ids))) =
-                (1..t.len()).find_map(|i| diagnose_line_total_blame(b, &t, i).map(|r| (i, r)))
-            else {
-                continue;
-            };
-            v.spans = Locations::capture(b, &t, target, None, &ids, false);
-            let Some(span) = v.value_span else { continue };
-            v.line = span.line;
-            v.end_line = span.end_line;
-            v.column = span.column;
-            v.focal_xpath = t.build_svrl_and_pretty_xpath(b, target).1;
-            v.actual_value = Some(source[span.byte_start..span.byte_end].into());
-            v.expected_value = Some(expected_sum);
-            v.formula_hint = Some("BT-106 = Σ BT-131".into());
-        }
-    }
+    let proofs = if report.node_count > 0 {
+        math::analyze_math_proofs(b, &t, &mut report.violations)
+    } else {
+        Vec::new()
+    };
     let mut cells = Vec::new();
     if report.node_count > 0 {
         let ids: std::collections::HashSet<u32> = report
@@ -324,6 +250,7 @@ pub fn inspect(p: &ValMatikPipeline, input: &[u8]) -> Result<Inspection, String>
         kind,
         report,
         cells,
+        proofs,
     })
 }
 
@@ -349,15 +276,22 @@ impl Inspection {
             })
             .collect::<Vec<_>>()
             .join(",");
+        let proofs = self
+            .proofs
+            .iter()
+            .map(MathProof::json)
+            .collect::<Vec<_>>()
+            .join(",");
         format!(
-            r#"{{"envelope":{},"profile":{},"renderedPdfFields":[],"layers":{},"engineVersion":{},"sourceKind":{},"report":{},"cells":[{}],"patch":null}}"#,
+            r#"{{"envelope":{},"profile":{},"renderedPdfFields":[],"layers":{},"engineVersion":{},"sourceKind":{},"report":{},"cells":[{}],"proofs":[{}],"patch":null}}"#,
             self.envelope,
             self.profile_json,
             self.rules,
             q(ENGINE_VERSION),
             q(self.kind),
             self.report.to_valmatik_json(),
-            cells
+            cells,
+            proofs
         )
     }
 

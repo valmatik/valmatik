@@ -1,0 +1,1077 @@
+{
+  "BR-01": {
+    "c": "profile",
+    "t": "Brak identyfikatora specyfikacji (BT-24)",
+    "h": "Dodaj poprawny element CustomizationID określający standard faktury."
+  },
+  "BR-02": {
+    "c": "mandatory",
+    "t": "Brak numeru faktury (BT-1)",
+    "h": "Wpisz unikalny numer faktury w nagłówku dokumentu."
+  },
+  "BR-03": {
+    "c": "mandatory",
+    "t": "Brak daty wystawienia faktury (BT-2)",
+    "h": "Podaj datę wystawienia w formacie RRRR-MM-DD."
+  },
+  "BR-04": {
+    "c": "code",
+    "t": "Brak kodu rodzaju faktury (BT-3)",
+    "h": "Ustaw kod typu dokumentu (np. 380 dla faktury, 381 dla korekty)."
+  },
+  "BR-05": {
+    "c": "code",
+    "t": "Brak waluty faktury (BT-5)",
+    "h": "Podaj 3-literowy kod waluty ISO 4217, np. EUR lub PLN."
+  },
+  "BR-06": {
+    "c": "mandatory",
+    "t": "Brak nazwy sprzedawcy (BT-27)",
+    "h": "Podaj pełną nazwę prawną sprzedawcy."
+  },
+  "BR-07": {
+    "c": "mandatory",
+    "t": "Brak nazwy nabywcy (BT-44)",
+    "h": "Podaj nazwę prawną nabywcy."
+  },
+  "BR-08": {
+    "c": "mandatory",
+    "t": "Brak adresu sprzedawcy (BG-5)",
+    "h": "Dodaj blok adresu pocztowego sprzedawcy."
+  },
+  "BR-09": {
+    "c": "mandatory",
+    "t": "Brak kodu kraju sprzedawcy (BT-40)",
+    "h": "Podaj 2-literowy kod kraju ISO sprzedawcy (np. PL, DE)."
+  },
+  "BR-10": {
+    "c": "mandatory",
+    "t": "Brak adresu nabywcy (BG-8)",
+    "h": "Dodaj blok adresu pocztowego nabywcy."
+  },
+  "BR-11": {
+    "c": "mandatory",
+    "t": "Brak kodu kraju nabywcy (BT-55)",
+    "h": "Podaj 2-literowy kod kraju ISO nabywcy."
+  },
+  "BR-12": {
+    "c": "mandatory",
+    "t": "Brak sumy wartości netto pozycji (BT-106)",
+    "h": "Dodaj sumę pozycji netto (BT-106) w podsumowaniu kwot."
+  },
+  "BR-13": {
+    "c": "mandatory",
+    "t": "Brak kwoty netto faktury (BT-109)",
+    "h": "Podaj łączną wartość netto bez VAT (BT-109)."
+  },
+  "BR-14": {
+    "c": "mandatory",
+    "t": "Brak kwoty brutto faktury (BT-112)",
+    "h": "Podaj łączną wartość brutto z VAT (BT-112)."
+  },
+  "BR-15": {
+    "c": "mandatory",
+    "t": "Brak kwoty do zapłaty (BT-115)",
+    "h": "Podaj końcową kwotę do zapłaty (BT-115)."
+  },
+  "BR-16": {
+    "c": "mandatory",
+    "t": "Faktura musi zawierać co najmniej jedną pozycję (BG-25)",
+    "h": "Dodaj przynajmniej jedną pozycję faktury."
+  },
+  "BR-17": {
+    "c": "mandatory",
+    "t": "Wymagana korekta pola BG-10, BG-4",
+    "h": "Sprawdź i popraw wartość BG-10, BG-4 zgodnie ze standardem."
+  },
+  "BR-18": {
+    "c": "mandatory",
+    "t": "Wymagana korekta pola BG-11, BG-4",
+    "h": "Sprawdź i popraw wartość BG-11, BG-4 zgodnie ze standardem."
+  },
+  "BR-19": {
+    "c": "mandatory",
+    "t": "Wymagana korekta pola BG-11, BG-12",
+    "h": "Sprawdź i popraw wartość BG-11, BG-12 zgodnie ze standardem."
+  },
+  "BR-20": {
+    "c": "mandatory",
+    "t": "Brak wymaganego pola: BG-11, BG-12",
+    "h": "Dodaj poprawną wartość w polu BG-11, BG-12."
+  },
+  "BR-21": {
+    "c": "mandatory",
+    "t": "Brak numeru pozycji faktury (BT-126)",
+    "h": "Nadaj każdej pozycji unikalny identyfikator."
+  },
+  "BR-22": {
+    "c": "mandatory",
+    "t": "Brak ilości na pozycji (BT-129)",
+    "h": "Podaj ilość fakturowaną w każdej pozycji."
+  },
+  "BR-23": {
+    "c": "code",
+    "t": "Brak jednostki miary pozycji (BT-130)",
+    "h": "Dodaj poprawny kod jednostki miary unitCode (np. C62)."
+  },
+  "BR-24": {
+    "c": "mandatory",
+    "t": "Brak kwoty netto pozycji (BT-131)",
+    "h": "Podaj wartość netto każdej pozycji."
+  },
+  "BR-25": {
+    "c": "mandatory",
+    "t": "Brak nazwy towaru lub usługi (BT-153)",
+    "h": "Podaj nazwę produktu lub usługi na pozycji."
+  },
+  "BR-26": {
+    "c": "mandatory",
+    "t": "Brak ceny jednostkowej netto (BT-146)",
+    "h": "Podaj cenę jednostkową netto pozycji."
+  },
+  "BR-27": {
+    "c": "math",
+    "t": "Cena jednostkowa netto (BT-146) nie może być ujemna",
+    "h": "Użyj ceny nieujemnej; korekty wykazuj ujemną ilością."
+  },
+  "BR-28": {
+    "c": "math",
+    "t": "Wymagana korekta pola BT-148",
+    "h": "Sprawdź i popraw wartość BT-148 zgodnie ze standardem."
+  },
+  "BR-29": {
+    "c": "format",
+    "t": "Wymagana korekta pola BT-73, BT-74",
+    "h": "Sprawdź i popraw wartość BT-73, BT-74 zgodnie ze standardem."
+  },
+  "BR-30": {
+    "c": "format",
+    "t": "Wymagana korekta pola BT-134, BT-135",
+    "h": "Sprawdź i popraw wartość BT-134, BT-135 zgodnie ze standardem."
+  },
+  "BR-31": {
+    "c": "mandatory",
+    "t": "Brak wymaganego pola: BG-20, BT-92",
+    "h": "Dodaj poprawną wartość w polu BG-20, BT-92."
+  },
+  "BR-32": {
+    "c": "vat",
+    "t": "Brak wymaganego pola: BG-20, BT-95",
+    "h": "Dodaj poprawną wartość w polu BG-20, BT-95."
+  },
+  "BR-33": {
+    "c": "mandatory",
+    "t": "Brak wymaganego pola: BG-20, BT-97",
+    "h": "Dodaj poprawną wartość w polu BG-20, BT-97."
+  },
+  "BR-36": {
+    "c": "mandatory",
+    "t": "Brak wymaganego pola: BG-21, BT-99",
+    "h": "Dodaj poprawną wartość w polu BG-21, BT-99."
+  },
+  "BR-37": {
+    "c": "vat",
+    "t": "Brak wymaganego pola: BG-21, BT-102",
+    "h": "Dodaj poprawną wartość w polu BG-21, BT-102."
+  },
+  "BR-38": {
+    "c": "mandatory",
+    "t": "Brak wymaganego pola: BG-21, BT-104",
+    "h": "Dodaj poprawną wartość w polu BG-21, BT-104."
+  },
+  "BR-41": {
+    "c": "mandatory",
+    "t": "Brak wymaganego pola: BG-27, BT-136",
+    "h": "Dodaj poprawną wartość w polu BG-27, BT-136."
+  },
+  "BR-42": {
+    "c": "mandatory",
+    "t": "Brak wymaganego pola: BG-27, BT-139",
+    "h": "Dodaj poprawną wartość w polu BG-27, BT-139."
+  },
+  "BR-43": {
+    "c": "mandatory",
+    "t": "Brak wymaganego pola: BG-28, BT-141",
+    "h": "Dodaj poprawną wartość w polu BG-28, BT-141."
+  },
+  "BR-45": {
+    "c": "vat",
+    "t": "Brak wymaganego pola: BG-23, BT-116",
+    "h": "Dodaj poprawną wartość w polu BG-23, BT-116."
+  },
+  "BR-46": {
+    "c": "vat",
+    "t": "Brak wymaganego pola: BG-23, BT-117",
+    "h": "Dodaj poprawną wartość w polu BG-23, BT-117."
+  },
+  "BR-47": {
+    "c": "vat",
+    "t": "Wymagana korekta pola BG-23, BT-118",
+    "h": "Sprawdź i popraw wartość BG-23, BT-118 zgodnie ze standardem."
+  },
+  "BR-48": {
+    "c": "vat",
+    "t": "Brak wymaganego pola: BG-23, BT-119",
+    "h": "Dodaj poprawną wartość w polu BG-23, BT-119."
+  },
+  "BR-49": {
+    "c": "payment",
+    "t": "Wymagana korekta pola BG-16, BT-81",
+    "h": "Sprawdź i popraw wartość BG-16, BT-81 zgodnie ze standardem."
+  },
+  "BR-50": {
+    "c": "payment",
+    "t": "Wymagana korekta pola BG-17, BT-84",
+    "h": "Sprawdź i popraw wartość BG-17, BT-84 zgodnie ze standardem."
+  },
+  "BR-51": {
+    "c": "payment",
+    "t": "Wymagana korekta pola BT-87",
+    "h": "Sprawdź i popraw wartość BT-87 zgodnie ze standardem."
+  },
+  "BR-52": {
+    "c": "mandatory",
+    "t": "Brak wymaganego pola: BG-24, BT-122",
+    "h": "Dodaj poprawną wartość w polu BG-24, BT-122."
+  },
+  "BR-53": {
+    "c": "vat",
+    "t": "Wymagana korekta pola BT-111, BT-6",
+    "h": "Sprawdź i popraw wartość BT-111, BT-6 zgodnie ze standardem."
+  },
+  "BR-54": {
+    "c": "mandatory",
+    "t": "Brak wymaganego pola: BG-32, BT-160",
+    "h": "Dodaj poprawną wartość w polu BG-32, BT-160."
+  },
+  "BR-55": {
+    "c": "mandatory",
+    "t": "Brak wymaganego pola: BG-3, BT-25",
+    "h": "Dodaj poprawną wartość w polu BG-3, BT-25."
+  },
+  "BR-56": {
+    "c": "id",
+    "t": "Brak wymaganego pola: BG-11, BT-63",
+    "h": "Dodaj poprawną wartość w polu BG-11, BT-63."
+  },
+  "BR-57": {
+    "c": "mandatory",
+    "t": "Brak wymaganego pola: BG-15, BT-80",
+    "h": "Dodaj poprawną wartość w polu BG-15, BT-80."
+  },
+  "BR-61": {
+    "c": "payment",
+    "t": "Wymagana korekta pola BT-81, BT-84",
+    "h": "Sprawdź i popraw wartość BT-81, BT-84 zgodnie ze standardem."
+  },
+  "BR-62": {
+    "c": "id",
+    "t": "Brak wymaganego pola: BT-34",
+    "h": "Dodaj poprawną wartość w polu BT-34."
+  },
+  "BR-63": {
+    "c": "id",
+    "t": "Brak wymaganego pola: BT-49",
+    "h": "Dodaj poprawną wartość w polu BT-49."
+  },
+  "BR-64": {
+    "c": "id",
+    "t": "Brak wymaganego pola: BT-157",
+    "h": "Dodaj poprawną wartość w polu BT-157."
+  },
+  "BR-65": {
+    "c": "id",
+    "t": "Brak wymaganego pola: BT-158",
+    "h": "Dodaj poprawną wartość w polu BT-158."
+  },
+  "BR-AE-01": {
+    "c": "vat",
+    "t": "Brak wymaganego pola: BG-20, BG-21",
+    "h": "Dodaj poprawną wartość w polu BG-20, BG-21."
+  },
+  "BR-AE-02": {
+    "c": "vat",
+    "t": "Brak wymaganego pola: BG-25, BT-151",
+    "h": "Dodaj poprawną wartość w polu BG-25, BT-151."
+  },
+  "BR-AE-03": {
+    "c": "vat",
+    "t": "Brak wymaganego pola: BG-20, BT-31",
+    "h": "Dodaj poprawną wartość w polu BG-20, BT-31."
+  },
+  "BR-AE-04": {
+    "c": "vat",
+    "t": "Brak wymaganego pola: BG-21, BT-102",
+    "h": "Dodaj poprawną wartość w polu BG-21, BT-102."
+  },
+  "BR-AE-05": {
+    "c": "vat",
+    "t": "Odwrotne obciążenie ('AE') wymaga 0% i obu numerów VAT",
+    "h": "Ustaw 0% oraz podaj numery VAT sprzedawcy i nabywcy."
+  },
+  "BR-AE-06": {
+    "c": "vat",
+    "t": "Wymagana korekta pola BG-20, BT-95",
+    "h": "Sprawdź i popraw wartość BG-20, BT-95 zgodnie ze standardem."
+  },
+  "BR-AE-07": {
+    "c": "vat",
+    "t": "Wymagana korekta pola BG-21, BT-102",
+    "h": "Sprawdź i popraw wartość BG-21, BT-102 zgodnie ze standardem."
+  },
+  "BR-AE-08": {
+    "c": "math",
+    "t": "Wymagana korekta pola BG-23, BT-102",
+    "h": "Sprawdź i popraw wartość BG-23, BT-102 zgodnie ze standardem."
+  },
+  "BR-AE-09": {
+    "c": "vat",
+    "t": "Wymagana korekta pola BG-23, BT-117",
+    "h": "Sprawdź i popraw wartość BG-23, BT-117 zgodnie ze standardem."
+  },
+  "BR-AE-10": {
+    "c": "vat",
+    "t": "Brak wymaganego pola: BG-23, BT-118",
+    "h": "Dodaj poprawną wartość w polu BG-23, BT-118."
+  },
+  "BR-CO-03": {
+    "c": "vat",
+    "t": "Wymagana korekta pola BT-7, BT-8",
+    "h": "Sprawdź i popraw wartość BT-7, BT-8 zgodnie ze standardem."
+  },
+  "BR-CO-04": {
+    "c": "vat",
+    "t": "Wymagana korekta pola BG-25, BT-151",
+    "h": "Sprawdź i popraw wartość BG-25, BT-151 zgodnie ze standardem."
+  },
+  "BR-CO-05": {
+    "c": "code",
+    "t": "Wymagana korekta pola BT-97, BT-98",
+    "h": "Sprawdź i popraw wartość BT-97, BT-98 zgodnie ze standardem."
+  },
+  "BR-CO-06": {
+    "c": "code",
+    "t": "Wymagana korekta pola BT-104, BT-105",
+    "h": "Sprawdź i popraw wartość BT-104, BT-105 zgodnie ze standardem."
+  },
+  "BR-CO-07": {
+    "c": "code",
+    "t": "Wymagana korekta pola BT-139, BT-140",
+    "h": "Sprawdź i popraw wartość BT-139, BT-140 zgodnie ze standardem."
+  },
+  "BR-CO-08": {
+    "c": "code",
+    "t": "Wymagana korekta pola BT-144, BT-145",
+    "h": "Sprawdź i popraw wartość BT-144, BT-145 zgodnie ze standardem."
+  },
+  "BR-CO-09": {
+    "c": "id",
+    "t": "Brak wymaganego pola: BT-31, BT-48",
+    "h": "Dodaj poprawną wartość w polu BT-31, BT-48."
+  },
+  "BR-CO-10": {
+    "c": "math",
+    "t": "Suma pozycji netto (BT-106) nie zgadza się z sumą wierszy",
+    "h": "Sprawdź kwoty netto pozycji (BT-131) i popraw sumę BT-106."
+  },
+  "BR-CO-11": {
+    "c": "math",
+    "t": "Suma rabatów (BT-107) nie zgadza się z sumą pojedynczych rabatów",
+    "h": "Ustaw BT-107 równe sumie rabatów dokumentu (BT-92)."
+  },
+  "BR-CO-12": {
+    "c": "math",
+    "t": "Suma opłat (BT-108) nie zgadza się z sumą pojedynczych opłat",
+    "h": "Ustaw BT-108 równe sumie opłat dokumentu (BT-99)."
+  },
+  "BR-CO-13": {
+    "c": "math",
+    "t": "Wartość netto faktury (BT-109) nie zgadza się z sumą pozycji +/- rabaty i opłaty",
+    "h": "BT-109 musi równać się BT-106 − BT-107 + BT-108."
+  },
+  "BR-CO-14": {
+    "c": "math",
+    "t": "Łączna kwota VAT (BT-110) nie zgadza się z sumą stawek VAT",
+    "h": "Sprawdź kwoty podatku (BT-117) w każdej kategorii i popraw BT-110."
+  },
+  "BR-CO-15": {
+    "c": "math",
+    "t": "Wartość brutto (BT-112) nie zgadza się z sumą netto plus VAT",
+    "h": "BT-112 musi równać się BT-109 (netto) + BT-110 (VAT)."
+  },
+  "BR-CO-16": {
+    "c": "math",
+    "t": "Kwota do zapłaty (BT-115) nie zgadza się po uwzględnieniu zaliczek i zaokrągleń",
+    "h": "BT-115 musi równać się BT-112 − BT-113 + BT-114."
+  },
+  "BR-CO-17": {
+    "c": "math",
+    "t": "Kwota VAT (BT-117) nie zgadza się z podstawą × stawka VAT",
+    "h": "Przelicz BT-117 = zaokr(BT-116 × BT-119 / 100, 2)."
+  },
+  "BR-CO-18": {
+    "c": "vat",
+    "t": "Brak zestawienia podatku VAT (BG-23)",
+    "h": "Faktura musi zawierać przynajmniej jeden blok rozbicia VAT."
+  },
+  "BR-CO-19": {
+    "c": "mandatory",
+    "t": "Wymagana korekta pola BG-14, BT-73",
+    "h": "Sprawdź i popraw wartość BG-14, BT-73 zgodnie ze standardem."
+  },
+  "BR-CO-20": {
+    "c": "mandatory",
+    "t": "Wymagana korekta pola BG-26, BT-134",
+    "h": "Sprawdź i popraw wartość BG-26, BT-134 zgodnie ze standardem."
+  },
+  "BR-CO-21": {
+    "c": "mandatory",
+    "t": "Brak wymaganego pola: BG-20, BT-97",
+    "h": "Dodaj poprawną wartość w polu BG-20, BT-97."
+  },
+  "BR-CO-22": {
+    "c": "mandatory",
+    "t": "Brak wymaganego pola: BG-21, BT-104",
+    "h": "Dodaj poprawną wartość w polu BG-21, BT-104."
+  },
+  "BR-CO-23": {
+    "c": "mandatory",
+    "t": "Brak wymaganego pola: BG-27, BT-139",
+    "h": "Dodaj poprawną wartość w polu BG-27, BT-139."
+  },
+  "BR-CO-24": {
+    "c": "mandatory",
+    "t": "Brak wymaganego pola: BG-28, BT-144",
+    "h": "Dodaj poprawną wartość w polu BG-28, BT-144."
+  },
+  "BR-CO-25": {
+    "c": "payment",
+    "t": "Wymagany termin płatności (BT-9) lub warunki płatności (BT-20)",
+    "h": "Dla dodatniej kwoty do zapłaty podaj termin lub warunki płatności."
+  },
+  "BR-CO-26": {
+    "c": "id",
+    "t": "Sprzedawca musi mieć co najmniej jeden identyfikator (BT-29, BT-30 lub BT-31)",
+    "h": "Dodaj NIP VAT, numer rejestrowy lub identyfikator sprzedawcy."
+  },
+  "BR-DE-1": {
+    "c": "payment",
+    "t": "Instrukcje płatności (BG-16) są wymagane w XRechnung",
+    "h": "Dodaj blok PaymentMeans (np. kod 58 dla przelewu SEPA)."
+  },
+  "BR-DE-10": {
+    "c": "mandatory",
+    "t": "Brak wymaganego pola: BG-15, BT-77",
+    "h": "Dodaj poprawną wartość w polu BG-15, BT-77."
+  },
+  "BR-DE-11": {
+    "c": "mandatory",
+    "t": "Brak wymaganego pola: BG-15, BT-78",
+    "h": "Dodaj poprawną wartość w polu BG-15, BT-78."
+  },
+  "BR-DE-14": {
+    "c": "vat",
+    "t": "Brak wymaganego pola: BT-119",
+    "h": "Dodaj poprawną wartość w polu BT-119."
+  },
+  "BR-DE-15": {
+    "c": "mandatory",
+    "t": "Referencja nabywcy / Leitweg-ID (BT-10) jest wymagana",
+    "h": "Wpisz identyfikator Leitweg-ID lub referencję nabywcy w BT-10."
+  },
+  "BR-DE-16": {
+    "c": "vat",
+    "t": "Wymagany NIP VAT (BT-31) lub numer podatkowy (BT-32) sprzedawcy",
+    "h": "Podaj BT-31 lub BT-32 sprzedawcy."
+  },
+  "BR-DE-17": {
+    "c": "code",
+    "t": "Nieobsługiwany kod typu faktury (BT-3) w XRechnung",
+    "h": "Użyj dozwolonego kodu (np. 380, 381, 384, 389)."
+  },
+  "BR-DE-18": {
+    "c": "format",
+    "t": "Nieprawidłowy format Skonto w warunkach płatności (BT-20)",
+    "h": "Użyj dokładnego formatu #SKONTO#TAGE=<dni>#PROZENT=<procent>#."
+  },
+  "BR-DE-19": {
+    "c": "payment",
+    "t": "Nieprawidłowy numer IBAN w BT-84",
+    "h": "Sprawdź format i sumę kontrolną IBAN dla przelewu SEPA (kod 58)."
+  },
+  "BR-DE-2": {
+    "c": "mandatory",
+    "t": "Dane kontaktowe sprzedawcy (BG-6) są wymagane w XRechnung",
+    "h": "Podaj osobę kontaktową (BT-41), telefon (BT-42) i e-mail (BT-43) sprzedawcy."
+  },
+  "BR-DE-20": {
+    "c": "payment",
+    "t": "Brak wymaganego pola: BT-81, BT-91",
+    "h": "Dodaj poprawną wartość w polu BT-81, BT-91."
+  },
+  "BR-DE-21": {
+    "c": "profile",
+    "t": "Nieprawidłowy identyfikator specyfikacji XRechnung 3.0 (BT-24)",
+    "h": "Użyj oficjalnego URN XRechnung 3.0 w BT-24."
+  },
+  "BR-DE-23-a": {
+    "c": "payment",
+    "t": "Przelew wymaga podania numeru IBAN (BT-84)",
+    "h": "Dodaj IBAN (BT-84) dla kodów płatności 30 lub 58."
+  },
+  "BR-DE-23-b": {
+    "c": "payment",
+    "t": "Brak wymaganego pola: BG-18, BG-19",
+    "h": "Dodaj poprawną wartość w polu BG-18, BG-19."
+  },
+  "BR-DE-24-a": {
+    "c": "payment",
+    "t": "Brak wymaganego pola: BG-18, BT-81",
+    "h": "Dodaj poprawną wartość w polu BG-18, BT-81."
+  },
+  "BR-DE-24-b": {
+    "c": "payment",
+    "t": "Brak wymaganego pola: BG-17, BG-19",
+    "h": "Dodaj poprawną wartość w polu BG-17, BG-19."
+  },
+  "BR-DE-25-a": {
+    "c": "payment",
+    "t": "Brak wymaganego pola: BG-19, BT-81",
+    "h": "Dodaj poprawną wartość w polu BG-19, BT-81."
+  },
+  "BR-DE-25-b": {
+    "c": "payment",
+    "t": "Brak wymaganego pola: BG-17, BG-18",
+    "h": "Dodaj poprawną wartość w polu BG-17, BG-18."
+  },
+  "BR-DE-26": {
+    "c": "mandatory",
+    "t": "Wymagana korekta pola BG-3, BT-3",
+    "h": "Sprawdź i popraw wartość BG-3, BT-3 zgodnie ze standardem."
+  },
+  "BR-DE-27": {
+    "c": "format",
+    "t": "Brak wymaganego pola: BT-42",
+    "h": "Dodaj poprawną wartość w polu BT-42."
+  },
+  "BR-DE-28": {
+    "c": "format",
+    "t": "Brak wymaganego pola: BT-43",
+    "h": "Dodaj poprawną wartość w polu BT-43."
+  },
+  "BR-DE-3": {
+    "c": "mandatory",
+    "t": "Brak miasta sprzedawcy (BT-37)",
+    "h": "Podaj miasto w adresie sprzedawcy."
+  },
+  "BR-DE-30": {
+    "c": "payment",
+    "t": "Brak wymaganego pola: BG-19, BT-90",
+    "h": "Dodaj poprawną wartość w polu BG-19, BT-90."
+  },
+  "BR-DE-31": {
+    "c": "payment",
+    "t": "Brak wymaganego pola: BG-19, BT-91",
+    "h": "Dodaj poprawną wartość w polu BG-19, BT-91."
+  },
+  "BR-DE-4": {
+    "c": "mandatory",
+    "t": "Brak kodu pocztowego sprzedawcy (BT-38)",
+    "h": "Podaj kod pocztowy sprzedawcy."
+  },
+  "BR-DE-5": {
+    "c": "mandatory",
+    "t": "Brak osoby kontaktowej sprzedawcy (BT-41)",
+    "h": "Podaj imię i nazwisko lub dział kontaktowy sprzedawcy."
+  },
+  "BR-DE-6": {
+    "c": "mandatory",
+    "t": "Brak telefonu kontaktowego sprzedawcy (BT-42)",
+    "h": "Podaj numer telefonu sprzedawcy."
+  },
+  "BR-DE-7": {
+    "c": "mandatory",
+    "t": "Brak adresu e-mail sprzedawcy (BT-43)",
+    "h": "Podaj adres e-mail kontaktowy sprzedawcy."
+  },
+  "BR-DE-8": {
+    "c": "mandatory",
+    "t": "Brak miasta nabywcy (BT-52)",
+    "h": "Podaj miasto w adresie nabywcy."
+  },
+  "BR-DE-9": {
+    "c": "mandatory",
+    "t": "Brak kodu pocztowego nabywcy (BT-53)",
+    "h": "Podaj kod pocztowy nabywcy."
+  },
+  "BR-DE-CVD-01": {
+    "c": "mandatory",
+    "t": "Brak wymaganego pola: BT-12",
+    "h": "Dodaj poprawną wartość w polu BT-12."
+  },
+  "BR-DE-CVD-02": {
+    "c": "mandatory",
+    "t": "Brak wymaganego pola: BT-17",
+    "h": "Dodaj poprawną wartość w polu BT-17."
+  },
+  "BR-DE-CVD-03": {
+    "c": "profile",
+    "t": "Brak wymaganego pola: BG-25, BT-158",
+    "h": "Dodaj poprawną wartość w polu BG-25, BT-158."
+  },
+  "BR-DE-CVD-04": {
+    "c": "code",
+    "t": "Brak wymaganego pola: BT-158",
+    "h": "Dodaj poprawną wartość w polu BT-158."
+  },
+  "BR-DE-CVD-05": {
+    "c": "code",
+    "t": "Brak wymaganego pola: BG-32, BT-160",
+    "h": "Dodaj poprawną wartość w polu BG-32, BT-160."
+  },
+  "BR-DE-CVD-06-a": {
+    "c": "profile",
+    "t": "Wymagana korekta pola BT-158, BT-160",
+    "h": "Sprawdź i popraw wartość BT-158, BT-160 zgodnie ze standardem."
+  },
+  "BR-DE-CVD-06-b": {
+    "c": "profile",
+    "t": "Wymagana korekta pola BT-158, BT-160",
+    "h": "Sprawdź i popraw wartość BT-158, BT-160 zgodnie ze standardem."
+  },
+  "BR-DE-TMP-32": {
+    "c": "mandatory",
+    "t": "Brak wymaganego pola: BG-14, BG-26",
+    "h": "Dodaj poprawną wartość w polu BG-14, BG-26."
+  },
+  "BR-E-01": {
+    "c": "vat",
+    "t": "Brak wymaganego pola: BG-20, BG-21",
+    "h": "Dodaj poprawną wartość w polu BG-20, BG-21."
+  },
+  "BR-E-02": {
+    "c": "vat",
+    "t": "Brak wymaganego pola: BG-25, BT-151",
+    "h": "Dodaj poprawną wartość w polu BG-25, BT-151."
+  },
+  "BR-E-03": {
+    "c": "vat",
+    "t": "Brak wymaganego pola: BG-20, BT-31",
+    "h": "Dodaj poprawną wartość w polu BG-20, BT-31."
+  },
+  "BR-E-04": {
+    "c": "vat",
+    "t": "Brak wymaganego pola: BG-21, BT-102",
+    "h": "Dodaj poprawną wartość w polu BG-21, BT-102."
+  },
+  "BR-E-05": {
+    "c": "vat",
+    "t": "Kategoria zwolniona 'E' wymaga 0% oraz podstawy zwolnienia",
+    "h": "Ustaw stawkę 0 i podaj powód zwolnienia (BT-120 lub BT-121)."
+  },
+  "BR-E-06": {
+    "c": "vat",
+    "t": "Wymagana korekta pola BG-20, BT-95",
+    "h": "Sprawdź i popraw wartość BG-20, BT-95 zgodnie ze standardem."
+  },
+  "BR-E-07": {
+    "c": "vat",
+    "t": "Wymagana korekta pola BG-21, BT-102",
+    "h": "Sprawdź i popraw wartość BG-21, BT-102 zgodnie ze standardem."
+  },
+  "BR-E-08": {
+    "c": "math",
+    "t": "Wymagana korekta pola BG-23, BT-102",
+    "h": "Sprawdź i popraw wartość BG-23, BT-102 zgodnie ze standardem."
+  },
+  "BR-E-09": {
+    "c": "vat",
+    "t": "Wymagana korekta pola BG-23, BT-117",
+    "h": "Sprawdź i popraw wartość BG-23, BT-117 zgodnie ze standardem."
+  },
+  "BR-E-10": {
+    "c": "vat",
+    "t": "Brak wymaganego pola: BG-23, BT-118",
+    "h": "Dodaj poprawną wartość w polu BG-23, BT-118."
+  },
+  "BR-G-01": {
+    "c": "vat",
+    "t": "Brak wymaganego pola: BG-20, BG-21",
+    "h": "Dodaj poprawną wartość w polu BG-20, BG-21."
+  },
+  "BR-G-02": {
+    "c": "vat",
+    "t": "Brak wymaganego pola: BG-25, BT-151",
+    "h": "Dodaj poprawną wartość w polu BG-25, BT-151."
+  },
+  "BR-G-03": {
+    "c": "vat",
+    "t": "Brak wymaganego pola: BG-20, BT-31",
+    "h": "Dodaj poprawną wartość w polu BG-20, BT-31."
+  },
+  "BR-G-04": {
+    "c": "vat",
+    "t": "Brak wymaganego pola: BG-21, BT-102",
+    "h": "Dodaj poprawną wartość w polu BG-21, BT-102."
+  },
+  "BR-G-05": {
+    "c": "vat",
+    "t": "Wymagana korekta pola BG-25, BT-151",
+    "h": "Sprawdź i popraw wartość BG-25, BT-151 zgodnie ze standardem."
+  },
+  "BR-G-06": {
+    "c": "vat",
+    "t": "Wymagana korekta pola BG-20, BT-95",
+    "h": "Sprawdź i popraw wartość BG-20, BT-95 zgodnie ze standardem."
+  },
+  "BR-G-07": {
+    "c": "vat",
+    "t": "Wymagana korekta pola BG-21, BT-102",
+    "h": "Sprawdź i popraw wartość BG-21, BT-102 zgodnie ze standardem."
+  },
+  "BR-G-08": {
+    "c": "math",
+    "t": "Wymagana korekta pola BG-23, BT-102",
+    "h": "Sprawdź i popraw wartość BG-23, BT-102 zgodnie ze standardem."
+  },
+  "BR-G-09": {
+    "c": "vat",
+    "t": "Wymagana korekta pola BG-23, BT-117",
+    "h": "Sprawdź i popraw wartość BG-23, BT-117 zgodnie ze standardem."
+  },
+  "BR-G-10": {
+    "c": "vat",
+    "t": "Brak wymaganego pola: BG-23, BT-118",
+    "h": "Dodaj poprawną wartość w polu BG-23, BT-118."
+  },
+  "BR-IC-01": {
+    "c": "vat",
+    "t": "Brak wymaganego pola: BG-20, BG-21",
+    "h": "Dodaj poprawną wartość w polu BG-20, BG-21."
+  },
+  "BR-IC-02": {
+    "c": "vat",
+    "t": "Brak wymaganego pola: BG-25, BT-151",
+    "h": "Dodaj poprawną wartość w polu BG-25, BT-151."
+  },
+  "BR-IC-03": {
+    "c": "vat",
+    "t": "Brak wymaganego pola: BG-20, BT-31",
+    "h": "Dodaj poprawną wartość w polu BG-20, BT-31."
+  },
+  "BR-IC-04": {
+    "c": "vat",
+    "t": "Brak wymaganego pola: BG-21, BT-102",
+    "h": "Dodaj poprawną wartość w polu BG-21, BT-102."
+  },
+  "BR-IC-05": {
+    "c": "vat",
+    "t": "Wymagana korekta pola BG-25, BT-151",
+    "h": "Sprawdź i popraw wartość BG-25, BT-151 zgodnie ze standardem."
+  },
+  "BR-IC-06": {
+    "c": "vat",
+    "t": "Wymagana korekta pola BG-20, BT-95",
+    "h": "Sprawdź i popraw wartość BG-20, BT-95 zgodnie ze standardem."
+  },
+  "BR-IC-07": {
+    "c": "vat",
+    "t": "Wymagana korekta pola BG-21, BT-102",
+    "h": "Sprawdź i popraw wartość BG-21, BT-102 zgodnie ze standardem."
+  },
+  "BR-IC-08": {
+    "c": "math",
+    "t": "Wymagana korekta pola BG-23, BT-102",
+    "h": "Sprawdź i popraw wartość BG-23, BT-102 zgodnie ze standardem."
+  },
+  "BR-IC-09": {
+    "c": "vat",
+    "t": "Wymagana korekta pola BG-23, BT-117",
+    "h": "Sprawdź i popraw wartość BG-23, BT-117 zgodnie ze standardem."
+  },
+  "BR-IC-10": {
+    "c": "vat",
+    "t": "Brak wymaganego pola: BG-23, BT-118",
+    "h": "Dodaj poprawną wartość w polu BG-23, BT-118."
+  },
+  "BR-IC-11": {
+    "c": "vat",
+    "t": "Wymagana korekta pola BG-14, BG-23",
+    "h": "Sprawdź i popraw wartość BG-14, BG-23 zgodnie ze standardem."
+  },
+  "BR-IC-12": {
+    "c": "vat",
+    "t": "Wymagana korekta pola BG-23, BT-118",
+    "h": "Sprawdź i popraw wartość BG-23, BT-118 zgodnie ze standardem."
+  },
+  "BR-O-01": {
+    "c": "vat",
+    "t": "Brak wymaganego pola: BG-20, BG-21",
+    "h": "Dodaj poprawną wartość w polu BG-20, BG-21."
+  },
+  "BR-O-02": {
+    "c": "vat",
+    "t": "Wymagana korekta pola BG-25, BT-151",
+    "h": "Sprawdź i popraw wartość BG-25, BT-151 zgodnie ze standardem."
+  },
+  "BR-O-03": {
+    "c": "vat",
+    "t": "Wymagana korekta pola BG-20, BT-31",
+    "h": "Sprawdź i popraw wartość BG-20, BT-31 zgodnie ze standardem."
+  },
+  "BR-O-04": {
+    "c": "vat",
+    "t": "Wymagana korekta pola BG-21, BT-102",
+    "h": "Sprawdź i popraw wartość BG-21, BT-102 zgodnie ze standardem."
+  },
+  "BR-O-05": {
+    "c": "vat",
+    "t": "Wymagana korekta pola BG-25, BT-151",
+    "h": "Sprawdź i popraw wartość BG-25, BT-151 zgodnie ze standardem."
+  },
+  "BR-O-06": {
+    "c": "vat",
+    "t": "Wymagana korekta pola BG-20, BT-95",
+    "h": "Sprawdź i popraw wartość BG-20, BT-95 zgodnie ze standardem."
+  },
+  "BR-O-07": {
+    "c": "vat",
+    "t": "Wymagana korekta pola BG-21, BT-102",
+    "h": "Sprawdź i popraw wartość BG-21, BT-102 zgodnie ze standardem."
+  },
+  "BR-O-08": {
+    "c": "math",
+    "t": "Wymagana korekta pola BG-23, BT-102",
+    "h": "Sprawdź i popraw wartość BG-23, BT-102 zgodnie ze standardem."
+  },
+  "BR-O-09": {
+    "c": "vat",
+    "t": "Wymagana korekta pola BG-23, BT-117",
+    "h": "Sprawdź i popraw wartość BG-23, BT-117 zgodnie ze standardem."
+  },
+  "BR-O-10": {
+    "c": "vat",
+    "t": "Brak wymaganego pola: BG-23, BT-118",
+    "h": "Dodaj poprawną wartość w polu BG-23, BT-118."
+  },
+  "BR-O-11": {
+    "c": "vat",
+    "t": "Wymagana korekta pola BG-23, BT-118",
+    "h": "Sprawdź i popraw wartość BG-23, BT-118 zgodnie ze standardem."
+  },
+  "BR-O-12": {
+    "c": "vat",
+    "t": "Wymagana korekta pola BG-23, BG-25",
+    "h": "Sprawdź i popraw wartość BG-23, BG-25 zgodnie ze standardem."
+  },
+  "BR-O-13": {
+    "c": "vat",
+    "t": "Wymagana korekta pola BG-20, BG-23",
+    "h": "Sprawdź i popraw wartość BG-20, BG-23 zgodnie ze standardem."
+  },
+  "BR-O-14": {
+    "c": "vat",
+    "t": "Wymagana korekta pola BG-21, BG-23",
+    "h": "Sprawdź i popraw wartość BG-21, BG-23 zgodnie ze standardem."
+  },
+  "BR-S-01": {
+    "c": "vat",
+    "t": "Brak rozbicia VAT 'S' dla pozycji ze stawką podstawową",
+    "h": "Dodaj sekcję TaxSubtotal z kategorią VAT 'S'."
+  },
+  "BR-S-02": {
+    "c": "vat",
+    "t": "Brak wymaganego pola: BG-25, BT-151",
+    "h": "Dodaj poprawną wartość w polu BG-25, BT-151."
+  },
+  "BR-S-03": {
+    "c": "vat",
+    "t": "Brak wymaganego pola: BG-20, BT-31",
+    "h": "Dodaj poprawną wartość w polu BG-20, BT-31."
+  },
+  "BR-S-04": {
+    "c": "vat",
+    "t": "Brak wymaganego pola: BG-21, BT-102",
+    "h": "Dodaj poprawną wartość w polu BG-21, BT-102."
+  },
+  "BR-S-05": {
+    "c": "vat",
+    "t": "Kategoria VAT 'S' wymaga stawki większej niż 0%",
+    "h": "Wpisz dodatnią stawkę VAT lub zmień kategorię na Z lub E."
+  },
+  "BR-S-06": {
+    "c": "vat",
+    "t": "Wymagana korekta pola BG-20, BT-95",
+    "h": "Sprawdź i popraw wartość BG-20, BT-95 zgodnie ze standardem."
+  },
+  "BR-S-07": {
+    "c": "vat",
+    "t": "Wymagana korekta pola BG-21, BT-102",
+    "h": "Sprawdź i popraw wartość BG-21, BT-102 zgodnie ze standardem."
+  },
+  "BR-S-08": {
+    "c": "math",
+    "t": "Podstawa VAT stawki podstawowej 'S' (BT-116) nie zgadza się z pozycjami",
+    "h": "Zsumuj pozycje oraz rabaty/opłaty z kategorią 'S' o tej samej stawce."
+  },
+  "BR-S-09": {
+    "c": "math",
+    "t": "Kwota podatku VAT kategorii 'S' (BT-117) jest nieprawidłowa",
+    "h": "Oblicz BT-117 = zaokr(BT-116 × BT-119 / 100, 2)."
+  },
+  "BR-S-10": {
+    "c": "vat",
+    "t": "Wymagana korekta pola BG-23, BT-118",
+    "h": "Sprawdź i popraw wartość BG-23, BT-118 zgodnie ze standardem."
+  },
+  "BR-Z-01": {
+    "c": "vat",
+    "t": "Brak wymaganego pola: BG-20, BG-21",
+    "h": "Dodaj poprawną wartość w polu BG-20, BG-21."
+  },
+  "BR-Z-02": {
+    "c": "vat",
+    "t": "Brak wymaganego pola: BT-151, BT-31",
+    "h": "Dodaj poprawną wartość w polu BT-151, BT-31."
+  },
+  "BR-Z-03": {
+    "c": "vat",
+    "t": "Brak wymaganego pola: BG-20, BT-31",
+    "h": "Dodaj poprawną wartość w polu BG-20, BT-31."
+  },
+  "BR-Z-04": {
+    "c": "vat",
+    "t": "Brak wymaganego pola: BT-102, BT-31",
+    "h": "Dodaj poprawną wartość w polu BT-102, BT-31."
+  },
+  "BR-Z-05": {
+    "c": "vat",
+    "t": "Kategoria zerowa 'Z' musi mieć stawkę 0%",
+    "h": "Ustaw stawkę VAT na 0 dla kategorii 'Z'."
+  },
+  "BR-Z-06": {
+    "c": "vat",
+    "t": "Wymagana korekta pola BG-20, BT-95",
+    "h": "Sprawdź i popraw wartość BG-20, BT-95 zgodnie ze standardem."
+  },
+  "BR-Z-07": {
+    "c": "vat",
+    "t": "Wymagana korekta pola BG-21, BT-102",
+    "h": "Sprawdź i popraw wartość BG-21, BT-102 zgodnie ze standardem."
+  },
+  "BR-Z-08": {
+    "c": "math",
+    "t": "Wymagana korekta pola BG-23, BT-102",
+    "h": "Sprawdź i popraw wartość BG-23, BT-102 zgodnie ze standardem."
+  },
+  "BR-Z-09": {
+    "c": "math",
+    "t": "Wymagana korekta pola BG-23, BT-117",
+    "h": "Sprawdź i popraw wartość BG-23, BT-117 zgodnie ze standardem."
+  },
+  "BR-Z-10": {
+    "c": "vat",
+    "t": "Wymagana korekta pola BG-23, BT-118",
+    "h": "Sprawdź i popraw wartość BG-23, BT-118 zgodnie ze standardem."
+  },
+  "PEPPOL-COMMON-R040": {
+    "c": "format",
+    "t": "Nieprawidłowa cyfra kontrolna GS1 GLN (schemeID 0088)",
+    "h": "13-cyfrowy numer GLN musi mieć poprawną cyfrę kontrolną Modulo-10."
+  },
+  "PEPPOL-EN16931-R001": {
+    "c": "profile",
+    "t": "Brak identyfikatora procesu Peppol (BT-23)",
+    "h": "Ustaw ProfileID na 'urn:fdc:peppol.eu:2017:poacc:billing:01:1.0'."
+  },
+  "PEPPOL-EN16931-R003": {
+    "c": "mandatory",
+    "t": "Wymagana referencja nabywcy (BT-10) lub numer zamówienia (BT-13)",
+    "h": "Podaj BuyerReference albo OrderReference/ID."
+  },
+  "PEPPOL-EN16931-R004": {
+    "c": "profile",
+    "t": "Nieprawidłowy identyfikator specyfikacji Peppol (BT-24)",
+    "h": "Ustaw oficjalny URN Peppol BIS Billing 3.0 w CustomizationID."
+  },
+  "PEPPOL-EN16931-R008": {
+    "c": "schema",
+    "t": "Puste elementy XML są niedozwolone",
+    "h": "Usuń puste znaczniki lub uzupełnij je wartością."
+  },
+  "PEPPOL-EN16931-R010": {
+    "c": "mandatory",
+    "t": "Wymagany adres elektroniczny nabywcy (BT-49)",
+    "h": "Dodaj EndpointID z atrybutem schemeID po stronie nabywcy."
+  },
+  "PEPPOL-EN16931-R020": {
+    "c": "mandatory",
+    "t": "Wymagany adres elektroniczny sprzedawcy (BT-34)",
+    "h": "Dodaj EndpointID z atrybutem schemeID po stronie sprzedawcy."
+  },
+  "PEPPOL-EN16931-R051": {
+    "c": "code",
+    "t": "Brak wymaganego pola: BT-111, BT-5",
+    "h": "Dodaj poprawną wartość w polu BT-111, BT-5."
+  },
+  "PEPPOL-EN16931-R120": {
+    "c": "math",
+    "t": "Wartość netto pozycji (BT-131) nie zgadza się z ilością × ceną jednostkową",
+    "h": "Sprawdź BT-131 = zaokr((Ilość × Cena / Baza) − rabaty + opłaty, 2)."
+  },
+  "aligned-ibrp-001-ae": {
+    "c": "profile",
+    "t": "Podstawowa stawka VAT w ZEA musi wynosić 5%",
+    "h": "Ustaw stawkę kategorii 'S' na 5."
+  },
+  "aligned-ibrp-ae-08-ae": {
+    "c": "math",
+    "t": "Wymagana korekta pola IBT-095, IBT-096",
+    "h": "Sprawdź i popraw wartość IBT-095, IBT-096 zgodnie ze standardem."
+  },
+  "aligned-ibrp-ae-09-ae": {
+    "c": "vat",
+    "t": "Wymagana korekta pola IBT-117, IBT-118",
+    "h": "Sprawdź i popraw wartość IBT-117, IBT-118 zgodnie ze standardem."
+  },
+  "aligned-ibrp-o-11-ae": {
+    "c": "vat",
+    "t": "Wymagana korekta pola IBT-118, IBT-119",
+    "h": "Sprawdź i popraw wartość IBT-118, IBT-119 zgodnie ze standardem."
+  },
+  "aligned-ibrp-s-10": {
+    "c": "vat",
+    "t": "Wymagana korekta pola IBT-185, IBT-186",
+    "h": "Sprawdź i popraw wartość IBT-185, IBT-186 zgodnie ze standardem."
+  },
+  "ibr-001-ae": {
+    "c": "code",
+    "t": "Nieprawidłowy numer TRN sprzedawcy (ZEA)",
+    "h": "Podaj 15-cyfrowy numer TRN ZEA zaczynający się od 100."
+  },
+  "ibr-055-ae": {
+    "c": "mandatory",
+    "t": "Wymagana korekta pola IBT-003",
+    "h": "Sprawdź i popraw wartość IBT-003 zgodnie ze standardem."
+  },
+  "ibr-co-10": {
+    "c": "math",
+    "t": "Suma pozycji (IBT-106) nie zgadza się z sumą wierszy",
+    "h": "Sprawdź IBT-131 i popraw IBT-106."
+  },
+  "ibr-co-13": {
+    "c": "math",
+    "t": "Wartość netto (IBT-109) jest niezgodna",
+    "h": "IBT-109 musi równać się IBT-106 − IBT-107 + IBT-108."
+  },
+  "ibr-co-15": {
+    "c": "math",
+    "t": "Wartość brutto (IBT-112) nie zgadza się z netto + VAT",
+    "h": "IBT-112 musi równać się IBT-109 + IBT-110."
+  },
+  "ibr-co-16": {
+    "c": "math",
+    "t": "Kwota do zapłaty (IBT-115) jest niezgodna",
+    "h": "IBT-115 musi równać się IBT-112 − IBT-113 + IBT-114."
+  }
+}

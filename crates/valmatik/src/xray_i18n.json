@@ -830,5 +830,133 @@
     "fr": "Taxes",
     "pl": "Podatki",
     "ar": "الضرائب"
+  },
+  "options": {
+    "en": "Options",
+    "tr": "Ayarlar",
+    "de": "Optionen",
+    "fr": "Options",
+    "pl": "Opcje",
+    "ar": "خيارات"
+  },
+  "language": {
+    "en": "Language",
+    "tr": "Dil",
+    "de": "Sprache",
+    "fr": "Langue",
+    "pl": "Język",
+    "ar": "اللغة"
+  },
+  "rootCause": {
+    "en": "Root cause",
+    "tr": "Kök neden",
+    "de": "Grundursache",
+    "fr": "Cause racine",
+    "pl": "Przyczyna źródłowa",
+    "ar": "السبب الجذري"
+  },
+  "cascadedFrom": {
+    "en": "Caused by",
+    "tr": "Şundan kaynaklı",
+    "de": "Folgefehler von",
+    "fr": "Découle de",
+    "pl": "Wynika z",
+    "ar": "ينتج عن"
+  },
+  "affects": {
+    "en": "Also impacts",
+    "tr": "Şunları da etkiler",
+    "de": "Betrifft auch",
+    "fr": "Impacte aussi",
+    "pl": "Wpływa też na",
+    "ar": "يؤثر أيضًا على"
+  },
+  "notPresent": {
+    "en": "not in invoice",
+    "tr": "faturada yok",
+    "de": "nicht angegeben",
+    "fr": "absent",
+    "pl": "brak na fakturze",
+    "ar": "غير موجود"
+  },
+  "searchFields": {
+    "en": "Search BT code, field name, or value…",
+    "tr": "BT kodu, alan adı veya değer ara…",
+    "de": "BT-Code, Feldname oder Wert suchen…",
+    "fr": "Rechercher code BT, champ ou valeur…",
+    "pl": "Szukaj kodu BT, pola lub wartości…",
+    "ar": "ابحث برمز BT أو اسم الحقل أو القيمة…"
+  },
+  "showMissing": {
+    "en": "Show missing EN 16931 fields",
+    "tr": "Eksik EN 16931 alanlarını göster",
+    "de": "Fehlende EN-16931-Felder zeigen",
+    "fr": "Afficher les champs manquants",
+    "pl": "Pokaż brakujące pola EN 16931",
+    "ar": "إظهار حقول EN 16931 المفقودة"
+  },
+  "missingMandatory": {
+    "en": "Missing · Required",
+    "tr": "Eksik · Zorunlu",
+    "de": "Fehlt · Pflicht",
+    "fr": "Manquant · Requis",
+    "pl": "Brak · Wymagane",
+    "ar": "مفقود · إلزامي"
+  },
+  "missingOptional": {
+    "en": "Not set",
+    "tr": "Girilmedi",
+    "de": "Nicht gesetzt",
+    "fr": "Non renseigné",
+    "pl": "Nie podano",
+    "ar": "غير محدد"
+  },
+  "applyWorkingCopy": {
+    "en": "Apply to copy",
+    "tr": "Kopyaya uygula",
+    "de": "Auf Kopie anwenden",
+    "fr": "Appliquer à la copie",
+    "pl": "Zastosuj w kopii",
+    "ar": "تطبيق على النسخة"
+  },
+  "howToFix": {
+    "en": "How to fix",
+    "tr": "Nasıl düzeltilir",
+    "de": "Lösung",
+    "fr": "Comment corriger",
+    "pl": "Jak naprawić",
+    "ar": "كيفية الإصلاح"
+  },
+  "officialRule": {
+    "en": "Technical details & official rule",
+    "tr": "Teknik detay ve resmi kural",
+    "de": "Technische Details & Regeltext",
+    "fr": "Détails techniques et règle officielle",
+    "pl": "Szczegóły techniczne i reguła",
+    "ar": "التفاصيل التقنية والقاعدة الرسمية"
+  },
+  "shouldBe": {
+    "en": "Should be",
+    "tr": "Olması gereken",
+    "de": "Sollwert",
+    "fr": "Devrait être",
+    "pl": "Powinno być",
+    "ar": "المفترض"
+  },
+  "yourInvoice": {
+    "en": "Your invoice",
+    "tr": "Faturanızda",
+    "de": "Ihre Rechnung",
+    "fr": "Votre facture",
+    "pl": "Twoja faktura",
+    "ar": "في فاتورتك"
+  },
+  "xrayTab": {
+    "en": "X-Ray",
+    "tr": "X-Ray",
+    "de": "X-Ray",
+    "fr": "X-Ray",
+    "pl": "X-Ray",
+    "ar": "X-Ray"
   }
 }

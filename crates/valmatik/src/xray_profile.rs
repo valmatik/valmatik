@@ -78,10 +78,28 @@ pub fn detect_profile(raw: &[u8], tape: &DocumentTape) -> String {
         }
         let mut scheme = String::new();
         let mut unit = String::new();
+        let mut list_id = String::new();
+        let mut mime = String::new();
         for a in m.attr_first as usize..m.attr_first as usize + m.attr_count as usize {
             match tape.attr_local_name(raw, a) {
-                b"schemeID" => scheme = tape.attr_string_value(raw, a).into_owned(),
-                b"currencyID" => unit = tape.attr_string_value(raw, a).into_owned(),
+                b"schemeID" | b"schemeAgencyID" if scheme.is_empty() => {
+                    scheme = tape.attr_string_value(raw, a).into_owned()
+                }
+                b"currencyID" | b"unitCode" if unit.is_empty() => {
+                    unit = tape.attr_string_value(raw, a).into_owned()
+                }
+                b"listID" | b"format" if list_id.is_empty() => {
+                    list_id = tape.attr_string_value(raw, a).into_owned()
+                }
+                b"mimeCode" | b"filename" => {
+                    let v = tape.attr_string_value(raw, a);
+                    if mime.is_empty() {
+                        mime = v.into_owned();
+                    } else if !v.is_empty() {
+                        mime.push(' ');
+                        mime.push_str(&v);
+                    }
+                }
                 _ => {}
             }
         }
@@ -93,17 +111,33 @@ pub fn detect_profile(raw: &[u8], tape: &DocumentTape) -> String {
         } else {
             0
         };
-        write!(
-            nodes,
-            "[{},{},{},{},{},{}]",
-            q(&String::from_utf8_lossy(name)),
-            tape.parents[i],
-            m.text_start,
-            len,
-            q(&scheme),
-            q(&unit)
-        )
-        .unwrap();
+        if !list_id.is_empty() || !mime.is_empty() {
+            write!(
+                nodes,
+                "[{},{},{},{},{},{},{},{}]",
+                q(&String::from_utf8_lossy(name)),
+                tape.parents[i],
+                m.text_start,
+                len,
+                q(&scheme),
+                q(&unit),
+                q(&list_id),
+                q(&mime)
+            )
+            .unwrap();
+        } else {
+            write!(
+                nodes,
+                "[{},{},{},{},{},{}]",
+                q(&String::from_utf8_lossy(name)),
+                tape.parents[i],
+                m.text_start,
+                len,
+                q(&scheme),
+                q(&unit)
+            )
+            .unwrap();
+        }
     }
     format!(
         r#"{{"root":{},"namespace":{},"syntax":{},"customizationId":{},"ids":[{}],"nodes":[{}],"truncated":{truncated}}}"#,

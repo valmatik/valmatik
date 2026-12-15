@@ -178,3 +178,53 @@ fn offline_inspector_embeds_model_and_safely_escaped_payload() {
     let x = inspect(&ValMatikPipeline::new("test"), doc).unwrap();
     assert!(x.profile_json.contains("ksef_fa3"));
 }
+
+#[test]
+fn math_proof_tree_and_cascade_dag_for_ubl_and_cii() {
+    let sch = br#"<schema xmlns="http://purl.oclc.org/dsdl/schematron">
+      <pattern>
+        <rule context="LegalMonetaryTotal">
+          <assert id="BR-CO-13" flag="fatal" test="TaxExclusiveAmount = LineExtensionAmount">BR-CO-13</assert>
+          <assert id="BR-CO-15" flag="fatal" test="TaxInclusiveAmount = TaxExclusiveAmount + ../TaxTotal/TaxAmount">BR-CO-15</assert>
+          <assert id="BR-CO-16" flag="fatal" test="PayableAmount = TaxInclusiveAmount">BR-CO-16</assert>
+        </rule>
+      </pattern>
+    </schema>"#;
+    let inv = br#"<Invoice>
+      <DocumentCurrencyCode>EUR</DocumentCurrencyCode>
+      <TaxTotal><TaxAmount currencyID="EUR">20.00</TaxAmount></TaxTotal>
+      <LegalMonetaryTotal>
+        <LineExtensionAmount currencyID="EUR">100.00</LineExtensionAmount>
+        <TaxExclusiveAmount currencyID="EUR">150.00</TaxExclusiveAmount>
+        <TaxInclusiveAmount currencyID="EUR">250.00</TaxInclusiveAmount>
+        <PayableAmount currencyID="EUR">200.00</PayableAmount>
+      </LegalMonetaryTotal>
+    </Invoice>"#;
+    let res = inspect(&pipeline(sch), inv).unwrap();
+    assert_eq!(res.proofs.len(), 3);
+    let p13 = res.proofs.iter().find(|p| p.violation_id == "BR-CO-13").unwrap();
+    assert_eq!(p13.computed, "100.00");
+    assert_eq!(p13.target_value, "150.00");
+    assert_eq!(p13.delta, "+50.00");
+    assert!(p13.root_cause);
+    assert!(p13.caused_by.is_empty());
+    assert!(p13.cascades_to.contains(&"BR-CO-15".to_string()));
+    assert!(p13.cascades_to.contains(&"BR-CO-16".to_string()));
+    assert_eq!(p13.terms.len(), 3);
+    assert!(p13.terms[0].present && p13.terms[0].bt == "BT-106");
+    assert!(!p13.terms[1].present && p13.terms[1].bt == "BT-107");
+    assert!(!p13.terms[2].present && p13.terms[2].bt == "BT-108");
+
+    let p15 = res.proofs.iter().find(|p| p.violation_id == "BR-CO-15").unwrap();
+    assert!(!p15.root_cause);
+    assert!(p15.caused_by.contains(&"BR-CO-13".to_string()));
+    assert_eq!(p15.computed, "170.00");
+
+    let p16 = res.proofs.iter().find(|p| p.violation_id == "BR-CO-16").unwrap();
+    assert!(!p16.root_cause);
+    assert!(p16.caused_by.contains(&"BR-CO-13".to_string()));
+    assert!(p16.caused_by.contains(&"BR-CO-15".to_string()));
+    assert_eq!(p16.computed, "250.00");
+    assert!(res.json().contains("\"proofs\":["));
+    assert!(res.json().contains("\"patch\":null"));
+}

@@ -1,4 +1,4 @@
-// ValMatik Live Browser Playground (CodeMirror 6 + Isolated WASM Web Worker)
+// ValMatik X-Ray v2 Browser Workbench (CodeMirror 6 + Isolated WASM Web Worker)
 // Safe DOM node creation only (textContent / createElement). Zero third-party requests. Zero uploads.
 'use strict';
 import './contact.js';
@@ -28,6 +28,7 @@ import {
   decimal,
   difference,
 } from '../crates/valmatik/src/xray_model.mjs';
+import { ensureRuleCatalog, explainViolation, categoryLabel } from './rule_explainer.js';
 
 const SAMPLES = [
   {
@@ -97,7 +98,6 @@ const SAMPLES = [
 
 const MAX_FILE_BYTES = 16 * 1024 * 1024;
 
-// Light & Dark syntax palettes (slate + cobalt + emerald + amber + crimson; zero purple/violet)
 const lightHighlight = HighlightStyle.define([
   { tag: t.angleBracket, color: '#475569' },
   { tag: t.tagName, color: '#0369a1' },
@@ -265,9 +265,7 @@ const decorationsField = StateField.define({
   update(decos, tr) {
     if (tr.docChanged) return Decoration.none;
     for (const eff of tr.effects) {
-      if (eff.is(setDecorationsEffect)) {
-        return eff.value;
-      }
+      if (eff.is(setDecorationsEffect)) return eff.value;
     }
     return decos;
   },
@@ -284,9 +282,7 @@ function spanToRange(doc, span) {
   const endLine = doc.line(endLineNum);
   const endCol = Math.max(0, (span.end_lsp_utf16_col || span.end_column || startCol + 1) - 1);
   let to = Math.min(endLine.from + endCol, endLine.to);
-  if (to <= from) {
-    to = Math.min(doc.length, Math.max(from + 1, startLine.to));
-  }
+  if (to <= from) to = Math.min(doc.length, Math.max(from + 1, startLine.to));
   if (from >= doc.length || to <= from) return null;
   return { from, to };
 }
@@ -422,14 +418,14 @@ function initThemeController(onThemeChange) {
   const benchChart = document.getElementById('bench-chart-img');
 
   function currentTheme() {
-    return html.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+    return html.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
   }
 
   function applyTheme(mode, persist) {
-    const isDark = mode === 'dark';
+    const isDark = mode !== 'light';
     html.setAttribute('data-theme', isDark ? 'dark' : 'light');
     if (brandLogo) {
-      brandLogo.src = isDark ? '/assets/logo-dark.svg' : '/assets/logo-light.svg';
+      brandLogo.src = isDark ? '/assets/mark-dark.webp' : '/assets/mark-light.webp';
     }
     if (benchChart) {
       benchChart.src = isDark ? '/assets/saxon-benchmark-dark.svg' : '/assets/saxon-benchmark-light.svg';
@@ -486,12 +482,18 @@ const state = {
   mobile: 'diagnostics',
   files: [],
   batchId: 0,
+  fieldQuery: '',
+  showMissingFields: false,
 };
+
 let lang = navigator.language.split('-')[0],
   catalog,
+  btRegistry = null,
+  btLabelsByCode = new Map(),
   timer;
 if (!translations.open[lang]) lang = 'en';
-const tLabel = (k) => translations[k]?.[lang] || k;
+
+const tLabel = (k) => translations[k]?.[lang] || translations[k]?.en || k;
 const pack = () =>
   catalog?.packs.find((p) => p.packId === $('pack').value) || {
     packId: 'preview',
@@ -500,19 +502,29 @@ const pack = () =>
 const panel = (name) => $('panel-' + name);
 const issue = () => state.view?.issues[state.activeIndex];
 const text = () => editor.state.doc.toString();
+
+function rebuildBtLabels() {
+  btLabelsByCode = new Map();
+  if (!btRegistry?.terms) return;
+  for (const term of btRegistry.terms) {
+    btLabelsByCode.set(term.bt, term.labels?.[lang] || term.labels?.en || term.bt);
+  }
+}
+
 function button(cls, title, handler) {
   const b = el('button', cls, title);
   b.type = 'button';
   b.onclick = handler;
   return b;
 }
+
 function localize() {
   const section = find('playground');
   section.lang = lang;
   section.dir = lang === 'ar' ? 'rtl' : 'ltr';
   $('language').value = lang;
+  rebuildBtLabels();
   for (const elem of all('[data-i]')) elem.textContent = tLabel(elem.dataset.i);
-  all('button[data-mode]')[1].textContent = 'XML / ' + tLabel('developer');
   $('back').textContent = (lang === 'ar' ? '→ ' : '← ') + tLabel('back');
   $('policy').setAttribute('aria-label', tLabel('profile'));
   for (const type of ['json', 'sarif'])
@@ -520,7 +532,8 @@ function localize() {
   if ($('pack').options.length)
     $('pack').options[$('pack').options.length - 1].textContent = tLabel('preview');
 }
-const worker = new Worker('/assets/validator.worker.js?v=6', { type: 'module' });
+
+const worker = new Worker('/assets/validator.worker.js?v=7', { type: 'module' });
 const pending = new Map();
 let seq = 0;
 worker.onmessage = ({ data }) => {
@@ -541,6 +554,7 @@ function run(payload) {
     worker.postMessage({ type: 'validate', id, ...payload });
   });
 }
+
 const wrapping = new Compartment(),
   theme = new Compartment();
 function createState(doc) {
@@ -566,11 +580,13 @@ function createState(doc) {
     ],
   });
 }
+
 const editor = new EditorView({ state: createState(''), parent: $('editor') });
 initCopyButtons();
 initThemeController((mode) => editor.dispatch({ effects: theme.reconfigure(getThemeExtensions(mode)) }));
 $('wrap').onchange = () =>
   editor.dispatch({ effects: wrapping.reconfigure($('wrap').checked ? EditorView.lineWrapping : []) });
+
 function layout() {
   const summary = state.mode === 'summary' && !small.matches;
   const mobile = small.matches;
@@ -580,7 +596,6 @@ function layout() {
   $('invoice').hidden = !summary;
   find('tab-cells').hidden = summary || mobile;
   find('tab-json').hidden = summary;
-  $('policy').hidden = summary;
   all('.pg-inspector')[0].hidden = mobile && state.mobile === 'xml';
   $('back').hidden = !mobile || state.mobile !== 'xml';
   $('xray-bar').hidden = !issue() || (mobile && state.mobile !== 'diagnostics');
@@ -589,26 +604,39 @@ function layout() {
   for (const b of all('[data-view]')) b.setAttribute('aria-pressed', String(state.mobile === b.dataset.view));
   for (const b of all('[data-tab]')) {
     const selected = b.dataset.tab === state.tab;
-
-    b.setAttribute('aria-pressed', String(selected));
-    panel(b.dataset.tab).hidden = !selected;
+    b.setAttribute('aria-selected', String(selected));
+    const p = panel(b.dataset.tab);
+    if (selected) {
+      p.hidden = false;
+      p.tabIndex = 0;
+    } else {
+      p.hidden = ['cells', 'json'].includes(b.dataset.tab) ? 'until-found' : true;
+      p.removeAttribute('tabindex');
+    }
   }
   editor.requestMeasure();
 }
+
 function selectTab(tab) {
   state.tab = tab;
   state.mobile = tab === 'cells' ? 'cells' : tab === 'xml' ? 'xml' : 'diagnostics';
   if (tab === 'xml') state.tab = 'diagnostics';
   layout();
 }
+
 for (const b of all('[data-tab],[data-view]')) b.onclick = () => selectTab(b.dataset.tab || b.dataset.view);
-for (const b of all('button[data-mode]'))
+for (const b of all('button[data-mode]')) {
   b.onclick = () => {
     state.mode = b.dataset.mode;
     selectTab('diagnostics');
     renderFields();
     if (state.mode === 'developer' && issue()) focusSpan(issue().span, false);
   };
+}
+// Sync tab selection automatically if browser Find-in-Page reveals a hidden="until-found" panel
+for (const name of ['cells', 'json']) {
+  panel(name).addEventListener('beforematch', () => selectTab(name));
+}
 small.onchange = () => {
   selectTab('diagnostics');
   renderFields();
@@ -618,10 +646,12 @@ $('back').onclick = () => {
   all('.pg-diag-card.is-active .pg-main')[0]?.focus({ preventScroll: true });
   revealCard();
 };
+
 function alertUser(msg = '') {
   $('alert').hidden = !msg;
   $('alert').textContent = msg;
 }
+
 function status(phase) {
   state.phase = phase;
   $('status').dataset.state = phase;
@@ -629,12 +659,15 @@ function status(phase) {
   const ok = ['valid', 'invalid'].includes(phase);
   const preview = pack().packId === 'preview';
   const mismatch = ok && !preview && view?.meta.suggested;
+  const issueCount = view?.issues.length || 0;
   const message =
     mismatch && phase === 'valid'
       ? tLabel('mismatch')
       : ok && preview
         ? (phase === 'invalid' ? tLabel('invalid') + ' · ' : '') + tLabel('preview')
-        : tLabel(phase);
+        : phase === 'invalid' && issueCount
+          ? `${tLabel('invalid')} (${issueCount})`
+          : tLabel(phase);
   $('verdict').className =
     'pg-verdict pg-verdict-' +
     (ok && !preview && !mismatch
@@ -652,9 +685,9 @@ function status(phase) {
         .join(' · ')
     : '';
   $('type').title = view?.meta.profileVersion || '';
-  $('diag-count').textContent = view?.issues.length || 0;
+  $('diag-count').textContent = issueCount;
   $('cell-count').textContent = view?.fields.length || 0;
-  all('[data-view]')[0].textContent = tLabel('diagnostics') + ' (' + $('diag-count').textContent + ')';
+  all('[data-view]')[0].textContent = tLabel('diagnostics') + ' (' + issueCount + ')';
   for (const key of ['export-json', 'export-sarif', 'download']) $(key).disabled = !ok;
   const f = state.file;
   const modified = !!f && text() !== f.original;
@@ -670,8 +703,9 @@ function status(phase) {
   const stale = current.effectiveFrom > today || (current.effectiveUntil && current.effectiveUntil < today);
   $('pack-badge').textContent = current.specVersion
     ? [
+        current.displayName,
         current.specVersion,
-        tLabel('effective') + ' ' + (current.effectiveFrom || '—'),
+        current.effectiveFrom ? tLabel('effective') + ' ' + current.effectiveFrom : '',
         stale ? '⚠ ' + tLabel('expired') : current.supersededFrom <= today ? '⚠ ' + tLabel('superseded') : '',
       ]
         .filter(Boolean)
@@ -682,6 +716,7 @@ function status(phase) {
       el('p', phase === 'valid' && !preview && !mismatch ? 'pg-pass-card' : 'pg-empty', message),
     );
 }
+
 function invalidate(phase, inUpdate = false) {
   const revision = ++state.revision;
   clearTimeout(timer);
@@ -701,6 +736,7 @@ function invalidate(phase, inUpdate = false) {
   layout();
   return revision;
 }
+
 function edited() {
   const source = text();
   if (!state.file)
@@ -719,19 +755,23 @@ function edited() {
   }
   timer = setTimeout(() => validate(rev, source, false), 160);
 }
+
 function loadError(rev, error) {
   if (rev !== state.revision) return;
   invalidate('load_error');
   selectTab('diagnostics');
   alertUser(tLabel('load_error') + ' · ' + error.message);
 }
+
 function startLoad() {
   state.file = null;
   editor.setState(createState(''));
   selectTab('diagnostics');
   return invalidate('validating');
 }
+
 const normalize = (s) => s.replace(/\r\n?/g, '\n');
+
 async function readFile(file) {
   if (!file.size || file.size > MAX_FILE_BYTES) throw Error('1 B – 16 MiB');
   const format = file.name.split('.').pop().toUpperCase();
@@ -748,6 +788,7 @@ async function readFile(file) {
   if (original !== undefined && (!original.trim() || original.includes('\0'))) throw Error(file.name);
   return { name: file.name, size: file.size, format, original, bytes, security };
 }
+
 async function inspectFile(f, packId) {
   const result = await run({
     packId,
@@ -761,6 +802,7 @@ async function inspectFile(f, packId) {
   }
   return result;
 }
+
 async function loadFile(f, rev) {
   const initialPack = $('pack').value;
   const result = await inspectFile(f, initialPack);
@@ -771,6 +813,7 @@ async function loadFile(f, rev) {
   if (text() !== f.original || initialPack !== $('pack').value) return validate(rev, text(), true);
   receive(result, rev, true);
 }
+
 async function validate(rev, source, scroll) {
   try {
     if (!source.trim()) return;
@@ -786,13 +829,15 @@ async function validate(rev, source, scroll) {
     loadError(rev, e);
   }
 }
+
 function recheck() {
   if (!state.file) return;
   const rev = invalidate(text().trim() ? 'validating' : 'empty');
   validate(rev, text(), true);
 }
+
 function receive(result, rev, scroll) {
-  const view = canonicalDocumentView(result.data, result.source, catalog, pack(), $('policy').value);
+  const view = canonicalDocumentView(result.data, result.source, catalog, pack(), $('policy').value, btRegistry);
   if (result.source !== text()) {
     for (const field of view.fields) {
       const r = spanToRange(editor.state.doc, field.sourceSpan);
@@ -824,14 +869,7 @@ function receive(result, rev, scroll) {
       el(
         'span',
         '',
-        '⚠ ' +
-          tLabel('mismatch') +
-          ' · ' +
-          view.meta.standard +
-          ' · ' +
-          tLabel('pack') +
-          ' ' +
-          pack().displayName,
+        '⚠ ' + tLabel('mismatch') + ' · ' + view.meta.standard + ' · ' + tLabel('pack') + ': ' + pack().displayName,
       ),
       button('pg-btn', tLabel('switch') + ' · ' + (target?.displayName || tLabel('preview')), () => {
         $('pack').value = view.meta.suggested;
@@ -852,6 +890,7 @@ function receive(result, rev, scroll) {
   }
   if (!parse) showEnvelope(rev, scroll);
 }
+
 async function loadSample() {
   const sample = SAMPLES.find((s) => s.id === $('sample').value);
   if (!sample) return;
@@ -869,47 +908,21 @@ async function loadSample() {
   }
 }
 
-function summary(i) {
-  const v = state.view.issues[i],
-    eq = state.view.equations[i],
-    { rule, unit, lhs, expectedValue } = eq;
-  if (state.phase === 'parse_error')
-    return tLabel('parse_error') + ' · ' + tLabel('line') + ' ' + (v.span?.line || 1);
-  const money = (s) => display(s, 'money', lang);
-  const values = { found: money(lhs), expected: money(expectedValue), currency: unit };
-  const template = rule[lang] || rule.en;
-  if (template) return template.replace(/\{(\w+)\}/g, (_, k) => values[k] ?? '');
-  const msg = rule.template ? tLabel(rule.template) : v.message?.replace(/^\[[^\]]+\]\s*-?\s*/, '') || v.id;
-  if (!decimal.test(lhs) || !decimal.test(expectedValue)) return msg;
-  const lineSum = eq.operator === '+' && eq.rhs.length <= 8 ? ' (' + eq.rhs.map(money).join(' + ') + ')' : '';
-  const diff = difference(lhs, expectedValue);
-  return (
-    msg +
-    ' ' +
-    tLabel('found') +
-    ' ' +
-    values.found +
-    ' ' +
-    unit +
-    ' · ' +
-    tLabel('expected') +
-    ' ' +
-    values.expected +
-    ' ' +
-    unit +
-    lineSum +
-    ' · ' +
-    tLabel('diff') +
-    ' ' +
-    money(diff) +
-    ' ' +
-    unit
-  );
+function moneyFmt(val, unit) {
+  if (!val || !decimal.test(val)) return String(val || '');
+  const formatted = display(val, 'money', lang);
+  return unit ? `${formatted} ${unit}` : formatted;
 }
+
+function explain(i) {
+  const v = state.view.issues[i];
+  return explainViolation(v, lang, btLabelsByCode);
+}
+
 function applyEdit(field, value) {
   const change = editValue(text(), field, value, state.view.meta.innerSyntax === 'json');
   if (!change) {
-    alertUser(tLabel('invalid') + ' · ' + tLabel(field.key));
+    alertUser(tLabel('invalid') + ' · ' + (field.bt || tLabel(field.key)));
     return false;
   }
   editor.dispatch({ changes: change });
@@ -917,22 +930,32 @@ function applyEdit(field, value) {
   validate(state.revision, text(), true);
   return true;
 }
-function addFix(parent, i) {
-  const eq = state.view.equations[i],
-    rev = state.revision;
+
+function canApplyFix(i) {
+  const eq = state.view?.equations[i];
   if (
-    !eq.quickFixTarget ||
+    !eq?.quickFixTarget ||
     state.view.report.profileMismatch ||
     state.file?.security ||
     /<(?:[\w.-]+:)?Signature[\s>]/.test(text())
-  )
-    return;
-  parent.append(
-    button('pg-btn pg-btn-accent pg-quick-fix', tLabel('fix') + ' ' + eq.expectedValue, () => {
-      if (state.revision === rev) applyEdit(eq.quickFixTarget, eq.expectedValue);
-    }),
-  );
+  ) {
+    return false;
+  }
+  return true;
 }
+
+function makeFixButton(i) {
+  const eq = state.view.equations[i];
+  const rev = state.revision;
+  const targetBt = eq.proof?.target?.bt || eq.quickFixTarget?.bt || '';
+  const label = targetBt
+    ? `${tLabel('applyWorkingCopy')}: ${targetBt} → ${moneyFmt(eq.expectedValue, eq.unit)}`
+    : `${tLabel('fix')} ${moneyFmt(eq.expectedValue, eq.unit)}`;
+  return button('pg-btn pg-btn-accent pg-quick-fix', label, () => {
+    if (state.revision === rev) applyEdit(eq.quickFixTarget, eq.expectedValue);
+  });
+}
+
 function severity(v) {
   const level = v.effectiveSeverity;
   return el(
@@ -941,46 +964,75 @@ function severity(v) {
     (level === 'fatal' ? '✕ ' : level === 'warning' ? '⚠ ' : 'ⓘ ') + tLabel(level),
   );
 }
+
 function renderDiagnostics() {
   if (!issue()) return;
   const list = el('div', 'pg-diag-list');
   state.view.issues.forEach((v, i) => {
-    const card = el('article', 'pg-diag-card');
+    const eq = state.view.equations[i];
+    const proof = eq.proof;
+    const exp = explain(i);
+    const isCascaded = Boolean(proof && !proof.rootCause && proof.causedBy?.length);
+
+    const card = el('article', 'pg-diag-card' + (isCascaded ? ' is-cascaded' : ''));
     const main = button('pg-main', '', () => activate(i));
     const head = el('span', 'pg-diag-head');
-    head.append(severity(v), el('span', 'pg-rule-id', v.id));
-    if (v.rawSeverity !== v.effectiveSeverity)
-      head.append(el('span', '', v.rawSeverity + ' → ' + v.effectiveSeverity + ' · ' + v.policyReason));
-    main.append(head, el('span', 'pg-diag-msg', summary(i)));
+    head.append(
+      severity(v),
+      el('span', 'pg-rule-id', v.id),
+      el('span', 'pg-cat-chip', categoryLabel(exp.category, lang)),
+    );
+    if (proof?.rootCause && proof.cascadesTo?.length) {
+      head.append(el('span', 'pg-root-badge', tLabel('rootCause')));
+    }
+    if (v.rawSeverity !== v.effectiveSeverity) {
+      head.append(el('span', 'pg-cat-chip', `${v.rawSeverity} → ${v.effectiveSeverity}`));
+    }
+    main.append(head, el('span', 'pg-diag-msg', exp.title));
+
+    if (proof) {
+      main.append(
+        el(
+          'span',
+          'pg-diag-sub',
+          `${tLabel('yourInvoice')}: ${moneyFmt(proof.target.value, proof.currency)} · ${tLabel('shouldBe')}: ${moneyFmt(proof.computed, proof.currency)} (${proof.delta})`,
+        ),
+      );
+      if (isCascaded) {
+        main.append(el('span', 'pg-cascade-note', `↳ ${tLabel('cascadedFrom')}: ${proof.causedBy.join(', ')}`));
+      }
+    } else if (exp.hint) {
+      main.append(el('span', 'pg-diag-sub', exp.hint));
+    }
+
     const actions = el('div', 'pg-rel-row');
-    if (v.span)
+    if (v.span) {
+      const btPrefix = proof?.target?.bt ? `${proof.target.bt} · ` : '';
       actions.append(
-        button('pg-jump-chip pg-jump-fault', '↗ ' + tLabel('line') + ' ' + v.span.line, () =>
+        button('pg-jump-chip pg-jump-fault', `↗ ${btPrefix}${tLabel('line')} ${v.span.line}`, () =>
           activate(i, -1, true),
         ),
       );
-    state.view.equations[i].contributors.forEach((r, j) => {
-      if (r.span)
-        actions.append(
-          button(
-            'pg-jump-chip pg-jump-rel',
-            '∑ ' + tLabel('contributor') + ' · ' + r.span.line + (r.value ? ' (' + r.value + ')' : ''),
-            () => activate(i, j, true),
-          ),
-        );
+    }
+    eq.contributors.slice(0, 4).forEach((r, j) => {
+      if (!r.span) return;
+      const chipLabel = r.bt
+        ? `∑ ${r.bt} · ${tLabel('line')} ${r.span.line}${r.value ? ` (${r.value})` : ''}`
+        : `∑ ${tLabel('line')} ${r.span.line}${r.value ? ` (${r.value})` : ''}`;
+      actions.append(button('pg-jump-chip pg-jump-rel', chipLabel, () => activate(i, j, true)));
     });
-    addFix(actions, i);
+
     const detail = el('details', 'pg-technical');
     detail.append(
-      el('summary', '', tLabel('details')),
+      el('summary', '', tLabel('officialRule')),
       el(
         'div',
         '',
         [
-          v.id,
-          v.span && tLabel('line') + ' ' + v.span.line + ':' + v.span.column,
+          `${v.id} (${v.source})`,
+          v.span && `${tLabel('line')} ${v.span.line}:${v.span.column}`,
           v.formulaHint,
-          v.message,
+          exp.officialText,
           v.focalXpath || v.prettyXpath,
           v.test,
         ]
@@ -994,30 +1046,28 @@ function renderDiagnostics() {
   });
   panel('diagnostics').replaceChildren(list);
 }
+
+function opSymbol(op) {
+  if (op === '-') return '−';
+  if (op === '*') return '×';
+  if (op === '/') return '÷';
+  return '+';
+}
+
 function renderEquation() {
-  const bar = $('xray-bar'),
-    v = issue();
+  const bar = $('xray-bar');
+  const v = issue();
   if (!v) return;
-  const pills = el('div', 'pg-xray-pills');
-  state.view.issues.forEach((item, i) => {
-    const b = button('pg-xray-pill' + (item.effectiveSeverity === 'warning' ? ' is-warn' : ''), item.id, () =>
-      activate(i),
-    );
-    pills.append(b);
-  });
-  const body = el('div', 'pg-xray-eq');
-  bar.replaceChildren(pills, el('div', 'pg-xray-title', summary(state.activeIndex)), body);
+  bar.replaceChildren();
   redrawEquation();
 }
+
 function redrawEquation() {
-  const v = issue(),
-    i = state.activeIndex,
-    j = state.activeContributorIndex;
+  const v = issue();
+  const i = state.activeIndex;
+  const j = state.activeContributorIndex;
   if (!v) return;
-  all('.pg-xray-pill').forEach((p, k) => {
-    p.classList.toggle('is-active', k === i);
-    p.setAttribute('aria-pressed', String(k === i));
-  });
+
   all('.pg-diag-card').forEach((card, k) => {
     card.classList.toggle('is-active', i === k);
     card.classList.toggle('is-selected', i === k);
@@ -1026,48 +1076,155 @@ function redrawEquation() {
       b.setAttribute('aria-pressed', String(k === i && j === n)),
     );
   });
-  const body = all('.pg-xray-eq')[0],
-    eq = state.view.equations[i];
-  all('.pg-xray-title')[0].textContent = summary(i);
-  if (body.dataset.index === String(i)) {
-    for (const tile of all('[data-contributor]'))
-      tile.classList.toggle('is-focused', Number(tile.dataset.contributor) === j);
-    return;
+
+  const bar = $('xray-bar');
+  const eq = state.view.equations[i];
+  const proof = eq.proof;
+  const exp = explain(i);
+
+  const head = el('div', 'pg-proof-head');
+  const titleWrap = el('div', 'pg-proof-title-wrap');
+  const badges = el('div', 'pg-proof-badges');
+  badges.append(
+    severity(v),
+    el('span', 'pg-rule-id', v.id),
+    el('span', 'pg-cat-chip', categoryLabel(exp.category, lang)),
+  );
+  if (proof) {
+    if (proof.rootCause) {
+      badges.append(el('span', 'pg-root-badge', tLabel('rootCause')));
+    } else if (proof.causedBy?.length) {
+      badges.append(el('span', 'pg-cascade-badge', `↳ ${tLabel('cascadedFrom')}: ${proof.causedBy.join(', ')}`));
+    }
+    if (proof.cascadesTo?.length) {
+      badges.append(el('span', 'pg-cascade-badge', `${tLabel('affects')}: ${proof.cascadesTo.join(', ')}`));
+    }
   }
-  body.dataset.index = i;
-  body.replaceChildren();
-  function tile(val, span, index) {
-    const btn = button(
-      'pg-eq-tile' + (index < 0 ? ' pg-eq-tile-bad' : '') + (index === j ? ' is-focused' : ''),
-      val,
-      () => activate(i, index),
+  titleWrap.append(badges, el('div', 'pg-proof-headline', exp.title));
+  if (exp.hint) {
+    titleWrap.append(el('div', 'pg-proof-hint', `${tLabel('howToFix')}: ${exp.hint}`));
+  }
+
+  const actions = el('div', 'pg-proof-actions');
+  if (canApplyFix(i)) {
+    actions.append(makeFixButton(i));
+  }
+  head.append(titleWrap, actions);
+
+  const children = [head];
+
+  // Signed Arithmetic Proof Flow (shows exact BT terms, missing 0.00 terms, '=', '≠', and delta!)
+  if (proof && proof.terms?.length) {
+    const flow = el('div', 'pg-eq-flow');
+    proof.terms.forEach((tm, idx) => {
+      if (idx > 0 || tm.op === '-') {
+        flow.append(el('span', 'pg-eq-sign', opSymbol(tm.op)));
+      }
+      const termLabel = btLabelsByCode.get(tm.bt) || tm.label;
+      const contribIdx = tm.nodeId !== null ? eq.contributors.findIndex((c) => c.node_id === tm.nodeId) : -1;
+      const isFocused = contribIdx >= 0 && contribIdx === j;
+      const cardTag = tm.present && contribIdx >= 0 ? 'button' : 'div';
+      const card = el(
+        cardTag,
+        'pg-eq-card' + (!tm.present ? ' is-absent' : '') + (isFocused ? ' is-focused' : ''),
+      );
+      if (cardTag === 'button') {
+        card.type = 'button';
+        card.onclick = () => activate(i, contribIdx, false);
+      }
+      const kicker = el('span', 'pg-eq-kicker');
+      kicker.append(el('code', '', tm.bt), document.createTextNode(termLabel));
+      const valText =
+        tm.bt === 'BT-119' || tm.bt === 'BT-129' || tm.bt === 'BT-149'
+          ? tm.value
+          : display(tm.value, 'money', lang);
+      const footText = tm.present
+        ? `${tLabel('line')} ${tm.line}${tm.detail ? ` · ${tm.detail}` : ''}`
+        : tLabel('notPresent');
+      card.append(kicker, el('span', 'pg-eq-val', valText), el('span', 'pg-eq-foot', footText));
+      flow.append(card);
+    });
+
+    flow.append(el('span', 'pg-eq-sign', '='));
+
+    const expCard = el('div', 'pg-eq-card is-expected');
+    expCard.append(
+      el('span', 'pg-eq-kicker', tLabel('shouldBe')),
+      el('span', 'pg-eq-val', moneyFmt(proof.computed, proof.currency)),
+      el('span', 'pg-eq-foot', proof.formula),
     );
-    btn.dataset.contributor = index;
-    btn.append(el('small', '', tLabel('line') + ' ' + span.line));
-    body.append(btn);
+    flow.append(expCard, el('span', 'pg-eq-sign is-neq', '≠'));
+
+    const actCard = el('button', 'pg-eq-card is-actual' + (j === -1 ? ' is-focused' : ''));
+    actCard.type = 'button';
+    actCard.onclick = () => activate(i, -1, false);
+    const actKicker = el('span', 'pg-eq-kicker');
+    actKicker.append(el('code', '', proof.target.bt), document.createTextNode(tLabel('yourInvoice')));
+    actCard.append(
+      actKicker,
+      el('span', 'pg-eq-val', moneyFmt(proof.target.value, proof.currency)),
+      el('span', 'pg-eq-foot', proof.target.line ? `${tLabel('line')} ${proof.target.line}` : ''),
+    );
+    flow.append(actCard);
+
+    if (proof.delta && proof.delta !== '0.00') {
+      flow.append(el('span', 'pg-eq-delta', `${tLabel('diff')} ${proof.delta} ${proof.currency}`.trim()));
+    }
+    children.push(flow);
+  } else if (decimal.test(eq.expectedValue) && eq.lhs) {
+    // Fallback arithmetic bar for custom/unknown math rules outside EN 16931
+    const flow = el('div', 'pg-eq-flow');
+    eq.contributors.forEach((r, k) => {
+      if (k > 0) flow.append(el('span', 'pg-eq-sign', eq.operator || '+'));
+      const btn = el('button', 'pg-eq-card' + (k === j ? ' is-focused' : ''));
+      btn.type = 'button';
+      btn.onclick = () => activate(i, k, false);
+      const kicker = el('span', 'pg-eq-kicker');
+      if (r.bt) kicker.append(el('code', '', r.bt), document.createTextNode(btLabelsByCode.get(r.bt) || ''));
+      else kicker.textContent = tLabel('contributor');
+      btn.append(
+        kicker,
+        el('span', 'pg-eq-val', moneyFmt(r.value, eq.unit)),
+        el('span', 'pg-eq-foot', r.span ? `${tLabel('line')} ${r.span.line}` : ''),
+      );
+      flow.append(btn);
+    });
+    if (eq.contributors.length) flow.append(el('span', 'pg-eq-sign', '='));
+    const expCard = el('div', 'pg-eq-card is-expected');
+    expCard.append(
+      el('span', 'pg-eq-kicker', tLabel('shouldBe')),
+      el('span', 'pg-eq-val', moneyFmt(eq.expectedValue, eq.unit)),
+    );
+    flow.append(expCard, el('span', 'pg-eq-sign is-neq', '≠'));
+    const actCard = el('button', 'pg-eq-card is-actual' + (j === -1 ? ' is-focused' : ''));
+    actCard.type = 'button';
+    actCard.onclick = () => activate(i, -1, false);
+    actCard.append(
+      el('span', 'pg-eq-kicker', tLabel('yourInvoice')),
+      el('span', 'pg-eq-val', moneyFmt(eq.lhs, eq.unit)),
+      el('span', 'pg-eq-foot', v.span ? `${tLabel('line')} ${v.span.line}` : ''),
+    );
+    flow.append(actCard);
+    children.push(flow);
   }
-  eq.contributors.forEach((r, k) => {
-    if (k && eq.operator) body.append(el('span', 'pg-eq-op', eq.operator));
-    if (r.span) tile(r.value || '↗', r.span, k);
-  });
-  if (decimal.test(eq.expectedValue)) {
-    const exp = el('span', 'pg-eq-tile pg-eq-tile-computed', eq.expectedValue);
-    exp.append(el('small', '', tLabel('expected')));
-    body.append(exp, el('span', 'pg-eq-op', '≠'));
-  }
-  if (v.span && (eq.contributors.length || decimal.test(eq.expectedValue))) tile(eq.lhs || v.id, v.span, -1);
+
+  bar.replaceChildren(...children);
 }
+
 function focusNote() {
-  const v = issue(),
-    j = state.activeContributorIndex;
+  const v = issue();
+  const j = state.activeContributorIndex;
+  const eq = state.view?.equations[state.activeIndex];
   const target = j < 0 ? v : v.related_spans[j];
+  const bt = j < 0 ? eq?.proof?.target?.bt : eq?.contributors[j]?.bt;
   const desc =
     state.phase === 'parse_error'
       ? tLabel('parse_error')
-      : v.id + (j < 0 ? '' : ' · ∑ ' + tLabel('contributor'));
+      : [v.id, bt, j >= 0 ? '∑ ' + tLabel('contributor') : ''].filter(Boolean).join(' · ');
   $('editor-focus-note').textContent =
-    desc + (target.span ? ' · ' + tLabel('line') + ' ' + target.span.line : '');
+    desc + (target?.span ? ' · ' + tLabel('line') + ' ' + target.span.line : '');
 }
+
 function focusSpan(span, select) {
   const range = spanToRange(editor.state.doc, span);
   if (!range) return;
@@ -1078,6 +1235,7 @@ function focusSpan(span, select) {
     ...(visible ? { effects: EditorView.scrollIntoView(range.from, { y: 'center' }) } : {}),
   });
 }
+
 function revealCard() {
   const active = all('.pg-diag-card.is-active')[0];
   if (!active || active.offsetHeight === 0) return;
@@ -1088,6 +1246,7 @@ function revealCard() {
     behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth',
   });
 }
+
 function activate(i, j = -1, jump = false) {
   const v = state.view.issues[i];
   Object.assign(state, { activeIndex: i, activeRuleId: v.id, activeContributorIndex: j });
@@ -1100,42 +1259,57 @@ function activate(i, j = -1, jump = false) {
   focusNote();
   decorate();
   highlightFields();
-  const span = j < 0 ? v.span : v.related_spans[j].span;
-  focusSpan(span, true);
+  const span = j < 0 ? v.span : v.related_spans[j]?.span;
+  if (span) focusSpan(span, true);
   revealCard();
   if (small.matches && jump) {
     $('editor-shell').scrollIntoView({ block: 'center' });
     $('back').focus({ preventScroll: true });
   }
 }
-class Callout extends WidgetType {
+
+// Compact 1-Line Inline Editor Badge (Eliminates triple-duplicated text blocks!)
+class InlineBadge extends WidgetType {
   constructor(index, relation) {
     super();
     this.index = index;
     this.relation = relation;
   }
   toDOM() {
-    const v = state.view.issues[this.index],
-      rel = this.relation;
-    const box = el('div', 'cm-xray-callout cm-xray-callout-' + (rel < 0 ? v.effectiveSeverity : 'related'));
+    const v = state.view.issues[this.index];
+    const eq = state.view.equations[this.index];
+    const rel = this.relation;
+    const box = el(
+      'div',
+      'cm-xray-inline cm-xray-inline-' + (rel < 0 ? v.effectiveSeverity : 'related'),
+    );
     box.dir = find('playground').dir;
     if (rel < 0) {
-      box.append(severity(v), el('strong', '', v.id), el('div', '', summary(this.index)));
-      addFix(box, this.index);
-    } else
-      box.append(
-        el(
-          'strong',
-          '',
-          '∑ ' + tLabel('contributor') + ' · ' + v.id + ' · ' + (v.related_spans[rel].decimal || ''),
-        ),
-      );
+      const exp = explain(this.index);
+      box.append(severity(v), el('code', '', v.id));
+      if (eq.proof) {
+        const p = eq.proof;
+        box.append(
+          document.createTextNode(
+            `${p.target.bt}: ${moneyFmt(p.target.value, p.currency)} (${tLabel('shouldBe')} ${moneyFmt(p.computed, p.currency)} · ${p.delta})`,
+          ),
+        );
+      } else {
+        box.append(document.createTextNode(exp.title));
+      }
+    } else {
+      const c = eq.contributors[rel];
+      const lbl = c?.bt ? `${c.bt} · ${btLabelsByCode.get(c.bt) || ''}` : tLabel('contributor');
+      const val = c?.value ? `: ${moneyFmt(c.value, eq.unit)}` : '';
+      box.append(el('code', '', '∑'), document.createTextNode(`${lbl}${val} — ${v.id}`));
+    }
     return box;
   }
 }
+
 function decorate(field) {
-  const doc = editor.state.doc,
-    marks = [];
+  const doc = editor.state.doc;
+  const marks = [];
   function mark(span, cls, relation) {
     const r = spanToRange(doc, span);
     if (!r) return;
@@ -1153,7 +1327,7 @@ function decorate(field) {
       }).range(line.from),
     );
     marks.push(
-      Decoration.widget({ widget: new Callout(state.activeIndex, relation), block: true, side: 1 }).range(
+      Decoration.widget({ widget: new InlineBadge(state.activeIndex, relation), block: true, side: 1 }).range(
         line.to,
       ),
     );
@@ -1168,108 +1342,240 @@ function decorate(field) {
   if (field) mark(field.sourceSpan, 'cm-vm-active-cell');
   editor.dispatch({ effects: setDecorationsEffect.of(Decoration.set(marks, true)) });
 }
+
 function highlightFields() {
-  const v = issue(),
-    related = new Set(v?.related_spans?.map((r) => r.node_id));
+  const v = issue();
+  const related = new Set(v?.related_spans?.map((r) => r.node_id));
   for (const row of all('.pg-cell-row')) {
     const node = Number(row.dataset.node);
-    row.classList.toggle('is-fault', node === v?.node_id);
-    row.classList.toggle('is-related', related.has(node));
+    row.classList.toggle('is-fault', !Number.isNaN(node) && node === v?.node_id);
+    row.classList.toggle('is-related', !Number.isNaN(node) && related.has(node));
   }
 }
+
 function renderFields() {
   if (!state.view) return;
   const view = state.view;
-  const list = el('div', 'pg-cell-list');
   const signed = !!state.file.security || /<(?:[\w.-]+:)?Signature[\s>]/.test(text());
-  const grouped = state.mode === 'summary' || small.matches;
-  const parties = new Set(view.parties),
-    totals = new Set(view.totals),
-    taxes = new Set(view.taxes);
-  const groups = new Map();
-  if (grouped) {
-    for (const name of ['inspection', 'parties', 'totals', 'taxes', 'invoiceLines', 'auxiliary']) {
-      const container = el('div', 'pg-field-group');
-      container.append(el('strong', 'pg-group-heading', tLabel(name)));
-      groups.set(name, container);
-    }
+  const q = state.fieldQuery.trim().toLowerCase();
+
+  const rootWrap = el('div', '');
+
+  // Search & Missing BTs Filter Bar
+  const bar = el('div', 'pg-fields-bar');
+  const search = el('input', 'pg-fields-search');
+  search.type = 'search';
+  search.placeholder = tLabel('searchFields');
+  search.value = state.fieldQuery;
+  search.oninput = () => {
+    state.fieldQuery = search.value;
+    renderFieldGroups(groupsHost, view, signed);
+  };
+
+  const metaRow = el('div', 'pg-fields-meta');
+  const populatedUniqueBts = new Set(view.fields.map((f) => f.bt).filter(Boolean)).size;
+  const countText = view.btTotal
+    ? `${populatedUniqueBts} / ${view.btTotal} EN 16931 BTs (${view.fields.length})`
+    : `${view.fields.length} ${tLabel('fields')}`;
+  metaRow.append(el('span', '', countText));
+
+  if (view.missingTerms?.length) {
+    const lbl = el('label', '');
+    const cb = el('input', '');
+    cb.type = 'checkbox';
+    cb.checked = state.showMissingFields;
+    cb.onchange = () => {
+      state.showMissingFields = cb.checked;
+      renderFieldGroups(groupsHost, view, signed);
+    };
+    lbl.append(cb, el('span', '', tLabel('showMissing')));
+    metaRow.append(lbl);
   }
+  bar.append(search, metaRow);
+  rootWrap.append(bar);
+
+  const groupsHost = el('div', 'pg-cell-list');
+  rootWrap.append(groupsHost);
+  renderFieldGroups(groupsHost, view, signed);
+
+  const target = state.mode === 'summary' && !small.matches ? $('invoice') : panel('cells');
+  $('invoice').replaceChildren();
+  panel('cells').replaceChildren();
+  target.replaceChildren(rootWrap);
+  if (q) search.focus();
+  highlightFields();
+}
+
+function renderFieldGroups(host, view, signed) {
+  host.replaceChildren();
+  const q = state.fieldQuery.trim().toLowerCase();
+  const v = issue();
+  const relatedNodes = new Set(v?.related_spans?.map((r) => r.node_id));
+
   const lifecycle = ['lifecycle_status', 'e_reporting'].includes(view.meta.documentType);
-  if (lifecycle) {
+  if (lifecycle && view.events.length) {
     const timeline = el('ol', 'pg-timeline');
     for (const f of view.events) timeline.append(el('li', '', display(f.value, f.kind, lang)));
-    list.append(
+    host.append(
       el('strong', '', tLabel('reference') + ' · ' + view.references.map((f) => f.value).join(', ')),
       timeline,
     );
   }
+
+  // Build ordered group buckets from btRegistry.groups (+ fallback 'other')
+  const groupOrder = view.btGroups?.length
+    ? view.btGroups
+    : [
+        { id: 'document', bg: 'BG-0..BG-3', labels: { [lang]: tLabel('inspection') } },
+        { id: 'totals', bg: 'BG-22', labels: { [lang]: tLabel('totals') } },
+        { id: 'vat', bg: 'BG-23', labels: { [lang]: tLabel('taxes') } },
+        { id: 'seller', bg: 'BG-4..BG-6', labels: { [lang]: tLabel('seller') } },
+        { id: 'buyer', bg: 'BG-7..BG-9', labels: { [lang]: tLabel('buyer') } },
+        { id: 'lines', bg: 'BG-25..BG-32', labels: { [lang]: tLabel('invoiceLines') } },
+        { id: 'other', bg: '', labels: { [lang]: tLabel('auxiliary') } },
+      ];
+
+  const buckets = new Map(groupOrder.map((g) => [g.id, { meta: g, present: [], missing: [] }]));
+  const fallbackBucket = buckets.get('other') || groupOrder[groupOrder.length - 1];
+
+  const matchQuery = (bt, label, value) => {
+    if (!q) return true;
+    return (
+      String(bt || '').toLowerCase().includes(q) ||
+      String(label || '').toLowerCase().includes(q) ||
+      String(value || '').toLowerCase().includes(q)
+    );
+  };
+
   for (const field of view.fields) {
-    const { key, value, badge, kind, sourceSpan, node } = field;
-    if (lifecycle && ['amount', 'gross', 'subtotal', 'net', 'payableAmount'].includes(key)) continue;
+    if (lifecycle && ['amount', 'gross', 'subtotal', 'net', 'payableAmount'].includes(field.key)) continue;
     const label =
-      tLabel(key.replace(/^(seller|buyer)Id$/, '$1')) +
-      (badge ? ' · ' + badge : /Id$/.test(key) ? ' · ID' : '');
-    const row = el('div', 'pg-cell-row');
-    row.dataset.node = node;
-    const jump = button('pg-field-link', label, () => {
-      const summaryMode = state.mode === 'summary';
-      state.mode = 'developer';
-      if (summaryMode) renderFields();
-      selectTab(small.matches ? 'xml' : 'cells');
-      decorate(field);
-      $('editor-focus-note').textContent = label + ' · ' + tLabel('line') + ' ' + sourceSpan.line;
-      focusSpan(sourceSpan, true);
-      if (small.matches) $('editor-shell').scrollIntoView({ block: 'center' });
-    });
-    jump.append(el('small', '', tLabel('line') + ' ' + sourceSpan.line));
-    const tax = key === 'taxCode' ? tLabel({ '0015': 'tax', VAT: 'tax' }[value] || value) : '';
-    const formatted =
-      tax ||
-      display(value, kind, lang) +
-        (kind === 'money' ? ' ' + (field.unit || view.currency) : key === 'rate' ? ' %' : '');
-    const input = el('input', 'pg-value');
-    input.setAttribute('aria-label', label + ' · ' + tLabel('line') + ' ' + sourceSpan.line);
-    input.dir = 'auto';
-    input.value = formatted;
-    input.readOnly = signed || /[<&\\]/.test(value);
-    if (!input.readOnly) {
-      input.onfocus = () => {
-        input.value = value;
-        input.select();
-      };
-      input.onkeydown = (e) => {
-        if (e.key === 'Escape') input.value = value;
-        if (['Escape', 'Enter'].includes(e.key)) input.blur();
-      };
-      input.onblur = () => {
-        if (!input.isConnected) return;
-        if (input.value !== value) applyEdit(field, input.value);
-        input.value = formatted;
-      };
-    }
-    row.append(jump, input);
-    const section =
-      field.group !== null
-        ? 'invoiceLines'
-        : parties.has(field)
-          ? 'parties'
-          : totals.has(field)
-            ? 'totals'
-            : taxes.has(field)
-              ? 'taxes'
-              : ['documentNumber', 'issueDate', 'currency'].includes(key)
-                ? 'inspection'
-                : 'auxiliary';
-    (groups.get(section) || list).append(row);
+      field.labels?.[lang] ||
+      field.labels?.en ||
+      tLabel(field.key.replace(/^(seller|buyer)Id$/, '$1'));
+    if (!matchQuery(field.bt || field.key, label, field.value)) continue;
+    const gid =
+      field.groupId ||
+      (field.group !== null
+        ? 'lines'
+        : ['subtotal', 'net', 'gross', 'payableAmount', 'payment', 'rounding', 'allowances', 'charges'].includes(field.key)
+          ? 'totals'
+          : ['tax', 'rate', 'taxCode', 'taxable', 'withholding'].includes(field.key)
+            ? 'vat'
+            : field.key.startsWith('seller')
+              ? 'seller'
+              : field.key.startsWith('buyer')
+                ? 'buyer'
+                : ['documentNumber', 'issueDate', 'currency'].includes(field.key)
+                  ? 'document'
+                  : 'other');
+    (buckets.get(gid) || fallbackBucket).present.push({ field, label });
   }
-  for (const container of groups.values()) if (container.childElementCount > 1) list.append(container);
-  if (!view.fields.length) list.append(el('p', 'pg-empty', tLabel('noFields')));
-  const target = state.mode === 'summary' && !small.matches ? $('invoice') : panel('cells');
-  $('invoice').replaceChildren();
-  panel('cells').replaceChildren();
-  target.replaceChildren(list);
+
+  if (state.showMissingFields && view.missingTerms?.length) {
+    for (const term of view.missingTerms) {
+      const label = term.labels?.[lang] || term.labels?.en || term.bt;
+      if (!matchQuery(term.bt, label, '')) continue;
+      (buckets.get(term.group) || fallbackBucket).missing.push({ term, label });
+    }
+  }
+
+  let renderedCount = 0;
+  for (const bucket of buckets.values()) {
+    const totalInGroup = bucket.present.length + bucket.missing.length;
+    if (!totalInGroup) continue;
+    renderedCount += totalInGroup;
+
+    const details = el('details', 'pg-bg-group');
+    const hasHighlight = bucket.present.some(
+      ({ field }) => field.node === v?.node_id || relatedNodes.has(field.node),
+    );
+    details.open = Boolean(q || hasHighlight || ['document', 'totals', 'vat', 'seller', 'buyer'].includes(bucket.meta.id));
+
+    const sum = el('summary', '');
+    const left = el('span', 'pg-bg-head-left');
+    left.append(
+      el('strong', '', bucket.meta.labels?.[lang] || bucket.meta.labels?.en || bucket.meta.id),
+      bucket.meta.bg ? el('span', 'pg-bg-code', bucket.meta.bg) : document.createTextNode(''),
+    );
+    sum.append(left, el('span', 'pg-count', String(bucket.present.length)));
+    details.append(sum);
+
+    const body = el('div', 'pg-bg-body');
+    for (const { field, label } of bucket.present) {
+      const { value, badge, kind, sourceSpan, node, bt, attrOnly } = field;
+      const row = el('div', 'pg-cell-row');
+      row.dataset.node = node;
+      const jump = button('pg-field-link', '', () => {
+        const summaryMode = state.mode === 'summary';
+        state.mode = 'developer';
+        if (summaryMode) renderFields();
+        selectTab(small.matches ? 'xml' : 'cells');
+        decorate(field);
+        $('editor-focus-note').textContent = `${bt ? bt + ' · ' : ''}${label} · ${tLabel('line')} ${sourceSpan.line}`;
+        focusSpan(sourceSpan, true);
+        if (small.matches) $('editor-shell').scrollIntoView({ block: 'center' });
+      });
+      const titleLine = el('span', '');
+      if (bt) titleLine.append(el('span', 'pg-bt-tag', bt));
+      titleLine.append(document.createTextNode(label));
+      jump.append(
+        titleLine,
+        el('small', '', `${tLabel('line')} ${sourceSpan.line}${badge ? ` · ${badge}` : ''}`),
+      );
+
+      const tax = field.key === 'taxCode' ? tLabel({ '0015': 'tax', VAT: 'tax' }[value] || value) : '';
+      const formatted =
+        tax ||
+        display(value, kind, lang) +
+          (kind === 'money' ? ' ' + (field.unit || view.currency) : kind === 'percent' || field.key === 'rate' ? ' %' : '');
+      const input = el('input', 'pg-value');
+      input.setAttribute('aria-label', `${bt || ''} ${label} · ${tLabel('line')} ${sourceSpan.line}`.trim());
+      input.dir = 'auto';
+      input.value = formatted;
+      input.readOnly = signed || attrOnly || /[<&\\]/.test(value);
+      if (!input.readOnly) {
+        input.onfocus = () => {
+          input.value = value;
+          input.select();
+        };
+        input.onkeydown = (e) => {
+          if (e.key === 'Escape') input.value = value;
+          if (['Escape', 'Enter'].includes(e.key)) input.blur();
+        };
+        input.onblur = () => {
+          if (!input.isConnected) return;
+          if (input.value !== value) applyEdit(field, input.value);
+          input.value = formatted;
+        };
+      }
+      row.append(jump, input);
+      body.append(row);
+    }
+
+    for (const { term, label } of bucket.missing) {
+      const row = el('div', 'pg-cell-row is-missing');
+      const leftCol = el('div', 'pg-field-link');
+      const titleLine = el('span', '');
+      titleLine.append(el('span', 'pg-bt-tag', term.bt), document.createTextNode(label));
+      leftCol.append(titleLine, el('small', '', term.bg));
+      const pill = el(
+        'span',
+        'pg-missing-pill' + (term.mandatory ? ' is-req' : ''),
+        term.mandatory ? tLabel('missingMandatory') : tLabel('missingOptional'),
+      );
+      row.append(leftCol, pill);
+      body.append(row);
+    }
+
+    details.append(body);
+    host.append(details);
+  }
+
+  if (!renderedCount) host.append(el('p', 'pg-empty', tLabel('noFields')));
   highlightFields();
 }
+
 function renderJSON() {
   const copy = button('pg-btn', '⧉ JSON', () => navigator.clipboard.writeText(pre.textContent));
   copy.setAttribute('aria-label', tLabel('copy') + ' JSON');
@@ -1330,7 +1636,7 @@ async function processBatch(id) {
         item.current !== undefined
           ? await run({ packId, docText: item.current })
           : await inspectFile(f, packId);
-      const model = canonicalDocumentView(r.data, item.current ?? f.original, catalog, pack(), policy);
+      const model = canonicalDocumentView(r.data, item.current ?? f.original, catalog, pack(), policy, btRegistry);
       phase = !r.data.profile
         ? 'parse_error'
         : !model.report.isValid
@@ -1385,6 +1691,7 @@ async function dropped(items, files) {
     loadError(rev, e);
   }
 }
+
 $('filter').onchange = renderBatch;
 $('open-file').onclick = () => $('file-input').click();
 $('file-input').onchange = (e) => {
@@ -1418,17 +1725,37 @@ $('pack').onchange = $('policy').onchange = () => {
     processBatch(++state.batchId);
   }
 };
-$('language').onchange = () => {
+$('language').onchange = async () => {
   lang = $('language').value;
+  await ensureRuleCatalog(lang);
   localize();
   renderBatch();
-  if (state.file) recheck();
-  else status(state.phase);
+  if (state.view) {
+    renderDiagnostics();
+    renderFields();
+    renderEquation();
+    decorate();
+    focusNote();
+    status(state.phase);
+  } else {
+    status(state.phase);
+  }
 };
 $('reset').onclick = () => {
   editor.setState(createState(state.file.original));
   recheck();
 };
+
+function closePop(id) {
+  const pop = $(id);
+  if (pop && typeof pop.hidePopover === 'function') {
+    try {
+      pop.hidePopover();
+    } catch {
+      // ignore
+    }
+  }
+}
 function ready() {
   return state.lastResult && ['valid', 'invalid'].includes(state.phase);
 }
@@ -1436,6 +1763,7 @@ function baseName() {
   return state.file.name.replace(/\.[^.]+$/, '');
 }
 $('export-json').onclick = () => {
+  closePop('export-pop');
   if (ready())
     downloadBlob(
       baseName() + '.valmatik.json',
@@ -1444,6 +1772,7 @@ $('export-json').onclick = () => {
     );
 };
 $('export-sarif').onclick = () => {
+  closePop('export-pop');
   if (ready())
     downloadBlob(
       baseName() + '.sarif.json',
@@ -1456,6 +1785,7 @@ $('export-sarif').onclick = () => {
     );
 };
 $('save').onclick = $('download').onclick = async () => {
+  closePop('export-pop');
   if (!ready()) return;
   const rev = state.revision;
   try {
@@ -1471,10 +1801,7 @@ $('save').onclick = $('download').onclick = async () => {
     if (rev === state.revision) alertUser(e.message);
   }
 };
-document.addEventListener('click', (e) => {
-  for (const menu of all('.pg-menu'))
-    if (!menu.contains(e.target) || e.target.closest('button')) menu.open = false;
-});
+
 async function showEnvelope(rev, initial) {
   const f = state.file,
     source = text();
@@ -1516,11 +1843,20 @@ async function showEnvelope(rev, initial) {
     if (active()) alertUser(tLabel('unknown') + ' · ' + e.message);
   }
 }
+
 async function init() {
   localize();
-  const response = await fetch('/packs/ui_manifest.json?v=6');
-  catalog = await response.json();
+  const [manifestRes, btRes] = await Promise.all([
+    fetch('/packs/ui_manifest.json?v=7'),
+    fetch('/packs/bt_registry.json?v=1').catch(() => null),
+    ensureRuleCatalog(lang),
+  ]);
+  catalog = await manifestRes.json();
   if (catalog.schemaVersion !== '1.0') throw Error('ui_manifest');
+  if (btRes && btRes.ok) {
+    btRegistry = await btRes.json();
+    rebuildBtLabels();
+  }
   for (const p of catalog.packs) $('pack').add(new Option(p.displayName, p.packId));
   $('pack').add(new Option(tLabel('preview'), 'preview'));
   $('sample').add(new Option('—', ''));
@@ -1528,4 +1864,5 @@ async function init() {
   $('sample').value = SAMPLES[0].id;
   if (!state.revision) await loadSample();
 }
+
 init().catch((e) => loadError(state.revision, e));
