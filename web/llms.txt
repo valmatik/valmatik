@@ -1,0 +1,11 @@
+# ValMatik
+
+> Open-source Rust and WebAssembly e-invoice validator. X-Ray runs locally in the browser. Validation scope depends on the selected pack and version.
+
+## Documentation
+
+- [Validation guide](https://valmatik.com/docs/): UBL and CII, EN 16931, Peppol, XRechnung, PINT-AE, BR-CO-10 and inspection limits.
+- [X-Ray playground](https://valmatik.com/#playground): Inspect local invoices or synthetic samples.
+- [Rule pack metadata](https://valmatik.com/packs/ui_manifest.json): Deployed versions, syntax mappings and policy data.
+- [Community Edition](https://github.com/valmatik/valmatik): Source, license, CLI examples and reproducible tests.
+- [Benchmarks](https://valmatik.com/#benchmarks): Workloads, measured results and comparison conditions.

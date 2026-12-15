@@ -144,3 +144,37 @@ fn anonymous_and_explicit_errors_are_local() {
     let v = inspect(&p, b"<doc><item>1</item><item>2</item></doc>").unwrap();
     assert_eq!(v.report.violations[0].related_spans.len(), 2);
 }
+
+#[test]
+fn profile_evidence_comes_from_the_tape_not_comments() {
+    let doc = br#"<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
+        xmlns:b="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+        <!-- <b:CustomizationID>wrong</b:CustomizationID> -->
+        <b:CustomizationID>billing:3.1</b:CustomizationID>
+        <b:ProfileID>profile</b:ProfileID>
+        <b:ID schemeID="0009">42</b:ID></Invoice>"#;
+    let x = inspect(&ValMatikPipeline::new("test"), doc).unwrap();
+    assert!(
+        x.profile_json
+            .contains(r#""customizationId":"billing:3.1""#)
+    );
+    assert!(x.profile_json.contains(r#""syntax":"ubl""#));
+    assert!(x.profile_json.contains("0009"));
+    assert!(!x.profile_json.contains("wrong"));
+    let bad = inspect(&ValMatikPipeline::new("test"), b"<Invoice>").unwrap();
+    assert_eq!(bad.profile_json, "null");
+}
+
+#[test]
+fn offline_inspector_embeds_model_and_safely_escaped_payload() {
+    let x = inspect(&pipeline(RULE), XML).unwrap();
+    for marker in ["__MODEL__", "__MANIFEST__", "__I18N__", "__STATES__"] {
+        assert!(!x.html().contains(marker));
+    }
+    for key in ["rawSeverity", "effectiveSeverity"] {
+        assert!(x.json().contains(key));
+    }
+    let doc = br#"<Faktura><Fa><P_15>100</P_15></Fa></Faktura>"#;
+    let x = inspect(&ValMatikPipeline::new("test"), doc).unwrap();
+    assert!(x.profile_json.contains("ksef_fa3"));
+}

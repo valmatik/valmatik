@@ -1,0 +1,72 @@
+import { publish } from "./seo.js";
+import { mkdirSync } from "node:fs";
+import { build } from "esbuild";
+import { readFileSync, writeFileSync, copyFileSync, existsSync } from "node:fs";
+import { resolve, join } from "node:path";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+process.chdir(fileURLToPath(new URL(".", import.meta.url)));
+const dir = resolve(
+  process.argv[2] || process.env.SITE_DIR || "../../valmatik-site",
+);
+const path = (name) => join(dir, name);
+const read = (name) => readFileSync(name, "utf8");
+const page = read(path("index.html"));
+if (!page.includes('id="playground"') || !page.includes("ValMatik"))
+  throw Error("Expected the ValMatik static site directory");
+const catalog = JSON.parse(read("../crates/valmatik/src/ui_manifest.json"));
+for (const { packId } of catalog.packs) {
+  if (!existsSync(path("packs/" + packId + ".vmpack")))
+    throw Error("Missing pack " + packId);
+}
+execFileSync(
+  "cargo",
+  [
+    "rustc",
+    "-p",
+    "valmatik",
+    "--locked",
+    "--release",
+    "--target",
+    "wasm32-unknown-unknown",
+    "--lib",
+    "--no-default-features",
+    "--features",
+    "safe-only",
+    "--",
+    "-C",
+    "link-arg=--export-all",
+  ],
+  { cwd: "..", stdio: "inherit" },
+);
+execFileSync(
+  process.platform === "win32" ? "python" : "python3",
+  [
+    "tools/offline_xray.py",
+    "--web",
+    "target/wasm32-unknown-unknown/release/valmatik.wasm",
+    path("wasm/valmatik.wasm"),
+  ],
+  { cwd: "..", stdio: "inherit" },
+);
+await build({
+  entryPoints: ["playground.js", "validator.worker.js", "workbench.css"],
+  bundle: true,
+  format: "esm",
+  target: "es2022",
+  splitting: true,
+  minify: true,
+  outdir: path("assets"),
+  chunkNames: "xray-[name]",
+  legalComments: "inline",
+});
+copyFileSync(
+  "node_modules/pdfjs-dist/build/pdf.worker.min.mjs",
+  path("assets/pdf.worker.min.mjs"),
+);
+copyFileSync(
+  "../crates/valmatik/src/ui_manifest.json",
+  path("packs/ui_manifest.json"),
+);
+mkdirSync(path("docs"), { recursive: true });
+publish(read, (file, content) => writeFileSync(path(file), content), catalog);

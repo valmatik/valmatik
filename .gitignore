@@ -22,3 +22,7 @@ __pycache__/
 Thumbs.db
 .idea/
 *.swp
+
+.env
+.env.*
+.netlify/

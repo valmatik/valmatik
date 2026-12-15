@@ -1,0 +1,104 @@
+<section id="playground" class="pg-section">
+  <div class="wrap">
+    <div class="pg-title">
+      <h2>ValMatik X-Ray</h2>
+      <details class="pg-menu">
+        <summary data-i="privacy"></summary>
+        <div>
+          <p data-i="private"></p>
+          <code>Web Worker · WASM · CSP · #![forbid(unsafe_code)]</code>
+        </div>
+      </details>
+      <select id="pg-language" class="pg-select" aria-label="Language / Dil">
+        <option value="en">English</option>
+        <option value="tr">Türkçe</option>
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="pl">Polski</option>
+        <option value="ar">العربية</option>
+      </select>
+    </div>
+    <div id="pg-root" class="pg-workbench">
+      <div class="pg-toolbar">
+        <div class="pg-field">
+          <label for="pg-pack" data-i="pack"></label
+          ><select class="pg-select" id="pg-pack"></select>
+        </div>
+        <div class="pg-field">
+          <label for="pg-sample" data-i="sample"></label
+          ><select class="pg-select" id="pg-sample"></select>
+        </div>
+        <button type="button" id="pg-open-file" class="pg-btn pg-btn-accent" data-i="open"></button>
+        <input type="file" multiple id="pg-file-input" accept=".xml,.pdf,.vmt,.json,.p7m" hidden />
+        <details class="pg-menu" id="pg-exports">
+          <summary class="pg-btn" data-i="export"></summary>
+          <div>
+            <button class="pg-btn" id="pg-export-json" disabled>JSON</button
+            ><button class="pg-btn" id="pg-export-sarif" disabled>SARIF</button
+            ><button class="pg-btn" id="pg-download" disabled></button>
+          </div>
+        </details>
+      </div>
+      <div id="pg-sticky">
+        <div id="pg-status" class="pg-status" role="status" aria-live="polite" data-state="idle">
+          <span id="pg-verdict" class="pg-verdict"></span><span id="pg-type"></span
+          ><span id="pg-file-badge" dir="auto"></span> <span id="pg-modified" hidden data-i="modified"></span
+          ><span id="pg-metrics"></span>
+        </div>
+        <div id="pg-mobile">
+          <button data-view="diagnostics"></button><button data-view="cells" data-i="summary"></button
+          ><button data-view="xml">XML</button><button id="pg-back" hidden></button>
+        </div>
+      </div>
+      <div id="pg-tools">
+        <div id="pg-modes">
+          <button data-mode="summary" data-i="summary"></button><button data-mode="developer"></button>
+        </div>
+        <select id="pg-policy" class="pg-select">
+          <option value="strict" data-i="strict"></option>
+          <option value="profile" data-i="profile"></option>
+        </select>
+        <span id="pg-pack-badge"></span>
+        <button class="pg-btn" id="pg-reset" hidden data-i="reset"></button>
+        <button class="pg-btn" id="pg-save" hidden></button>
+      </div>
+      <div id="pg-alert" role="alert" hidden></div>
+      <div id="pg-drift" hidden></div>
+      <div id="pg-xray-bar" class="pg-xray-bar" hidden></div>
+      <div id="pg-workspace">
+        <aside id="pg-batch" hidden>
+          <label><input type="checkbox" id="pg-filter" /><span data-i="onlyErrors"></span></label>
+          <div id="pg-files"></div>
+        </aside>
+        <div class="pg-split">
+          <div id="pg-editor-shell" class="pg-editor-shell">
+            <div class="pg-pane-head">
+              <span id="pg-editor-focus-note" class="pg-focus-note"></span
+              ><label><input type="checkbox" id="pg-wrap" checked /><span data-i="wrap"></span></label>
+            </div>
+            <div id="pg-editor" class="pg-editor-mount" dir="ltr"></div>
+          </div>
+          <div id="pg-invoice" class="pg-panel" hidden></div>
+          <div class="pg-inspector">
+            <div class="pg-tablist">
+              <button class="pg-tab" id="tab-diagnostics" data-tab="diagnostics">
+                <span data-i="diagnostics"></span><span id="pg-diag-count" class="pg-count">0</span>
+              </button>
+              <button class="pg-tab" id="tab-cells" data-tab="cells">
+                <span data-i="fields"></span><span id="pg-cell-count" class="pg-count">0</span>
+              </button>
+              <button class="pg-tab" id="tab-json" data-tab="json" data-i="raw"></button>
+              <button class="pg-tab" id="tab-security" data-tab="security" data-i="security" hidden></button>
+              <button class="pg-tab" id="tab-pdf" data-tab="pdf" data-i="pdf" hidden></button>
+            </div>
+            <div id="pg-panel-diagnostics" class="pg-panel" tabindex="0"></div>
+            <div id="pg-panel-cells" class="pg-panel" tabindex="0" hidden></div>
+            <div id="pg-panel-json" class="pg-panel" tabindex="0" hidden></div>
+            <div id="pg-panel-security" class="pg-panel" tabindex="0" hidden></div>
+            <div id="pg-panel-pdf" class="pg-panel" tabindex="0" hidden></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

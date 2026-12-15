@@ -13,7 +13,7 @@
 //! 3. Compiles & transpiles ValMatik's engine-native **`VM-QL` (`.vmql`)** DSL — a compact,
 //!    type-checked, namespace-boilerplate-free rule language designed specifically for ValMatik Studio
 //!    and enterprise ERP/SAP customization, with automatic `.sch -> .vmql` conversion!
-//! 4. Produces `ValidationReportV2` & `RichViolation` JSON 100% compatible with `valmatik.dev` UI
+//! 4. Produces `ValidationReportV2` & `RichViolation` JSON 100% compatible with `valmatik.com` UI
 //!    (Screenshots 1–3) PLUS sub-element `BlameTrace` (`line`, `end_line`, `column`, `focal_xpath`,
 //!    `matched_tag`, `xml_snippet`, `actual_value`, `expected_value`, `missing_elements`, `formula_hint`).
 
@@ -211,7 +211,7 @@ impl ValidationReportV2 {
                 ));
                 out.push_str(&format!("        \"id\": \"{}\",\n", json_escape(&v.id)));
                 out.push_str(&format!(
-                    "        \"flag\": \"{}\",\n",
+                    "        \"flag\": \"{0}\", \"rawSeverity\": \"{0}\", \"effectiveSeverity\": \"{0}\",\n",
                     json_escape(&v.flag)
                 ));
                 out.push_str(&format!(

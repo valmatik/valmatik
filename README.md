@@ -11,13 +11,13 @@
 [![CI](https://github.com/valmatik/valmatik/actions/workflows/ci.yml/badge.svg)](https://github.com/valmatik/valmatik/actions/workflows/ci.yml)
 [![License: Apache-2.0 OR MIT](https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-slate?style=flat-square)](LICENSE)
 
-[Live WASM Playground](https://valmatik.netlify.app/#playground) | [60s Launch Film](https://valmatik.netlify.app/#overview) | [Benchmarks](#benchmarks-valmatik-vs-saxon-he-131-and-saxonjs-270) | [Competitor Comparison](#comparison-with-other-validation-engines) | [128K Conformance](#128466-document-conformance-and-throughput) | [Quickstart](#quickstart) | [X-Ray Inspector](#valmatik-x-ray-inspector) | [Workspace](#4-crate-open-core-workspace)
+[Website](https://valmatik.com) | [Validation guide](https://valmatik.com/docs/) | [Contact](https://valmatik.com/#contact) | [Live WASM Playground](https://valmatik.com/#playground) | [60s Launch Film](https://valmatik.com/#overview) | [Benchmarks](#benchmarks-valmatik-vs-saxon-he-131-and-saxonjs-270) | [Competitor Comparison](#comparison-with-other-validation-engines) | [128K Conformance](#128466-document-conformance-and-throughput) | [Quickstart](#quickstart) | [X-Ray Inspector](#valmatik-x-ray-inspector) | [Workspace](#4-crate-open-core-workspace)
 
 </div>
 
 **ValMatik 1.0.0** is a zero-dependency Rust 2024 and WebAssembly validation engine for electronic invoicing (`EN 16931` and `Peppol BIS 3.0 / 3.1`). It implements W3C XML 1.0 well-formedness checking, W3C XSD 1.0 validation, and an ISO Schematron (`queryBinding="xslt2"`) 16-byte bytecode VM in four crates with zero third-party Rust dependencies.
 
-It compiles natively for Linux, macOS, and Windows, targets `wasm32-unknown-unknown` for offline browser inspection, and builds under `#![forbid(unsafe_code)]` via `--features safe-only`. Try the zero-upload WebAssembly inspector or watch the 60-second launch film at **[valmatik.netlify.app](https://valmatik.netlify.app)**.
+It compiles natively for Linux, macOS, and Windows, targets `wasm32-unknown-unknown` for offline browser inspection, and builds under `#![forbid(unsafe_code)]` via `--features safe-only`. Try the zero-upload WebAssembly inspector or watch the 60-second launch film at **[valmatik.com](https://valmatik.com)**.
 
 <div align="center">
   <img src="assets/brand/architecture-pipeline.png" alt="ValMatik 4-stage validation pipeline" width="880">
@@ -91,7 +91,7 @@ The ValMatik core engine was audited against **128,466** synthetic XML test docu
 | `WARNING` (Non-Fatal Advisories) | 46 | **46 (100.00%)** | **19 (41.30%)** | Warning code-set granularity diffs |
 | **Total Audited Corpus** | **128,466** | **128,429 (99.971%)** | **124,938 (97.254%)** | Raw CSVs in [`docs/lab/phase2/`](docs/lab/phase2/profiles.csv) |
 
-> **German XRechnung `BR-DE` & UAE `PINT-AE` Resolution (Verified 2026-12-15):** The 37 archived false accepts in [`docs/lab/phase2/false-accepts.csv`](docs/lab/phase2/false-accepts.csv) occurred only because the earlier synthetic QA harness omitted `XRechnung-*.sch` when synthetic Skonto strings lacked trailing newlines. Running official **KoSIT `xrechnung-schematron` v2.6.0** directly on ValMatik 1.0.0 against all **86 official KoSIT XRechnung 3.0 testsuite instances + 10 negative `BR-DE-1/2/15/17/18/26` mutations** achieved **`96 / 96` (`100.00%`) exact Fatal, Warning, and Info parity** versus KoSIT's precompiled XSLT on SaxonJS-HE. Official **UAE `PINT-AE 2026.11`** rules also verified **`6 / 6`** (`4.9-6.2 ms` in browser WASM at [valmatik.netlify.app](https://valmatik.netlify.app/#playground)).
+> **German XRechnung `BR-DE` & UAE `PINT-AE` Resolution (Verified 2026-12-15):** The 37 archived false accepts in [`docs/lab/phase2/false-accepts.csv`](docs/lab/phase2/false-accepts.csv) occurred only because the earlier synthetic QA harness omitted `XRechnung-*.sch` when synthetic Skonto strings lacked trailing newlines. Running official **KoSIT `xrechnung-schematron` v2.6.0** directly on ValMatik 1.0.0 against all **86 official KoSIT XRechnung 3.0 testsuite instances + 10 negative `BR-DE-1/2/15/17/18/26` mutations** achieved **`96 / 96` (`100.00%`) exact Fatal, Warning, and Info parity** versus KoSIT's precompiled XSLT on SaxonJS-HE. Official **UAE `PINT-AE 2026.11`** rules also verified **`6 / 6`** (`4.9-6.2 ms` in browser WASM at [valmatik.com](https://valmatik.com/#playground)).
 
 ### Multi-Profile Throughput and Wire Compression
 
@@ -120,6 +120,8 @@ Per-profile multi-layer throughput and `.vmt` wire compression measured on the i
 ---
 
 ## ValMatik X-Ray Inspector
+
+[Browser X-Ray](https://valmatik.com/#playground) checks files locally, identifies profiles, links rule failures to fields and lets you edit a working copy. The offline report stays read-only. See [supported packs and limitations](https://valmatik.com/docs/) and the [build and deployment guide](web/README.md).
 
 `valmatik xray` maps byte-exact `SourceSpan` locations (`0`-based byte offset, `1`-based line, Unicode scalar, UTF-8 byte, and LSP UTF-16 columns) to visual invoice fields and contributing line items without modifying the source file.
 

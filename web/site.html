@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- seo -->
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <script src="/assets/theme-init.js?v=5"></script>
+  <link rel="stylesheet" href="/assets/site.css?v=5">
+  <link rel="stylesheet" href="/assets/workbench.css?v=7">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#" aria-label="ValMatik Home">
+      <img id="brand-logo" src="/assets/logo-light.svg" alt="ValMatik" width="164" height="34">
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#overview">Film</a>
+      <a class="nav-pg" href="#playground">Playground</a>
+      <a href="#benchmarks">Benchmarks</a>
+      <a href="/docs/">Docs</a>
+      <a href="#contact">Contact</a>
+      <a href="#quickstart">Quickstart</a>
+      <button id="theme-toggle" type="button" class="theme-btn" aria-pressed="false" aria-label="Switch to dark theme">
+        <svg id="theme-icon-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg id="theme-icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+        </svg>
+        <span id="theme-toggle-label">Dark</span>
+      </button>
+      <a class="nav-gh" href="https://github.com/valmatik/valmatik">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <h1>Validate EN 16931 and Peppol invoices without a JVM.</h1>
+      <p class="lead">
+        ValMatik is an open-source e-invoice validator for Rust and WebAssembly. Check UBL and CII files locally, trace errors to XML fields with X-Ray and keep invoice data on your device.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#playground">Open Browser Playground</a>
+        <a class="btn" href="#overview">Watch 60s Launch Film</a>
+        <a class="btn" href="https://github.com/valmatik/valmatik">GitHub Repository</a>
+        <a class="btn" href="/docs/">Validation Guide</a>
+      </div>
+
+      <div class="metrics" role="region" aria-label="Key verified metrics">
+        <div class="metric">
+          <div class="val accent">376.25 docs/s</div>
+          <div class="lbl">Single core, 1,276 EU-BIS-3.1 rules</div>
+        </div>
+        <div class="metric">
+          <div class="val">10.1 MiB</div>
+          <div class="lbl">Peak RSS (25x lower than Saxon-HE)</div>
+        </div>
+        <div class="metric">
+          <div class="val">99.971%</div>
+          <div class="lbl">128,466-doc QA decision parity</div>
+        </div>
+        <div class="metric">
+          <div class="val">0 external</div>
+          <div class="lbl">Third-party Rust dependencies</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 60-SECOND LAUNCH OVERVIEW FILM -->
+  <section id="overview" class="film-section">
+    <div class="wrap">
+      <div class="film-head">
+        <div>
+          <h2>Introducing ValMatik 1.0 (60-Second Overview)</h2>
+          <p class="sub">
+            See how ValMatik validates electronic invoices in Rust and WebAssembly, then compare performance in the published benchmarks.
+          </p>
+        </div>
+        <div class="film-badges">
+          <span class="film-pill">1080p · 60s · Self-Hosted MP4</span>
+          <a class="btn" href="/assets/introducing-valmatik-1080p.mp4?v=2" download="introducing-valmatik-1080p.mp4">Download MP4 (10.2 MB)</a>
+        </div>
+      </div>
+
+      <div class="film-frame">
+        <video
+          id="valmatik-launch-video"
+          class="film-player"
+          controls
+          playsinline
+          preload="metadata"
+          poster="/assets/video-poster.jpg"
+          width="1920"
+          height="1080"
+        >
+          <source src="/assets/introducing-valmatik-1080p.mp4?v=2" type="video/mp4">
+          Your browser does not support native HTML5 MP4 video playback. <a href="/assets/introducing-valmatik-1080p.mp4?v=2">Download the 1080p launch film</a>.
+        </video>
+      </div>
+
+      <div class="film-highlights">
+        <div class="film-hl">
+          <strong>Core Systems Engine</strong>
+          <span>Embeds in Linux servers, ERPs, CI pipelines, editors (LSP), and offline browsers.</span>
+        </div>
+        <div class="film-hl">
+          <strong>1 Billion Invoices Scale</strong>
+          <span>4,193 Java CPU-hours cut to 738 CPU-hours (82% less compute/energy, 96% less RAM).</span>
+        </div>
+        <div class="film-hl">
+          <strong>Standards Audited</strong>
+          <span>Caught silent rule defects in EU EN 16931 (PR #559), France FNFE (PR #131), and Singapore PINT-SG.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE CLIENT-SIDE WEBASSEMBLY PLAYGROUND -->
+  <!-- workbench -->
+
+  <section>
+    <div class="wrap">
+      <h2>Four-stage pipeline</h2>
+      <p class="sub">
+        One tape model indexes XML, JSON, <code>.vmt</code> binary wire packets, and embedded Factur-X PDF/A-3 XML streams, feeding both W3C XSD 1.0 and the 16-byte Schematron VM with exact 128-bit base-10 decimal arithmetic.
+      </p>
+      <div class="figure-frame">
+        <img src="/assets/architecture-pipeline.png" alt="ValMatik four-stage validation pipeline: Input Formats, valmatik-tape, valmatik-xsd + rules, Outputs" width="1344" height="438">
+      </div>
+    </div>
+  </section>
+
+  <section id="benchmarks">
+    <div class="wrap">
+      <h2>Benchmarks: ValMatik vs. Saxon-HE 13.1 and SaxonJS 2.7.0</h2>
+      <p class="sub">
+        Single-core Linux x86-64 (AMD EPYC 7763, pinned to logical CPU 1), 100 warmup runs followed by 1,000 timed validations over 100 interleaved <code>EU-BIS-3.1</code> invoices (50 OK + 50 MULTI, 674,676 bytes, 1,276 checks). All engines reached <strong>100 / 100 exact decision and error-ID parity</strong>.
+      </p>
+
+      <div class="figure-frame">
+        <img id="bench-chart-img" src="/assets/saxon-benchmark-light.svg" alt="ValMatik 1.0.0 vs Saxon-HE 13.1 and SaxonJS 2.7.0 throughput and memory chart" width="880" height="278">
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Engine and Runtime</th>
+              <th scope="col" class="num">P50 (ms)</th>
+              <th scope="col" class="num">P95 (ms)</th>
+              <th scope="col" class="num">P99 (ms)</th>
+              <th scope="col" class="num">Throughput</th>
+              <th scope="col" class="num">Bandwidth</th>
+              <th scope="col" class="num">Peak RSS</th>
+              <th scope="col" class="num">Relative</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight">
+              <td>ValMatik 1.0.0 (Pure Rust 2024)</td>
+              <td class="num">2.253</td>
+              <td class="num">4.560</td>
+              <td class="num">9.465</td>
+              <td class="num">376.25 docs/s</td>
+              <td class="num">2.421 MiB/s</td>
+              <td class="num">10.1 MiB</td>
+              <td class="num">1.00x</td>
+            </tr>
+            <tr>
+              <td>Saxon-HE 13.1 + SchXslt 1.10.1 (OpenJDK 21)</td>
+              <td class="num">10.178</td>
+              <td class="num">33.898</td>
+              <td class="num">51.678</td>
+              <td class="num">66.24 docs/s</td>
+              <td class="num">0.426 MiB/s</td>
+              <td class="num">256.9 MiB</td>
+              <td class="num">5.68x slower</td>
+            </tr>
+            <tr>
+              <td>SaxonJS 2.7.0 + SchXslt 1.10.1 (Node.js 24)</td>
+              <td class="num">119.774</td>
+              <td class="num">166.766</td>
+              <td class="num">228.118</td>
+              <td class="num">8.08 docs/s</td>
+              <td class="num">0.052 MiB/s</td>
+              <td class="num">543.3 MiB</td>
+              <td class="num">46.57x slower</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note-box">
+        <strong>Methodology note:</strong> Timed runs exclude cold-start initialization, XSD validation, and disk I/O. Native Rust <code>VmHWM</code> is 7,704 KiB (~7.5 MiB); 10.1 MiB is child process RSS via Linux <code>wait4</code>. <code>SchXslt 1.10.1</code> materializes two SVRL XML trees per document, whereas ValMatik emits native diagnostic structs. Verify all archived TSV outputs offline without Java or Node using <code>python3 bench/competitors/phase2.py --verify --out bench/competitors/data/phase2</code>.
+      </div>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="wrap">
+      <h2>Comparison with competing validators</h2>
+      <p class="sub">
+        Different tools cover different layers of the XML stack. Use ValMatik for low-memory native, FFI, and WebAssembly validation; keep Saxon-HE, PHIVE, or KoSIT when you require full XPath 3.1, XSD 1.1, or official KoSIT preprocessing today.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Validator</th>
+              <th scope="col">Runtime</th>
+              <th scope="col">License</th>
+              <th scope="col">XPath</th>
+              <th scope="col">W3C XSD</th>
+              <th scope="col">Schematron</th>
+              <th scope="col">WASM32</th>
+              <th scope="col">Notes and trade-offs</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight">
+              <td>ValMatik 1.0.0</td>
+              <td>Rust 2024 (0 deps)</td>
+              <td>Apache-2.0 / MIT</td>
+              <td>XPath 2.0 core (85.32% VM)</td>
+              <td>XSD 1.0 (Thompson NFA)</td>
+              <td>Native <code>.sch</code>, <code>.vmpack</code></td>
+              <td>Yes</td>
+              <td>Sub-ms start, ~10 MiB RSS, 128-bit decimal, X-Ray spans, LSP. No XPath 3.1 / XSD 1.1.</td>
+            </tr>
+            <tr>
+              <td>Saxon-HE 13.1</td>
+              <td>Java / .NET</td>
+              <td>MPL-2.0</td>
+              <td>Full XPath 3.1</td>
+              <td>None</td>
+              <td>Via SchXslt / XSLT2</td>
+              <td>No</td>
+              <td>Reference XSLT/XPath oracle. Heavy JVM memory footprint (~257 MiB); no built-in XSD.</td>
+            </tr>
+            <tr>
+              <td>SaxonJS 2.7.0</td>
+              <td>Node.js / JS</td>
+              <td>Proprietary</td>
+              <td>XPath 3.1 (SEF)</td>
+              <td>None</td>
+              <td>Via compiled SEF</td>
+              <td>JS</td>
+              <td>Runs SEF bundles in JS environments, ~46.6x slower than ValMatik on Peppol BIS 3.1.</td>
+            </tr>
+            <tr>
+              <td>PHIVE + ph-schematron</td>
+              <td>Java 21</td>
+              <td>Apache-2.0</td>
+              <td>XPath 1.0 / 2.0 / 3.1</td>
+              <td>XSD 1.0 (Xerces)</td>
+              <td>Pure, SchXslt, XSLT2</td>
+              <td>No</td>
+              <td>Broadest open-source Java rule repository (25+ country modules). Needs persistent JVM.</td>
+            </tr>
+            <tr>
+              <td>KoSIT Validator</td>
+              <td>Java</td>
+              <td>Apache-2.0</td>
+              <td>XPath 2.0 / 3.1</td>
+              <td>XSD 1.0 (Xerces)</td>
+              <td>Pre-compiled XSLT</td>
+              <td>No</td>
+              <td>Official German XRechnung reference validator with authority preprocessing scenarios.</td>
+            </tr>
+            <tr>
+              <td>libxml2</td>
+              <td>C</td>
+              <td>MIT</td>
+              <td>XPath 1.0 only</td>
+              <td>XSD 1.0 (partial)</td>
+              <td>XPath 1.0 only</td>
+              <td>Emscripten</td>
+              <td>Fast C parser, cannot execute modern XPath 2.0 / <code>xslt2</code> EN 16931 Schematron rules.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="conformance">
+    <div class="wrap">
+      <h2>128,466-document conformance and static rule proving</h2>
+      <p class="sub">
+        Audited across 53 profiles and 20 jurisdictions (923.37 MiB synthetic XML, zero customer data) with <strong>0 differences</strong> against an independent <code>--features safe-only</code> AST oracle build.
+      </p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>QA Decision Parity (128,466 docs)</h3>
+          <ul>
+            <li><strong>OK (53,000):</strong> 100.00% exact decision and ID parity.</li>
+            <li><strong>SINGLE (4,730) and CASCADE (1,223):</strong> 100.00% exact parity.</li>
+            <li><strong>XSD (9,520) and MALFORMED (7,950):</strong> 100.00% rejected, 0 panics.</li>
+            <li><strong>Total decision match:</strong> 128,429 / 128,466 (99.971%).</li>
+            <li><strong>Bytecode VM lowering:</strong> 11,282 / 13,223 (85.32%) checks lowered to 16-byte instructions.</li>
+            <li><strong>KoSIT XRechnung v2.6.0 differential check:</strong> 96 / 96 (100.00%) exact fatal, warning, and info parity against KoSIT precompiled XSLT on SaxonJS (86 official testsuite fixtures + 10 negative <code>BR-DE</code> mutations).</li>
+          </ul>
+          <div class="note-box" style="margin-bottom:0;">
+            <strong>Note on 128K QA snapshot:</strong> The 37 archived false accepts in the synthetic QA snapshot occurred because the German <code>XRechnung-*.sch</code> layer was omitted there due to missing trailing newlines on synthetic Skonto strings (<code>BR-DE-18</code>). With official KoSIT v2.6.0 rules loaded directly, ValMatik achieves 100.00% parity on all 86 official KoSIT XRechnung 3.0 fixtures.
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Upstream bugs found by <code>valmatik prove</code></h3>
+          <p>
+            Compile-time ISO/IEC 19757-3 §6.5 reachability analysis identified shadowed <code>&lt;rule&gt;</code> blocks across three official specifications, with upstream issues and fix PRs submitted:
+          </p>
+          <ul>
+            <li><strong>EU CEN EN 16931 CII:</strong> <code>CII-SR-039</code> to <code>CII-SR-044</code> and <code>CII-DT-010</code> to <code>CII-DT-012</code> shadowed in <code>EN16931-CII-Syntax</code> (<a href="https://github.com/ConnectingEurope/eInvoicing-EN16931/pull/559">PR #559</a>).</li>
+            <li><strong>France FNFE-MPE RFE:</strong> Fatal shadowed rules across CDAR (<code>BR-FR-CDV-07_MDT-38_no</code> + <code>DFH</code> tautology), Flux2 CII, and Flux2 UBL (<code>BR-FR-16_BT-103</code>, <code>BR-FR-DEC-01_BT-111</code>) (<a href="https://github.com/fnfempe/France_RFE/issues/130">Issue #130</a>, <a href="https://github.com/fnfempe/France_RFE/pull/131">PR #131</a>).</li>
+            <li><strong>Singapore PINT-SG (1.2.0-1.5.0):</strong> Fatal GST decimal checks <code>BR-DEC-19-SG</code> and <code>BR-DEC-20-SG</code> shadowed by an earlier <code>cac:TaxSubtotal</code> rule (<a href="https://github.com/phax/phive-rules/issues/117">phive-rules#117</a>).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="quickstart">
+    <div class="wrap">
+      <h2>Quickstart</h2>
+      <p class="sub">
+        Clone the 4-crate Open-Core repository and build natively with Rust 2024. No C compiler, JVM, or external Cargo crates required.
+      </p>
+
+      <div class="code-card">
+        <div class="code-head">
+          <span>shell</span>
+          <button class="copy-btn" type="button" data-copy="git clone https://github.com/valmatik/valmatik.git&#10;cd valmatik&#10;cargo test --locked --release&#10;cargo test --locked --release --no-default-features --features safe-only&#10;cargo build --locked --release --bin valmatik">Copy</button>
+        </div>
+        <pre>git clone https://github.com/valmatik/valmatik.git
+cd valmatik
+cargo test --locked --release
+cargo test --locked --release --no-default-features --features safe-only
+cargo build --locked --release --bin valmatik</pre>
+      </div>
+
+      <div class="code-card">
+        <div class="code-head">
+          <span>validate, xray, prove, anonymize, lsp</span>
+          <button class="copy-btn" type="button" data-copy="./target/release/valmatik validate --sch cen=CEN=rules/CEN-EN16931-UBL.sch --sch peppol=PEPPOL=rules/PEPPOL-EN16931-UBL-2026-05.sch fixtures/official/peppol.xml&#10;./target/release/valmatik xray examples/xray/invoice.xml --sch examples/xray/total.sch -o inspection.html&#10;./target/release/valmatik prove rules/en16931/EN16931-CII-validation-preprocessed.sch&#10;./target/release/valmatik anonymize fixtures/official/peppol.xml -o /tmp/peppol_clean.xml&#10;./target/release/valmatik lsp --sch rules/CEN-EN16931-UBL.sch">Copy</button>
+        </div>
+        <pre>./target/release/valmatik validate --sch cen=CEN=rules/CEN-EN16931-UBL.sch --sch peppol=PEPPOL=rules/PEPPOL-EN16931-UBL-2026-05.sch fixtures/official/peppol.xml
+./target/release/valmatik xray examples/xray/invoice.xml --sch examples/xray/total.sch -o inspection.html
+./target/release/valmatik prove rules/en16931/EN16931-CII-validation-preprocessed.sch
+./target/release/valmatik anonymize fixtures/official/peppol.xml -o /tmp/peppol_clean.xml
+./target/release/valmatik lsp --sch rules/CEN-EN16931-UBL.sch</pre>
+      </div>
+
+      <div class="grid-2" style="margin-top: 24px;">
+        <div class="card">
+          <h3>Open-Core Community Edition (Apache-2.0 OR MIT)</h3>
+          <p>
+            Includes <code>valmatik-tape</code>, <code>valmatik-xsd</code>, <code>valmatik-rules</code>, and <code>valmatik</code> CLI, read-only X-Ray, <code>prove</code>, offline <code>anonymize</code>, VS Code LSP, WASM32 build, Python C-ABI, Node-API bindings, and EN 16931 / Peppol BIS 3.0-3.1 rulesets.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Enterprise and OEM Modules</h3>
+          <p>
+            Commercial modules maintained separately cover managed national <code>.vmpack</code> bundles (France AFNOR/CTC-FR, Germany XRechnung/ZUGFeRD, Poland KSeF, Saudi ZATCA, PINT packs), zero-Chromium PDF/A-3B rendering, automated invoice repair, <code>valmatikd</code> HTTP/MCP servers, and Vulkan batch execution.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- contact -->
+</main>
+
+<footer>
+  <div class="wrap foot-row">
+    <div>
+      Created and maintained by <a href="https://github.com/cannmatik">Can Matik</a>
+    </div>
+    <div>
+      <a href="/docs/">Documentation</a> &nbsp;|&nbsp; <a href="#contact">Contact</a> &nbsp;|&nbsp; <a href="https://github.com/valmatik/valmatik">Repository</a> &nbsp;|&nbsp;
+      <a href="https://github.com/valmatik/valmatik/releases/tag/v1.0.0">v1.0.0 Release</a> &nbsp;|&nbsp;
+      <a href="https://github.com/valmatik/valmatik/blob/main/LICENSE">Apache-2.0 OR MIT</a>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="/assets/playground.js?v=7"></script>
+</body>
+</html>

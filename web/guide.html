@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- seo -->
+  <link rel="icon" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/site.css?v=5">
+  <link rel="stylesheet" href="/assets/workbench.css?v=7">
+</head>
+<body>
+<main class="wrap guide">
+  <nav aria-label="Documentation"><a href="/"><img src="/assets/logo-light.svg" width="155" alt="ValMatik"></a>
+    <a href="/#playground">Open X-Ray</a><a href="https://github.com/valmatik/valmatik">GitHub</a><a href="/#contact">Contact</a></nav>
+  <h1>How to validate an electronic invoice with ValMatik</h1>
+  <p>ValMatik checks e-invoices against a selected set of rules. Run X-Ray in a browser using WebAssembly or use the Rust CLI for repeatable checks in CI. The browser loads the engine and rules from this site and processes your files locally.</p>
+  <h2>Which rules should I choose?</h2>
+  <p>Start with the profile required by the recipient. UBL and UN/CEFACT CII describe the XML structure. EN 16931 defines the core invoice model. A profile such as Peppol BIS Billing or XRechnung can add requirements.</p>
+  <ul><!-- packs --></ul>
+  <p>Check the suggested pack and version against your trading partner’s requirements. A recognized file without a matching pack allows syntax inspection only. A pass covers the selected rules and cannot guarantee acceptance by a particular platform.</p>
+  <h2>Trace a BR-CO-10 error in X-Ray</h2>
+  <ol>
+    <li>Save this <a href="/samples/xray-br-co-10.xml" download>synthetic UBL example</a>. Open it in <a href="/#playground">X-Ray</a> and select the BR-CO-10 demo pack.</li>
+    <li>Select the finding. The two line net amounts add up to EUR 100.00 (60.00 + 40.00). The header declares EUR 150.00 in <code>LegalMonetaryTotal/LineExtensionAmount</code>.</li>
+    <li>Change the header amount to 100.00 in the working copy and validate again. This minimal example isolates one rule. Use a complete invoice for a full profile check.</li>
+  </ol>
+  <h2>How do I run X-Ray offline?</h2>
+  <p>From the <a href="https://github.com/valmatik/valmatik#quickstart">Community Edition source tree</a>, build the CLI with stable Rust and generate a self-contained read-only report.</p>
+  <pre><code>cargo build --locked --release --bin valmatik
+./target/release/valmatik xray examples/xray/invoice.xml \
+  --sch examples/xray/total.sch -o inspection.html</code></pre>
+  <p>Open <code>inspection.html</code> locally. Treat reports as confidential because they can contain the source invoice. For automated checks, see the <a href="https://github.com/valmatik/valmatik#quickstart">validation commands</a>.</p>
+  <h2>What does the browser inspect?</h2>
+  <p>X-Ray accepts batches of up to 50 files, each up to 16 MiB. Strict mode keeps original rule severities. Profile mode can adjust selected severities while preserving the original findings in the exported report.</p>
+  <p>For hybrid PDFs such as Factur-X or ZUGFeRD, check the embedded XML and its matching rule pack. The viewer does not certify PDF/A compliance or compare every printed value with the XML. Signature inspection does not establish certificate trust or revocation status.</p>
+  <h2>Sources and technical details</h2>
+  <p><a href="https://github.com/valmatik/valmatik/blob/main/crates/valmatik/src/ui_manifest.json">Pack versions and mappings</a> · <a href="https://github.com/valmatik/valmatik/tree/main/web">X-Ray implementation</a> · <a href="/#benchmarks">Benchmark methodology</a> · <a href="https://docs.peppol.eu/poacc/billing/3.0/">Peppol Billing specification</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,834 @@
+{
+  "pack": {
+    "en": "Rule pack",
+    "tr": "Kural paketi",
+    "de": "Regelpaket",
+    "fr": "Règles",
+    "pl": "Pakiet reguł",
+    "ar": "حزمة القواعد"
+  },
+  "sample": {
+    "en": "Sample",
+    "tr": "Örnek",
+    "de": "Beispiel",
+    "fr": "Exemple",
+    "pl": "Przykład",
+    "ar": "مثال"
+  },
+  "open": {
+    "en": "Open file",
+    "tr": "Dosya aç",
+    "de": "Datei öffnen",
+    "fr": "Ouvrir",
+    "pl": "Otwórz",
+    "ar": "فتح ملف"
+  },
+  "export": {
+    "en": "Export",
+    "tr": "Dışa aktar",
+    "de": "Exportieren",
+    "fr": "Exporter",
+    "pl": "Eksportuj",
+    "ar": "تصدير"
+  },
+  "privacy": {
+    "en": "Local processing",
+    "tr": "Yerel işleme",
+    "de": "Lokal verarbeitet",
+    "fr": "Traitement local",
+    "pl": "Lokalnie",
+    "ar": "معالجة محلية"
+  },
+  "private": {
+    "en": "Files stay in your browser.",
+    "tr": "Belgeler tarayıcınızda kalır.",
+    "de": "Dateien bleiben im Browser.",
+    "fr": "Vos fichiers restent dans votre navigateur.",
+    "pl": "Pliki pozostają w przeglądarce.",
+    "ar": "تبقى الملفات في متصفحك."
+  },
+  "summary": {
+    "en": "Invoice",
+    "tr": "Fatura",
+    "de": "Rechnung",
+    "fr": "Facture",
+    "pl": "Faktura",
+    "ar": "الفاتورة"
+  },
+  "developer": {
+    "en": "Developer",
+    "tr": "Geliştirici",
+    "de": "Entwickler",
+    "fr": "Développeur",
+    "pl": "Programista",
+    "ar": "المطور"
+  },
+  "diagnostics": {
+    "en": "Diagnostics",
+    "tr": "Hatalar",
+    "de": "Befunde",
+    "fr": "Anomalies",
+    "pl": "Diagnostyka",
+    "ar": "التشخيص"
+  },
+  "fields": {
+    "en": "Invoice fields",
+    "tr": "Fatura alanları",
+    "de": "Rechnungsfelder",
+    "fr": "Champs",
+    "pl": "Pola faktury",
+    "ar": "حقول الفاتورة"
+  },
+  "raw": {
+    "en": "Raw JSON",
+    "tr": "Ham JSON",
+    "de": "JSON-Daten",
+    "fr": "JSON brut",
+    "pl": "Dane JSON",
+    "ar": "بيانات JSON"
+  },
+  "security": {
+    "en": "Security / Envelope",
+    "tr": "İmza ve zarf",
+    "de": "Signatur / Hülle",
+    "fr": "Signature / enveloppe",
+    "pl": "Podpis / koperta",
+    "ar": "التوقيع والغلاف"
+  },
+  "pdf": {
+    "en": "PDF preview",
+    "tr": "PDF önizleme",
+    "de": "PDF-Vorschau",
+    "fr": "Aperçu PDF",
+    "pl": "Podgląd PDF",
+    "ar": "معاينة PDF"
+  },
+  "back": {
+    "en": "Back to diagnostics",
+    "tr": "Hatalara dön",
+    "de": "Zurück zu Befunden",
+    "fr": "Retour aux anomalies",
+    "pl": "Wróć do błędów",
+    "ar": "العودة إلى التشخيص"
+  },
+  "strict": {
+    "en": "Strict",
+    "tr": "Katı standart",
+    "de": "Streng",
+    "fr": "Strict",
+    "pl": "Ścisły",
+    "ar": "صارم"
+  },
+  "profile": {
+    "en": "Profile policy",
+    "tr": "Profil politikası",
+    "de": "Profilregeln",
+    "fr": "Politique du profil",
+    "pl": "Zasady profilu",
+    "ar": "سياسة الملف"
+  },
+  "wrap": {
+    "en": "Wrap",
+    "tr": "Satır kaydır",
+    "de": "Umbruch",
+    "fr": "Retour à la ligne",
+    "pl": "Zawijaj",
+    "ar": "التفاف"
+  },
+  "modified": {
+    "en": "Modified",
+    "tr": "Düzenlendi",
+    "de": "Geändert",
+    "fr": "Modifié",
+    "pl": "Zmieniono",
+    "ar": "معدّل"
+  },
+  "reset": {
+    "en": "Restore original",
+    "tr": "Orijinale dön",
+    "de": "Zurücksetzen",
+    "fr": "Restaurer",
+    "pl": "Przywróć",
+    "ar": "استعادة الأصل"
+  },
+  "download": {
+    "en": "Download copy",
+    "tr": "Kopyayı indir",
+    "de": "Kopie laden",
+    "fr": "Télécharger la copie",
+    "pl": "Pobierz kopię",
+    "ar": "تنزيل نسخة"
+  },
+  "details": {
+    "en": "Technical details",
+    "tr": "Teknik detay",
+    "de": "Technische Details",
+    "fr": "Détails techniques",
+    "pl": "Szczegóły techniczne",
+    "ar": "التفاصيل التقنية"
+  },
+  "fix": {
+    "en": "Fix to",
+    "tr": "Düzelt",
+    "de": "Ändern auf",
+    "fr": "Corriger à",
+    "pl": "Zmień na",
+    "ar": "تصحيح إلى"
+  },
+  "line": {
+    "en": "Line",
+    "tr": "Satır",
+    "de": "Zeile",
+    "fr": "Ligne",
+    "pl": "Wiersz",
+    "ar": "السطر"
+  },
+  "fatal": {
+    "en": "Error",
+    "tr": "Hata",
+    "de": "Fehler",
+    "fr": "Erreur",
+    "pl": "Błąd",
+    "ar": "خطأ"
+  },
+  "warning": {
+    "en": "Warning",
+    "tr": "Uyarı",
+    "de": "Warnung",
+    "fr": "Alerte",
+    "pl": "Ostrzeżenie",
+    "ar": "تحذير"
+  },
+  "info": {
+    "en": "Info",
+    "tr": "Bilgi",
+    "de": "Info",
+    "fr": "Info",
+    "pl": "Informacja",
+    "ar": "معلومات"
+  },
+  "contributor": {
+    "en": "Contributor",
+    "tr": "Katkı",
+    "de": "Summand",
+    "fr": "Contribution",
+    "pl": "Składnik",
+    "ar": "مساهمة"
+  },
+  "expected": {
+    "en": "Expected",
+    "tr": "Beklenen",
+    "de": "Erwartet",
+    "fr": "Attendu",
+    "pl": "Oczekiwano",
+    "ar": "المتوقع"
+  },
+  "found": {
+    "en": "Entered",
+    "tr": "Girilen",
+    "de": "Eingegeben",
+    "fr": "Saisi",
+    "pl": "Wpisano",
+    "ar": "المدخل"
+  },
+  "diff": {
+    "en": "Difference",
+    "tr": "Fark",
+    "de": "Differenz",
+    "fr": "Écart",
+    "pl": "Różnica",
+    "ar": "الفرق"
+  },
+  "valid": {
+    "en": "Checks passed",
+    "tr": "Kontroller geçti",
+    "de": "Prüfungen bestanden",
+    "fr": "Contrôles réussis",
+    "pl": "Kontrole zaliczone",
+    "ar": "نجحت الفحوصات"
+  },
+  "invalid": {
+    "en": "Check failed",
+    "tr": "Kontrol başarısız",
+    "de": "Prüfung fehlgeschlagen",
+    "fr": "Échec du contrôle",
+    "pl": "Błąd kontroli",
+    "ar": "فشل الفحص"
+  },
+  "empty": {
+    "en": "Open a file or paste a document.",
+    "tr": "Dosya açın veya belge yapıştırın.",
+    "de": "Datei öffnen oder Text einfügen.",
+    "fr": "Ouvrez ou collez un document.",
+    "pl": "Otwórz lub wklej dokument.",
+    "ar": "افتح ملفًا أو الصق مستندًا."
+  },
+  "idle": {
+    "en": "Ready",
+    "tr": "Hazır",
+    "de": "Bereit",
+    "fr": "Prêt",
+    "pl": "Gotowe",
+    "ar": "جاهز"
+  },
+  "validating": {
+    "en": "Checking…",
+    "tr": "Kontrol ediliyor…",
+    "de": "Prüfung…",
+    "fr": "Vérification…",
+    "pl": "Sprawdzanie…",
+    "ar": "جارٍ الفحص…"
+  },
+  "parse_error": {
+    "en": "Syntax error",
+    "tr": "Sözdizimi hatası",
+    "de": "Syntaxfehler",
+    "fr": "Erreur de syntaxe",
+    "pl": "Błąd składni",
+    "ar": "خطأ في الصياغة"
+  },
+  "load_error": {
+    "en": "Could not open file",
+    "tr": "Dosya açılamadı",
+    "de": "Dateifehler",
+    "fr": "Ouverture impossible",
+    "pl": "Błąd otwarcia",
+    "ar": "تعذر فتح الملف"
+  },
+  "preview": {
+    "en": "Syntax only · no matching rules",
+    "tr": "Yalnızca sözdizimi · eşleşen kural yok",
+    "de": "Nur Syntax · keine Regeln",
+    "fr": "Syntaxe seule · sans règles",
+    "pl": "Tylko składnia · brak reguł",
+    "ar": "الصياغة فقط · لا توجد قواعد مطابقة"
+  },
+  "switch": {
+    "en": "Switch to",
+    "tr": "Pakete geç",
+    "de": "Wechseln zu",
+    "fr": "Utiliser",
+    "pl": "Przełącz na",
+    "ar": "التبديل إلى"
+  },
+  "effective": {
+    "en": "Effective from",
+    "tr": "Yürürlük tarihi",
+    "de": "Gültig ab",
+    "fr": "Applicable dès",
+    "pl": "Obowiązuje od",
+    "ar": "ساري من"
+  },
+  "expired": {
+    "en": "Outside validity period",
+    "tr": "Geçerlilik dönemi dışında",
+    "de": "Außerhalb des Gültigkeitszeitraums",
+    "fr": "Hors période de validité",
+    "pl": "Poza okresem ważności",
+    "ar": "خارج فترة الصلاحية"
+  },
+  "onlyErrors": {
+    "en": "Errors only",
+    "tr": "Yalnız hatalılar",
+    "de": "Nur Fehler",
+    "fr": "Erreurs seules",
+    "pl": "Tylko błędy",
+    "ar": "الأخطاء فقط"
+  },
+  "credit_note": {
+    "en": "Credit note",
+    "tr": "Alacak dekontu",
+    "de": "Gutschrift",
+    "fr": "Avoir",
+    "pl": "Nota kredytowa",
+    "ar": "إشعار دائن"
+  },
+  "correction": {
+    "en": "Correction",
+    "tr": "Düzeltme faturası",
+    "de": "Korrektur",
+    "fr": "Rectification",
+    "pl": "Korekta",
+    "ar": "تصحيح"
+  },
+  "despatch": {
+    "en": "Despatch advice",
+    "tr": "İrsaliye",
+    "de": "Lieferschein",
+    "fr": "Avis d’expédition",
+    "pl": "Wysyłka",
+    "ar": "إشعار إرسال"
+  },
+  "lifecycle_status": {
+    "en": "Status history",
+    "tr": "Durum geçmişi",
+    "de": "Statusverlauf",
+    "fr": "Historique",
+    "pl": "Historia statusu",
+    "ar": "سجل الحالة"
+  },
+  "e_reporting": {
+    "en": "E-reporting",
+    "tr": "E-raporlama",
+    "de": "E-Meldung",
+    "fr": "E-reporting",
+    "pl": "E-raport",
+    "ar": "التقارير الإلكترونية"
+  },
+  "reference": {
+    "en": "Reference",
+    "tr": "Referans",
+    "de": "Referenz",
+    "fr": "Référence",
+    "pl": "Numer referencyjny",
+    "ar": "المرجع"
+  },
+  "status": {
+    "en": "Status",
+    "tr": "Durum",
+    "de": "Status",
+    "fr": "Statut",
+    "pl": "Status",
+    "ar": "الحالة"
+  },
+  "eventDate": {
+    "en": "Event date",
+    "tr": "İşlem tarihi",
+    "de": "Ereignisdatum",
+    "fr": "Date de l’événement",
+    "pl": "Data zdarzenia",
+    "ar": "تاريخ الحدث"
+  },
+  "issueDate": {
+    "en": "Issue date",
+    "tr": "Düzenleme tarihi",
+    "de": "Rechnungsdatum",
+    "fr": "Date d’émission",
+    "pl": "Data wystawienia",
+    "ar": "تاريخ الإصدار"
+  },
+  "documentNumber": {
+    "en": "Document number",
+    "tr": "Belge numarası",
+    "de": "Dokumentnummer",
+    "fr": "Numéro",
+    "pl": "Numer dokumentu",
+    "ar": "رقم المستند"
+  },
+  "currency": {
+    "en": "Currency",
+    "tr": "Para birimi",
+    "de": "Währung",
+    "fr": "Devise",
+    "pl": "Waluta",
+    "ar": "العملة"
+  },
+  "seller": {
+    "en": "Seller",
+    "tr": "Satıcı",
+    "de": "Verkäufer",
+    "fr": "Vendeur",
+    "pl": "Sprzedawca",
+    "ar": "البائع"
+  },
+  "buyer": {
+    "en": "Buyer",
+    "tr": "Alıcı",
+    "de": "Käufer",
+    "fr": "Acheteur",
+    "pl": "Nabywca",
+    "ar": "المشتري"
+  },
+  "representative": {
+    "en": "Tax representative",
+    "tr": "Vergi temsilcisi",
+    "de": "Steuervertreter",
+    "fr": "Représentant fiscal",
+    "pl": "Przedstawiciel",
+    "ar": "الممثل الضريبي"
+  },
+  "subtotal": {
+    "en": "Line subtotal",
+    "tr": "Satır ara toplamı",
+    "de": "Zeilensumme",
+    "fr": "Total des lignes",
+    "pl": "Suma pozycji",
+    "ar": "مجموع البنود"
+  },
+  "net": {
+    "en": "Net total",
+    "tr": "Vergisiz toplam",
+    "de": "Nettobetrag",
+    "fr": "Total HT",
+    "pl": "Netto",
+    "ar": "الصافي"
+  },
+  "gross": {
+    "en": "Gross total",
+    "tr": "Vergiler dahil toplam",
+    "de": "Bruttobetrag",
+    "fr": "Total TTC",
+    "pl": "Brutto",
+    "ar": "الإجمالي"
+  },
+  "payableAmount": {
+    "en": "Amount due",
+    "tr": "Ödenecek tutar",
+    "de": "Zahlbetrag",
+    "fr": "Net à payer",
+    "pl": "Do zapłaty",
+    "ar": "المستحق"
+  },
+  "tax": {
+    "en": "VAT",
+    "tr": "KDV",
+    "de": "USt.",
+    "fr": "TVA",
+    "pl": "VAT",
+    "ar": "ضريبة القيمة المضافة"
+  },
+  "withholding": {
+    "en": "Withholding",
+    "tr": "Tevkifat",
+    "de": "Quellensteuer",
+    "fr": "Retenue",
+    "pl": "Podatek u źródła",
+    "ar": "الاستقطاع"
+  },
+  "taxCode": {
+    "en": "Tax category",
+    "tr": "Vergi türü",
+    "de": "Steuerart",
+    "fr": "Catégorie fiscale",
+    "pl": "Kategoria podatku",
+    "ar": "فئة الضريبة"
+  },
+  "rate": {
+    "en": "Tax rate",
+    "tr": "Vergi oranı",
+    "de": "Steuersatz",
+    "fr": "Taux",
+    "pl": "Stawka",
+    "ar": "نسبة الضريبة"
+  },
+  "amount": {
+    "en": "Line amount",
+    "tr": "Satır tutarı",
+    "de": "Zeilenbetrag",
+    "fr": "Montant",
+    "pl": "Kwota",
+    "ar": "مبلغ البند"
+  },
+  "quantity": {
+    "en": "Quantity",
+    "tr": "Miktar",
+    "de": "Menge",
+    "fr": "Quantité",
+    "pl": "Ilość",
+    "ar": "الكمية"
+  },
+  "AE": {
+    "en": "Reverse charge",
+    "tr": "Tersine vergileme",
+    "de": "Steuerschuldumkehr",
+    "fr": "Autoliquidation",
+    "pl": "Odwrotne obciążenie",
+    "ar": "الاحتساب العكسي"
+  },
+  "E": {
+    "en": "Exempt",
+    "tr": "İstisna",
+    "de": "Steuerfrei",
+    "fr": "Exonéré",
+    "pl": "Zwolnione",
+    "ar": "معفى"
+  },
+  "Z": {
+    "en": "Zero rate",
+    "tr": "Sıfır oran",
+    "de": "Nullsatz",
+    "fr": "Taux zéro",
+    "pl": "Stawka zerowa",
+    "ar": "نسبة صفرية"
+  },
+  "subtotalError": {
+    "en": "Line amounts do not add up to the subtotal.",
+    "tr": "Satır toplamı ara toplamla uyuşmuyor.",
+    "de": "Die Zeilensumme stimmt nicht.",
+    "fr": "Le total des lignes est incorrect.",
+    "pl": "Suma pozycji się nie zgadza.",
+    "ar": "مجموع البنود غير مطابق."
+  },
+  "grossError": {
+    "en": "Check the net total plus tax.",
+    "tr": "Vergisiz toplam ile verginin toplamını kontrol edin.",
+    "de": "Netto plus Steuer prüfen.",
+    "fr": "Vérifiez le total HT plus la taxe.",
+    "pl": "Sprawdź netto plus podatek.",
+    "ar": "تحقق من الصافي مع الضريبة."
+  },
+  "dueError": {
+    "en": "Check the amount due after payments and rounding.",
+    "tr": "Ödemeler ve yuvarlama sonrası kalan tutarı kontrol edin.",
+    "de": "Zahlbetrag nach Zahlungen und Rundung prüfen.",
+    "fr": "Vérifiez le solde après paiements et arrondi.",
+    "pl": "Sprawdź należność po wpłatach i zaokrągleniu.",
+    "ar": "تحقق من المستحق بعد الدفع والتقريب."
+  },
+  "glnError": {
+    "en": "Check the location number and its check digit.",
+    "tr": "Konum numarasını ve kontrol basamağını inceleyin.",
+    "de": "Standortnummer und Prüfziffer prüfen.",
+    "fr": "Vérifiez le numéro GLN et sa clé.",
+    "pl": "Sprawdź GLN i cyfrę kontrolną.",
+    "ar": "تحقق من رقم الموقع ورقم التحقق."
+  },
+  "unknown": {
+    "en": "Not verified",
+    "tr": "Doğrulanmadı",
+    "de": "Nicht geprüft",
+    "fr": "Non vérifié",
+    "pl": "Nie zweryfikowano",
+    "ar": "لم يتم التحقق"
+  },
+  "signed": {
+    "en": "Edits invalidate the original signature.",
+    "tr": "Düzenleme, orijinal imzayı geçersiz kılar.",
+    "de": "Änderungen machen die Signatur ungültig.",
+    "fr": "La modification invalide la signature.",
+    "pl": "Zmiany unieważniają podpis.",
+    "ar": "التعديلات تبطل التوقيع الأصلي."
+  },
+  "trust": {
+    "en": "Certificate trust not checked",
+    "tr": "Sertifika güven zinciri denetlenmedi",
+    "de": "Vertrauenskette ungeprüft",
+    "fr": "Chaîne de confiance non vérifiée",
+    "pl": "Nie sprawdzono zaufania do certyfikatu",
+    "ar": "لم يتم فحص سلسلة الثقة"
+  },
+  "offline": {
+    "en": "Offline inspector",
+    "tr": "Çevrimdışı denetçi",
+    "de": "Offline-Prüfung",
+    "fr": "Inspection hors ligne",
+    "pl": "Tryb offline",
+    "ar": "فحص دون اتصال"
+  },
+  "inspection": {
+    "en": "Document inspection",
+    "tr": "Belge inceleme",
+    "de": "Dokumentprüfung",
+    "fr": "Inspection du document",
+    "pl": "Kontrola dokumentu",
+    "ar": "فحص المستند"
+  },
+  "limited": {
+    "en": "Only loaded rules were evaluated.",
+    "tr": "Yalnız yüklenen kurallar değerlendirildi.",
+    "de": "Nur geladene Regeln wurden geprüft.",
+    "fr": "Seules les règles chargées ont été évaluées.",
+    "pl": "Sprawdzono tylko wczytane reguły.",
+    "ar": "تم فحص القواعد المحملة فقط."
+  },
+  "invalidFile": {
+    "en": "Unsupported file",
+    "tr": "Desteklenmeyen dosya",
+    "de": "Datei nicht unterstützt",
+    "fr": "Fichier non pris en charge",
+    "pl": "Nieobsługiwany plik",
+    "ar": "ملف غير مدعوم"
+  },
+  "noFields": {
+    "en": "No mapped fields.",
+    "tr": "Eşleşen alan yok.",
+    "de": "Keine Felder.",
+    "fr": "Aucun champ.",
+    "pl": "Brak pól.",
+    "ar": "لا توجد حقول."
+  },
+  "original": {
+    "en": "Original",
+    "tr": "Orijinal",
+    "de": "Original",
+    "fr": "Original",
+    "pl": "Oryginał",
+    "ar": "الأصل"
+  },
+  "copy": {
+    "en": "Copy",
+    "tr": "Kopyala",
+    "de": "Kopieren",
+    "fr": "Copier",
+    "pl": "Kopiuj",
+    "ar": "نسخ"
+  },
+  "subject": {
+    "en": "Subject",
+    "tr": "Sahip",
+    "de": "Inhaber",
+    "fr": "Titulaire",
+    "pl": "Podmiot",
+    "ar": "صاحب الشهادة"
+  },
+  "issuer": {
+    "en": "Issuer",
+    "tr": "Veren kuruluş",
+    "de": "Aussteller",
+    "fr": "Émetteur",
+    "pl": "Wystawca",
+    "ar": "جهة الإصدار"
+  },
+  "signedFile": {
+    "en": "Signed document",
+    "tr": "İmzalı belge",
+    "de": "Signiertes Dokument",
+    "fr": "Document signé",
+    "pl": "Podpisany dokument",
+    "ar": "مستند موقّع"
+  },
+  "report": {
+    "en": "Report",
+    "tr": "Rapor",
+    "de": "Bericht",
+    "fr": "Rapport",
+    "pl": "Raport",
+    "ar": "تقرير"
+  },
+  "partial": {
+    "en": "Partial field list",
+    "tr": "Kısmi alan listesi",
+    "de": "Unvollständige Liste",
+    "fr": "Liste partielle",
+    "pl": "Lista częściowa",
+    "ar": "قائمة جزئية"
+  },
+  "superseded": {
+    "en": "Older release",
+    "tr": "Eski sürüm",
+    "de": "Ältere Version",
+    "fr": "Ancienne version",
+    "pl": "Starsza wersja",
+    "ar": "إصدار سابق"
+  },
+  "payment": {
+    "en": "Already paid",
+    "tr": "Ödenen",
+    "de": "Bereits gezahlt",
+    "fr": "Déjà payé",
+    "pl": "Zapłacono",
+    "ar": "المدفوع"
+  },
+  "rounding": {
+    "en": "Rounding",
+    "tr": "Yuvarlama",
+    "de": "Rundung",
+    "fr": "Arrondi",
+    "pl": "Zaokrąglenie",
+    "ar": "التقريب"
+  },
+  "allowances": {
+    "en": "Discounts",
+    "tr": "İndirimler",
+    "de": "Nachlässe",
+    "fr": "Remises",
+    "pl": "Rabaty",
+    "ar": "خصومات"
+  },
+  "charges": {
+    "en": "Charges",
+    "tr": "Masraflar",
+    "de": "Zuschläge",
+    "fr": "Frais",
+    "pl": "Opłaty",
+    "ar": "رسوم"
+  },
+  "price": {
+    "en": "Unit price",
+    "tr": "Birim fiyat",
+    "de": "Stückpreis",
+    "fr": "Prix unitaire",
+    "pl": "Cena jednostkowa",
+    "ar": "سعر الوحدة"
+  },
+  "taxable": {
+    "en": "Taxable amount",
+    "tr": "Matrah",
+    "de": "Steuerbasis",
+    "fr": "Base imposable",
+    "pl": "Podstawa opodatkowania",
+    "ar": "المبلغ الخاضع للضريبة"
+  },
+  "S": {
+    "en": "Standard rate",
+    "tr": "Standart oran",
+    "de": "Regelsatz",
+    "fr": "Taux normal",
+    "pl": "Stawka podstawowa",
+    "ar": "المعدل القياسي"
+  },
+  "mismatch": {
+    "en": "Profile mismatch",
+    "tr": "Profil uyuşmuyor",
+    "de": "Profilabweichung",
+    "fr": "Profil différent",
+    "pl": "Niezgodność profilu",
+    "ar": "عدم تطابق الملف"
+  },
+  "inspectOnly": {
+    "en": "Preview",
+    "tr": "Önizleme",
+    "de": "Vorschau",
+    "fr": "Aperçu",
+    "pl": "Podgląd",
+    "ar": "معاينة"
+  },
+  "source": {
+    "en": "Source",
+    "tr": "Kaynak",
+    "de": "Quelle",
+    "fr": "Source",
+    "pl": "Źródło",
+    "ar": "المصدر"
+  },
+  "auxiliary": {
+    "en": "Other fields",
+    "tr": "Diğer alanlar",
+    "de": "Weitere Felder",
+    "fr": "Autres champs",
+    "pl": "Inne pola",
+    "ar": "حقول أخرى"
+  },
+  "invoiceLines": {
+    "en": "Invoice lines",
+    "tr": "Fatura satırları",
+    "de": "Positionen",
+    "fr": "Lignes",
+    "pl": "Pozycje",
+    "ar": "بنود الفاتورة"
+  },
+  "parties": {
+    "en": "Parties",
+    "tr": "Taraflar",
+    "de": "Parteien",
+    "fr": "Parties",
+    "pl": "Strony",
+    "ar": "الأطراف"
+  },
+  "totals": {
+    "en": "Totals",
+    "tr": "Toplamlar",
+    "de": "Summen",
+    "fr": "Totaux",
+    "pl": "Sumy",
+    "ar": "المجاميع"
+  },
+  "taxes": {
+    "en": "Taxes",
+    "tr": "Vergiler",
+    "de": "Steuern",
+    "fr": "Taxes",
+    "pl": "Podatki",
+    "ar": "الضرائب"
+  }
+}

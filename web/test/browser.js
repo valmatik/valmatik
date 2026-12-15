@@ -1,0 +1,316 @@
+import { chromium } from 'playwright';
+import { execFileSync } from 'node:child_process';
+import { previewServer } from '../preview.js';
+import { pathToFileURL } from 'node:url';
+import { readFileSync, existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import assert from 'node:assert/strict';
+const dir = resolve(process.env.SITE_DIR || '../../valmatik-site');
+const cli = process.platform === 'win32' ? 'target/debug/valmatik.exe' : 'target/debug/valmatik';
+const invoke = (bin, args) => execFileSync(bin, args, { cwd: '..', stdio: 'inherit' });
+invoke('cargo', ['build', '--locked', '--bin', 'valmatik']);
+invoke(cli, [
+  'xray',
+  'examples/xray/invoice.xml',
+  '--sch',
+  'examples/xray/total.sch',
+  '-o',
+  'target/inspection.html',
+]);
+invoke(cli, ['transcode', 'examples/xray/invoice.xml', '-o', 'target/sample.vmt']);
+invoke(process.platform === 'win32' ? 'python' : 'python3', [
+  'tools/offline_xray.py',
+  'target/wasm32-unknown-unknown/release/valmatik.wasm',
+  resolve(dir, 'packs/xray-demo.vmpack'),
+  'examples/xray/invoice.xml',
+  'target/standalone.html',
+]);
+const server = previewServer(dir);
+await new Promise((ok) => server.listen(0, '127.0.0.1', ok));
+const url = 'http://127.0.0.1:' + server.address().port;
+const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || undefined });
+const p = await browser.newPage({ viewport: { width: 1440, height: 980 }, locale: 'en-US' });
+const errors = [];
+p.on('pageerror', (e) => {
+  errors.push(e.message);
+  console.log(e.stack);
+});
+p.on('console', (e) => {
+  if (e.type() === 'error') console.log('console', e.text().slice(0, 400));
+});
+p.on('request', (r) => {
+  if (!['GET', 'HEAD'].includes(r.method()) || (/^https?:/.test(r.url()) && !r.url().startsWith(url)))
+    errors.push(r.url());
+});
+p.setDefaultTimeout(5000);
+const loc = (s) => p.locator(s),
+  txt = (s) => loc(s).textContent();
+const phase = async (name) => loc('#pg-status[data-state="' + name + '"]').waitFor();
+const upload = async (name, buffer) =>
+  loc('#pg-file-input').setInputFiles({
+    name,
+    buffer: Buffer.from(buffer),
+    mimeType: 'application/octet-stream',
+  });
+const note = () => txt('#pg-editor-focus-note');
+const edit = async (s) => {
+  await loc('.cm-content').focus();
+  await p.keyboard.press('Control+a');
+  await p.keyboard.press('Backspace');
+  if (s) await p.keyboard.insertText(s);
+};
+async function audit(selector) {
+  if (!(await p.evaluate(() => !!window.axe)))
+    await p.evaluate(readFileSync('node_modules/axe-core/axe.min.js', 'utf8'));
+  const findings = await p.evaluate(
+    async (sel) =>
+      (await axe.run(document.querySelector(sel))).violations
+        .filter((v) => ['critical', 'serious'].includes(v.impact))
+        .map((v) => [v.id, v.nodes.slice(0, 4).map((n) => [n.target, n.failureSummary])]),
+    selector,
+  );
+  console.log('axe', selector, JSON.stringify(findings));
+  if (findings.length) errors.push(...findings);
+}
+try {
+  await p.goto(url + '/#playground', { waitUntil: 'domcontentloaded' });
+  await phase('invalid');
+  console.log('start', await note(), await txt('#pg-status'), await txt('#pg-cell-count'));
+  await p.waitForTimeout(350);
+  await loc('#pg-root').screenshot({ path: '../target/workbench.png' });
+  await audit('#playground');
+  await loc('#theme-toggle').click();
+  await p.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((a) => a instanceof CSSTransition)
+        .map((a) => a.finished.catch(() => {})),
+    ),
+  );
+  await audit('#playground');
+  await loc('#theme-toggle').click();
+  const pill = loc('.pg-xray-pill').filter({ hasText: 'BR-CO-16' });
+  await pill.click();
+  assert.match(await note(), /BR-CO-16.*82/);
+  await p.waitForTimeout(500);
+  assert.match(await txt('.pg-diag-card.is-active'), /BR-CO-16/);
+  assert(
+    await loc('.pg-diag-card.is-active').evaluate((e) => {
+      const p = e.closest('.pg-panel').getBoundingClientRect(),
+        r = e.getBoundingClientRect();
+      return r.top >= p.top - 1 && r.bottom <= p.bottom + 1;
+    }),
+  );
+  await edit('<Invoice>');
+  await phase('parse_error');
+  assert.doesNotMatch(await note(), /BR-CO-16|82/);
+  await edit('');
+  await phase('empty');
+  for (const k of ['diag', 'cell']) assert.equal(await txt('#pg-' + k + '-count'), '0');
+  for (const k of ['json', 'sarif']) assert(await loc('#pg-export-' + k).isDisabled());
+  await edit('<Invoice/>');
+  await edit('   ');
+  await p.waitForTimeout(350);
+  await phase('empty');
+  await upload('bad.bin', 'bad');
+  await phase('load_error');
+  assert.equal(await txt('#pg-file-badge'), '');
+  await loc('#pg-sample').selectOption('peppol-math-mismatch');
+  await phase('invalid');
+  const rel = loc('.pg-jump-rel').first();
+  await rel.click();
+  const focus = await note();
+  await pill.click();
+  await rel.press('Enter');
+  assert.equal(await note(), focus);
+  await loc('.pg-diag-card .pg-quick-fix').first().click();
+  await phase('invalid');
+  assert.doesNotMatch(await txt('#pg-panel-diagnostics'), /BR-CO-10/);
+  assert(await loc('#pg-modified').isVisible());
+  for (const type of ['json', 'sarif']) {
+    await loc('#pg-exports summary').click();
+    const download = p.waitForEvent('download');
+    await loc('#pg-export-' + type).click();
+    const data = JSON.parse(readFileSync(await (await download).path(), 'utf8'));
+    const ids =
+      type === 'json' ? data.errors.fatal.map((x) => x.id) : data.runs[0].results.map((x) => x.ruleId);
+    assert(ids.includes('BR-CO-16'));
+    assert(!ids.includes('BR-CO-10'));
+  }
+  await loc('#pg-reset').click();
+  await phase('invalid');
+  assert.match(await txt('#pg-panel-diagnostics'), /BR-CO-10/);
+  await loc('.cm-xray-callout .pg-quick-fix').first().click();
+  await phase('invalid');
+  assert.doesNotMatch(await txt('#pg-panel-diagnostics'), /BR-CO-10/);
+  await loc('#pg-reset').click();
+  await phase('invalid');
+  await p.setViewportSize({ width: 390, height: 844 });
+  await loc('.pg-jump-fault').first().click();
+  await p.waitForTimeout(300);
+  assert(await loc('#pg-back').isVisible());
+  assert(
+    await loc('.cm-vm-active-primary')
+      .first()
+      .evaluate((e) => {
+        const r = e.getBoundingClientRect();
+        return r.top > 0 && r.bottom < innerHeight;
+      }),
+  );
+  assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await p.screenshot({ path: '../target/mobile.png' });
+  await loc('#pg-back').click();
+  await upload('cii.xml', readFileSync(resolve(dir, 'samples/en16931-cii-sample.xml')));
+  await loc('#pg-drift button').click();
+  await phase('valid');
+  assert.equal(await loc('#pg-pack').inputValue(), 'en16931-cii');
+  await loc('#pg-language').selectOption('ar');
+  await phase('valid');
+  await loc('[data-view=cells]').click();
+  assert((await loc('.pg-value').count()) > 4);
+  assert.equal(await loc('#playground').getAttribute('dir'), 'rtl');
+  assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await audit('#playground');
+  await upload('bad.xml', '<a>');
+  await phase('parse_error');
+  assert(await loc('#pg-export-sarif').isDisabled());
+  assert.equal(await txt('#pg-panel-json').then((x) => x.includes('BR-CO-10')), false);
+
+  await p.setViewportSize({ width: 1440, height: 980 });
+  await loc('#pg-language').selectOption('en');
+  await loc('#pg-sample').selectOption('peppol-math-mismatch');
+  await phase('invalid');
+  await loc('button[data-mode=summary]').click();
+  const field = loc('#pg-invoice .pg-cell-row').filter({ hasText: 'Line subtotal' }).locator('input');
+  await field.click();
+  await field.fill('100.00');
+  await field.press('Enter');
+  await phase('invalid');
+  assert.doesNotMatch(await txt('#pg-panel-diagnostics'), /BR-CO-10/);
+  const download = p.waitForEvent('download');
+  await loc('#pg-save').click();
+  const copy = readFileSync(await (await download).path(), 'utf8');
+  assert(copy.includes('currencyID="EUR">100.00</cbc:LineExtensionAmount>'));
+  await loc('#pg-invoice .pg-field-link').first().click();
+  assert(await loc('#pg-panel-cells .pg-value').first().isVisible());
+  await loc('button[data-mode=developer]').click();
+  await loc('#pg-file-input').setInputFiles(
+    Array.from({ length: 10 }, (_, i) =>
+      resolve(
+        dir,
+        'samples/' +
+          ['peppol-math-mismatch', 'peppol-valid', 'germany-xrechnung-brde-errors'][i % 3] +
+          '.xml',
+      ),
+    ),
+  );
+  await loc('#pg-files button').nth(1).filter({ hasText: 'Checks passed' }).waitFor();
+  await loc('#pg-files button').nth(9).filter({ hasText: 'Check failed' }).waitFor();
+  await loc('#pg-filter').check();
+  assert.equal(await loc('#pg-files button').filter({ hasText: 'peppol-valid' }).count(), 0);
+  await loc('#pg-sample').selectOption('xray-br-co-10');
+  await phase('invalid');
+  await upload('invoice.vmt', readFileSync('../target/sample.vmt'));
+  await phase('invalid');
+  await loc('.pg-diag-card .pg-quick-fix').first().click();
+  await phase('valid');
+  const wireDownload = p.waitForEvent('download');
+  await loc('#pg-save').click();
+  const bytes = readFileSync(await (await wireDownload).path());
+  assert.equal(bytes.subarray(0, 3).toString(), 'VMT');
+  await upload('edited.vmt', bytes);
+  await phase('valid');
+  await upload('doc.json', '{"documentNumber":"INV123","payableAmount":150.00}');
+  await loc('#pg-drift button').click();
+  await phase('valid');
+  await loc('#tab-cells').click();
+  const amount = loc('.pg-cell-row').filter({ hasText: 'Amount due' }).locator('input');
+  await amount.click();
+  await amount.fill('80.00');
+  await amount.press('Enter');
+  await phase('valid');
+  const jsonCopy = p.waitForEvent('download');
+  await loc('#pg-save').click();
+  assert.equal(JSON.parse(readFileSync(await (await jsonCopy).path(), 'utf8')).payableAmount, 80);
+  await loc('#pg-pack').selectOption('peppol-bis-3-0');
+  const nextProfile = readFileSync(resolve(dir, 'samples/peppol-math-mismatch.xml'), 'utf8').replace(
+    'billing:3.0',
+    'billing:3.1',
+  );
+  await upload('next.xml', nextProfile);
+  await loc('#pg-drift button').filter({ hasText: '3.1' }).click();
+  await phase('invalid');
+  assert.equal(await loc('#pg-pack').inputValue(), 'peppol-bis-3-1');
+  await upload(
+    'poland.xml',
+    '<Faktura><Podmiot1><DaneIdentyfikacyjne><NIP>1234567890</NIP></DaneIdentyfikacyjne></Podmiot1><Fa><P_2>ABC</P_2><P_15>200.00</P_15></Fa></Faktura>',
+  );
+  await loc('#pg-drift button').click();
+  await phase('valid');
+  assert.match(await txt('#pg-panel-cells'), /NIP/);
+  await upload(
+    'event.xml',
+    '<ApplicationResponse><DocumentResponse><Response><ResponseCode>ACCEPTED</ResponseCode></Response><DocumentReference><ID>REF-45</ID></DocumentReference></DocumentResponse></ApplicationResponse>',
+  );
+  await phase('valid');
+  assert.match(await txt('#pg-panel-cells'), /REF-45/);
+  assert.match(await txt('.pg-timeline'), /ACCEPTED/);
+  await upload(
+    'qr.xml',
+    '<Invoice><AdditionalDocumentReference><ID>QR</ID><Attachment><EmbeddedDocumentBinaryObject>AQRTSE9Q</EmbeddedDocumentBinaryObject></Attachment></AdditionalDocumentReference></Invoice>',
+  );
+  await loc('#pg-panel-security').filter({ hasText: 'SHOP' }).waitFor();
+  if (existsSync('../target/signed.xml')) {
+    const xml = readFileSync('../target/signed.xml', 'utf8');
+    await upload('signed.xml', xml);
+    await panelText('security', 'Checks passed');
+    await upload('changed.xml', xml.replace('100.00', '101.00'));
+    await panelText('security', 'Check failed');
+  }
+  for (const [name, selector, expected] of [
+    ['hybrid.pdf', '#pg-panel-pdf canvas', 'EN16931'],
+    ['signed.p7m', '#pg-panel-security', 'X-Ray synthetic'],
+  ]) {
+    if (!existsSync('../target/' + name)) continue;
+    await upload(name, readFileSync('../target/' + name));
+    await loc(selector).first().waitFor();
+    const section = name.endsWith('pdf') ? 'pdf' : 'security';
+    await panelText(section, expected);
+    if (name.endsWith('p7m')) assert.match(await txt('#pg-panel-security'), /Checks passed/);
+    console.log(name, await txt('#pg-panel-' + section));
+  }
+  async function panelText(id, t) {
+    await loc('#pg-panel-' + id)
+      .filter({ hasText: t })
+      .waitFor();
+  }
+  for (const name of ['inspection', 'standalone']) {
+    await p.goto(pathToFileURL(resolve('../target/' + name + '.html')).href);
+    await loc('#cards button').first().waitFor();
+    await audit('body');
+    const b = loc('#calc button').first();
+    await b.click();
+    const n = await txt('#pos');
+    await loc('#cards button').first().press('Enter');
+    await b.press('Enter');
+    assert.equal(await txt('#pos'), n);
+    await loc('#language').selectOption('tr');
+    assert.match(await txt('#msg'), /Satır/);
+  }
+  console.log('browser checks complete');
+  assert.deepEqual(errors, []);
+} catch (e) {
+  console.log(
+    'state',
+    await p.evaluate(() =>
+      ['pg-status', 'pg-alert', 'pg-editor-focus-note', 'state', 'msg'].map(
+        (id) => document.getElementById(id)?.textContent,
+      ),
+    ),
+  );
+  throw e;
+} finally {
+  await browser.close();
+  server.close();
+}

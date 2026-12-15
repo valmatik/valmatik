@@ -5,6 +5,9 @@
 //! diagnostic math without modifying input documents.
 
 use super::*;
+#[path = "xray_profile.rs"]
+mod profile;
+pub use profile::detect_profile;
 use std::fmt::Write;
 use valmatik_rules::schematron::json_escape;
 use valmatik_xsd::location::node_span;
@@ -45,6 +48,8 @@ pub struct Cell {
 }
 
 pub struct Inspection {
+    pub envelope: String,
+    pub profile_json: String,
     pub rules: usize,
     pub source: String,
     pub kind: &'static str,
@@ -90,7 +95,11 @@ fn label(raw: &[u8], t: &DocumentTape, i: usize) -> String {
 /// Read-only diagnostic provenance for UBL BR-CO-10 (`BT-106 = sum(BT-131)`).
 /// Identifies the header total node, contributing line nodes, and exact decimal sum
 /// without mutating or generating replacement patches.
-fn diagnose_line_total_blame(raw: &[u8], t: &DocumentTape, target: usize) -> Option<(String, Vec<u32>)> {
+fn diagnose_line_total_blame(
+    raw: &[u8],
+    t: &DocumentTape,
+    target: usize,
+) -> Option<(String, Vec<u32>)> {
     let tag = |i: usize| t.local_name_slice(raw, i);
     let parent = |i: usize| t.parents[i] as usize;
     let currency = |i: usize| {
@@ -191,13 +200,23 @@ fn syntax(raw: &[u8], t: &DocumentTape, pos: usize, code: &str, msg: &str) -> Ri
 }
 
 pub fn inspect(p: &ValMatikPipeline, input: &[u8]) -> Result<Inspection, String> {
+    let mut envelope = String::from("null");
     let (raw, kind) = if is_vmt_buffer(input) {
         (decode_vmt_to_xml(input)?, "VMT / decoded XML")
     } else if is_pdf_buffer(input) {
-        (
-            extract_facturx_from_pdf(input)?.xml_bytes,
-            "PDF / attached XML",
-        )
+        let pdf = extract_facturx_from_pdf(input)?;
+        let field = |s: Option<String>| s.map_or("null".into(), |v| q(&v));
+        envelope = format!(
+            r#"{{"part":{},"conformance":{},"profile":{},"version":{},"file":{},"relationship":{},"outputIntent":{},"visualMismatch":null}}"#,
+            field(pdf.pdfa_part),
+            field(pdf.pdfa_conformance),
+            field(pdf.fx_conformance_level),
+            field(pdf.fx_version),
+            q(&pdf.embedded_filename),
+            field(pdf.af_relationship),
+            pdf.has_output_intent_srgb
+        );
+        (pdf.xml_bytes, "PDF / attached XML")
     } else if input
         .iter()
         .find(|c| !c.is_ascii_whitespace())
@@ -214,6 +233,11 @@ pub fn inspect(p: &ValMatikPipeline, input: &[u8]) -> Result<Inspection, String>
         index_json_into_tape(b, &mut t)
     } else {
         index_xml_into_tape(b, &mut t)
+    };
+    let profile_json = if parsed.is_ok() {
+        detect_profile(b, &t)
+    } else {
+        "null".into()
     };
     let mut report = match parsed {
         Err(e) => ValidationReportV2::from_violations(
@@ -293,6 +317,8 @@ pub fn inspect(p: &ValMatikPipeline, input: &[u8]) -> Result<Inspection, String>
         }
     }
     Ok(Inspection {
+        profile_json,
+        envelope,
         rules: p.layers.len() + p.xsd_schemas.len(),
         source,
         kind,
@@ -324,7 +350,9 @@ impl Inspection {
             .collect::<Vec<_>>()
             .join(",");
         format!(
-            r#"{{"renderedPdfFields":[],"layers":{},"engineVersion":{},"sourceKind":{},"report":{},"cells":[{}],"patch":null}}"#,
+            r#"{{"envelope":{},"profile":{},"renderedPdfFields":[],"layers":{},"engineVersion":{},"sourceKind":{},"report":{},"cells":[{}],"patch":null}}"#,
+            self.envelope,
+            self.profile_json,
             self.rules,
             q(ENGINE_VERSION),
             q(self.kind),
@@ -334,12 +362,22 @@ impl Inspection {
     }
 
     pub fn states(&self) -> String {
-        format!(r#"[{{"source":{},"data":{}}}]"#, q(&self.source), self.json())
+        format!(
+            r#"[{{"source":{},"data":{}}}]"#,
+            q(&self.source),
+            self.json()
+        )
     }
 
     pub fn html(&self) -> String {
         include_str!("xray.html")
             .replace("__ENGINE__", ENGINE_VERSION)
+            .replace(
+                "__MODEL__",
+                &include_str!("xray_model.mjs").replace("export ", ""),
+            )
+            .replace("__MANIFEST__", include_str!("ui_manifest.json"))
+            .replace("__I18N__", include_str!("xray_i18n.json"))
             .replace(
                 "__STATES__",
                 &self

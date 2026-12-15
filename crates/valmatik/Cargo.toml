@@ -3,6 +3,7 @@ name = "valmatik"
 version.workspace = true
 edition.workspace = true
 authors.workspace = true
+homepage.workspace = true
 license.workspace = true
 description = "ValMatik v1.0.0 Community Edition (by Can Matik): Zero-dependency Rust 2024 & WebAssembly W3C XSD 1.0, ISO Schematron 16-byte Bytecode VM, .vmt Binary Wire, X-Ray Inspector, LSP & Offline Anonymizer"
 

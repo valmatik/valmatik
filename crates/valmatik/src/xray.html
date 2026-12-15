@@ -5,115 +5,142 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
 <title>ValMatik / X-Ray</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#0f172a;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",system-ui,sans-serif;--red:#e11d48;--mint:#00d58a;--emerald:#10b981;--obsidian:#0b0f14;--slate:#0f172a}
-header,.bar,.head,.tools,.foot,.legend,.calc{display:flex;align-items:center;gap:12px}header{background:#ffffff;border-bottom:1px solid #e2e8f0;padding:14px 3%;font-weight:700}header .logo{display:inline-flex;width:34px;height:34px;flex-shrink:0}header .brand{font-size:18px;letter-spacing:-.5px;color:#0f172a}header b{color:#059669}header small{font-weight:500;color:#64748b}.push{margin-left:auto}
-main{max-width:1660px;margin:auto;padding:16px 3% 24px}.bar{justify-content:space-between;margin-bottom:14px}.title{font-size:23px;letter-spacing:-.7px;font-weight:750}button,select{color:inherit;background:#ffffff;border:1px solid #cbd5e1;font:inherit;font-weight:600;border-radius:9px;padding:9px 14px;cursor:pointer;transition:border-color .15s}button:hover,select:hover{border-color:#0f172a}button:focus-visible,[tabindex]:focus-visible{outline:3px solid #10b981;outline-offset:2px}
-#fix{background:var(--obsidian);color:var(--mint);border-color:#1e293b}#fix:hover{border-color:var(--mint)}.pill{border:1px solid #fecdd3;background:#fff1f2;color:var(--red);font-size:12px;font-weight:700;padding:5px 11px;border-radius:20px}.ok{color:#047857;background:#ecfdf5;border-color:#a7f3d0}.panes{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:14px}
-section,.report{min-width:0;border-radius:14px;background:#ffffff;border:1px solid #cbd5e1;overflow:hidden}.head{height:47px;padding:0 18px;border-bottom:1px solid #e2e8f0;font-size:13px;font-weight:650}.head span{font-size:11px;letter-spacing:.8px;font-weight:700;color:#64748b}
-.editor{background:var(--obsidian);border-color:#1e293b;color:#e2e8f0}.editor .head{border-color:#1e293b;background:var(--slate)}.editor .head span{color:#94a3b8}
-#source,#paper{height:clamp(355px,51vh,685px);overflow:auto}#source{padding:9px 0;scrollbar-color:#475569 #0b0f14;font:12px/1.8 ui-monospace,SFMono-Regular,"DejaVu Sans Mono",monospace;tab-size:2}
-.line{white-space:pre;width:max-content;min-width:100%;padding-right:12px;cursor:pointer}.line:hover,.line.focus{background:#172234}.ln{display:inline-block;position:sticky;left:0;width:44px;text-align:right;padding-right:12px;margin-right:8px;color:#64748b;background:#0e1520;user-select:none}.tag{color:#38bdf8}.str{color:#fcd34d}.syntax{color:#cbd5e1}
-mark{background:#4c1d2e;border-radius:3px;text-decoration:underline wavy #fb7185;text-underline-offset:3px;color:#ffe4e6;font-weight:bold}mark.ref{color:#6ee7b7;background:#063b2d;text-decoration:underline solid #00d58a}mark.warn{color:#fde68a;background:#452c0c;text-decoration-color:#f59e0b}mark.sel{outline:1px solid currentColor}.line.fail .ln{color:#fff;background:#be123c}.line.linked .ln{color:#a7f3d0;background:#065f46}
-#paper{padding:14px;background:#f1f5f9}#paper svg{display:block;width:100%;max-width:570px;margin:0 auto 14px;background:#fff;border-radius:8px;box-shadow:0 2px 6px rgba(15,23,42,.06)}svg text{font-family:-apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif}g[role]{cursor:pointer}g:hover rect,g.selected rect{stroke:#059669;stroke-width:1.8}
-.report{padding:16px 20px;margin-top:14px}.tools{align-items:flex-start;flex-wrap:wrap}.tools strong{font-size:16px}.tools small{color:#64748b;display:block;margin-top:3px}.tools select{max-width:100%}
-#cards{display:flex;gap:6px;max-width:100%;overflow:auto}#cards button{font:600 12px ui-monospace,monospace;white-space:nowrap}#cards button.active{background:#fff1f2;border-color:#fda4af;color:#be123c}
-.calc{gap:10px;flex-wrap:wrap;margin-top:14px}.num{display:grid;gap:1px;padding:6px 13px;color:#065f46;background:#ecfdf5;border-color:#a7f3d0;font-size:16px;font-variant-numeric:tabular-nums;text-align:left}.num small{font-size:11px;font-weight:600;color:#64748b}.bad{background:#fff1f2;color:var(--red);border-color:#fda4af}.flow{width:34px;border-top:2px dashed #10b981;animation:link 1.8s infinite}.foot{font-size:12px;color:#64748b;flex-wrap:wrap;margin-top:11px}.legend{font-size:12px;color:#475569;margin-left:auto}
-@keyframes link{50%{opacity:.33}}@media(prefers-reduced-motion:reduce){.flow{animation:none}}@media(max-width:860px){.panes{grid-template-columns:100%}.bar,.tools,header{flex-wrap:wrap}.bar{gap:8px}.title{font-size:19px}.legend{display:none}#source,#paper{height:340px}.report{padding:12px}header small{display:none}main{padding:12px}.foot{gap:4px}.tools .push{margin-left:0}}
-</style></head>
-<body>
-<header><svg class="logo" viewBox="0 0 1024 1024" fill="none" aria-label="ValMatik"><rect width="1024" height="1024" rx="200" fill="#0B0F14"/><polygon points="193.3,475.1 299.2,713.0 450.7,372.9 415.0,292.8 299.2,552.7 264.7,475.1" fill="#00D58A"/><polygon points="434.5,496.9 530.7,713.0 646.5,453.1 756.9,701.1 828.2,701.1 646.5,292.8 530.7,552.7 470.2,416.8" fill="#E2E8F0"/></svg><span class="brand">ValMatik</span> / <b>X-Ray</b><small>v__ENGINE__</small><span class="push"></span><small>Offline Inspector</small><span class="pill" id="state"></span></header>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f8fafc;color:#0f172a;font:14px/1.5 Inter,"Segoe UI",system-ui,sans-serif;overflow-wrap:anywhere}
+header,.bar,.head,.tools,.foot,#cards,.calc{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{background:white;border-block-end:1px solid #cbd5e1;padding:12px 3%}
+header b{font-size:18px}header b span{color:#047857}small,.foot{color:#475569}.push{margin-inline-start:auto}
+main{max-width:1560px;margin:auto;padding:15px 3%}
+.bar{justify-content:space-between;margin-block-end:12px}h1{font-size:21px;margin:0}
+button,select,summary,.head label{min-block-size:44px;min-inline-size:44px;color:inherit;background:white;border:1px solid #cbd5e1;font:inherit;font-weight:600;border-radius:8px;padding:9px;cursor:pointer}
+button:hover,button.selected,button[aria-pressed=true]{border-color:#0369a1;box-shadow:inset 0 0 0 1px #0369a1}
+:focus-visible{outline:3px solid #0369a1;outline-offset:-3px}
+.pill,.bad,.active{background:#fff1f2;border:1px solid #fda4af;color:#be123c;border-radius:8px;padding:7px;font-weight:650}
+.ok,.ref{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}.warn{background:#fffbeb;color:#92400e}
+.panes{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px}
+section,.report{min-width:0;border-radius:12px;background:white;border:1px solid #cbd5e1;overflow:hidden}
+.head{min-height:56px;padding:5px 12px;border-block-end:1px solid #e2e8f0;font-weight:650}
+#source,#paper{height:clamp(350px,50vh,650px);overflow:auto;position:relative}
+#source{font:13px/1.65 "JetBrains Mono",ui-monospace,Consolas,monospace;tab-size:2}
+.line{white-space:pre-wrap;overflow-wrap:anywhere;padding-inline:52px 8px;position:relative}
+.nowrap .line{white-space:pre;width:max-content;min-width:100%}
+.ln{position:absolute;inset-inline-start:0;width:46px;text-align:end;color:#475569;user-select:none}
+.line.focus{background:#e0f2fe}
+.line button{padding:0 3px;white-space:inherit;overflow-wrap:anywhere;max-width:100%}
+#paper,.report{padding:12px}
+#paper button{display:flex;text-align:start;gap:8px;align-items:center;width:100%;margin-block-end:6px}
+#paper bdi{margin-inline-start:auto;font-variant-numeric:tabular-nums}
+.report{margin-block-end:12px}.calc{direction:ltr;justify-content:start}.calc button{display:grid;font-variant-numeric:tabular-nums}
+#msg{display:block;margin-block:10px}
+summary{border:0;color:#475569;padding-inline:0}#hint{white-space:pre-wrap;font-family:monospace}
+.foot{margin-block:12px;font-size:12px}
+@media(max-width:960px){.panes{grid-template-columns:100%}#source,#paper{height:330px}header small{display:none}}
+</style></head><body>
+<header><b>ValMatik / <span>X-Ray</span></b><small>v__ENGINE__</small><small class="push" id="offline"></small>
+<select id="language" aria-label="Language / Dil"><option value="en">English</option><option value="tr">Türkçe</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="pl">Polski</option><option value="ar">العربية</option></select>
+<span class="pill" id="state" role="status" aria-live="polite"></span></header>
 <main>
-<div class="bar"><div id="title" class="title"></div><div class="tools"><button id="download" hidden>Download Verified ↓</button><button id="fix" hidden>Repair &amp; Verify →</button></div></div>
+<div class="bar"><h1 id="title"></h1><div class="tools"><button id="download" hidden></button><button id="fix" hidden></button></div></div>
+<div class="report" aria-live="polite"><div id="cards"></div><strong id="msg"></strong><div class="calc" id="calc"></div>
+<details id="technical"><summary id="details"></summary><div dir="ltr" id="hint"></div></details></div>
 <div class="panes">
-<section class="editor"><div class="head">Source Code<span class="push" id="type"></span><span id="pos"></span></div><div id="source" tabindex="0"></div></section>
-<section><div class="head">Invoice Preview<span class="push">Field View</span></div><div id="paper"></div></section>
+<section><div class="head"><span id="type"></span><span class="push" id="pos"></span><label><input type="checkbox" id="wrap" checked><span id="wrapping"></span></label></div><div id="source" tabindex="0" dir="ltr"></div></section>
+<section><div class="head" id="fields"></div><div id="paper" tabindex="0"></div></section>
 </div>
-<div class="report" aria-live="polite"><div class="tools"><div id="cards"></div><div><strong id="msg"></strong><small id="hint"></small></div><span class="push"></span><div id="legend" class="legend"></div></div><div class="calc" id="calc"></div></div>
 <div class="foot">Can Matik · ValMatik __ENGINE__ <span class="push" id="note"></span></div>
 </main>
 <script type="application/json" id="payload">__STATES__</script>
 <script>
 'use strict';
-const states=JSON.parse(document.getElementById('payload').textContent),$=id=>document.getElementById(id),ns="http://www.w3.org/2000/svg";
-const EN_LABELS={"BT-1":"BT-1 · Invoice number","BT-2":"BT-2 · Issue date","BT-5":"BT-5 · Currency code","BT-106":"BT-106 · Sum of line net amounts","BT-131":"BT-131 · Invoice line net amount","BT-109":"BT-109 · Invoice total without VAT","BT-112":"BT-112 · Invoice total with VAT","BT-115":"BT-115 · Amount due for payment","BT-107":"BT-107 · Sum of allowances","BT-108":"BT-108 · Sum of charges","BT-117":"BT-117 · Category tax amount","BT-116":"BT-116 · Category taxable amount","BT-113":"BT-113 · Paid amount","BT-114":"BT-114 · Rounding amount","BT-129":"BT-129 · Invoiced quantity","BT-146":"BT-146 · Item net price","P_1":"P_1 · Issue date","P_2":"P_2 · Invoice number","P_15":"P_15 · Amount due"};
-function normLabel(s){if(!s)return '';const k=s.split(' · ')[0];return EN_LABELS[k]||s}
-let stage=0,data,issue,issues,rows,byLine,focusLine,chosen;
-function el(parent,tag,text,cl){let e=document.createElement(tag);if(cl)e.className=cl;if(text!==undefined)e.textContent=text;parent.append(e);return e}
-function sv(parent,name,attrs,text){let e=document.createElementNS(ns,name);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;parent.append(e);return e}
-
-function paint(parent,text){for(let token of text.split(/(<\/?[\w.:-]+|"[^"]*"|'[^']*'|\/?>)/g)){if(token)el(parent,'span',token,token[0]=='<'?'tag':/^["']/.test(token)?'str':'syntax')} }
-function choose(node,line,scroll=true){
- chosen=node;focusLine=line;
+__MODEL__
+const catalog=__MANIFEST__,dictionary=__I18N__;
+const states=JSON.parse(document.getElementById('payload').textContent),$=id=>document.getElementById(id);
+let stage=0,data,view,issues,rows,lang=navigator.language.split('-')[0],selected=0;
+if(!dictionary.open[lang])lang='en';
+const t=k=>dictionary[k]?.[lang]||k;
+function el(parent,tag,text,cl){const e=document.createElement(tag);if(cl)e.className=cl;if(text!=null)e.textContent=text;parent.append(e);return e}
+function choose(node,line){
  document.querySelectorAll('.focus,.selected').forEach(e=>e.classList.remove('focus','selected'));
- const row=$('l'+line),box=$('n'+node);
- if(row){row.classList.add('focus');$('pos').textContent='Line '+line;if(scroll){$('source').scrollTop=row.offsetTop-$('source').offsetTop-$('source').clientHeight/2;let m=row.querySelector('mark');$('source').scrollLeft=m?Math.max(0,m.offsetLeft-$('source').offsetLeft-$('source').clientWidth*.64):0}}
- if(box){box.classList.add('selected');if(scroll){const a=box.getBoundingClientRect(),b=$('paper').getBoundingClientRect();if(a.top<b.top||a.bottom>b.bottom)$('paper').scrollTop+=a.top-b.top-b.height/2}}
+ $('pos').textContent=t('line')+' '+line;
+ for(const [id,cls] of [['l'+line,'focus'],['n'+node,'selected']]){
+  const target=$(id);if(!target)continue;
+  target.classList.add(cls);
+  target.parentNode.scrollTop=target.offsetTop-target.parentNode.clientHeight/2;
+ }
 }
 function inspect(i){
- issue=issues[i];const v=issue||{},refs=v.related_spans||[],s=v.span;
- const focusNodes=new Set(refs.map(r=>r.node_id));byLine=new Map();
- for(const r of [...refs.map(r=>({...r,ref:true})),...(s?[v]:[])]){
-  if(!r.span)continue;
-  for(let k=r.span.line;k<=r.span.end_line;k++){if(!byLine.has(k))byLine.set(k,[]);byLine.get(k).push(r)}
+ selected=i;
+ const v=issues[i],eq=view.equations[i],marks=new Map();
+ const severity=v?.effectiveSeverity||'fatal',bad=severity==='fatal'?'bad':'warn';
+ const label=(rel)=>rel?'∑ '+t('contributor'):(bad==='bad'?'✕ ':'⚠ ')+t(severity);
+ for(const [j,b] of [...$('cards').children].entries()){
+  b.classList.toggle('active',j===i);b.setAttribute('aria-pressed',String(j===i));
  }
- $('cards').replaceChildren();
- issues.forEach((e,j)=>{let btn=el($('cards'),'button',e.id||'Rule '+(j+1),j===i?'active':'');btn.onclick=()=>inspect(j)});
+ $('technical').hidden=!v;
+ $('msg').textContent=v?label(false)+' · '+(eq.rule.template?t(eq.rule.template):v.message):$('state').textContent;
+ $('hint').textContent=v?[v.id,v.formulaHint,v.message,v.focalXpath||v.prettyXpath,v.span&&t('line')+' '+v.span.line+':'+v.span.column].filter(Boolean).join('\n'):'';
+ $('calc').replaceChildren();
+ function tile(item,value,related){
+  if(!item.span)return;
+  const line=item.span.line;
+  const b=el($('calc'),'button',value,related?'ref':bad);
+  el(b,'small',label(related)+' · '+t('line')+' '+line);
+  b.onclick=()=>choose(item.node_id,line);
+  if(!marks.has(line))marks.set(line,[]);
+  marks.get(line).push({item,related});
+ }
+ if(v){
+  eq.contributors.forEach((r,j)=>{if(j&&eq.operator)el($('calc'),'b',eq.operator);tile(r,r.value||'↗',true)});
+  if(decimal.test(eq.expectedValue))el($('calc'),'strong',t('expected')+' '+display(eq.expectedValue,'money',lang)+' '+eq.unit+' ≠');
+  tile(v,eq.lhs||v.id,false);
+ }
  $('source').replaceChildren();
- rows.forEach((txt,idx)=>{
-  let k=idx+1, line=el($('source'),'div',undefined,'line');line.id='l'+k;el(line,'span',k,'ln');
-  const marks=(byLine.get(k)||[]).map(r=>({r,from:r.span.line===k?r.span.lsp_utf16_col-1:0,to:r.span.end_line===k?r.span.end_lsp_utf16_col-1:txt.length})).sort((a,b)=>a.from-b.from);
+ rows.forEach((txt,index)=>{
+  const n=index+1,row=el($('source'),'div',null,'line');row.id='l'+n;el(row,'span',n,'ln');
   let end=0;
-  for(const m of marks){if(m.from<end)continue;paint(line,txt.slice(end,m.from));let mark=el(line,'mark',txt.slice(m.from,m.to)||' ',m.r.ref?'ref':v.flag==='fatal'?'':'warn');mark.onclick=e=>{e.stopPropagation();choose(m.r.node_id,k)};end=m.to;line.classList.add(m.r.ref?'linked':'fail')}
-  paint(line,txt.slice(end));line.onclick=()=>{let n=marks[0]?.r.node_id??data.cells.find(c=>c.span.line===k)?.node;let j=issues.findIndex(f=>f.span?.line===k);if(j>=0&&j!==i)inspect(j);choose(n,k)};
+  for(const {item,related} of (marks.get(n)||[]).sort((a,b)=>a.item.span.lsp_utf16_col-b.item.span.lsp_utf16_col)){
+   const s=item.span,a=s.lsp_utf16_col-1,b=s.end_line===n?s.end_lsp_utf16_col-1:txt.length;
+   if(a<end)continue;
+   row.append(txt.slice(end,a));
+   const btn=el(row,'button',txt.slice(a,b)||'↗',related?'ref':bad);
+   btn.setAttribute('aria-label',label(related)+' '+btn.textContent);btn.onclick=()=>choose(item.node_id,n);end=b;
+  }
+  row.append(txt.slice(end));
  });
  $('paper').replaceChildren();
- const cells=data.cells;
- if(!cells.length)el($('paper'),'p','No visual invoice fields extracted. Inspect the source span directly.');
- const no=cells.find(c=>c.label.startsWith('BT-1 '))?.value||'';
- $('title').textContent=no?'Invoice  /  '+no:'Document Inspection';
- const unit=cells.find(c=>c.label.startsWith('BT-5 '))?.value||'';
- let doc;
- for(const c of cells){
-  const lbl=normLabel(c.label);
-  if(!doc||c.y===116){const h=146+34*Math.min(16,cells.length-(c.page-1)*16);
-   doc=sv($('paper'),'svg',{viewBox:'0 0 480 '+h,role:'group','aria-label':'Invoice fields '+c.page});
-   sv(doc,'text',{x:26,y:34,fill:'#059669','font-size':11,'font-weight':700,'letter-spacing':1.5},'INVOICE    /    PAGE '+c.page);
-   sv(doc,'text',{x:26,y:67,fill:'#0f172a','font-size':23,'font-weight':700},no.slice(0,24)||'Document');
-   sv(doc,'text',{x:26,y:98,fill:'#64748b','font-size':10,'font-weight':600},'BUSINESS TERM  /  FIELD');sv(doc,'text',{x:449,y:98,fill:'#64748b','text-anchor':'end','font-size':10,'font-weight':600},'VALUE   '+unit.slice(0,10));
-   sv(doc,'line',{x1:23,y1:106,x2:456,y2:106,stroke:'#cbd5e1'});
-  }
-  const bad=c.node===v.node_id,ref=focusNodes.has(c.node),j=issues.findIndex(e=>e.node_id===c.node);
-  const g=sv(doc,'g',{id:'n'+c.node,tabindex:0,role:'button','aria-label':lbl+' '+c.value});
-  sv(g,'title',{},lbl+' · '+c.value+' · Line '+c.span.line);
-  sv(g,'rect',{x:c.x,y:c.y,width:c.w,height:c.h,rx:5,fill:bad?(v.flag==='fatal'?'#fff1f2':'#fef3c7'):ref?'#ecfdf5':j>=0?'#fef3c7':'#f8fafc'});
-  let color=bad?'#be123c':ref?'#047857':'#0f172a';
-  sv(g,'text',{x:32,y:c.y+21,fill:color,'font-size':12},lbl.slice(0,36));
-  sv(g,'text',{x:449,y:c.y+21,fill:color,'font-size':13,'font-weight':650,'text-anchor':'end'},c.value.length>22?c.value.slice(0,21)+'…':c.value);
-  g.onclick=()=>{if(j>=0&&j!==i)inspect(j);choose(c.node,c.span.line)};g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.onclick()}};
+ if(!view.fields.length)el($('paper'),'p',t('noFields'));
+ for(const c of view.fields){
+  const related=eq?.contributors.some(r=>r.node_id===c.node),fault=v?.node_id===c.node;
+  const b=el($('paper'),'button',null,fault?bad:related?'ref':'');b.id='n'+c.node;
+  const name=t(c.key.replace(/^(seller|buyer)Id$/,'$1'));
+  el(b,'span',[(fault||related)?label(related):'',name,c.badge].filter(Boolean).join(' · '));
+  el(b,'bdi',display(c.value,c.kind,lang)+(c.kind==='money'?' '+(c.unit||view.currency):''));
+  b.onclick=()=>{const j=issues.findIndex(f=>f.node_id===c.node);if(j>=0&&j!==i&&!related)inspect(j);choose(c.node,c.sourceSpan.line)};
  }
- const total=v.id==='BR-CO-10';
- $('msg').textContent=total?'Sum of Invoice line net amounts must equal the header net total.':v.message||(stage?'Verified copy passed all loaded rules.':'No findings under the loaded rules.');
- $('hint').textContent=total?'BT-106 = Σ BT-131':v.formulaHint||(v.suggested_insert_line?'Suggested insertion at line '+v.suggested_insert_line:'');
- $('calc').replaceChildren();
- function num(txt,sub,node,line,bad){const b=el($('calc'),'button',txt,'num'+(bad?' bad':''));el(b,'small',sub);b.onclick=()=>choose(node,line)}
- refs.forEach((r,j)=>{if(j&&total)el($('calc'),'b','+');let c=cells.find(c=>c.node===r.node_id);num(c?.value||r.decimal||'Source','Line '+r.span.line,r.node_id,r.span.line,false)});
- const comp=data.patch?.replacement||v.expectedValue;if(total&&comp){el($('calc'),'span',undefined,'flow');num(comp,'Expected',v.node_id,s.line,false);el($('calc'),'b','≠')}
- if(s)num(cells.find(c=>c.node===v.node_id)?.value||v.id,'Line '+s.line,v.node_id,s.line,v.flag==='fatal');
- $('legend').textContent=refs.length?refs.length+' related field'+(refs.length===1?'':'s'):'';
- $('calc').hidden=!s;choose(v.node_id,s?.line||1);
+ choose(v?.node_id,v?.span?.line||1);
 }
 function show(){
- const state=states[stage];data=state.data;rows=state.source.split(/\r\n?|\n/);
- issues=Object.values(data.report.errors).flat();
- $('state').className='pill'+(data.report.isValid?' ok':'');
- $('state').textContent=issues.length?issues.length+' finding'+(issues.length===1?'':'s'):data.layers?'Checks passed':'Syntax only';
- $('type').textContent=data.sourceKind+' · '+rows.length+' lines';
+ const current=states[stage];data=current.data;rows=current.source.split(/\r\n?|\n/);
+ view=canonicalDocumentView(data,current.source,catalog,{packId:'offline'},'strict');
+ issues=view.issues;
+ const mapped=new Set(view.fields.map(c=>c.node));
+ for(const c of data.cells)if(!mapped.has(c.node))view.fields.push({key:c.label,node:c.node,sourceSpan:c.span,value:c.value});
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';$('language').value=lang;
+ for(const k of ['offline','fields','details'])$(k).textContent=t(k);
+ $('wrapping').textContent=t('wrap');
+ $('state').className='pill'+(view.report.isValid?' ok':'');
+ $('state').textContent=issues.length?t('diagnostics')+' · '+issues.length:data.layers?t('valid'):t('preview');
+ $('type').textContent=data.sourceKind+' · '+rows.length;
+ $('title').textContent=[view.meta.standard||t('inspection'),view.fields.find(c=>c.key==='documentNumber')?.value].filter(Boolean).join(' / ');
  $('fix').hidden=states.length<2;$('download').hidden=!stage;
- $('fix').textContent=stage?'Revert to Original':'Repair & Verify →';
- $('note').textContent=stage?'Engine-verified copy · Original source file unchanged.':states.length===2?'Pre-verified repair available. Original file is preserved.':data.layers?'Only explicitly loaded rules are evaluated.':'No rule pack loaded. Regulatory checks skipped.';
+ $('fix').textContent=t(stage?'reset':'fix');$('download').textContent=t('download');
+ $('note').textContent=data.layers?t('limited'):t('preview');
+ $('cards').replaceChildren();
+ issues.forEach((v,i)=>{const b=el($('cards'),'button',v.id);b.onclick=()=>inspect(i)});
  inspect(0);
 }
-$('fix').onclick=()=>{stage=1-stage;show()};
-$('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([states[stage].source],{type:'application/octet-stream'}));a.download='verified.'+data.sourceKind.toLowerCase();a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('language').onchange=()=>{lang=$('language').value;show()};
+$('wrap').onchange=()=>$('source').classList.toggle('nowrap',!$('wrap').checked);
 show();
 </script></body></html>

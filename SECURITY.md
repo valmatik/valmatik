@@ -16,4 +16,4 @@
 
 ## Reporting a Vulnerability
 
-Do not open public GitHub issues for suspected security vulnerabilities (parser panics, out-of-bounds reads, zip-bomb bypasses, or DoS payloads). Report issues privately with a minimal synthetic reproduction payload (never include real customer invoices or PII) via GitHub Private Vulnerability Reporting or email `can@valmatik.dev`.
+Do not open public GitHub issues for suspected security vulnerabilities (parser panics, out-of-bounds reads, zip-bomb bypasses, or DoS payloads). Report issues privately with a minimal synthetic reproduction payload (never include real customer invoices or PII) by first requesting a private reporting channel through [ValMatik contact](https://valmatik.com/#contact). Leave exploit details and attachments out of the initial request.

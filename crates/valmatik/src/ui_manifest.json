@@ -1,0 +1,490 @@
+{
+  "schemaVersion": "1.0",
+  "packs": [
+    {
+      "packId": "peppol-bis-3-0",
+      "displayName": "Peppol BIS 3.0 + EN 16931",
+      "specVersion": "3.0.20",
+      "effectiveFrom": "2026-02-23",
+      "supportedSyntaxes": ["ubl"],
+      "detect": {
+        "customizationIdPatterns": ["billing:3.0", "peppol bis 3.0"],
+        "namespaces": [
+          "urn:oasis:names:specification:ubl:schema:xsd:Invoice-2",
+          "urn:oasis:names:specification:ubl:schema:xsd:CreditNote-2"
+        ]
+      },
+      "supersededFrom": "2026-08-17",
+      "source": "https://docs.peppol.eu/poacc/billing/3.0/release-notes/"
+    },
+    {
+      "packId": "peppol-bis-3-1",
+      "displayName": "Peppol BIS 3.1 + EN 16931",
+      "specVersion": "3.1.0",
+      "effectiveFrom": null,
+      "supportedSyntaxes": ["ubl"],
+      "detect": {
+        "customizationIdPatterns": ["billing:3.1", "peppol bis 3.1"],
+        "namespaces": [
+          "urn:oasis:names:specification:ubl:schema:xsd:Invoice-2",
+          "urn:oasis:names:specification:ubl:schema:xsd:CreditNote-2"
+        ]
+      }
+    },
+    {
+      "packId": "germany-xrechnung-ubl",
+      "displayName": "XRechnung 3.0 · UBL",
+      "specVersion": "XR 3.0.2 / 2.6.0 / CEN 1.3.17",
+      "effectiveFrom": null,
+      "supportedSyntaxes": ["ubl"],
+      "detect": {
+        "customizationIdPatterns": ["xrechnung"],
+        "namespaces": [
+          "urn:oasis:names:specification:ubl:schema:xsd:Invoice-2",
+          "urn:oasis:names:specification:ubl:schema:xsd:CreditNote-2"
+        ]
+      },
+      "severityPolicy": {
+        "mode": "national-profile",
+        "source": "https://github.com/itplr-kosit/validator-configuration-xrechnung/blob/v2026-08-31/scenarios.xml",
+        "overrides": [
+          {
+            "root": "Invoice",
+            "profile": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
+            "reason": "KoSIT CIUS 2026-08-31",
+            "levels": {
+              "BR-CL-23": "warning",
+              "BR-CL-21": "warning",
+              "UBL-CR-646": "fatal"
+            }
+          },
+          {
+            "root": "Invoice",
+            "profile": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0#conformant#urn:xeinkauf.de:kosit:extension:xrechnung_3.0",
+            "reason": "KoSIT Extension 2026-08-31",
+            "levels": {
+              "BR-CL-21": "info",
+              "BR-CL-23": "warning",
+              "BR-CL-24": "info",
+              "BR-CL-10": "info",
+              "BR-CL-11": "info",
+              "BR-CL-25": "info",
+              "BR-CL-26": "info",
+              "BR-CO-16": "info",
+              "UBL-CR-470": "info",
+              "UBL-CR-646": "info"
+            }
+          },
+          {
+            "root": "Invoice",
+            "profile": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0#compliant#urn:xeinkauf.de:kosit:xrechnung:cvd_0.9",
+            "reason": "KoSIT CVD 2026-08-31",
+            "levels": {
+              "BR-CL-13": "info",
+              "BR-CL-23": "warning",
+              "BR-CL-21": "warning",
+              "UBL-CR-646": "fatal"
+            }
+          },
+          {
+            "root": "CreditNote",
+            "profile": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
+            "reason": "KoSIT CIUS 2026-08-31",
+            "levels": {
+              "BR-CL-23": "warning",
+              "BR-CL-21": "warning"
+            }
+          },
+          {
+            "root": "CreditNote",
+            "profile": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0#compliant#urn:xeinkauf.de:kosit:xrechnung:cvd_0.9",
+            "reason": "KoSIT CVD 2026-08-31",
+            "levels": {
+              "BR-CL-13": "info",
+              "BR-CL-23": "warning",
+              "BR-CL-21": "warning",
+              "UBL-CR-646": "fatal"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "packId": "germany-xrechnung-cii",
+      "displayName": "XRechnung 3.0 · CII",
+      "specVersion": "XR 3.0.2 / 2.6.0 / CEN 1.3.17",
+      "effectiveFrom": null,
+      "supportedSyntaxes": ["cii"],
+      "detect": {
+        "customizationIdPatterns": ["xrechnung"],
+        "namespaces": ["urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100"]
+      },
+      "severityPolicy": {
+        "mode": "national-profile",
+        "source": "https://github.com/itplr-kosit/validator-configuration-xrechnung/blob/v2026-08-31/scenarios.xml",
+        "overrides": [
+          {
+            "root": "CrossIndustryInvoice",
+            "profile": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0",
+            "reason": "KoSIT CIUS 2026-08-31",
+            "levels": {
+              "BR-CL-23": "warning",
+              "BR-CL-21": "warning",
+              "CII-SR-452": "fatal",
+              "CII-SR-453": "fatal",
+              "CII-SR-454": "fatal",
+              "CII-SR-465": "fatal",
+              "CII-SR-466": "fatal",
+              "CII-SR-475": "info",
+              "CII-SR-476": "info"
+            }
+          },
+          {
+            "root": "CrossIndustryInvoice",
+            "profile": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0#conformant#urn:xeinkauf.de:kosit:extension:xrechnung_3.0",
+            "reason": "KoSIT Extension 2026-08-31",
+            "levels": {
+              "BR-CL-23": "warning",
+              "BR-CL-21": "info",
+              "BR-CL-11": "info",
+              "BR-CL-10": "info",
+              "BR-CL-24": "info",
+              "BR-CL-25": "info",
+              "BR-CL-26": "info",
+              "CII-SR-452": "fatal",
+              "CII-SR-453": "fatal",
+              "CII-SR-454": "fatal",
+              "CII-SR-465": "fatal",
+              "CII-SR-466": "fatal",
+              "CII-SR-475": "info",
+              "CII-SR-476": "info"
+            }
+          },
+          {
+            "root": "CrossIndustryInvoice",
+            "profile": "urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0#compliant#urn:xeinkauf.de:kosit:xrechnung:cvd_0.9",
+            "reason": "KoSIT CVD 2026-08-31",
+            "levels": {
+              "BR-CL-13": "info",
+              "BR-CL-23": "warning",
+              "BR-CL-21": "warning",
+              "CII-SR-452": "fatal",
+              "CII-SR-453": "fatal",
+              "CII-SR-454": "fatal",
+              "CII-SR-465": "fatal",
+              "CII-SR-466": "fatal",
+              "CII-SR-475": "info",
+              "CII-SR-476": "info"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "packId": "uae-pint-ae-2026-11",
+      "displayName": "PINT-AE · UAE",
+      "specVersion": "2026.11",
+      "effectiveFrom": null,
+      "supportedSyntaxes": ["ubl"],
+      "detect": {
+        "customizationIdPatterns": ["@ae-", "pint-ae"],
+        "namespaces": [
+          "urn:oasis:names:specification:ubl:schema:xsd:Invoice-2",
+          "urn:oasis:names:specification:ubl:schema:xsd:CreditNote-2"
+        ]
+      }
+    },
+    {
+      "packId": "en16931-ubl",
+      "displayName": "EN 16931 · UBL",
+      "specVersion": "UBL 2.1 / CEN 1.3.17",
+      "effectiveFrom": null,
+      "supportedSyntaxes": ["ubl"],
+      "detect": {
+        "rootElements": ["Invoice", "CreditNote"],
+        "namespaces": [
+          "urn:oasis:names:specification:ubl:schema:xsd:Invoice-2",
+          "urn:oasis:names:specification:ubl:schema:xsd:CreditNote-2"
+        ]
+      }
+    },
+    {
+      "packId": "en16931-cii",
+      "displayName": "EN 16931 · CII",
+      "specVersion": "CII D16B / CEN 1.3.17",
+      "effectiveFrom": null,
+      "supportedSyntaxes": ["cii"],
+      "detect": {
+        "rootElements": ["CrossIndustryInvoice"],
+        "namespaces": ["urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100"]
+      }
+    },
+    {
+      "packId": "xray-demo",
+      "displayName": "X-Ray · BR-CO-10",
+      "specVersion": "Demo",
+      "effectiveFrom": null,
+      "supportedSyntaxes": ["ubl"],
+      "detect": {}
+    }
+  ],
+  "documentTypes": ["invoice", "credit_note", "correction"],
+  "severityPolicy": {
+    "mode": "national-profile",
+    "overrides": []
+  },
+  "fieldMappings": {
+    "documentNumber": {
+      "ubl": ["/Invoice/ID", "/CreditNote/ID", "/DespatchAdvice/ID"],
+      "cii": "//ExchangedDocument/ID",
+      "ksef_fa3": "//Fa/P_2",
+      "fatturapa": "//DatiGeneraliDocumento/Numero",
+      "json": ["//documentNumber", "//invoiceNumber", "//ID"]
+    },
+    "issueDate": {
+      "ubl": "//IssueDate",
+      "cii": "//IssueDateTime/DateTimeString",
+      "ksef_fa3": "//Fa/P_1",
+      "fatturapa": "//DatiGeneraliDocumento/Data",
+      "json": "//issueDate"
+    },
+    "currency": {
+      "ubl": "//DocumentCurrencyCode",
+      "cii": "//InvoiceCurrencyCode",
+      "ksef_fa3": "//KodWaluty",
+      "fatturapa": "//Divisa",
+      "json": "//currency"
+    },
+    "seller": {
+      "ubl": [
+        "//AccountingSupplierParty/Party/PartyName/Name",
+        "//AccountingSupplierParty/Party/PartyLegalEntity/RegistrationName"
+      ],
+      "cii": "//SellerTradeParty/Name",
+      "ksef_fa3": "//Podmiot1/DaneIdentyfikacyjne/Nazwa",
+      "fatturapa": "//CedentePrestatore/DatiAnagrafici/Anagrafica/Denominazione",
+      "json": "//seller/name"
+    },
+    "buyer": {
+      "ubl": [
+        "//AccountingCustomerParty/Party/PartyName/Name",
+        "//AccountingCustomerParty/Party/PartyLegalEntity/RegistrationName"
+      ],
+      "cii": "//BuyerTradeParty/Name",
+      "ksef_fa3": "//Podmiot2/DaneIdentyfikacyjne/Nazwa",
+      "fatturapa": "//CessionarioCommittente/DatiAnagrafici/Anagrafica/Denominazione",
+      "json": "//buyer/name"
+    },
+    "sellerId": {
+      "ubl": [
+        "//AccountingSupplierParty/Party/PartyTaxScheme/CompanyID",
+        "//AccountingSupplierParty/Party/PartyIdentification/ID",
+        "//AccountingSupplierParty/Party/PartyLegalEntity/CompanyID",
+        "//AccountingSupplierParty/Party/EndpointID"
+      ],
+      "cii": [
+        "//SellerTradeParty/SpecifiedTaxRegistration/ID",
+        "//SellerTradeParty/SpecifiedLegalOrganization/ID"
+      ],
+      "ksef_fa3": "//Podmiot1/DaneIdentyfikacyjne/NIP",
+      "fatturapa": "//CedentePrestatore/DatiAnagrafici/IdFiscaleIVA/IdCodice"
+    },
+    "buyerId": {
+      "ubl": [
+        "//AccountingCustomerParty/Party/PartyTaxScheme/CompanyID",
+        "//AccountingCustomerParty/Party/PartyIdentification/ID",
+        "//AccountingCustomerParty/Party/PartyLegalEntity/CompanyID",
+        "//AccountingCustomerParty/Party/EndpointID"
+      ],
+      "cii": [
+        "//BuyerTradeParty/SpecifiedTaxRegistration/ID",
+        "//BuyerTradeParty/SpecifiedLegalOrganization/ID"
+      ],
+      "ksef_fa3": "//Podmiot2/DaneIdentyfikacyjne/NIP",
+      "fatturapa": "//CessionarioCommittente/DatiAnagrafici/IdFiscaleIVA/IdCodice"
+    },
+    "representative": {
+      "ubl": "//TaxRepresentativeParty/PartyTaxScheme/CompanyID",
+      "cii": "//SellerTaxRepresentativeTradeParty/SpecifiedTaxRegistration/ID",
+      "ksef_fa3": "//PodmiotUpowazniony/DaneIdentyfikacyjne/NIP"
+    },
+    "subtotal": {
+      "ubl": "//LegalMonetaryTotal/LineExtensionAmount",
+      "cii": "//SpecifiedTradeSettlementHeaderMonetarySummation/LineTotalAmount",
+      "json": "//subtotal"
+    },
+    "net": {
+      "ubl": "//TaxExclusiveAmount",
+      "cii": "//TaxBasisTotalAmount",
+      "ksef_fa3": ["//P_13_1", "//P_13_2", "//P_13_3"],
+      "fatturapa": "//ImponibileImporto",
+      "json": "//net"
+    },
+    "gross": {
+      "ubl": "//TaxInclusiveAmount",
+      "cii": "//GrandTotalAmount",
+      "ksef_fa3": "//Fa/P_15",
+      "fatturapa": "//ImportoTotaleDocumento",
+      "json": "//total"
+    },
+    "payableAmount": {
+      "ubl": "//LegalMonetaryTotal/PayableAmount",
+      "cii": "//DuePayableAmount",
+      "fatturapa": "//ImportoPagamento",
+      "json": "//payableAmount"
+    },
+    "tax": {
+      "ubl": ["//TaxTotal/TaxAmount", "//TaxSubtotal/TaxAmount"],
+      "cii": ["//ApplicableTradeTax/CalculatedAmount", "//TaxTotalAmount"],
+      "ksef_fa3": ["//P_14_1", "//P_14_2", "//P_14_3"],
+      "fatturapa": "//Imposta",
+      "json": "//tax"
+    },
+    "taxCode": {
+      "ubl": [
+        "//TaxCategory/ID",
+        "//ClassifiedTaxCategory/ID",
+        "//TaxScheme/TaxTypeCode",
+        "//TaxCategory/TaxScheme/ID",
+        "//ClassifiedTaxCategory/TaxScheme/ID"
+      ],
+      "cii": "//ApplicableTradeTax/CategoryCode",
+      "fatturapa": "//Natura",
+      "json": "//taxCode"
+    },
+    "withholding": {
+      "ubl": "//WithholdingTaxTotal/TaxAmount",
+      "fatturapa": "//ImportoRitenuta"
+    },
+    "rate": {
+      "ubl": ["//TaxCategory/Percent", "//ClassifiedTaxCategory/Percent", "//TaxSubtotal/Percent"],
+      "cii": "//RateApplicablePercent",
+      "ksef_fa3": "//P_12",
+      "fatturapa": "//AliquotaIVA",
+      "json": "//rate"
+    },
+    "quantity": {
+      "ubl": ["//InvoicedQuantity", "//CreditedQuantity", "//DeliveredQuantity"],
+      "cii": "//BilledQuantity",
+      "ksef_fa3": "//P_8B",
+      "fatturapa": "//Quantita",
+      "json": "//quantity"
+    },
+    "amount": {
+      "ubl": ["//InvoiceLine/LineExtensionAmount", "//CreditNoteLine/LineExtensionAmount"],
+      "cii": "//SpecifiedTradeSettlementLineMonetarySummation/LineTotalAmount",
+      "ksef_fa3": "//P_11",
+      "fatturapa": "//PrezzoTotale",
+      "json": "//amount"
+    },
+    "reference": {
+      "*": [
+        "//DocumentReference/ID",
+        "//InvoiceDocumentReference/ID",
+        "//ReferenceID",
+        "//ReferencedDocument/IssuerAssignedID",
+        "//NrFaKorygowanej",
+        "//NumerKSeF",
+        "//InvoiceID",
+        "//InvoiceNumber",
+        "//DocumentID",
+        "//ReferencedDocument/ID",
+        "//ReferencedDocument/IssuerAssignedID",
+        "//InvoiceReferencedDocument/IssuerAssignedID",
+        "//NumerReferencyjny"
+      ]
+    },
+    "status": {
+      "*": [
+        "//ResponseCode",
+        "//StatusCode",
+        "//StatusReasonCode",
+        "//Status/Code",
+        "//Status",
+        "//Statut",
+        "//LifecycleStatus",
+        "//StatusDocument/ConditionCode",
+        "//Response/Description",
+        "//Status/Description",
+        "//SpecifiedDocumentStatus/TypeCode",
+        "//SpecifiedDocumentStatus/ReasonCode"
+      ]
+    },
+    "eventDate": {
+      "*": [
+        "//ResponseDate",
+        "//ReceivedDate",
+        "//StatusDate",
+        "//DateTime",
+        "//DataWytworzeniaUPO",
+        "//IssueDateTime/DateTimeString",
+        "//ProcessingDateTime/DateTimeString"
+      ]
+    },
+    "payment": {
+      "ubl": "//PrepaidAmount",
+      "cii": "//TotalPrepaidAmount"
+    },
+    "rounding": {
+      "ubl": "//PayableRoundingAmount",
+      "cii": "//RoundingAmount"
+    },
+    "allowances": {
+      "ubl": "//AllowanceTotalAmount",
+      "cii": "//AllowanceTotalAmount"
+    },
+    "charges": {
+      "ubl": "//ChargeTotalAmount",
+      "cii": "//ChargeTotalAmount"
+    },
+    "price": {
+      "ubl": "//PriceAmount",
+      "cii": "//NetPriceProductTradePrice/ChargeAmount",
+      "fatturapa": "//PrezzoUnitario",
+      "ksef_fa3": "//P_9A"
+    },
+    "taxable": {
+      "ubl": "//TaxableAmount",
+      "cii": "//BasisAmount"
+    }
+  },
+  "lineContainers": [
+    "InvoiceLine",
+    "CreditNoteLine",
+    "DespatchLine",
+    "IncludedSupplyChainTradeLineItem",
+    "FaWiersz",
+    "DettaglioLinee",
+    "lines"
+  ],
+  "humanRules": {
+    "BR-CO-10": {
+      "template": "subtotalError",
+      "operator": "+",
+      "quickFix": {
+        "type": "replace_target_with_expected",
+        "target": "subtotal",
+        "safe": true
+      }
+    },
+    "BR-CO-15": {
+      "template": "grossError",
+      "quickFix": {
+        "type": "replace_target_with_expected",
+        "target": "gross",
+        "safe": true
+      }
+    },
+    "BR-CO-16": {
+      "template": "dueError",
+      "quickFix": {
+        "type": "replace_target_with_expected",
+        "target": "payableAmount",
+        "safe": true
+      }
+    },
+    "PEPPOL-COMMON-R040": {
+      "template": "glnError"
+    }
+  }
+}

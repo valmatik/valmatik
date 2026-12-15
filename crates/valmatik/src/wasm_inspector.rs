@@ -31,8 +31,10 @@ pub extern "C" fn vm_inspect_run(split: usize) -> usize {
         let result = (|| -> Result<String, String> {
             let (pack, raw) = buf.split_at_checked(split).ok_or("Invalid input length")?;
             let mut pipe = ValMatikPipeline::new("Offline");
-            pipe.add_vmpack_bytes(pack)?;
-            if pipe.layers.is_empty() {
+            if !pack.is_empty() {
+                pipe.add_vmpack_bytes(pack)?;
+            }
+            if !pack.is_empty() && pipe.layers.is_empty() {
                 return Err("No loaded rules".into());
             }
             let view = xray::inspect(&pipe, raw)?;
@@ -47,4 +49,20 @@ pub extern "C" fn vm_inspect_run(split: usize) -> usize {
 #[inline(never)]
 pub extern "C" fn vm_inspect_size() -> usize {
     BUFFER.with(|v| v.borrow().len())
+}
+
+// Encode an edited XML copy without overwriting its original wire packet.
+#[used]
+static ENCODE: extern "C" fn() -> usize = vm_encode_vmt;
+#[inline(never)]
+pub extern "C" fn vm_encode_vmt() -> usize {
+    BUFFER.with(|v| {
+        let mut buf = v.borrow_mut();
+        let Ok((bytes, _)) = crate::encode_xml_or_json_to_vmt(&buf, false) else {
+            buf.clear();
+            return 0;
+        };
+        *buf = bytes;
+        buf.as_ptr() as usize
+    })
 }

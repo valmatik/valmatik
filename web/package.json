@@ -1,0 +1,33 @@
+{
+  "name": "valmatik-site-builder",
+  "version": "1.0.0",
+  "description": "ValMatik X-Ray browser inspector and static site build",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build": "node build.js",
+    "test:browser": "node test/browser.js",
+    "preview": "node preview.js"
+  },
+  "license": "(MIT OR Apache-2.0)",
+  "type": "module",
+  "dependencies": {
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-xml": "^6.1.0",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/search": "^6.7.3",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.3",
+    "@lezer/highlight": "^1.2.5",
+    "asn1js": "^4.1.0",
+    "esbuild": "^0.28.2",
+    "pdfjs-dist": "^6.5.438",
+    "pkijs": "^4.0.1",
+    "xmldsigjs": "^3.1.0"
+  },
+  "private": true,
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "playwright": "^1.66.0",
+    "prettier": "^3.10.3"
+  }
+}

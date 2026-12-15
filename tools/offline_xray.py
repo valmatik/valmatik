@@ -24,7 +24,7 @@ def read(b,p):
         shift+=7
         assert shift<=35
 
-def browser_exports(b):
+def browser_exports(b, wire=False):
     """Expose only the three safe entry points and the instance memory."""
     assert b[:8]==b'\x00asm\x01\x00\x00\x00'
     result=bytearray(b[:8])
@@ -44,26 +44,34 @@ def browser_exports(b):
                 i+=length
                 kind=body[i]
                 index,i=read(body,i+1)
-                for alias in ['memory','vm_inspect_size','vm_inspect_run','vm_inspect_reserve']:
+                for alias in ['memory','vm_inspect_size','vm_inspect_run','vm_inspect_reserve'] + (['vm_encode_vmt'] if wire else []):
                     if (alias=='memory' and name==alias and kind==2) or (alias!='memory' and name.endswith(alias) and kind==0):
                         assert alias not in symbols
                         symbols.add(alias)
                         keep.extend(uleb(len(alias))+alias.encode()+bytes([kind])+uleb(index))
             body=uleb(len(symbols))+keep
         result.extend(bytes([tag])+uleb(len(body))+body)
-    assert len(symbols)==4,'Build with -C link-arg=--export-all'
+    assert len(symbols)==4+wire,'Build with -C link-arg=--export-all'
     return result
 
 def encode(b):
     return base64.b64encode(b).decode('ascii')
 
-wasm,pack,sample,dest=map(Path,sys.argv[1:5])
-version=tomllib.loads(Path('Cargo.toml').read_text())['workspace']['package']['version']
-html=Path('crates/valmatik/src/xray.html').read_text().replace('__ENGINE__',version)
-extra=Path('tools/offline_xray.js').read_text()
-for name,b in [('MODULE',browser_exports(wasm.read_bytes())),('PACK',pack.read_bytes()),('EXAMPLE',sample.read_bytes())]:
-    extra=extra.replace('__'+name+'__',encode(b))
-html=html.replace('__STATES__','[]').replace("script-src 'unsafe-inline'","script-src 'unsafe-inline' 'wasm-unsafe-eval'")
-html=html.replace('show();\n</script>',extra+'\n</script>')
-assert 'vm_inspect_run' in html
-dest.write_text(html)
+if __name__ == '__main__' and sys.argv[1:2] == ['--web']:
+    Path(sys.argv[3]).write_bytes(browser_exports(Path(sys.argv[2]).read_bytes(), True))
+    sys.exit(0)
+
+if __name__ == '__main__':
+    wasm,pack,sample,dest=map(Path,sys.argv[1:5])
+    version=tomllib.loads(Path('Cargo.toml').read_text())['workspace']['package']['version']
+    src=Path('crates/valmatik/src')
+    html=(src/'xray.html').read_text(encoding='utf8').replace('__ENGINE__',version)
+    for key,name in [('MODEL','xray_model.mjs'),('MANIFEST','ui_manifest.json'),('I18N','xray_i18n.json')]:
+        html=html.replace('__'+key+'__',(src/name).read_text(encoding='utf8').replace('export ',''))
+    extra=Path('tools/offline_xray.js').read_text(encoding='utf8')
+    for name,b in [('MODULE',browser_exports(wasm.read_bytes())),('PACK',pack.read_bytes()),('EXAMPLE',sample.read_bytes())]:
+        extra=extra.replace('__'+name+'__',encode(b))
+    html=html.replace('__STATES__','[]').replace("script-src 'unsafe-inline'","script-src 'unsafe-inline' 'wasm-unsafe-eval'")
+    html=html.replace('show();\n</script>',extra+'\n</script>')
+    assert 'vm_inspect_run' in html
+    dest.write_text(html,encoding='utf8')

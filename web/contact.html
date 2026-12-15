@@ -1,0 +1,18 @@
+  <section id="contact">
+    <div class="wrap grid-2">
+      <div>
+        <h2>Contact ValMatik</h2>
+        <p class="sub">Ask about rule packs, integration or commercial licensing. For validation errors, start with the <a href="/docs/">X-Ray guide</a>.</p>
+        <p>Only the fields in this form are sent by email through Resend. Your invoice stays in your browser. Please leave out invoice data, passwords and API keys.</p>
+      </div>
+      <form class="card" method="post" action="/api/contact">
+        <label>Name<input name="name" autocomplete="name" maxlength="100" required></label>
+        <label>Email<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+        <label hidden>Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        <label>Message<textarea name="message" maxlength="3000" rows="4" required></textarea></label>
+        <button type="submit" class="btn btn-primary" disabled>Send message</button>
+        <span role="status"></span>
+        <noscript>Enable JavaScript to send a message.</noscript>
+      </form>
+    </div>
+  </section>
