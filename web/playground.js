@@ -28,6 +28,11 @@ import {
   decimal,
   difference,
 } from '../crates/valmatik/src/xray_model.mjs';
+import {
+  extractReferencedTerms,
+  resolveInsertionAnchor,
+  synthesizeXmlSnippet,
+} from '../crates/valmatik/src/xray_guide.mjs';
 import { ensureRuleCatalog, explainViolation, categoryLabel } from './rule_explainer.js';
 
 const SAMPLES = [
@@ -427,6 +432,8 @@ const state = {
   files: [],
   batchId: 0,
   proofUI: new Map(),
+  guideUI: new Map(),
+  fieldGuideOpen: new Set(),
   fieldQuery: '',
   showMissingFields: false,
 };
@@ -525,6 +532,21 @@ function run(payload) {
     const id = ++seq;
     pending.set(id, { resolve, reject });
     worker.postMessage({ type: 'validate', id, ...payload });
+  });
+}
+
+function simulateEditsInWorker(edits) {
+  return new Promise((resolve, reject) => {
+    if (!worker) startWorker();
+    const id = ++seq;
+    pending.set(id, { resolve, reject });
+    worker.postMessage({
+      type: 'simulate',
+      id,
+      packId: pack().packId,
+      docText: text(),
+      edits,
+    });
   });
 }
 
@@ -850,8 +872,11 @@ function receive(result, rev, scroll) {
   state.lastResult = result;
   state.view = view;
   state.proofUI.clear();
+  state.guideUI.clear();
+  state.fieldGuideOpen.clear();
   const root = view.equations.findIndex((eq) => eq.proof?.rootCause && eq.proof.cascadesTo?.length);
-  state.activeIndex = root >= 0 ? root : view.issues.length ? 0 : -1;
+  const mathRoot = root >= 0 ? root : view.equations.findIndex((eq) => eq.proof?.rootCause);
+  state.activeIndex = mathRoot >= 0 ? mathRoot : view.issues.length ? 0 : -1;
   state.activeRuleId = issue()?.id || null;
   status(parse ? 'parse_error' : view.report.isValid ? 'valid' : 'invalid');
   if (state.file.item) {
@@ -986,16 +1011,211 @@ function canApplyFix(i) {
   return true;
 }
 
-function makeFixButton(i) {
+function canApplyPlan() {
+  return Boolean(
+    state.view &&
+      !state.view.report.profileMismatch &&
+      !state.file?.security &&
+      !/<(?:[\w.-]+:)?Signature[\s>]/.test(text()),
+  );
+}
+
+function applyMultiEdit(edits) {
+  if (!canApplyPlan() || !Array.isArray(edits) || !edits.length) return false;
+  const source = text();
+  const encoder = new TextEncoder();
+  const decoder = new TextDecoder('utf-8');
+  const bytes = encoder.encode(source);
+  const sorted = [...edits].sort((a, b) => a.byteStart - b.byteStart);
+  const changes = [];
+  let prevByte = 0;
+  let prevUtf16 = 0;
+  for (const e of sorted) {
+    if (
+      e.byteStart < prevByte ||
+      e.byteEnd > bytes.length ||
+      e.byteStart > e.byteEnd ||
+      /[<>&\x00-\x1f]/.test(String(e.to))
+    ) {
+      alertUser(tLabel('invalid') + ' · ' + (e.bt || ''));
+      return false;
+    }
+    const gap = decoder.decode(bytes.subarray(prevByte, e.byteStart)).length;
+    const from = prevUtf16 + gap;
+    const spanStr = decoder.decode(bytes.subarray(e.byteStart, e.byteEnd));
+    const to = from + spanStr.length;
+    if (source.slice(from, to) !== e.from || /[<>&]/.test(spanStr)) {
+      alertUser(tLabel('invalid') + ' · ' + (e.bt || ''));
+      return false;
+    }
+    changes.push({ from, to, insert: String(e.to) });
+    prevByte = e.byteEnd;
+    prevUtf16 = to;
+  }
+  editor.dispatch({ changes });
+  clearTimeout(timer);
+  validate(state.revision, text(), true);
+  return true;
+}
+
+function jumpToEditorLine(lineNumber, noteText, originEl = null) {
+  const doc = editor.state.doc;
+  const clamped = Math.max(1, Math.min(doc.lines, Number(lineNumber) || 1));
+  const ln = doc.line(clamped);
+  if (state.mode === 'summary') {
+    state.mode = 'developer';
+    renderFields();
+  }
+  if (small.matches) selectTab('xml', originEl);
+  const visible = $('root').open && !$('editor-shell').hidden;
+  editor.dispatch({
+    selection: { anchor: ln.from, head: ln.to },
+    ...(visible ? { effects: EditorView.scrollIntoView(ln.from, { y: 'center' }) } : {}),
+  });
+  if (noteText) $('editor-focus-note').textContent = noteText;
+  if (small.matches) $('back').focus({ preventScroll: true });
+}
+
+function makeFixButton(i, singleImpact = null) {
   const eq = state.view.equations[i];
   const rev = state.revision;
   const targetBt = eq.proof?.target?.bt || eq.quickFixTarget?.bt || '';
+  const hasRipple = Boolean(singleImpact?.impact?.verified && singleImpact.impact.introduces?.length);
   const label = targetBt
     ? `${tLabel('applyWorkingCopy')}: ${targetBt} → ${moneyFmt(eq.expectedValue, eq.unit)}`
     : `${tLabel('fix')} ${moneyFmt(eq.expectedValue, eq.unit)}`;
-  return button('pg-btn pg-btn-accent pg-quick-fix', label, () => {
+  const cls = hasRipple ? 'pg-btn pg-quick-fix has-ripple' : 'pg-btn pg-btn-accent pg-quick-fix';
+  return button(cls, label, () => {
     if (state.revision === rev) applyEdit(eq.quickFixTarget, eq.expectedValue);
   });
+}
+
+function buildFieldGuideCard(code, view, { id = '', compact = false, onSelectCode = null } = {}) {
+  const anchor = resolveInsertionAnchor(code, view, text(), btRegistry, lang);
+  if (!anchor) return null;
+  const { entry } = anchor;
+  const card = el('div', 'pg-bt-guide' + (compact ? ' is-compact' : ''));
+  if (id) card.id = id;
+
+  const head = el('div', 'pg-bt-guide-head');
+  const titleWrap = el('div', 'pg-bt-guide-title');
+  titleWrap.append(
+    el('code', 'pg-bt-guide-code', code),
+    el('strong', '', entry.labels?.[lang] || entry.labels?.en || code),
+  );
+  const badges = el('div', 'pg-bt-guide-badges');
+  if (entry.card) {
+    badges.append(el('span', 'pg-cat-chip', `${tLabel('cardinality')}: ${entry.card}`));
+  }
+  badges.append(
+    el(
+      'span',
+      'pg-guide-status ' + (anchor.status === 'present' ? 'is-present' : 'is-missing'),
+      anchor.status === 'present'
+        ? `✓ ${tLabel('presentInInvoice')} · ${tLabel('line')} ${anchor.line}`
+        : `✕ ${tLabel('missingInInvoice')}`,
+    ),
+  );
+  head.append(titleWrap, badges);
+  card.append(head);
+
+  const desc = entry.desc?.[lang] || entry.desc?.en || '';
+  if (desc) card.append(el('p', 'pg-bt-guide-desc', desc));
+
+  const metaParts = [];
+  if (entry.bg && anchor.kind === 'bt') metaParts.push(`${entry.bg}`);
+  if (entry.codelist) metaParts.push(`${tLabel('codeList')}: ${entry.codelist}`);
+  if (entry.example) metaParts.push(`${tLabel('exampleValue')}: ${entry.example}`);
+  if (metaParts.length) {
+    card.append(el('div', 'pg-bt-guide-meta', metaParts.join(' · ')));
+  }
+
+  if (anchor.qualifiedPath) {
+    const pathRow = el('div', 'pg-bt-guide-path');
+    pathRow.append(el('span', 'pg-bt-guide-kicker', tLabel('whereInXml')));
+    const pathCode = el('code', '', anchor.qualifiedPath);
+    pathCode.dir = 'ltr';
+    pathRow.append(pathCode);
+    card.append(pathRow);
+  }
+
+  if (anchor.status === 'present') {
+    const valRow = el('div', 'pg-bt-guide-present');
+    if (anchor.kind === 'bt' && anchor.primaryMatch) {
+      const valText = anchor.codeHint
+        ? `${anchor.primaryMatch.value} · ${anchor.codeHint.label}`
+        : anchor.primaryMatch.value;
+      valRow.append(el('span', 'pg-bt-guide-val', valText));
+    }
+    const jumpBtn = button('pg-jump-chip pg-anchor-jump', `↗ ${tLabel('line')} ${anchor.line}`, () => {
+      jumpToEditorLine(anchor.line, `${code} · ${tLabel('line')} ${anchor.line}`, jumpBtn);
+    });
+    valRow.append(jumpBtn);
+    card.append(valRow);
+  } else {
+    const anchorRow = el('div', 'pg-bt-guide-anchor');
+    const relText = anchor.afterChild
+      ? `, ${tLabel('afterTag')} <${anchor.afterChild.qualifiedTag}> (${tLabel('line')} ${anchor.afterChild.endLine || anchor.afterChild.line})`
+      : anchor.beforeChild
+        ? `, ${tLabel('beforeTag')} <${anchor.beforeChild.qualifiedTag}> (${tLabel('line')} ${anchor.beforeChild.line})`
+        : '';
+    const anchorSummary = `${tLabel('insertInside')} <${anchor.parentQualifiedTag}> (${tLabel('line')} ${anchor.parentLine})${relText}`;
+    const anchorText = el('span', 'pg-anchor-text', anchorSummary);
+    anchorText.dir = 'auto';
+    const jumpBtn = button('pg-jump-chip pg-anchor-jump', `↗ ${tLabel('line')} ${anchor.jumpLine}`, () => {
+      jumpToEditorLine(anchor.jumpLine, `${code} · ${tLabel('line')} ${anchor.jumpLine}`, jumpBtn);
+    });
+    jumpBtn.setAttribute('aria-label', `${tLabel('jumpToAnchor')} · ${code} · ${tLabel('line')} ${anchor.jumpLine}`);
+    anchorRow.append(anchorText, jumpBtn);
+    card.append(anchorRow);
+
+    const snippet = synthesizeXmlSnippet(anchor, view, btRegistry);
+    if (snippet) {
+      const snipWrap = el('div', 'pg-snippet-wrap');
+      const snipBar = el('div', 'pg-snippet-bar');
+      snipBar.append(el('span', 'pg-bt-guide-kicker', tLabel('xmlSnippet')));
+      const live = el('span', 'pg-copy-status', '');
+      live.setAttribute('role', 'status');
+      live.setAttribute('aria-live', 'polite');
+      const copyBtn = button('pg-btn pg-copy-xml', `⧉ ${tLabel('copyXml')}`, async () => {
+        try {
+          await navigator.clipboard.writeText(snippet);
+          live.textContent = tLabel('copied');
+          setTimeout(() => {
+            if (live.isConnected) live.textContent = '';
+          }, 2200);
+        } catch {
+          live.textContent = tLabel('copied');
+        }
+      });
+      copyBtn.setAttribute('aria-label', `${tLabel('copyXml')} · ${code}`);
+      snipBar.append(live, copyBtn);
+      const pre = el('pre', 'pg-xml-snippet', '');
+      pre.dir = 'ltr';
+      pre.append(el('code', '', snippet));
+      snipWrap.append(snipBar, pre);
+      card.append(snipWrap);
+    }
+  }
+
+  // When inspecting a BG-nn group, show clickable pills for each member BT
+  if (anchor.kind === 'bg' && entry.members?.length && onSelectCode) {
+    const membersRow = el('div', 'pg-bg-members');
+    membersRow.append(el('span', 'pg-bt-guide-kicker', tLabel('groupMembers')));
+    for (const mCode of entry.members) {
+      const present = (view.fields || []).some((f) => f.bt === mCode);
+      const mLabel = btLabelsByCode.get(mCode) || mCode;
+      const chip = button(
+        'pg-bt-pill ' + (present ? 'is-present' : 'is-missing'),
+        `${present ? '✓' : '✕'} ${mCode} · ${mLabel}`,
+        () => onSelectCode(mCode),
+      );
+      membersRow.append(chip);
+    }
+    card.append(membersRow);
+  }
+
+  return card;
 }
 
 function severity(v) {
@@ -1118,6 +1338,48 @@ function redrawEquation() {
 
   const children = [];
   if (exp.hint) children.push(el('p', 'pg-proof-hint', exp.hint));
+
+  // 1. Model-Based Conflict Core & Counterfactual Ripple Warning Box
+  const diagnosis = state.view.diagnosis;
+  const cluster = diagnosis?.clusters?.find((c) => c.ruleIds?.includes(v.id)) || null;
+  const singleImpact =
+    diagnosis?.singleImpacts?.find((s) => s.ruleId === v.id && s.violationIndex === v.violationIndex) ||
+    diagnosis?.singleImpacts?.find((s) => s.ruleId === v.id) ||
+    null;
+  const hasContradictions = Boolean(cluster?.contradictions?.length >= 2);
+  const hasRipple = Boolean(singleImpact?.impact?.verified && singleImpact.impact.introduces?.length > 0);
+  if (hasContradictions || hasRipple) {
+    const box = el('div', 'pg-conflict-box');
+    const titleText = hasContradictions
+      ? `⚠ ${tLabel('conflictTitle')} · ${cluster.ruleIds.join(', ')}`
+      : `⚠ ${tLabel('rippleWarning')}`;
+    box.append(el('div', 'pg-conflict-head', titleText));
+    if (hasContradictions) {
+      const factsRow = el('div', 'pg-conflict-facts');
+      for (const fact of cluster.contradictions) {
+        const factLabel = btLabelsByCode.get(fact.bt) || fact.label;
+        const factText = `${fact.bt} ${factLabel}: ${fact.value}`;
+        if (fact.line) {
+          const fb = button('pg-conflict-fact', `${factText} · ${tLabel('line')} ${fact.line}`, () => {
+            jumpToEditorLine(fact.line, `${fact.bt} · ${tLabel('line')} ${fact.line}`, fb);
+          });
+          factsRow.append(fb);
+        } else {
+          factsRow.append(el('span', 'pg-conflict-fact', factText));
+        }
+      }
+      box.append(factsRow);
+    }
+    if (hasRipple) {
+      const rippleLine = el(
+        'p',
+        'pg-ripple-note',
+        `${singleImpact.bt} → ${singleImpact.to}: ✓ ${tLabel('resolvesRules')} ${singleImpact.impact.resolves.join(', ') || '0'} · ✕ ${tLabel('triggersRules')} ${singleImpact.impact.introduces.join(', ')}`,
+      );
+      box.append(rippleLine);
+    }
+    children.push(box);
+  }
 
   // Signed Arithmetic Proof Flow (shows exact BT terms for <= 8 lines; scales cleanly for 2,000+ lines!)
   const COLLAPSE_TERMS = 8;
@@ -1458,6 +1720,92 @@ function redrawEquation() {
     children.push(flow);
   }
 
+  // 2. Verified Consistent Repair Plan (Minimal Correction Subset) + Advisory ERP Hypothesis
+  const matchingPlans = cluster
+    ? (diagnosis?.repairPlans || []).filter((p) => p.clusterId === cluster.id)
+    : [];
+  const autoPlan = matchingPlans.find((p) => p.strategy === 'auto_edits' && p.edits?.length > 1) || null;
+  const advisoryPlan = matchingPlans.find((p) => p.strategy === 'advisory' && p.advisoryDeltas?.length) || null;
+  if (autoPlan) {
+    const planCard = el('div', 'pg-repair-plan');
+    const planHead = el('div', 'pg-repair-head');
+    planHead.append(el('strong', '', `${tLabel('consistentPlan')} (${autoPlan.edits.length})`));
+    const badgeHost = el('span', 'pg-plan-badge-host');
+    const renderPlanBadge = () => {
+      badgeHost.replaceChildren();
+      if (autoPlan.impact?.verified) {
+        const zeroNew = !autoPlan.impact.introduces?.length;
+        const textBadge = `✓ ${tLabel('resolvesRules')} ${autoPlan.impact.resolves.length} · ${
+          zeroNew
+            ? tLabel('zeroNewErrors')
+            : `⚠ ${tLabel('triggersRules')} ${autoPlan.impact.introduces.join(', ')}`
+        }`;
+        badgeHost.append(el('span', 'pg-plan-badge ' + (zeroNew ? 'is-clean' : 'is-warn'), textBadge));
+      } else if (canApplyPlan()) {
+        const rev = state.revision;
+        const simBtn = button('pg-btn pg-plan-verify', tLabel('verifyDryRun'), async () => {
+          simBtn.disabled = true;
+          try {
+            const res = await simulateEditsInWorker(autoPlan.edits);
+            if (state.revision === rev && res?.impact) {
+              autoPlan.impact = res.impact;
+              renderPlanBadge();
+            }
+          } catch (err) {
+            simBtn.disabled = false;
+            alertUser(err?.message || String(err));
+          }
+        });
+        badgeHost.append(simBtn);
+      }
+    };
+    renderPlanBadge();
+    planHead.append(badgeHost);
+    planCard.append(planHead);
+
+    const editsList = el('div', 'pg-plan-edits');
+    for (const ed of autoPlan.edits.slice(0, 12)) {
+      const edRow = el('div', 'pg-plan-edit-row');
+      const edJump = button('pg-jump-chip', `${ed.bt} · ${tLabel('line')} ${ed.line}`, () => {
+        jumpToEditorLine(ed.line, `${ed.bt} · ${tLabel('line')} ${ed.line}`, edJump);
+      });
+      const diffVal = el(
+        'span',
+        'pg-plan-diff',
+        `${moneyFmt(ed.from, ed.currency)} → ${moneyFmt(ed.to, ed.currency)}`,
+      );
+      diffVal.dir = 'ltr';
+      edRow.append(edJump, diffVal);
+      editsList.append(edRow);
+    }
+    planCard.append(editsList);
+
+    if (canApplyPlan()) {
+      const rev = state.revision;
+      planCard.append(
+        button(
+          'pg-btn pg-btn-accent pg-repair-apply',
+          `${tLabel('applyConsistentSet')} (${autoPlan.edits.length})`,
+          () => {
+            if (state.revision === rev) applyMultiEdit(autoPlan.edits);
+          },
+        ),
+      );
+    }
+    children.push(planCard);
+  }
+  if (advisoryPlan) {
+    const adv = el('details', 'pg-advisory-plan');
+    adv.append(el('summary', '', tLabel('advisoryHeaderPlan')));
+    const advList = el('ul', 'pg-advisory-list');
+    for (const d of advisoryPlan.advisoryDeltas) {
+      const lbl = btLabelsByCode.get(d.bt) || d.label;
+      advList.append(el('li', '', `${d.bt} (${lbl}): ${d.value}`));
+    }
+    adv.append(advList);
+    children.push(adv);
+  }
+
   if (proof?.cascadesTo?.length) {
     const related = el('div', 'pg-linked');
     related.append(el('span', '', tLabel('affects')));
@@ -1471,7 +1819,96 @@ function redrawEquation() {
     }
     children.push(related);
   }
-  if (canApplyFix(i)) children.push(makeFixButton(i));
+  if (canApplyFix(i)) children.push(makeFixButton(i, singleImpact));
+
+  // 3. Universal Semantic BT/BG Reference Strip + Live XML Anchor & Snippet Guide
+  if (btRegistry && ['ubl', 'cii'].includes(state.view.meta.innerSyntax || state.view.meta.syntax)) {
+    const refs = extractReferencedTerms(v, exp, state.view, btRegistry, lang);
+    if (refs.codes.length > 0) {
+      const guideKey = `${i}:${v.id}`;
+      const guideId = `pg-bt-guide-${i}`;
+      if (!state.guideUI.has(guideKey)) {
+        // Auto-expand primary missing BT/BG on non-math missing/conditional rules for instant clarity
+        state.guideUI.set(guideKey, !proof?.terms?.length && refs.primaryMissing ? refs.primaryMissing : null);
+      }
+
+      if (refs.triggers.length > 0) {
+        const trigRow = el('div', 'pg-trigger-row');
+        trigRow.append(el('span', 'pg-bt-guide-kicker', `↳ ${tLabel('triggerRequires')}:`));
+        for (const trig of refs.triggers) {
+          const trigBtn = button(
+            'pg-jump-chip pg-trigger-chip',
+            `${trig.bt} = ${trig.value} (${trig.hint.label})${trig.line ? ` · ${tLabel('line')} ${trig.line}` : ''}`,
+            () => {
+              if (trig.line) jumpToEditorLine(trig.line, `${trig.bt} · ${tLabel('line')} ${trig.line}`, trigBtn);
+            },
+          );
+          trigRow.append(trigBtn);
+        }
+        children.push(trigRow);
+      }
+
+      const stripHost = el('div', 'pg-guide-block');
+      const strip = el('div', 'pg-bt-strip');
+      strip.setAttribute('role', 'group');
+      strip.setAttribute('aria-label', tLabel('fieldGuide'));
+      const drawerSlot = el('div', 'pg-bt-guide-slot');
+
+      const renderGuideDrawer = (focusCode = null) => {
+        const selectedCode = state.guideUI.get(guideKey) || null;
+        for (const pill of strip.querySelectorAll('.pg-bt-pill')) {
+          const active = pill.dataset.code === selectedCode;
+          pill.classList.toggle('is-selected', active);
+          pill.setAttribute('aria-expanded', String(active));
+        }
+        drawerSlot.replaceChildren();
+        if (selectedCode) {
+          const guideCard = buildFieldGuideCard(selectedCode, state.view, {
+            id: guideId,
+            onSelectCode: (nextCode) => {
+              state.guideUI.set(guideKey, nextCode);
+              renderGuideDrawer(nextCode);
+            },
+          });
+          if (guideCard) drawerSlot.append(guideCard);
+        }
+        if (focusCode) {
+          const matchPill = strip.querySelector(`.pg-bt-pill[data-code="${focusCode}"]`);
+          matchPill?.focus({ preventScroll: true });
+        }
+      };
+
+      const presentSet = new Set(state.view.fields.map((f) => f.bt).filter(Boolean));
+      for (const code of refs.codes) {
+        const isPresent = code.startsWith('BT-')
+          ? presentSet.has(code)
+          : Boolean(
+              (state.view.bgByCode?.get(code)?.members || []).every((m) => presentSet.has(m)) &&
+                (state.view.bgByCode?.get(code)?.members?.length || 0) > 0,
+            );
+        const entry = code.startsWith('BG-') ? state.view.bgByCode?.get(code) : state.view.btByCode?.get(code);
+        const label = entry?.labels?.[lang] || entry?.labels?.en || code;
+        const pill = button(
+          'pg-bt-pill ' + (isPresent ? 'is-present' : 'is-missing'),
+          `${isPresent ? '✓' : '✕'} ${code} · ${label}`,
+          () => {
+            const cur = state.guideUI.get(guideKey);
+            state.guideUI.set(guideKey, cur === code ? null : code);
+            renderGuideDrawer(code);
+          },
+        );
+        pill.dataset.code = code;
+        pill.setAttribute('aria-controls', guideId);
+        pill.setAttribute('aria-expanded', 'false');
+        strip.append(pill);
+      }
+
+      renderGuideDrawer();
+      stripHost.append(strip, drawerSlot);
+      children.push(stripHost);
+    }
+  }
+
   bar.replaceChildren(...children);
 }
 
@@ -1846,7 +2283,32 @@ function renderFieldGroups(host, view, signed) {
         };
       }
       row.append(jump, input);
-      body.append(row);
+      if (bt && btRegistry) {
+        const openKey = `p:${node}:${bt}`;
+        const guideSlot = el('div', 'pg-field-guide-slot');
+        const infoBtn = button('pg-info-btn', 'ⓘ', () => {
+          const isOpen = state.fieldGuideOpen.has(openKey);
+          if (isOpen) {
+            state.fieldGuideOpen.delete(openKey);
+            guideSlot.replaceChildren();
+          } else {
+            state.fieldGuideOpen.add(openKey);
+            const gCard = buildFieldGuideCard(bt, view, { compact: true });
+            if (gCard) guideSlot.replaceChildren(gCard);
+          }
+          infoBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+        infoBtn.setAttribute('aria-label', `${tLabel('fieldGuide')} · ${bt} ${label}`);
+        infoBtn.setAttribute('aria-expanded', String(state.fieldGuideOpen.has(openKey)));
+        row.append(infoBtn);
+        body.append(row, guideSlot);
+        if (state.fieldGuideOpen.has(openKey)) {
+          const gCard = buildFieldGuideCard(bt, view, { compact: true });
+          if (gCard) guideSlot.replaceChildren(gCard);
+        }
+      } else {
+        body.append(row);
+      }
     }
     if (isHugeBucket) {
       const more = new Intl.NumberFormat(lang).format(bucket.present.length - FIELD_BUCKET_LIMIT);
@@ -1865,7 +2327,32 @@ function renderFieldGroups(host, view, signed) {
         term.mandatory ? tLabel('missingMandatory') : tLabel('missingOptional'),
       );
       row.append(leftCol, pill);
-      body.append(row);
+      if (btRegistry) {
+        const openKey = `m:${term.bt}`;
+        const guideSlot = el('div', 'pg-field-guide-slot');
+        const infoBtn = button('pg-info-btn', 'ⓘ', () => {
+          const isOpen = state.fieldGuideOpen.has(openKey);
+          if (isOpen) {
+            state.fieldGuideOpen.delete(openKey);
+            guideSlot.replaceChildren();
+          } else {
+            state.fieldGuideOpen.add(openKey);
+            const gCard = buildFieldGuideCard(term.bt, view, { compact: true });
+            if (gCard) guideSlot.replaceChildren(gCard);
+          }
+          infoBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+        infoBtn.setAttribute('aria-label', `${tLabel('fieldGuide')} · ${term.bt} ${label}`);
+        infoBtn.setAttribute('aria-expanded', String(state.fieldGuideOpen.has(openKey)));
+        row.append(infoBtn);
+        body.append(row, guideSlot);
+        if (state.fieldGuideOpen.has(openKey)) {
+          const gCard = buildFieldGuideCard(term.bt, view, { compact: true });
+          if (gCard) guideSlot.replaceChildren(gCard);
+        }
+      } else {
+        body.append(row);
+      }
     }
 
     details.append(body);

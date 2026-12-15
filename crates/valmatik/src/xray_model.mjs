@@ -235,20 +235,67 @@ function fields(source, profile, manifest, btRegistry) {
     return [pos, line, pos - lineStart + 1];
   }
 
+  // Track XML container elements and their direct children in document order for live XSD-ordered anchor guides.
+  // Cap instances per path at 8 so 2,000-line invoices stay O(N) with minimal memory.
+  const containers = new Map();
+  const containerByNode = new Map();
+  const nodeLine = new Map();
+  const nodeEndLine = new Map();
+  const nodePath = new Array(nodes.length);
+
   const result = [];
   for (let node = 0; node < nodes.length; node++) {
     const [name, parent, start, len, scheme = '', unit = '', listId = '', mime = ''] = nodes[node];
+    let path = '/' + name;
+    if (parent < node && nodePath[parent]) {
+      path = nodePath[parent] + '/' + name;
+    } else {
+      for (let p = parent, depth = 0; p < node && depth < 64; p = nodes[p][1], depth++) {
+        path = '/' + nodes[p][0] + path;
+      }
+    }
+    nodePath[node] = path;
+
+    if (useBt) {
+      let curLine = line;
+      if (start > 0 && start >= offset) {
+        [, curLine] = point(start);
+      } else if (parent < node && nodeLine.has(parent)) {
+        curLine = nodeLine.get(parent);
+      }
+      nodeLine.set(node, curLine);
+      nodeEndLine.set(node, curLine);
+
+      // Register container nodes (len === 0) up to 8 occurrences per path
+      if (len === 0) {
+        let bucket = containers.get(path);
+        if (!bucket) {
+          bucket = [];
+          containers.set(path, bucket);
+        }
+        if (bucket.length < 8) {
+          const entry = { node, name, path, line: curLine, endLine: curLine, children: [] };
+          bucket.push(entry);
+          containerByNode.set(node, entry);
+        }
+      }
+
+      // Attach direct child to tracked parent container
+      const pEntry = parent < node ? containerByNode.get(parent) : null;
+      if (pEntry && pEntry.children.length < 96) {
+        pEntry.children.push({ node, name, line: curLine, endLine: curLine });
+      }
+    }
+
     const hasBtCandidate = useBt && btByLeaf.has(name);
     const hasLegacyCandidate = legacyByLeaf.has(name) || syntax === 'json';
     if ((!len && !mime) || len > 4096 || (!hasBtCandidate && !hasLegacyCandidate)) continue;
 
-    let path = '/' + name;
     let group = null;
     let acContainer = null;
     let taxContainer = null;
     for (let p = parent, depth = 0; p < node && depth < 64; p = nodes[p][1], depth++) {
       const pname = nodes[p][0];
-      path = '/' + pname + path;
       if (manifest.lineContainers.includes(pname) && group === null) group = p;
       if ((pname === 'AllowanceCharge' || pname === 'SpecifiedTradeAllowanceCharge') && acContainer === null)
         acContainer = p;
@@ -411,8 +458,29 @@ function fields(source, profile, manifest, btRegistry) {
         });
       }
     }
+    if (useBt && sourceSpan.end_line) {
+      nodeEndLine.set(node, sourceSpan.end_line);
+    }
   }
-  return result;
+  // Propagate last descendant line upward so container endLine reflects its full subtree span.
+  if (useBt) {
+    for (let node = nodes.length - 1; node >= 1; node--) {
+      const parent = nodes[node][1];
+      if (parent < node) {
+        const curEnd = nodeEndLine.get(node) || nodeLine.get(node) || 1;
+        if (curEnd > (nodeEndLine.get(parent) || 0)) {
+          nodeEndLine.set(parent, curEnd);
+        }
+      }
+    }
+    for (const entry of containerByNode.values()) {
+      entry.endLine = nodeEndLine.get(entry.node) || entry.line;
+      for (const ch of entry.children) {
+        ch.endLine = nodeEndLine.get(ch.node) || ch.line;
+      }
+    }
+  }
+  return { cells: result, containers };
 }
 
 export function canonicalDocumentView(data, source, catalog, pack, mode, btRegistry = null) {
@@ -431,10 +499,20 @@ export function canonicalDocumentView(data, source, catalog, pack, mode, btRegis
   report.profileMismatch = Boolean(meta.suggested && meta.suggested !== pack.packId);
   report.validationScope = pack.packId === 'preview' ? 'syntax' : data.layers ? 'rules' : 'syntax';
 
-  const cells = profile ? fields(source, profile, manifest, btRegistry) : [];
+  const extracted = profile ? fields(source, profile, manifest, btRegistry) : { cells: [], containers: new Map() };
+  const cells = extracted.cells;
+  const containers = extracted.containers;
   const byNode = new Map();
   for (const c of cells) {
     if (!c.attrOnly && !byNode.has(c.node)) byNode.set(c.node, c);
+  }
+  const btByCode = new Map();
+  const bgByCode = new Map();
+  if (btRegistry?.terms) {
+    for (const t of btRegistry.terms) btByCode.set(t.bt, t);
+  }
+  if (btRegistry?.bgs) {
+    for (const g of btRegistry.bgs) bgByCode.set(g.bg, g);
   }
   const pick = (...keys) => cells.filter((c) => keys.includes(c.key));
   const currency = pick('currency')[0]?.value || '';
@@ -543,6 +621,10 @@ export function canonicalDocumentView(data, source, catalog, pack, mode, btRegis
       innerSyntax: meta.syntax,
     },
     fields: cells,
+    containers,
+    btByCode,
+    bgByCode,
+    diagnosis: data.diagnosis || null,
     missingTerms,
     btGroups: btRegistry?.groups || [],
     btTotal: btRegistry?.termCount || 0,

@@ -25,16 +25,40 @@ def unique_rules(pairs):
 bt = json.loads(BT_PATH.read_text(encoding="utf-8"))
 if bt.get("termCount") != len(bt.get("terms", [])) or bt.get("termCount", 0) < 160:
     errors.append(f"bt_registry.json termCount mismatch or < 160: {bt.get('termCount')}")
+if bt.get("bgCount") != len(bt.get("bgs", [])) or bt.get("bgCount", 0) < 33:
+    errors.append(f"bt_registry.json bgCount mismatch or < 33: {bt.get('bgCount')}")
 
 for g in bt.get("groups", []):
     for loc in LOCALES:
         if not g.get("labels", {}).get(loc):
             errors.append(f"Group {g.get('id')} missing locale {loc}")
 
+for bg in bt.get("bgs", []):
+    if not bg.get("card") or not bg.get("members"):
+        errors.append(f"BG {bg.get('bg')} missing card or members")
+    for loc in LOCALES:
+        if not bg.get("labels", {}).get(loc):
+            errors.append(f"BG {bg.get('bg')} missing label locale {loc}")
+        if not bg.get("desc", {}).get(loc):
+            errors.append(f"BG {bg.get('bg')} missing desc locale {loc}")
+
 for t in bt.get("terms", []):
+    if not t.get("card") or not t.get("example"):
+        errors.append(f"Term {t.get('bt')} missing card or example")
     for loc in LOCALES:
         if not t.get("labels", {}).get(loc):
-            errors.append(f"Term {t.get('bt')} missing locale {loc}")
+            errors.append(f"Term {t.get('bt')} missing label locale {loc}")
+        if not t.get("desc", {}).get(loc):
+            errors.append(f"Term {t.get('bt')} missing desc locale {loc}")
+
+for cl_name, codes in bt.get("codeHints", {}).items():
+    for code, entry in codes.items():
+        for loc in LOCALES:
+            if not entry.get("labels", {}).get(loc):
+                errors.append(f"codeHints[{cl_name}][{code}] missing locale {loc}")
+
+if not bt.get("xmlOrder", {}).get("ubl") or not bt.get("xmlOrder", {}).get("cii"):
+    errors.append("bt_registry.json missing xmlOrder for ubl/cii")
 
 catalogs: dict[str, dict[str, dict[str, str]]] = {}
 for loc in LOCALES:

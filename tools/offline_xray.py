@@ -49,14 +49,14 @@ def browser_exports(b, wire=False):
                 i+=length
                 kind=body[i]
                 index,i=read(body,i+1)
-                for alias in ['memory','vm_inspect_size','vm_inspect_run','vm_inspect_reserve'] + (['vm_encode_vmt'] if wire else []):
+                for alias in ['memory','vm_inspect_size','vm_inspect_run','vm_inspect_reserve'] + (['vm_encode_vmt','vm_simulate_edits'] if wire else []):
                     if (alias=='memory' and name==alias and kind==2) or (alias!='memory' and name.endswith(alias) and kind==0):
                         assert alias not in symbols
                         symbols.add(alias)
                         keep.extend(uleb(len(alias))+alias.encode()+bytes([kind])+uleb(index))
             body=uleb(len(symbols))+keep
         result.extend(bytes([tag])+uleb(len(body))+body)
-    assert len(symbols)==4+wire,'Build with -C link-arg=--export-all'
+    assert len(symbols)==4+(2 if wire else 0),'Build with -C link-arg=--export-all'
     return result
 
 def encode(b):

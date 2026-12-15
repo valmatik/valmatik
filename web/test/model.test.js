@@ -240,3 +240,185 @@ test('film metadata matches the download, player, poster and captions', async ()
   assert.ok(head.includes('"duration":"PT1M30S"') && html.includes('90s Launch Film'));
   assert.ok(head.includes(video) && head.includes(poster));
 });
+
+test('universal field guide resolves SEPA 59, Reverse Charge AE, CreditNote 384, CII and custom prefixes', async () => {
+  const {
+    extractReferencedTerms,
+    resolveInsertionAnchor,
+    synthesizeXmlSnippet,
+    detectDocPrefixes,
+  } = await import('../../crates/valmatik/src/xray_guide.mjs');
+  const btRegistry = JSON.parse(readFileSync(new URL('bt_registry.json', base)));
+  assert.equal(btRegistry.schemaVersion, '2.0');
+  assert.equal(btRegistry.bgCount, 33);
+
+  // Case A: UBL Invoice with PaymentMeansCode=59, existing non-SEPA PartyIdentification, custom prefixes a:/b:
+  const ublSource = [
+    '<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" xmlns:a="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:b="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">',
+    '  <b:ID>INV-59</b:ID>',
+    '  <b:InvoiceTypeCode>384</b:InvoiceTypeCode>',
+    '  <b:DocumentCurrencyCode>EUR</b:DocumentCurrencyCode>',
+    '  <b:BuyerReference>991-12345-67</b:BuyerReference>',
+    '  <a:AccountingSupplierParty>',
+    '    <a:Party>',
+    '      <b:EndpointID schemeID="EM">seller@example.test</b:EndpointID>',
+    '      <a:PartyIdentification><b:ID>SUP-1</b:ID></a:PartyIdentification>',
+    '      <a:PartyLegalEntity><b:RegistrationName>Example GmbH</b:RegistrationName></a:PartyLegalEntity>',
+    '    </a:Party>',
+    '  </a:AccountingSupplierParty>',
+    '  <a:PaymentMeans>',
+    '    <b:PaymentMeansCode>59</b:PaymentMeansCode>',
+    '  </a:PaymentMeans>',
+    '  <a:TaxTotal>',
+    '    <a:TaxSubtotal>',
+    '      <a:TaxCategory><b:ID>AE</b:ID></a:TaxCategory>',
+    '    </a:TaxSubtotal>',
+    '  </a:TaxTotal>',
+    '</Invoice>',
+  ].join('\n');
+  const idx = (needle) => Buffer.from(ublSource).indexOf(needle);
+  const afterTag = (tag) => {
+    const p = idx(tag);
+    return p >= 0 ? p + Buffer.from(tag).length : 0;
+  };
+  const ublData = {
+    sourceKind: 'XML',
+    profile: {
+      syntax: 'ubl',
+      ids: [],
+      root: 'Invoice',
+      nodes: [
+        ['Invoice', 4294967295, afterTag('CommonBasicComponents-2">'), 0],
+        ['ID', 0, idx('INV-59'), 6],
+        ['InvoiceTypeCode', 0, idx('384'), 3],
+        ['DocumentCurrencyCode', 0, idx('EUR'), 3],
+        ['BuyerReference', 0, idx('991-12345-67'), 12],
+        ['AccountingSupplierParty', 0, afterTag('<a:AccountingSupplierParty>'), 0],
+        ['Party', 5, afterTag('<a:Party>'), 0],
+        ['EndpointID', 6, idx('seller@example.test'), 19, 'EM'],
+        ['PartyIdentification', 6, afterTag('<a:PartyIdentification>'), 0],
+        ['ID', 8, idx('SUP-1'), 5],
+        ['PartyLegalEntity', 6, afterTag('<a:PartyLegalEntity>'), 0],
+        ['RegistrationName', 10, idx('Example GmbH'), 12],
+        ['PaymentMeans', 0, afterTag('<a:PaymentMeans>'), 0],
+        ['PaymentMeansCode', 12, idx('59'), 2],
+        ['TaxTotal', 0, afterTag('<a:TaxTotal>'), 0],
+        ['TaxSubtotal', 14, afterTag('<a:TaxSubtotal>'), 0],
+        ['TaxCategory', 15, afterTag('<a:TaxCategory>'), 0],
+        ['ID', 16, idx('>AE<') + 1, 2],
+      ],
+    },
+    report: { isValid: false, errors: { fatal: [], warning: [], info: [] } },
+    proofs: [],
+    diagnosis: {
+      clusters: [],
+      singleImpacts: [],
+      repairPlans: [],
+      ruleTags: {
+        'CUSTOM-NO-BT-RULE': ['BillingReference', 'InvoiceTypeCode'],
+      },
+    },
+  };
+  const ublView = canonicalDocumentView(ublData, ublSource, catalog, ubl, 'strict', btRegistry);
+  const prefixes = detectDocPrefixes(ublSource, 'ubl');
+  assert.equal(prefixes.cac, 'a');
+  assert.equal(prefixes.cbc, 'b');
+
+  // PaymentMeans 59 extraction + trigger decoding + BT-90 sibling anchor inside Party (not inside existing PartyIdentification!)
+  const sepaRefs = extractReferencedTerms(
+    { id: 'BR-DE-30', message: 'When BT-81 is 59, BG-19 (BT-89, BT-90, BT-91) must be provided.' },
+    null,
+    ublView,
+    btRegistry,
+    'tr',
+  );
+  assert(sepaRefs.codes.includes('BT-81'));
+  assert(sepaRefs.codes.includes('BT-90'));
+  assert.equal(sepaRefs.triggers[0].bt, 'BT-81');
+  assert.equal(sepaRefs.triggers[0].value, '59');
+  assert.equal(sepaRefs.triggers[0].hint.label, 'SEPA otomatik ödeme');
+  assert.equal(sepaRefs.primaryMissing, 'BG-19');
+
+  const bt90Anchor = resolveInsertionAnchor('BT-90', ublView, ublSource, btRegistry, 'en');
+  assert.equal(bt90Anchor.status, 'missing');
+  assert.equal(bt90Anchor.parentTag, 'Party');
+  assert.equal(bt90Anchor.parentLine, 7);
+  assert.equal(bt90Anchor.afterChild.name, 'PartyIdentification');
+  const bt90Xml = synthesizeXmlSnippet(bt90Anchor, ublView, btRegistry);
+  assert(bt90Xml.includes('<a:PartyIdentification>'));
+  assert(bt90Xml.includes('<b:ID schemeID="SEPA">DE98ZZZ09999999999</b:ID>'));
+
+  // BG-19 anchor inside existing PaymentMeans right after PaymentMeansCode
+  const bg19Anchor = resolveInsertionAnchor('BG-19', ublView, ublSource, btRegistry, 'en');
+  assert.equal(bg19Anchor.status, 'missing');
+  assert.equal(bg19Anchor.parentTag, 'PaymentMeans');
+  assert.equal(bg19Anchor.afterChild.name, 'PaymentMeansCode');
+  const bg19Xml = synthesizeXmlSnippet(bg19Anchor, ublView, btRegistry);
+  assert(bg19Xml.includes('<a:PaymentMandate>'));
+  assert(bg19Xml.includes('<a:PayerFinancialAccount>'));
+
+  // VAT Category AE -> BT-120 inside existing TaxCategory right after ID
+  const aeRefs = extractReferencedTerms(
+    { id: 'BR-AE-10', message: 'A VAT breakdown with VAT category code AE shall have a VAT exemption reason (BT-120 or BT-121).' },
+    null,
+    ublView,
+    btRegistry,
+    'en',
+  );
+  assert.equal(aeRefs.triggers[0].bt, 'BT-118');
+  assert.equal(aeRefs.triggers[0].value, 'AE');
+  const bt120Anchor = resolveInsertionAnchor('BT-120', ublView, ublSource, btRegistry, 'en');
+  assert.equal(bt120Anchor.parentTag, 'TaxCategory');
+  assert.equal(bt120Anchor.afterChild.name, 'ID');
+  assert(synthesizeXmlSnippet(bt120Anchor, ublView, btRegistry).includes('<b:TaxExemptionReason>'));
+
+  // Custom rule with ZERO BT mentions in message -> resolved via Rust AST diagnosis.ruleTags + trigger BT-3=384!
+  const customRefs = extractReferencedTerms(
+    { id: 'CUSTOM-NO-BT-RULE', message: 'Corrected invoice must cite original bill.' },
+    null,
+    ublView,
+    btRegistry,
+    'en',
+  );
+  assert(customRefs.codes.includes('BG-3'));
+  assert(customRefs.codes.includes('BT-25'));
+  assert.equal(customRefs.triggers[0].bt, 'BT-3');
+  const bt25Anchor = resolveInsertionAnchor('BT-25', ublView, ublSource, btRegistry, 'en');
+  assert.equal(bt25Anchor.parentTag, 'Invoice');
+  assert.equal(bt25Anchor.afterChild.name, 'BuyerReference');
+  assert(synthesizeXmlSnippet(bt25Anchor, ublView, btRegistry).includes('<a:BillingReference>'));
+
+  // Case B: UN/CEFACT CII D16B BT-90 -> CreditorReferenceID as first child of ApplicableHeaderTradeSettlement
+  const ciiSource = [
+    '<rsm:CrossIndustryInvoice xmlns:rsm="urn:un:unece:uncefact:data:standard:CrossIndustryInvoice:100" xmlns:ram="urn:un:unece:uncefact:data:standard:ReusableAggregateBusinessInformationEntity:100">',
+    '  <rsm:SupplyChainTradeTransaction>',
+    '    <ram:ApplicableHeaderTradeSettlement>',
+    '      <ram:InvoiceCurrencyCode>EUR</ram:InvoiceCurrencyCode>',
+    '    </ram:ApplicableHeaderTradeSettlement>',
+    '  </rsm:SupplyChainTradeTransaction>',
+    '</rsm:CrossIndustryInvoice>',
+  ].join('\n');
+  const ciiIdx = (needle) => Buffer.from(ciiSource).indexOf(needle);
+  const ciiAfter = (tag) => ciiIdx(tag) + Buffer.from(tag).length;
+  const ciiData = {
+    sourceKind: 'XML',
+    profile: {
+      syntax: 'cii',
+      ids: [],
+      root: 'CrossIndustryInvoice',
+      nodes: [
+        ['CrossIndustryInvoice', 4294967295, ciiAfter(':100">'), 0],
+        ['SupplyChainTradeTransaction', 0, ciiAfter('<rsm:SupplyChainTradeTransaction>'), 0],
+        ['ApplicableHeaderTradeSettlement', 1, ciiAfter('<ram:ApplicableHeaderTradeSettlement>'), 0],
+        ['InvoiceCurrencyCode', 2, ciiIdx('EUR'), 3],
+      ],
+    },
+    report: { isValid: true, errors: { fatal: [], warning: [], info: [] } },
+    proofs: [],
+  };
+  const ciiView = canonicalDocumentView(ciiData, ciiSource, catalog, pack('en16931-cii'), 'strict', btRegistry);
+  const ciiBt90 = resolveInsertionAnchor('BT-90', ciiView, ciiSource, btRegistry, 'en');
+  assert.equal(ciiBt90.parentTag, 'ApplicableHeaderTradeSettlement');
+  assert.equal(ciiBt90.beforeChild.name, 'InvoiceCurrencyCode');
+  assert(synthesizeXmlSnippet(ciiBt90, ciiView, btRegistry).includes('<ram:CreditorReferenceID>DE98ZZZ09999999999</ram:CreditorReferenceID>'));
+});

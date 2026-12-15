@@ -489,6 +489,62 @@ try {
     await loc('.pg-line-search').fill('');
     await audit('#pg-root');
   }
+  {
+    // Reasoner Test 1: 3-way Math/VAT Contradiction (Lines 314.86 vs Taxable 340.00 vs Header 400.00)
+    await loc('#pg-pack').selectOption('germany-xrechnung-ubl');
+    const xrBase = readFileSync(resolve(dir, 'samples/germany-xrechnung-ubl-valid.xml'), 'utf8');
+    const threeWay = xrBase
+      .replace('<cbc:TaxAmount currencyID="EUR">22.04</cbc:TaxAmount>', '<cbc:TaxAmount currencyID="EUR">30.00</cbc:TaxAmount>')
+      .replace('<cbc:TaxableAmount currencyID="EUR">314.86</cbc:TaxableAmount>', '<cbc:TaxableAmount currencyID="EUR">340.00</cbc:TaxableAmount>')
+      .replace('<cbc:TaxAmount currencyID="EUR">22.04</cbc:TaxAmount>', '<cbc:TaxAmount currencyID="EUR">30.00</cbc:TaxAmount>')
+      .replace('<cbc:LineExtensionAmount currencyID="EUR">314.86</cbc:LineExtensionAmount>', '<cbc:LineExtensionAmount currencyID="EUR">400.00</cbc:LineExtensionAmount>')
+      .replace('<cbc:TaxExclusiveAmount currencyID="EUR">314.86</cbc:TaxExclusiveAmount>', '<cbc:TaxExclusiveAmount currencyID="EUR">400.00</cbc:TaxExclusiveAmount>')
+      .replace('<cbc:TaxInclusiveAmount currencyID="EUR">336.9</cbc:TaxInclusiveAmount>', '<cbc:TaxInclusiveAmount currencyID="EUR">430.00</cbc:TaxInclusiveAmount>')
+      .replace('<cbc:PayableAmount currencyID="EUR">336.9</cbc:PayableAmount>', '<cbc:PayableAmount currencyID="EUR">430.00</cbc:PayableAmount>');
+    await upload('three-way-contradiction.xml', threeWay);
+    await phase('invalid');
+    await loc('.pg-conflict-box').first().waitFor();
+    const conflictText = await txt('.pg-conflict-box');
+    assert.match(conflictText, /314\.86/);
+    assert.match(conflictText, /340\.00/);
+    assert.match(conflictText, /400\.00/);
+    assert.match(conflictText, /BR-CO-13/);
+    await loc('.pg-repair-plan').first().waitFor();
+    assert.match(await txt('.pg-plan-badge.is-clean'), /0 new errors/);
+    assert(await loc('.pg-advisory-plan').first().isVisible());
+    await audit('#pg-root');
+    await loc('.pg-repair-apply').first().click();
+    await phase('valid');
+
+    // Reasoner Test 2: PaymentMeansCode = 59 (SEPA Direct Debit) -> Universal Field & XML Guide
+    const sepa59 = xrBase.replace(
+      /<cac:PaymentMeans>[\s\S]*?<\/cac:PaymentMeans>/,
+      '<cac:PaymentMeans>\n        <cbc:PaymentMeansCode>59</cbc:PaymentMeansCode>\n    </cac:PaymentMeans>',
+    );
+    await upload('sepa-59-missing.xml', sepa59);
+    await phase('invalid');
+    await loc('.pg-bt-strip').first().waitFor();
+    await loc('.pg-bt-guide').first().waitFor();
+    assert.match(await txt('.pg-trigger-row'), /BT-81 = 59/);
+    const bt90Pill = loc('.pg-bt-strip .pg-bt-pill').filter({ hasText: 'BT-90' }).first();
+    await bt90Pill.click();
+    assert.match(await txt('.pg-xml-snippet'), /schemeID="SEPA"/);
+    assert.match(await txt('.pg-anchor-text'), /cac:Party/);
+    await loc('.pg-anchor-jump').first().click();
+    assert.match(await note(), /BT-90/);
+    await audit('#pg-root');
+    await loc('#pg-theme').click();
+    await p.waitForTimeout(300);
+    await audit('#pg-root');
+    await loc('#pg-theme').click();
+    await p.waitForTimeout(300);
+    // Verify Invoice Fields tab inline info guide toggle
+    await loc('#tab-cells').click();
+    await loc('.pg-info-btn:visible').first().click();
+    await loc('.pg-field-guide-slot .pg-bt-guide.is-compact').first().waitFor();
+    await audit('#pg-root');
+    await loc('#tab-diagnostics').click();
+  }
   if (existsSync('../target/signed.xml')) {
     const xml = readFileSync('../target/signed.xml', 'utf8');
     await upload('signed.xml', xml);

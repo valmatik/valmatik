@@ -1318,5 +1318,221 @@
     "fr": "éléments",
     "pl": "elementy",
     "ar": "عناصر"
+  },
+  "conflictTitle": {
+    "en": "Coupled contradiction",
+    "tr": "Birbirine bağlı tutarsızlık",
+    "de": "Gekoppelter Widerspruch",
+    "fr": "Contradiction couplée",
+    "pl": "Sprzeczność powiązanych reguł",
+    "ar": "تعارض مترابط بين القواعد"
+  },
+  "rippleWarning": {
+    "en": "Single-field edit warning",
+    "tr": "Tek alan düzenleme uyarısı",
+    "de": "Warnung bei Einzelfeld-Änderung",
+    "fr": "Alerte modification d’un seul champ",
+    "pl": "Ostrzeżenie przy edycji jednego pola",
+    "ar": "تحذير تعديل حقل واحد"
+  },
+  "resolvesRules": {
+    "en": "Resolves",
+    "tr": "Çözer",
+    "de": "Löst",
+    "fr": "Résout",
+    "pl": "Rozwiązuje",
+    "ar": "يُصلح"
+  },
+  "triggersRules": {
+    "en": "Breaks",
+    "tr": "Bozar",
+    "de": "Löst neuen Fehler aus",
+    "fr": "Déclenche",
+    "pl": "Wywołuje błąd",
+    "ar": "يكسر"
+  },
+  "remainingIssues": {
+    "en": "Remaining",
+    "tr": "Kalan",
+    "de": "Verbleibend",
+    "fr": "Restants",
+    "pl": "Pozostałe",
+    "ar": "المتبقية"
+  },
+  "zeroNewErrors": {
+    "en": "0 new errors",
+    "tr": "0 yeni hata",
+    "de": "0 neue Fehler",
+    "fr": "0 nouvelle erreur",
+    "pl": "0 nowych błędów",
+    "ar": "0 أخطاء جديدة"
+  },
+  "consistentPlan": {
+    "en": "Verified consistent repair plan",
+    "tr": "Doğrulanmış tutarlı düzeltme planı",
+    "de": "Geprüfter konsistenter Korrekturplan",
+    "fr": "Plan de correction cohérent vérifié",
+    "pl": "Zweryfikowany spójny plan korekty",
+    "ar": "خطة إصلاح متسقة ومتحقق منها"
+  },
+  "applyConsistentSet": {
+    "en": "Apply consistent set to copy",
+    "tr": "Tutarlı seti kopyaya uygula",
+    "de": "Konsistenten Satz auf Kopie anwenden",
+    "fr": "Appliquer l’ensemble cohérent à la copie",
+    "pl": "Zastosuj spójny zestaw w kopii",
+    "ar": "تطبيق المجموعة المتسقة على النسخة"
+  },
+  "verifyDryRun": {
+    "en": "Verify with dry-run",
+    "tr": "Deneme doğrulaması yap",
+    "de": "Im Trockenlauf prüfen",
+    "fr": "Vérifier par simulation",
+    "pl": "Zweryfikuj symulacją",
+    "ar": "التحقق بالتشغيل التجريبي"
+  },
+  "advisoryHeaderPlan": {
+    "en": "Or if the header total is right (check ERP source)",
+    "tr": "Veya üst bilgi toplamı doğruysa (ERP kaynağını kontrol edin)",
+    "de": "Oder falls die Kopfsumme stimmt (ERP-Quelle prüfen)",
+    "fr": "Ou si le total d’en-tête est exact (vérifier l’ERP)",
+    "pl": "Lub jeśli suma nagłówkowa jest poprawna (sprawdź ERP)",
+    "ar": "أو إذا كان إجمالي الترويسة صحيحاً (راجع مصدر ERP)"
+  },
+  "fieldGuide": {
+    "en": "Field & XML guide",
+    "tr": "Alan ve XML rehberi",
+    "de": "Feld- & XML-Leitfaden",
+    "fr": "Guide champ & XML",
+    "pl": "Przewodnik pola i XML",
+    "ar": "دليل الحقل وXML"
+  },
+  "whatItIs": {
+    "en": "Purpose",
+    "tr": "Ne işe yarar",
+    "de": "Bedeutung",
+    "fr": "Rôle",
+    "pl": "Znaczenie",
+    "ar": "الغرض"
+  },
+  "whereInXml": {
+    "en": "XML path",
+    "tr": "XML yolu",
+    "de": "XML-Pfad",
+    "fr": "Chemin XML",
+    "pl": "Ścieżka XML",
+    "ar": "مسار XML"
+  },
+  "insertInside": {
+    "en": "Insert inside",
+    "tr": "Şunun içine ekleyin",
+    "de": "Einfügen in",
+    "fr": "Insérer dans",
+    "pl": "Wstaw wewnątrz",
+    "ar": "أدرج داخل"
+  },
+  "afterTag": {
+    "en": "right after",
+    "tr": "hemen ardından",
+    "de": "direkt nach",
+    "fr": "juste après",
+    "pl": "zaraz po",
+    "ar": "مباشرة بعد"
+  },
+  "beforeTag": {
+    "en": "right before",
+    "tr": "hemen öncesine",
+    "de": "direkt vor",
+    "fr": "juste avant",
+    "pl": "zaraz przed",
+    "ar": "مباشرة قبل"
+  },
+  "xmlSnippet": {
+    "en": "Minimal XML snippet",
+    "tr": "Minimal XML örneği",
+    "de": "Minimales XML-Snippet",
+    "fr": "Extrait XML minimal",
+    "pl": "Minimalny fragment XML",
+    "ar": "مقتطف XML مختصر"
+  },
+  "copyXml": {
+    "en": "Copy XML",
+    "tr": "XML kopyala",
+    "de": "XML kopieren",
+    "fr": "Copier le XML",
+    "pl": "Kopiuj XML",
+    "ar": "نسخ XML"
+  },
+  "copied": {
+    "en": "Copied",
+    "tr": "Kopyalandı",
+    "de": "Kopiert",
+    "fr": "Copié",
+    "pl": "Skopiowano",
+    "ar": "تم النسخ"
+  },
+  "presentInInvoice": {
+    "en": "Present",
+    "tr": "Mevcut",
+    "de": "Vorhanden",
+    "fr": "Présent",
+    "pl": "Obecne",
+    "ar": "موجود"
+  },
+  "missingInInvoice": {
+    "en": "Missing",
+    "tr": "Eksik",
+    "de": "Fehlt",
+    "fr": "Manquant",
+    "pl": "Brak",
+    "ar": "مفقود"
+  },
+  "cardinality": {
+    "en": "Occurrence",
+    "tr": "Kullanım",
+    "de": "Kardinalität",
+    "fr": "Cardinalité",
+    "pl": "Krotność",
+    "ar": "التكرار"
+  },
+  "exampleValue": {
+    "en": "Example",
+    "tr": "Örnek",
+    "de": "Beispiel",
+    "fr": "Exemple",
+    "pl": "Przykład",
+    "ar": "مثال"
+  },
+  "codeList": {
+    "en": "Code list",
+    "tr": "Kod listesi",
+    "de": "Codeliste",
+    "fr": "Liste de codes",
+    "pl": "Lista kodów",
+    "ar": "قائمة الرموز"
+  },
+  "groupMembers": {
+    "en": "Group fields",
+    "tr": "Grup alanları",
+    "de": "Gruppenfelder",
+    "fr": "Champs du groupe",
+    "pl": "Pola grupy",
+    "ar": "حقول المجموعة"
+  },
+  "triggerRequires": {
+    "en": "Triggered by",
+    "tr": "Tetikleyen alan",
+    "de": "Ausgelöst durch",
+    "fr": "Déclenché par",
+    "pl": "Wywołane przez",
+    "ar": "مفعَّل بواسطة"
+  },
+  "jumpToAnchor": {
+    "en": "Jump to insertion line",
+    "tr": "Ekleme satırına git",
+    "de": "Zur Einfügezeile springen",
+    "fr": "Aller à la ligne d’insertion",
+    "pl": "Przejdź do wiersza wstawienia",
+    "ar": "الانتقال إلى سطر الإدراج"
   }
 }

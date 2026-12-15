@@ -445,3 +445,138 @@ fn line_index_locate_details_matches_tape_across_crlf_utf8_and_vmt() {
         );
     }
 }
+
+#[test]
+fn reasoner_detects_3_way_contradiction_ripple_and_verifies_consistent_mcs_repair() {
+    let sch = br#"<schema xmlns="http://purl.oclc.org/dsdl/schematron">
+      <ns prefix="cac" uri="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"/>
+      <ns prefix="cbc" uri="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"/>
+      <pattern>
+        <rule context="cac:LegalMonetaryTotal">
+          <assert id="BR-CO-10" flag="fatal" test="xs:decimal(cbc:LineExtensionAmount) = sum(../cac:InvoiceLine/xs:decimal(cbc:LineExtensionAmount))">BR-CO-10</assert>
+          <assert id="BR-CO-13" flag="fatal" test="xs:decimal(cbc:TaxExclusiveAmount) = xs:decimal(cbc:LineExtensionAmount)">BR-CO-13</assert>
+          <assert id="BR-CO-15" flag="fatal" test="xs:decimal(cbc:TaxInclusiveAmount) = xs:decimal(cbc:TaxExclusiveAmount) + xs:decimal(../cac:TaxTotal/cbc:TaxAmount)">BR-CO-15</assert>
+          <assert id="BR-CO-16" flag="fatal" test="xs:decimal(cbc:PayableAmount) = xs:decimal(cbc:TaxInclusiveAmount)">BR-CO-16</assert>
+        </rule>
+        <rule context="cac:TaxTotal/cac:TaxSubtotal">
+          <assert id="BR-S-08" flag="fatal" test="xs:decimal(cbc:TaxableAmount) = sum(../../cac:InvoiceLine/xs:decimal(cbc:LineExtensionAmount))">BR-S-08</assert>
+          <assert id="BR-CO-17" flag="fatal" test="xs:decimal(cbc:TaxAmount) = round(xs:decimal(cbc:TaxableAmount) * xs:decimal(cac:TaxCategory/cbc:Percent)) div 100">BR-CO-17</assert>
+        </rule>
+        <rule context="cac:TaxTotal">
+          <assert id="BR-CO-14" flag="fatal" test="xs:decimal(cbc:TaxAmount) = sum(cac:TaxSubtotal/xs:decimal(cbc:TaxAmount))">BR-CO-14</assert>
+        </rule>
+      </pattern>
+    </schema>"#;
+
+    // 3-way contradiction:
+    // - Lines (BT-131): 60.00 + 40.00 = 100.00 (VAT S 20%)
+    // - TaxableAmount (BT-116): 120.00 (disagrees with BOTH lines and header!)
+    // - Header BT-106 & BT-109: 150.00 (currently BR-CO-13 passes only because both are 150.00!)
+    // - TaxAmount BT-117 & BT-110: 30.00, Gross/Payable: 180.00
+    let inv = br#"<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
+ xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+ xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+  <cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
+  <cac:TaxTotal>
+    <cbc:TaxAmount currencyID="EUR">30.00</cbc:TaxAmount>
+    <cac:TaxSubtotal>
+      <cbc:TaxableAmount currencyID="EUR">120.00</cbc:TaxableAmount>
+      <cbc:TaxAmount currencyID="EUR">30.00</cbc:TaxAmount>
+      <cac:TaxCategory>
+        <cbc:ID>S</cbc:ID>
+        <cbc:Percent>20.00</cbc:Percent>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme>
+      </cac:TaxCategory>
+    </cac:TaxSubtotal>
+  </cac:TaxTotal>
+  <cac:LegalMonetaryTotal>
+    <cbc:LineExtensionAmount currencyID="EUR">150.00</cbc:LineExtensionAmount>
+    <cbc:TaxExclusiveAmount currencyID="EUR">150.00</cbc:TaxExclusiveAmount>
+    <cbc:TaxInclusiveAmount currencyID="EUR">180.00</cbc:TaxInclusiveAmount>
+    <cbc:PayableAmount currencyID="EUR">180.00</cbc:PayableAmount>
+  </cac:LegalMonetaryTotal>
+  <cac:InvoiceLine>
+    <cbc:ID>1</cbc:ID>
+    <cbc:LineExtensionAmount currencyID="EUR">60.00</cbc:LineExtensionAmount>
+    <cac:Item><cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>20</cbc:Percent></cac:ClassifiedTaxCategory></cac:Item>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>2</cbc:ID>
+    <cbc:LineExtensionAmount currencyID="EUR">40.00</cbc:LineExtensionAmount>
+    <cac:Item><cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>20.00</cbc:Percent></cac:ClassifiedTaxCategory></cac:Item>
+  </cac:InvoiceLine>
+</Invoice>"#;
+
+    let res = inspect(&pipeline(sch), inv).unwrap();
+    let diag = &res.diagnosis;
+    assert_eq!(diag.clusters.len(), 1);
+    let cl = &diag.clusters[0];
+    assert_eq!(cl.kind, "math_contradiction");
+    assert!(cl.rule_ids.contains(&"BR-CO-10".to_string()));
+    assert!(cl.rule_ids.contains(&"BR-S-08".to_string()));
+    assert!(cl.rule_ids.contains(&"BR-CO-17".to_string()));
+    // 3 conflicting baselines: Lines=100.00, Taxable=120.00, Header=150.00
+    assert_eq!(cl.contradictions.len(), 3);
+
+    // Counterfactual single-field ripple check: fixing ONLY BT-106 -> 100.00 triggers BR-CO-13!
+    let sf = diag
+        .single_impacts
+        .iter()
+        .find(|s| s.rule_id == "BR-CO-10")
+        .expect("single impact for BR-CO-10");
+    assert!(sf.impact.verified);
+    assert!(sf.impact.resolves.contains(&"BR-CO-10".to_string()));
+    assert!(
+        sf.impact.introduces.contains(&"BR-CO-13".to_string()),
+        "Expected BR-CO-13 ripple warning, got {:?}",
+        sf.impact
+    );
+
+    // Consistent Repair Plan (MCS): reconciling all 7 coupled fields drops ALL errors to 0!
+    let plan = diag
+        .repair_plans
+        .iter()
+        .find(|p| p.id == "reconcile_to_lines")
+        .expect("reconcile_to_lines MCS plan");
+    assert_eq!(plan.edits.len(), 7);
+    let imp = plan.impact.as_ref().expect("verified MCS dry-run");
+    assert!(imp.verified);
+    assert!(imp.introduces.is_empty());
+    assert_eq!(imp.remaining_count, 0);
+    assert!(imp.resolves.contains(&"BR-CO-10".to_string()));
+    assert!(imp.resolves.contains(&"BR-S-08".to_string()));
+    assert!(imp.resolves.contains(&"BR-CO-17".to_string()));
+
+    // Advisory hypothesis (Plan B): header 150.00 shows +50.00 line gap & +30.00 taxable gap
+    let adv = diag
+        .repair_plans
+        .iter()
+        .find(|p| p.id == "reconcile_to_header")
+        .expect("advisory Plan B");
+    assert_eq!(adv.advisory_deltas.len(), 2);
+    assert!(res.json().contains("\"diagnosis\":{"));
+
+    // On-demand simulation API (used by WASM vm_simulate_edits for >256 KiB docs)
+    let raw_specs: Vec<(usize, usize, String)> = plan
+        .edits
+        .iter()
+        .map(|e| (e.byte_start, e.byte_end, e.to.clone()))
+        .collect();
+    let on_demand = valmatik::xray::simulate_raw_edits(&pipeline(sch), inv, &raw_specs).unwrap();
+    assert!(on_demand.verified);
+    assert!(on_demand.introduces.is_empty());
+    assert_eq!(on_demand.remaining_count, 0);
+    // Reject XML injection & signed XML
+    assert!(valmatik::xray::simulate_raw_edits(
+        &pipeline(sch),
+        inv,
+        &[(plan.edits[0].byte_start, plan.edits[0].byte_end, "<evil/>".into())]
+    )
+    .is_err());
+    assert!(valmatik::xray::simulate_raw_edits(
+        &pipeline(sch),
+        b"<Invoice><ds:Signature/></Invoice>",
+        &[(0, 1, "1".into())]
+    )
+    .is_err());
+}

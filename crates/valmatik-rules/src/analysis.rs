@@ -524,6 +524,95 @@ pub fn text_dependencies(layer: &CompiledLayer) -> Vec<Option<Vec<u64>>> {
         .collect()
 }
 
+/// Statically extracts sorted, deduplicated XML element and attribute local names referenced
+/// by each Schematron check ID (assert/report test + referenced `<let>` bindings + rule context).
+/// Enables schema-agnostic Constraint Dependency Graph (CDG) analysis for any Schematron ruleset.
+pub fn rule_field_deps(layer: &CompiledLayer) -> HashMap<String, Vec<String>> {
+    use crate::vm_expr::NameTest;
+    use std::collections::BTreeSet;
+
+    fn collect_expr(e: &E, tags: &mut BTreeSet<String>, vars: &mut BTreeSet<String>) {
+        walk(e, |node| match node {
+            E::AxisStep {
+                axis,
+                test: NameTest::LocalOnly(_, name) | NameTest::QName(_, _, name),
+            } => {
+                if *axis == Axis::Attribute {
+                    tags.insert(format!("@{name}"));
+                } else {
+                    tags.insert(name.clone());
+                }
+            }
+            E::Var(v) => {
+                vars.insert(v.clone());
+            }
+            _ => {}
+        });
+    }
+
+    let global_map: HashMap<&str, &E> = layer
+        .global_lets
+        .iter()
+        .map(|(n, _, e)| (n.as_str(), e))
+        .collect();
+
+    let mut out: HashMap<String, BTreeSet<String>> = HashMap::new();
+    for p in &layer.patterns {
+        let pat_map: HashMap<&str, &E> = p
+            .lets
+            .iter()
+            .map(|(n, _, e)| (n.as_str(), e))
+            .collect();
+        for r in &p.rules {
+            let rule_map: HashMap<&str, &E> = r
+                .lets
+                .iter()
+                .map(|(n, _, e)| (n.as_str(), e))
+                .collect();
+            let mut ctx_tags = BTreeSet::new();
+            let mut ctx_vars = BTreeSet::new();
+            for b in &r.branches {
+                if let ContextBranch::Expr { expr, .. } = b {
+                    collect_expr(expr, &mut ctx_tags, &mut ctx_vars);
+                }
+            }
+            for c in &r.checks {
+                let mut tags = ctx_tags.clone();
+                let mut vars = ctx_vars.clone();
+                collect_expr(&c.test_expr, &mut tags, &mut vars);
+                // Resolve up to 2 hops of referenced `<let>` variables (rule -> pattern -> global)
+                let mut seen_vars = BTreeSet::new();
+                for _ in 0..2 {
+                    let pending: Vec<String> = vars
+                        .iter()
+                        .filter(|v| !seen_vars.contains(*v))
+                        .cloned()
+                        .collect();
+                    if pending.is_empty() {
+                        break;
+                    }
+                    for v in pending {
+                        seen_vars.insert(v.clone());
+                        if let Some(expr) = rule_map
+                            .get(v.as_str())
+                            .or_else(|| pat_map.get(v.as_str()))
+                            .or_else(|| global_map.get(v.as_str()))
+                        {
+                            collect_expr(expr, &mut tags, &mut vars);
+                        }
+                    }
+                }
+                let entry = out.entry(c.id.clone()).or_default();
+                entry.extend(tags);
+            }
+        }
+    }
+
+    out.into_iter()
+        .map(|(id, set)| (id, set.into_iter().collect()))
+        .collect()
+}
+
 #[test]
 fn scoped_dependencies_and_promotion() {
     let layer = |test: &str| {

@@ -66,7 +66,12 @@ const { metafile } = await build({
   legalComments: "inline",
 });
 // Report compatibility chunks outside the publish directory. Cached launchers still need them.
-const hash16 = (file) => createHash("sha256").update(readFileSync(file)).digest("hex").slice(0, 16);
+// Normalize CRLF -> LF when hashing text assets so Windows and Linux CI compute identical digests.
+const hash16 = (file) =>
+  createHash("sha256")
+    .update(readFileSync(file, "utf8").replace(/\r\n/g, "\n"))
+    .digest("hex")
+    .slice(0, 16);
 const assetFiles = readdirSync(path("assets")).filter((file) => /\.(?:css|js)$/.test(file) && !/^xray-.+\.js$/.test(file)).sort();
 const assetRevisions = Object.fromEntries(assetFiles.map((file) => [file, hash16(path("assets/" + file))]));
 const launcherRevision = assetRevisions["playground.js"];

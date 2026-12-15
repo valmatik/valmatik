@@ -9,6 +9,12 @@ use super::*;
 mod profile;
 #[path = "xray_math.rs"]
 mod math;
+#[path = "xray_diagnose.rs"]
+mod diagnose;
+pub use diagnose::{
+    ConflictCluster, DiagnosisReport, ImpactDiff, RepairEdit, RepairPlan, SingleFixImpact,
+    simulate_raw_edits,
+};
 pub use math::{MathProof, ProofTerm};
 pub use profile::detect_profile;
 use std::fmt::Write;
@@ -59,6 +65,7 @@ pub struct Inspection {
     pub report: ValidationReportV2,
     pub cells: Vec<Cell>,
     pub proofs: Vec<MathProof>,
+    pub diagnosis: DiagnosisReport,
 }
 
 fn label(raw: &[u8], t: &DocumentTape, i: usize) -> String {
@@ -202,6 +209,11 @@ pub fn inspect(p: &ValMatikPipeline, input: &[u8]) -> Result<Inspection, String>
     } else {
         Vec::new()
     };
+    let diagnosis = if report.node_count > 0 && !report.violations.is_empty() {
+        diagnose::diagnose_constraints(p, b, &t, &report.violations, &proofs)
+    } else {
+        DiagnosisReport::default()
+    };
     let mut cells = Vec::new();
     if report.node_count > 0 {
         let ids: std::collections::HashSet<u32> = report
@@ -259,6 +271,7 @@ pub fn inspect(p: &ValMatikPipeline, input: &[u8]) -> Result<Inspection, String>
         report,
         cells,
         proofs,
+        diagnosis,
     })
 }
 
@@ -291,7 +304,7 @@ impl Inspection {
             .collect::<Vec<_>>()
             .join(",");
         format!(
-            r#"{{"envelope":{},"profile":{},"renderedPdfFields":[],"layers":{},"engineVersion":{},"sourceKind":{},"report":{},"cells":[{}],"proofs":[{}],"patch":null}}"#,
+            r#"{{"envelope":{},"profile":{},"renderedPdfFields":[],"layers":{},"engineVersion":{},"sourceKind":{},"report":{},"cells":[{}],"proofs":[{}],"diagnosis":{},"patch":null}}"#,
             self.envelope,
             self.profile_json,
             self.rules,
@@ -299,7 +312,8 @@ impl Inspection {
             q(self.kind),
             self.report.to_valmatik_json(),
             cells,
-            proofs
+            proofs,
+            self.diagnosis.json()
         )
     }
 

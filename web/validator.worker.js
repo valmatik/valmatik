@@ -130,6 +130,60 @@ self.addEventListener('message', async (event) => {
     return;
   }
 
+  if (msg.type === 'simulate') {
+    const reqId = msg.id || 0;
+    try {
+      const exportsObj = await ensureWasm();
+      if (typeof exportsObj.vm_simulate_edits !== 'function') {
+        throw new Error('WASM module does not support on-demand simulation.');
+      }
+      const packBytes =
+        msg.customPackBytes instanceof Uint8Array && msg.customPackBytes.length > 0
+          ? msg.customPackBytes
+          : await ensurePack(msg.packId);
+      const docBytes =
+        msg.docBytes instanceof Uint8Array
+          ? msg.docBytes
+          : typeof msg.docText === 'string'
+            ? textEncoder.encode(msg.docText)
+            : null;
+      if (!docBytes) throw new Error('Missing document payload.');
+      const specText = (Array.isArray(msg.edits) ? msg.edits : [])
+        .map((e) => `${e.byteStart}\t${e.byteEnd}\t${String(e.to).replace(/[\t\r\n]/g, '')}`)
+        .join('\n');
+      const specBytes = textEncoder.encode(specText);
+      const total = packBytes.length + docBytes.length + specBytes.length;
+      if (total > MAX_COMBINED_BYTES) {
+        throw new Error('Combined payload exceeds the 32 MiB browser sandbox limit.');
+      }
+      const t0 = performance.now();
+      const ptr = exportsObj.vm_inspect_reserve(total);
+      if (!ptr) throw new Error('WASM allocator rejected input size.');
+      const view = new Uint8Array(exportsObj.memory.buffer, ptr, total);
+      view.set(packBytes, 0);
+      view.set(docBytes, packBytes.length);
+      view.set(specBytes, packBytes.length + docBytes.length);
+      const outPtr = exportsObj.vm_simulate_edits(packBytes.length, docBytes.length);
+      const outSize = exportsObj.vm_inspect_size();
+      const rawJson = textDecoder.decode(new Uint8Array(exportsObj.memory.buffer, outPtr, outSize));
+      const impact = JSON.parse(rawJson);
+      if (impact && impact.error) throw new Error(String(impact.error));
+      self.postMessage({
+        type: 'simulated',
+        id: reqId,
+        elapsedMs: performance.now() - t0,
+        impact,
+      });
+    } catch (err) {
+      self.postMessage({
+        type: 'error',
+        id: reqId,
+        message: err && err.message ? err.message : String(err),
+      });
+    }
+    return;
+  }
+
   if (msg.type === 'validate') {
     const reqId = msg.id || 0;
     try {
