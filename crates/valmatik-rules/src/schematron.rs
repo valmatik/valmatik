@@ -654,6 +654,7 @@ impl CompiledLayer {
         let path_hits = self.path_vm.run(tape);
         let mut matched_elems = vec![false; tape.len() + 1]; // `0..tape.len()` = Elem, `tape.len()` = DocRoot
         let mut matched_attrs: HashSet<(u32, u32)> = HashSet::new();
+        let mut line_index: Option<valmatik_xsd::location::LineIndex> = None;
 
         for (index, pat) in self.patterns.iter().enumerate() {
             if enabled.is_some_and(|mask| mask.get(index) == Some(&false)) {
@@ -875,8 +876,9 @@ impl CompiledLayer {
                         // Only origins on the primary tape qualify, including ancestors and sibling branches.
                         let focal_idx = trace.focal_elem.map(|f|f as usize).filter(|&i|i<tape.len()).unwrap_or(ctx_elem_idx);
                         let (_, focal_pretty) = tape.build_svrl_and_pretty_xpath(raw, focal_idx);
+                        let li = line_index.get_or_insert_with(|| valmatik_xsd::location::LineIndex::build(raw));
                         let (line, end_line, column, snippet) =
-                            tape.locate_span_details(raw, focal_idx);
+                            li.locate_details(raw, tape, focal_idx);
                         let mut matched_tag =
                             String::from_utf8_lossy(tape.qname_slice(raw, focal_idx)).into_owned();
                         if let ItemNode::Attr { attr_idx, .. } = ctx_node {
@@ -891,7 +893,15 @@ impl CompiledLayer {
                         let formula_hint =
                             infer_formula_hint(&chk.id, &chk.test_raw, &chk.custom_formula);
 
-                        let spans=valmatik_xsd::Locations::capture(raw,tape,focal_idx,matched_tag.split_once(" @").map(|p|p.1),&trace.contributors,!trace.missing_paths.is_empty());
+                        let spans = valmatik_xsd::Locations::capture_with_index(
+                            raw,
+                            tape,
+                            focal_idx,
+                            matched_tag.split_once(" @").map(|p| p.1),
+                            &trace.contributors,
+                            !trace.missing_paths.is_empty(),
+                            li,
+                        );
                         out_violations.push(RichViolation {
                             spans,
                             source: self.source_label.clone(),

@@ -82,6 +82,15 @@ export function seo(docs = false) {
       "</script>",
   ].join("\n  ");
 }
+export function versionAssets(html, revisions) {
+  return html.replace(/\/assets\/([a-zA-Z0-9._-]+\.(?:css|js))(?:\?v=[\w-]+)?(?=")/g, (match, file) => {
+    const rev = revisions[file];
+    if (!rev) return match;
+    if (!/^[a-f0-9]{16}$/.test(rev)) throw Error("Invalid SHA-256 revision for " + file);
+    return "/assets/" + file + "?v=" + rev;
+  });
+}
+
 export function versionLauncher(html, revision) {
   const launcher = /\/assets\/playground\.js(?:\?v=[\w-]+)?(?=")/g;
   if (!/^[a-f0-9]{16}$/.test(revision) || html.match(launcher)?.length !== 1)
@@ -89,10 +98,12 @@ export function versionLauncher(html, revision) {
   return html.replace(launcher, "/assets/playground.js?v=" + revision);
 }
 
-export function publish(read, write, catalog, revision) {
+export function publish(read, write, catalog, revisions) {
+  const revMap = typeof revisions === "string" ? { "playground.js": revisions } : revisions;
+  const launcherRev = revMap["playground.js"];
   write(
     "index.html",
-    versionLauncher(read("site.html"), revision)
+    versionAssets(versionLauncher(read("site.html"), launcherRev), revMap)
       .replace("<!-- seo -->", seo())
       .replace("<!-- workbench -->", () => read("workbench.html").trim())
       .replace("  <!-- contact -->", () => read("contact.html").trimEnd()),
@@ -109,7 +120,7 @@ export function publish(read, write, catalog, revision) {
     .join("\n");
   write(
     "docs/index.html",
-    read("guide.html")
+    versionAssets(read("guide.html"), revMap)
       .replace("<!-- seo -->", seo(true))
       .replace("<!-- packs -->", packs),
   );

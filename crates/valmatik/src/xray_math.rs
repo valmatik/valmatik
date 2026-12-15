@@ -9,7 +9,7 @@ use super::q;
 use crate::{DocumentTape, Locations, RichViolation, SourceSpan, VmDecimal};
 use std::collections::{BTreeMap, BTreeSet};
 use valmatik_tape::tape::SyntaxKind;
-use valmatik_xsd::location::{LineIndex, node_span};
+use valmatik_xsd::location::LineIndex;
 
 #[derive(Clone, Debug)]
 pub struct ProofTerm {
@@ -194,8 +194,10 @@ fn attr_of(raw: &[u8], t: &DocumentTape, i: usize, attr: &[u8]) -> Option<String
         .map(|j| t.attr_string_value(raw, j).into_owned())
 }
 
-fn line_of(raw: &[u8], t: &DocumentTape, i: usize) -> u32 {
-    node_span(raw, t, i).0.line
+fn normalize_vat_pct(raw_pct: String) -> String {
+    VmDecimal::parse_str(&raw_pct)
+        .map(|d| d.normalize().to_string())
+        .unwrap_or(raw_pct)
 }
 
 fn direct_children(t: &DocumentTape, parent: usize) -> Vec<usize> {
@@ -325,6 +327,7 @@ fn find_header_totals_parent(raw: &[u8], t: &DocumentTape, syn: Syntax) -> Optio
 fn make_term(
     raw: &[u8],
     t: &DocumentTape,
+    lines: &LineIndex,
     op: &'static str,
     bt: &str,
     label: &str,
@@ -341,7 +344,7 @@ fn make_term(
                 label: label.into(),
                 value: val,
                 node_id: Some(idx as u32),
-                line: Some(line_of(raw, t, idx)),
+                line: Some(lines.node_span(raw, t, idx).0.line),
                 present: true,
                 detail,
             },
@@ -410,14 +413,14 @@ fn build_br_co_10(raw: &[u8], t: &DocumentTape, lines: &LineIndex, syn: Syntax, 
                 .and_then(|tc| {
                     let cat = find_direct_child(raw, t, tc, b"ID").map(|n| text_trimmed(raw, t, n)).unwrap_or_default();
                     if cat.is_empty() { return None; }
-                    let pct = find_direct_child(raw, t, tc, b"Percent").map(|n| text_trimmed(raw, t, n)).filter(|s| !s.is_empty());
+                    let pct = find_direct_child(raw, t, tc, b"Percent").map(|n| text_trimmed(raw, t, n)).filter(|s| !s.is_empty()).map(normalize_vat_pct);
                     Some(match pct { Some(p) => format!("{cat} {p}%"), None => cat })
                 }),
             Syntax::Cii => find_first_descendant(raw, t, i, b"ApplicableTradeTax")
                 .and_then(|tc| {
                     let cat = find_direct_child(raw, t, tc, b"CategoryCode").map(|n| text_trimmed(raw, t, n)).unwrap_or_default();
                     if cat.is_empty() { return None; }
-                    let pct = find_direct_child(raw, t, tc, b"RateApplicablePercent").map(|n| text_trimmed(raw, t, n)).filter(|s| !s.is_empty());
+                    let pct = find_direct_child(raw, t, tc, b"RateApplicablePercent").map(|n| text_trimmed(raw, t, n)).filter(|s| !s.is_empty()).map(normalize_vat_pct);
                     Some(match pct { Some(p) => format!("{cat} {p}%"), None => cat })
                 }),
             Syntax::Other => None,
@@ -622,7 +625,7 @@ fn build_br_co_11_12(
     })
 }
 
-fn build_br_co_13(raw: &[u8], t: &DocumentTape, syn: Syntax, v_idx: usize, vid: &str, cur: &str) -> Option<MathProof> {
+fn build_br_co_13(raw: &[u8], t: &DocumentTape, lines: &LineIndex, syn: Syntax, v_idx: usize, vid: &str, cur: &str) -> Option<MathProof> {
     let totals = find_header_totals_parent(raw, t, syn)?;
     let (line_tag, net_tag) = if syn == Syntax::Ubl {
         (b"LineExtensionAmount".as_slice(), b"TaxExclusiveAmount".as_slice())
@@ -636,12 +639,12 @@ fn build_br_co_13(raw: &[u8], t: &DocumentTape, syn: Syntax, v_idx: usize, vid: 
     let bt107_node = find_direct_child(raw, t, totals, b"AllowanceTotalAmount");
     let bt108_node = find_direct_child(raw, t, totals, b"ChargeTotalAmount");
 
-    let (t106, d106) = make_term(raw, t, "+", "BT-106", "Line subtotal", bt106_node, None);
-    let (t107, d107) = make_term(raw, t, "-", "BT-107", "Document allowances", bt107_node, None);
-    let (t108, d108) = make_term(raw, t, "+", "BT-108", "Document charges", bt108_node, None);
+    let (t106, d106) = make_term(raw, t, lines, "+", "BT-106", "Line subtotal", bt106_node, None);
+    let (t107, d107) = make_term(raw, t, lines, "-", "BT-107", "Document allowances", bt107_node, None);
+    let (t108, d108) = make_term(raw, t, lines, "+", "BT-108", "Document charges", bt108_node, None);
 
     let computed = d106.checked_sub(d107)?.checked_add(d108)?;
-    let (span, val_span) = node_span(raw, t, target);
+    let (span, val_span) = lines.node_span(raw, t, target);
     let unit = attr_of(raw, t, target, b"currencyID").unwrap_or_else(|| cur.into());
 
     Some(MathProof {
@@ -783,7 +786,7 @@ fn build_br_co_14(raw: &[u8], t: &DocumentTape, lines: &LineIndex, syn: Syntax, 
     })
 }
 
-fn build_br_co_15(raw: &[u8], t: &DocumentTape, syn: Syntax, v_idx: usize, vid: &str, cur: &str) -> Option<MathProof> {
+fn build_br_co_15(raw: &[u8], t: &DocumentTape, lines: &LineIndex, syn: Syntax, v_idx: usize, vid: &str, cur: &str) -> Option<MathProof> {
     let totals = find_header_totals_parent(raw, t, syn)?;
     let (net_tag, gross_tag) = if syn == Syntax::Ubl {
         (b"TaxExclusiveAmount".as_slice(), b"TaxInclusiveAmount".as_slice())
@@ -796,11 +799,11 @@ fn build_br_co_15(raw: &[u8], t: &DocumentTape, syn: Syntax, v_idx: usize, vid: 
     let bt109_node = find_direct_child(raw, t, totals, net_tag);
     let bt110_node = find_header_vat_total(raw, t, syn, cur);
 
-    let (t109, d109) = make_term(raw, t, "+", "BT-109", "Net total without VAT", bt109_node, None);
-    let (t110, d110) = make_term(raw, t, "+", "BT-110", "Total VAT amount", bt110_node, None);
+    let (t109, d109) = make_term(raw, t, lines, "+", "BT-109", "Net total without VAT", bt109_node, None);
+    let (t110, d110) = make_term(raw, t, lines, "+", "BT-110", "Total VAT amount", bt110_node, None);
 
     let computed = d109.checked_add(d110)?;
-    let (span, val_span) = node_span(raw, t, target);
+    let (span, val_span) = lines.node_span(raw, t, target);
     let unit = attr_of(raw, t, target, b"currencyID").unwrap_or_else(|| cur.into());
 
     Some(MathProof {
@@ -826,7 +829,7 @@ fn build_br_co_15(raw: &[u8], t: &DocumentTape, syn: Syntax, v_idx: usize, vid: 
     })
 }
 
-fn build_br_co_16(raw: &[u8], t: &DocumentTape, syn: Syntax, v_idx: usize, vid: &str, cur: &str) -> Option<MathProof> {
+fn build_br_co_16(raw: &[u8], t: &DocumentTape, lines: &LineIndex, syn: Syntax, v_idx: usize, vid: &str, cur: &str) -> Option<MathProof> {
     let totals = find_header_totals_parent(raw, t, syn)?;
     let (gross_tag, paid_tag, round_tag, due_tag) = if syn == Syntax::Ubl {
         (
@@ -850,12 +853,12 @@ fn build_br_co_16(raw: &[u8], t: &DocumentTape, syn: Syntax, v_idx: usize, vid: 
     let bt113_node = find_direct_child(raw, t, totals, paid_tag);
     let bt114_node = find_direct_child(raw, t, totals, round_tag);
 
-    let (t112, d112) = make_term(raw, t, "+", "BT-112", "Total with VAT", bt112_node, None);
-    let (t113, d113) = make_term(raw, t, "-", "BT-113", "Paid amount", bt113_node, None);
-    let (t114, d114) = make_term(raw, t, "+", "BT-114", "Rounding amount", bt114_node, None);
+    let (t112, d112) = make_term(raw, t, lines, "+", "BT-112", "Total with VAT", bt112_node, None);
+    let (t113, d113) = make_term(raw, t, lines, "-", "BT-113", "Paid amount", bt113_node, None);
+    let (t114, d114) = make_term(raw, t, lines, "+", "BT-114", "Rounding amount", bt114_node, None);
 
     let computed = d112.checked_sub(d113)?.checked_add(d114)?;
-    let (span, val_span) = node_span(raw, t, target);
+    let (span, val_span) = lines.node_span(raw, t, target);
     let unit = attr_of(raw, t, target, b"currencyID").unwrap_or_else(|| cur.into());
 
     Some(MathProof {
@@ -898,6 +901,7 @@ fn find_enclosing(raw: &[u8], t: &DocumentTape, start: usize, container_tag: &[u
 fn build_br_co_17(
     raw: &[u8],
     t: &DocumentTape,
+    lines: &LineIndex,
     syn: Syntax,
     v: &RichViolation,
     v_idx: usize,
@@ -919,7 +923,7 @@ fn build_br_co_17(
     let taxable_node = find_direct_child(raw, t, container, taxable_tag)?;
     let rate_node = find_first_descendant(raw, t, container, rate_tag)?;
 
-    let (t116, d116) = make_term(raw, t, "+", "BT-116", "Taxable amount", Some(taxable_node), None);
+    let (t116, d116) = make_term(raw, t, lines, "+", "BT-116", "Taxable amount", Some(taxable_node), None);
     let rate_dec = dec_of(raw, t, rate_node)?;
     let t119 = ProofTerm {
         op: "*",
@@ -927,7 +931,7 @@ fn build_br_co_17(
         label: "VAT rate (%)".into(),
         value: format!("{}%", rate_dec),
         node_id: Some(rate_node as u32),
-        line: Some(line_of(raw, t, rate_node)),
+        line: Some(lines.node_span(raw, t, rate_node).0.line),
         present: true,
         detail: None,
     };
@@ -937,7 +941,7 @@ fn build_br_co_17(
         .checked_mul(rate_dec)?
         .checked_div(hundred)?
         .round_half_to_even(2);
-    let (span, val_span) = node_span(raw, t, target);
+    let (span, val_span) = lines.node_span(raw, t, target);
 
     Some(MathProof {
         violation_id: v.id.clone(),
@@ -965,6 +969,7 @@ fn build_br_co_17(
 fn build_line_calc_r120(
     raw: &[u8],
     t: &DocumentTape,
+    lines: &LineIndex,
     syn: Syntax,
     v: &RichViolation,
     v_idx: usize,
@@ -999,7 +1004,7 @@ fn build_line_calc_r120(
             label: "Invoiced quantity".into(),
             value: qty.to_string(),
             node_id: Some(qty_node as u32),
-            line: Some(line_of(raw, t, qty_node)),
+            line: Some(lines.node_span(raw, t, qty_node).0.line),
             present: true,
             detail: attr_of(raw, t, qty_node, b"unitCode"),
         },
@@ -1009,7 +1014,7 @@ fn build_line_calc_r120(
             label: "Item net price".into(),
             value: price.format_fixed_2(),
             node_id: Some(price_node as u32),
-            line: Some(line_of(raw, t, price_node)),
+            line: Some(lines.node_span(raw, t, price_node).0.line),
             present: true,
             detail: None,
         },
@@ -1023,7 +1028,7 @@ fn build_line_calc_r120(
                 label: "Price base quantity".into(),
                 value: base.to_string(),
                 node_id: Some(bn as u32),
-                line: Some(line_of(raw, t, bn)),
+                line: Some(lines.node_span(raw, t, bn).0.line),
                 present: true,
                 detail: None,
             });
@@ -1049,7 +1054,7 @@ fn build_line_calc_r120(
                     label: if is_charge { "Line charge" } else { "Line allowance" }.into(),
                     value: d.format_fixed_2(),
                     node_id: Some(amt as u32),
-                    line: Some(line_of(raw, t, amt)),
+                    line: Some(lines.node_span(raw, t, amt).0.line),
                     present: true,
                     detail: None,
                 });
@@ -1057,7 +1062,7 @@ fn build_line_calc_r120(
         }
     }
     let computed = calc.round_half_to_even(2);
-    let (span, val_span) = node_span(raw, t, target);
+    let (span, val_span) = lines.node_span(raw, t, target);
 
     Some(MathProof {
         violation_id: v.id.clone(),
@@ -1096,12 +1101,12 @@ pub fn analyze_math_proofs(
     let cur = doc_currency(raw, t, syn);
     let line_index = LineIndex::build(raw);
 
-    // Map canonical math keys present in current failing violations -> actual violation IDs
-    let mut present_keys: Vec<(&'static str, String)> = Vec::new();
+    // Map canonical math keys present in current failing violations -> deduplicated violation IDs (O(V))
+    let mut present_keys: BTreeMap<&'static str, BTreeSet<String>> = BTreeMap::new();
     for v in violations.iter() {
         let k = canonical_math_key(&v.id);
         if !k.is_empty() {
-            present_keys.push((k, v.id.clone()));
+            present_keys.entry(k).or_default().insert(v.id.clone());
         }
     }
 
@@ -1113,24 +1118,26 @@ pub fn analyze_math_proofs(
             "BR-CO-10" => build_br_co_10(raw, t, &line_index, syn, idx, &v.id, &cur),
             "BR-CO-11" => build_br_co_11_12(raw, t, &line_index, syn, idx, &v.id, &cur, false),
             "BR-CO-12" => build_br_co_11_12(raw, t, &line_index, syn, idx, &v.id, &cur, true),
-            "BR-CO-13" => build_br_co_13(raw, t, syn, idx, &v.id, &cur),
+            "BR-CO-13" => build_br_co_13(raw, t, &line_index, syn, idx, &v.id, &cur),
             "BR-CO-14" => build_br_co_14(raw, t, &line_index, syn, idx, &v.id, &cur),
-            "BR-CO-15" => build_br_co_15(raw, t, syn, idx, &v.id, &cur),
-            "BR-CO-16" => build_br_co_16(raw, t, syn, idx, &v.id, &cur),
-            "BR-CO-17" => build_br_co_17(raw, t, syn, v, idx, &cur),
-            "PEPPOL-EN16931-R120" => build_line_calc_r120(raw, t, syn, v, idx, &cur),
+            "BR-CO-15" => build_br_co_15(raw, t, &line_index, syn, idx, &v.id, &cur),
+            "BR-CO-16" => build_br_co_16(raw, t, &line_index, syn, idx, &v.id, &cur),
+            "BR-CO-17" => build_br_co_17(raw, t, &line_index, syn, v, idx, &cur),
+            "PEPPOL-EN16931-R120" => build_line_calc_r120(raw, t, &line_index, syn, v, idx, &cur),
             _ => None,
         };
 
         let Some(mut proof) = maybe else { continue; };
 
-        // Compute transitive upstream & downstream failing rules in this report
+        // Compute transitive upstream & downstream failing rules in O(1) per canonical key
         let mut up_ids = BTreeSet::new();
         let mut stack: Vec<&str> = upstream_deps(key).to_vec();
         while let Some(u) = stack.pop() {
-            for (pk, pid) in &present_keys {
-                if *pk == u && pid != &v.id {
-                    up_ids.insert(pid.clone());
+            if let Some(pids) = present_keys.get(u) {
+                for pid in pids {
+                    if pid != &v.id {
+                        up_ids.insert(pid.clone());
+                    }
                 }
             }
             for &next in upstream_deps(u) {
@@ -1141,9 +1148,11 @@ pub fn analyze_math_proofs(
         let mut down_ids = BTreeSet::new();
         let mut dstack: Vec<&str> = downstream_deps(key).to_vec();
         while let Some(d) = dstack.pop() {
-            for (pk, pid) in &present_keys {
-                if *pk == d && pid != &v.id {
-                    down_ids.insert(pid.clone());
+            if let Some(pids) = present_keys.get(d) {
+                for pid in pids {
+                    if pid != &v.id {
+                        down_ids.insert(pid.clone());
+                    }
                 }
             }
             for &next in downstream_deps(d) {

@@ -213,6 +213,17 @@ pub fn inspect(p: &ValMatikPipeline, input: &[u8]) -> Result<Inspection, String>
                     .chain(v.related_spans.iter().filter_map(|r| r.node_id))
             })
             .collect();
+        let attr_spans: std::collections::HashMap<u32, SourceSpan> = report
+            .violations
+            .iter()
+            .filter_map(|v| {
+                if v.attr_span.is_some() {
+                    v.node_id.map(|id| (id, v.primary))
+                } else {
+                    None
+                }
+            })
+            .collect();
         let line_index = LineIndex::build(b);
         for i in 0..t.len() {
             let text = label(b, &t, i);
@@ -222,12 +233,8 @@ pub fn inspect(p: &ValMatikPipeline, input: &[u8]) -> Result<Inspection, String>
                 } else {
                     continue;
                 };
-            if let Some(v) = report
-                .violations
-                .iter()
-                .find(|v| v.node_id == Some(i as u32) && v.attr_span.is_some())
-            {
-                span = v.primary
+            if let Some(&attr_primary) = attr_spans.get(&(i as u32)) {
+                span = attr_primary;
             }
             let value = source
                 .get(span.byte_start..span.byte_end)

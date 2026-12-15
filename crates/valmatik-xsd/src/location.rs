@@ -121,6 +121,30 @@ impl LineIndex {
     pub fn line_at(&self, pos: usize) -> u32 {
         (self.starts.partition_point(|&s| s <= pos).saturating_sub(1) + 1) as u32
     }
+    /// O(log L) equivalent of `DocumentTape::locate_span_details` using this precomputed index.
+    pub fn locate_details(&self, raw: &[u8], t: &DocumentTape, node_idx: usize) -> (u32, u32, u32, String) {
+        if t.syntax == SyntaxKind::Vmt {
+            let qn = String::from_utf8_lossy(t.qname_slice(raw, node_idx));
+            return (
+                (node_idx + 1) as u32,
+                (node_idx + 1) as u32,
+                1,
+                format!("<{}> [VMT node #{}]", qn, node_idx),
+            );
+        }
+        let sp = &t.spans[node_idx];
+        let pos = (sp.byte_pos as usize).min(raw.len());
+        let idx = self.starts.partition_point(|&s| s <= pos).saturating_sub(1);
+        let start_line = (idx + 1) as u32;
+        let col = (pos - self.starts[idx]) as u32 + 1;
+        let end_line = if sp.first_child == valmatik_tape::tape::NO_NODE && sp.close_end_pos > sp.byte_pos {
+            self.line_at((sp.close_end_pos as usize).min(raw.len()))
+        } else {
+            start_line
+        };
+        let snippet = extract_bounded_source_line(raw, pos, self.starts[idx]);
+        (start_line, end_line, col, snippet)
+    }
     pub fn node_span(&self, raw: &[u8], t: &DocumentTape, i: usize) -> (SourceSpan, Option<SourceSpan>) {
         let m = t.spans[i];
         let mut s = m.text_start as usize;
@@ -152,6 +176,33 @@ impl LineIndex {
         (first, value)
     }
 }
+
+fn extract_bounded_source_line(buf: &[u8], pos: usize, line_start: usize) -> String {
+    if buf.is_empty() {
+        return String::new();
+    }
+    let p = pos.min(buf.len() - 1);
+    let ls = line_start.min(p);
+    let max_end = buf.len().min(p.saturating_add(1024));
+    let mut le = p;
+    while le < max_end && buf[le] != b'\n' && buf[le] != b'\r' {
+        le += 1;
+    }
+    let window_start = if p.saturating_sub(ls) > 1024 {
+        p - 1024
+    } else {
+        ls
+    };
+    let raw_line = String::from_utf8_lossy(&buf[window_start..le]);
+    let trimmed = raw_line.trim();
+    if trimmed.chars().count() > 160 {
+        let prefix: String = trimmed.chars().take(157).collect();
+        format!("{}...", prefix)
+    } else {
+        trimmed.to_string()
+    }
+}
+
 #[derive(Clone, Debug)]
 pub struct RelatedSpan {
     pub node_id: Option<u32>,

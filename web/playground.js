@@ -1134,9 +1134,27 @@ function redrawEquation() {
     const uiKey = `${i}:${proof.ruleId}`;
     let pui = state.proofUI.get(uiKey);
     if (!pui) {
-      pui = { open: false, query: '', sort: proof.suspects?.length ? 'suspects' : 'xml', page: 0 };
+      pui = {
+        open: false,
+        query: '',
+        sort: proof.suspects?.length ? 'suspects' : 'xml',
+        page: 0,
+        termsRef: null,
+        indexed: null,
+      };
       state.proofUI.set(uiKey, pui);
     }
+    const pluralKey =
+      proof.target?.bt === 'BT-106'
+        ? 'linesTotal'
+        : proof.target?.bt === 'BT-107'
+          ? 'allowancesTotal'
+          : proof.target?.bt === 'BT-108'
+            ? 'chargesTotal'
+            : proof.target?.bt === 'BT-110'
+              ? 'vatItemsTotal'
+              : 'itemsTotal';
+    const explorerId = `pg-line-explorer-${i}`;
 
     if (!isLarge) {
       proof.terms.forEach((tm, idx) => {
@@ -1172,13 +1190,15 @@ function redrawEquation() {
       const sumBtn = el('button', 'pg-eq-card is-summary');
       sumBtn.type = 'button';
       sumBtn.setAttribute('aria-expanded', String(pui.open));
+      if (pui.open) sumBtn.setAttribute('aria-controls', explorerId);
       sumBtn.onclick = () => {
         pui.open = !pui.open;
         redrawEquation();
+        all('.pg-diag-card.is-active .pg-eq-card.is-summary')[0]?.focus({ preventScroll: true });
       };
       const countText = new Intl.NumberFormat(lang).format(proof.terms.length);
       const kicker = el('span', 'pg-eq-kicker');
-      kicker.append(el('code', '', proof.terms[0].bt), document.createTextNode(`${countText} ${tLabel('linesTotal')}`));
+      kicker.append(el('code', '', proof.terms[0].bt), document.createTextNode(`${countText} ${tLabel(pluralKey)}`));
       sumBtn.append(
         kicker,
         el('span', 'pg-eq-val', moneyFmt(proof.computed, proof.currency)),
@@ -1272,6 +1292,7 @@ function redrawEquation() {
 
       if (pui.open) {
         const explorer = el('div', 'pg-line-explorer');
+        explorer.id = explorerId;
         const tools = el('div', 'pg-line-tools');
         const search = el('input', 'pg-line-search');
         search.type = 'search';
@@ -1280,7 +1301,7 @@ function redrawEquation() {
         search.setAttribute('aria-label', tLabel('searchLines'));
 
         const sortSel = el('select', 'pg-line-sort');
-        sortSel.setAttribute('aria-label', tLabel('sortXml'));
+        sortSel.setAttribute('aria-label', tLabel('sortBy'));
         const sortOpts = [
           ...(suspectByTerm.size ? [['suspects', tLabel('sortSuspects')]] : []),
           ['xml', tLabel('sortXml')],
@@ -1298,15 +1319,20 @@ function redrawEquation() {
         const listBox = el('div', 'pg-line-list');
         const pager = el('div', 'pg-line-pager');
         const absDelta = Math.abs(parseFloat(String(proof.delta || '0').replace(/[^\d.-]/g, '')) || 0);
-        const indexed = proof.terms.map((tm, idx) => ({
-          tm,
-          idx,
-          num: parseFloat(tm.value) || 0,
-          suspect: suspectByTerm.get(idx) || null,
-          hay: `${tm.label} ${tm.detail || ''} ${tm.value} ${tm.line || ''} ${tm.bt}`.toLowerCase(),
-        }));
+        if (pui.termsRef !== proof.terms || !pui.indexed) {
+          pui.termsRef = proof.terms;
+          pui.indexed = proof.terms.map((tm, idx) => ({
+            tm,
+            idx,
+            cIdx: tm.nodeId !== null ? (contribByNode.get(tm.nodeId) ?? -1) : -1,
+            num: parseFloat(tm.value) || 0,
+            suspect: suspectByTerm.get(idx) || null,
+            hay: `${tm.label} ${tm.detail || ''} ${tm.value} ${tm.line || ''} ${tm.bt}`.toLowerCase(),
+          }));
+        }
+        const indexed = pui.indexed;
 
-        const renderWindow = () => {
+        const renderWindow = (syncFocusedPage = false) => {
           const qStr = pui.query.trim().toLowerCase();
           let rows = qStr ? indexed.filter((r) => r.hay.includes(qStr)) : indexed.slice();
           if (pui.sort === 'suspects') {
@@ -1318,6 +1344,10 @@ function redrawEquation() {
             rows.sort((a, b) => Math.abs(Math.abs(a.num) - absDelta) - Math.abs(Math.abs(b.num) - absDelta) || a.idx - b.idx);
           }
           const total = rows.length;
+          if (syncFocusedPage && j >= 0) {
+            const pos = rows.findIndex((r) => r.cIdx === j);
+            if (pos >= 0) pui.page = Math.floor(pos / PAGE_SIZE);
+          }
           const maxPage = Math.max(0, Math.ceil(total / PAGE_SIZE) - 1);
           if (pui.page > maxPage) pui.page = maxPage;
           const start = pui.page * PAGE_SIZE;
@@ -1328,7 +1358,7 @@ function redrawEquation() {
             frag.append(el('div', 'pg-line-empty', tLabel('noMatchingLines')));
           } else {
             for (const r of slice) {
-              const cIdx = r.tm.nodeId !== null ? (contribByNode.get(r.tm.nodeId) ?? -1) : -1;
+              const cIdx = r.cIdx;
               const tagName = cIdx >= 0 ? 'button' : 'div';
               const item = el(tagName, 'pg-line-row' + (cIdx >= 0 && cIdx === j ? ' is-focused' : ''));
               if (tagName === 'button') {
@@ -1349,14 +1379,14 @@ function redrawEquation() {
           const prevBtn = button('pg-pager-btn', tLabel('prevPage'), () => {
             if (pui.page > 0) {
               pui.page -= 1;
-              renderWindow();
+              renderWindow(false);
             }
           });
           prevBtn.disabled = pui.page === 0;
           const nextBtn = button('pg-pager-btn', tLabel('nextPage'), () => {
             if (pui.page < maxPage) {
               pui.page += 1;
-              renderWindow();
+              renderWindow(false);
             }
           });
           nextBtn.disabled = pui.page >= maxPage;
@@ -1368,14 +1398,14 @@ function redrawEquation() {
         search.oninput = () => {
           pui.query = search.value;
           pui.page = 0;
-          renderWindow();
+          renderWindow(false);
         };
         sortSel.onchange = () => {
           pui.sort = sortSel.value;
           pui.page = 0;
-          renderWindow();
+          renderWindow(false);
         };
-        renderWindow();
+        renderWindow(true);
         explorer.append(tools, listBox, pager);
         children.push(explorer);
       }
@@ -1388,7 +1418,7 @@ function redrawEquation() {
       const sumCard = el('div', 'pg-eq-card is-summary');
       const countText = new Intl.NumberFormat(lang).format(eq.contributors.length);
       sumCard.append(
-        el('span', 'pg-eq-kicker', `${countText} ${tLabel('linesTotal')}`),
+        el('span', 'pg-eq-kicker', `${countText} ${tLabel('itemsTotal')}`),
         el('span', 'pg-eq-val', moneyFmt(eq.expectedValue, eq.unit)),
       );
       flow.append(sumCard);
@@ -1483,7 +1513,9 @@ function revealCard() {
 
 function activate(i, j = -1, jump = false) {
   const v = state.view.issues[i];
-  const fromProof = document.activeElement?.closest('.pg-eq-flow');
+  const fromFlow = Boolean(document.activeElement?.closest('.pg-eq-flow'));
+  const fromSuspects = Boolean(document.activeElement?.closest('.pg-suspects'));
+  const fromExplorer = Boolean(document.activeElement?.closest('.pg-line-explorer'));
   Object.assign(state, { activeIndex: i, activeRuleId: v.id, activeContributorIndex: j });
   if (jump && state.mode !== 'developer') {
     state.mode = 'developer';
@@ -1491,7 +1523,11 @@ function activate(i, j = -1, jump = false) {
   }
   selectTab(small.matches && jump ? 'xml' : 'diagnostics');
   redrawEquation();
-  if (fromProof && !small.matches) all('.pg-eq-card.is-focused')[0]?.focus({ preventScroll: true });
+  if (!small.matches) {
+    if (fromFlow) all('.pg-eq-card.is-focused')[0]?.focus({ preventScroll: true });
+    else if (fromSuspects) all('.pg-suspect-row.is-focused')[0]?.focus({ preventScroll: true });
+    else if (fromExplorer) all('.pg-line-row.is-focused')[0]?.focus({ preventScroll: true });
+  }
   all('.pg-line-row.is-focused')[0]?.scrollIntoView({ block: 'nearest' });
   focusNote();
   decorate();

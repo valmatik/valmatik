@@ -448,7 +448,7 @@ try {
       const qty = i === 1450 ? '2' : i === 400 ? '-1' : '1';
       const price = i === 1450 ? '25.00' : i === 1000 ? '50.00' : i === 400 ? '15.00' : '10.00';
       const net = i === 1450 ? '120.00' : i === 1000 ? '50.00' : i === 400 ? '-15.00' : '10.00';
-      const pct = i % 2 === 0 ? '20.00' : '10.00';
+      const pct = i % 2 === 0 ? (i % 4 === 0 ? '20.00' : '20') : '10.00';
       const name = i === 1450 ? 'Broken Bundle' : i === 1000 ? 'Delta Match Fee' : `Line Item ${i}`;
       lines.push(
         `<cac:InvoiceLine><cbc:ID>${i}</cbc:ID><cbc:InvoicedQuantity unitCode="C62">${qty}</cbc:InvoicedQuantity><cbc:LineExtensionAmount currencyID="EUR">${net}</cbc:LineExtensionAmount><cac:Item><cbc:Name>${name}</cbc:Name><cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>${pct}</cbc:Percent><cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory></cac:Item><cac:Price><cbc:PriceAmount currencyID="EUR">${price}</cbc:PriceAmount></cac:Price></cac:InvoiceLine>`,
@@ -465,12 +465,22 @@ try {
     assert((await loc('.pg-suspect-row').count()) >= 2);
     assert.equal(await loc('.pg-vat-chip').count(), 2);
     assert((await loc('#pg-panel-cells .pg-cell-row').count()) <= 300);
-    await loc('.pg-suspect-row').first().click();
+    await loc('.pg-suspect-row').first().focus();
+    await p.keyboard.press('Enter');
     assert.match(await note(), /BT-131.*Line/);
-    await loc('.pg-eq-card.is-summary').click();
+    assert(await p.evaluate(() => document.activeElement?.classList.contains('pg-suspect-row')));
+    await loc('.pg-eq-card.is-summary').focus();
+    await p.keyboard.press('Enter');
     await loc('.pg-line-explorer').waitFor();
+    assert(await p.evaluate(() => document.activeElement?.classList.contains('is-summary')));
+    const ctrlId = await loc('.pg-eq-card.is-summary').getAttribute('aria-controls');
+    assert.equal(await loc('.pg-line-explorer').getAttribute('id'), ctrlId);
+    assert.equal(await loc('.pg-line-sort').getAttribute('aria-label'), ui.sortBy.en);
     assert.equal(await loc('.pg-line-row').count(), 50);
     assert.match(await txt('.pg-pager-range'), /1–50 \/ 2,000/);
+    await loc('.pg-line-row').nth(2).focus();
+    await p.keyboard.press('Enter');
+    assert(await p.evaluate(() => document.activeElement?.classList.contains('pg-line-row')));
     await loc('.pg-pager-btn').last().click();
     assert.match(await txt('.pg-pager-range'), /51–100 \/ 2,000/);
     await loc('.pg-line-search').fill('Broken Bundle');

@@ -1278,5 +1278,45 @@
     "fr": "Aucune ligne correspondante",
     "pl": "Brak pasujących pozycji",
     "ar": "لا توجد بنود مطابقة"
+  },
+  "sortBy": {
+    "en": "Sort lines",
+    "tr": "Sıralama düzeni",
+    "de": "Positionen sortieren",
+    "fr": "Trier les lignes",
+    "pl": "Sortuj pozycje",
+    "ar": "ترتيب البنود"
+  },
+  "allowancesTotal": {
+    "en": "allowances",
+    "tr": "indirim",
+    "de": "Abschläge",
+    "fr": "remises",
+    "pl": "rabaty",
+    "ar": "خصومات"
+  },
+  "chargesTotal": {
+    "en": "charges",
+    "tr": "ek masraf",
+    "de": "Zuschläge",
+    "fr": "frais",
+    "pl": "opłaty",
+    "ar": "رسوم"
+  },
+  "vatItemsTotal": {
+    "en": "VAT categories",
+    "tr": "KDV kategorisi",
+    "de": "USt.-Kategorien",
+    "fr": "catégories de TVA",
+    "pl": "kategorie VAT",
+    "ar": "فئات الضريبة"
+  },
+  "itemsTotal": {
+    "en": "items",
+    "tr": "öğe",
+    "de": "Einträge",
+    "fr": "éléments",
+    "pl": "elementy",
+    "ar": "عناصر"
   }
 }

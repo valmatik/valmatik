@@ -35,6 +35,11 @@ def browser_exports(b, wire=False):
         size,p=read(b,p+1)
         body=b[p:p+size]
         p+=size
+        if tag==0:
+            nlen,ni=read(body,0)
+            sec_name=body[ni:ni+nlen].decode('utf-8','replace')
+            if sec_name in ('name','producers'):
+                continue
         if tag==7:
             count,i=read(body,0)
             keep=bytearray()

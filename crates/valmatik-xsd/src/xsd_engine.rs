@@ -619,9 +619,9 @@ impl CompiledXsdSchema {
 
     /// Validates an indexed XML document against the compiled multi-file XSD 1.0 schema.
     pub fn validate_document(&self, raw: &[u8], tape: &DocumentTape) -> Vec<RichViolation> {
-        let mut out = Vec::new();
+        let mut out = XsdOut::default();
         if tape.is_empty() {
-            return out;
+            return out.violations;
         }
         let root_local = String::from_utf8_lossy(tape.local_name_slice(raw, 0)).into_owned();
         let root_ns = tape.lookup_ns_uri(tape.ns_hashes[0]).to_string();
@@ -630,7 +630,8 @@ impl CompiledXsdSchema {
         let root_decl = if let Some(d) = self.root_elements.get(&exact_key) {
             d
         } else if let Some(keys) = self.root_by_local.get(&root_local) {
-            out.push(self.make_violation(
+            self.emit_violation(
+                    &mut out,
                     raw,
                     tape,
                     0,
@@ -642,10 +643,11 @@ impl CompiledXsdSchema {
                     Some(format!("<{} xmlns=\"{}\">", root_local, root_ns)),
                     keys.first().map(|k| format!("<{} xmlns=\"{}\">", k.local, k.ns)),
                     Vec::new(),
-                ));
-            return out;
+                );
+            return out.violations;
         } else {
-            out.push(self.make_violation(
+            self.emit_violation(
+                &mut out,
                 raw,
                 tape,
                 0,
@@ -657,12 +659,12 @@ impl CompiledXsdSchema {
                 Some(root_local),
                 None,
                 Vec::new(),
-            ));
-            return out;
+            );
+            return out.violations;
         };
 
         self.validate_element(raw, tape, 0, root_decl, &mut out);
-        out
+        out.violations
     }
 
     // Resolve an instance QName against the nearest in-scope declaration.
@@ -764,12 +766,13 @@ impl CompiledXsdSchema {
         tape: &DocumentTape,
         elem_idx: usize,
         decl: &ElementDecl,
-        out: &mut Vec<RichViolation>,
+        out: &mut XsdOut,
     ) {
         if let Some(ref fixed_val) = decl.fixed {
             let actual = tape.element_string_value(raw, elem_idx);
             if actual.trim() != fixed_val.trim() {
-                out.push(self.make_violation(
+                self.emit_violation(
+                    out,
                     raw,
                     tape,
                     elem_idx,
@@ -781,7 +784,7 @@ impl CompiledXsdSchema {
                     Some(actual.into_owned()),
                     Some(fixed_val.clone()),
                     Vec::new(),
-                ));
+                );
             }
         }
 
@@ -794,7 +797,8 @@ impl CompiledXsdSchema {
                 actual.as_ref().unwrap_or(&decl.type_ref),
                 out,
             ),
-            Err(reason) => out.push(self.make_violation(
+            Err(reason) => self.emit_violation(
+                out,
                 raw,
                 tape,
                 elem_idx,
@@ -803,7 +807,7 @@ impl CompiledXsdSchema {
                 None,
                 None,
                 vec![],
-            )),
+            ),
         }
     }
 
@@ -814,7 +818,7 @@ impl CompiledXsdSchema {
         idx: usize,
         allowed: &[&AttrDecl],
         simple: bool,
-        out: &mut Vec<RichViolation>,
+        out: &mut XsdOut,
     ) {
         let span = &tape.spans[idx];
         let first = span.attr_first as usize;
@@ -837,7 +841,8 @@ impl CompiledXsdSchema {
                 "XSD-UNDECLARED-ATTRIBUTE"
             };
             let name = String::from_utf8_lossy(tape.attr_qname(raw, ai));
-            out.push(self.make_violation(
+            self.emit_violation(
+                out,
                 raw,
                 tape,
                 idx,
@@ -846,7 +851,7 @@ impl CompiledXsdSchema {
                 Some(name.into_owned()),
                 None,
                 vec![],
-            ));
+            );
         }
     }
 
@@ -857,14 +862,15 @@ impl CompiledXsdSchema {
         elem_idx: usize,
         elem_name: &str,
         tref: &TypeRef,
-        out: &mut Vec<RichViolation>,
+        out: &mut XsdOut,
     ) {
         if matches!(tref, TypeRef::InlineSimple(_))
             || matches!(tref,TypeRef::Named(key) if (key.ns==XSD_NS && key.local!="anyType") || self.simple_types.contains_key(key))
         {
             self.check_attributes(raw, tape, elem_idx, &[], true, out);
             if tape.spans[elem_idx].first_child != NO_NODE {
-                out.push(self.make_violation(
+                self.emit_violation(
+                    out,
                     raw,
                     tape,
                     elem_idx,
@@ -873,7 +879,7 @@ impl CompiledXsdSchema {
                     None,
                     None,
                     vec![],
-                ));
+                );
             }
         }
         match tref {
@@ -881,7 +887,8 @@ impl CompiledXsdSchema {
             TypeRef::InlineSimple(st) => {
                 let val = tape.element_string_value(raw, elem_idx);
                 for (code, reason, expected) in self.check_simple_def(st, &val) {
-                    out.push(self.make_violation(
+                    self.emit_violation(
+                        out,
                         raw,
                         tape,
                         elem_idx,
@@ -890,7 +897,7 @@ impl CompiledXsdSchema {
                         Some(val.to_string()),
                         expected,
                         Vec::new(),
-                    ));
+                    );
                 }
             }
             TypeRef::InlineComplex(ct) => {
@@ -902,7 +909,8 @@ impl CompiledXsdSchema {
                     if let Err((code, reason, expected)) =
                         check_builtin_primitive(&qkey.local, &val)
                     {
-                        out.push(self.make_violation(
+                        self.emit_violation(
+                            out,
                             raw,
                             tape,
                             elem_idx,
@@ -911,12 +919,13 @@ impl CompiledXsdSchema {
                             Some(val.to_string()),
                             expected,
                             Vec::new(),
-                        ));
+                        );
                     }
                 } else if let Some(st) = self.simple_types.get(qkey) {
                     let val = tape.element_string_value(raw, elem_idx);
                     for (code, reason, expected) in self.check_simple_def(st, &val) {
-                        out.push(self.make_violation(
+                        self.emit_violation(
+                            out,
                             raw,
                             tape,
                             elem_idx,
@@ -928,7 +937,7 @@ impl CompiledXsdSchema {
                             Some(val.to_string()),
                             expected,
                             Vec::new(),
-                        ));
+                        );
                     }
                 } else if let Some(ct) = self.complex_types.get(qkey) {
                     self.validate_complex_def(raw, tape, elem_idx, elem_name, ct, out);
@@ -987,7 +996,7 @@ impl CompiledXsdSchema {
         elem_idx: usize,
         elem_name: &str,
         ct: &ComplexTypeDef,
-        out: &mut Vec<RichViolation>,
+        out: &mut XsdOut,
     ) {
         let mut all_attrs = Vec::new();
         let mut particles = Vec::new();
@@ -1004,7 +1013,8 @@ impl CompiledXsdSchema {
         for ad in &all_attrs {
             if let Some(ai) = tape.get_attr_by_local_hash(elem_idx, ad.local_hash) {
                 if ad.prohibited {
-                    out.push(self.make_violation(
+                    self.emit_violation(
+                        out,
                         raw,
                         tape,
                         elem_idx,
@@ -1016,13 +1026,14 @@ impl CompiledXsdSchema {
                         Some(format!("@{}", ad.name)),
                         None,
                         Vec::new(),
-                    ));
+                    );
                     continue;
                 }
                 let aval = tape.attr_string_value(raw, ai);
                 if let Some(ref fx) = ad.fixed {
                     if aval.trim() != fx.trim() {
-                        out.push(self.make_violation(
+                        self.emit_violation(
+                            out,
                             raw,
                             tape,
                             elem_idx,
@@ -1034,13 +1045,14 @@ impl CompiledXsdSchema {
                             Some(aval.into_owned()),
                             Some(fx.clone()),
                             Vec::new(),
-                        ));
+                        );
                         continue;
                     }
                 }
                 self.validate_attr_type(raw, tape, elem_idx, &ad.name, &aval, &ad.type_ref, out);
             } else if ad.required {
-                out.push(self.make_violation(
+                self.emit_violation(
+                    out,
                     raw,
                     tape,
                     elem_idx,
@@ -1052,14 +1064,15 @@ impl CompiledXsdSchema {
                     None,
                     Some(format!("@{}=\"...\"", ad.name)),
                     vec![format!("@{}", ad.name)],
-                ));
+                );
             }
         }
 
         // 2. If simpleContent extension, validate text value against simple base!
         if let Some(sb) = simple_base {
             if tape.spans[elem_idx].first_child != NO_NODE {
-                out.push(self.make_violation(
+                self.emit_violation(
+                    out,
                     raw,
                     tape,
                     elem_idx,
@@ -1068,11 +1081,12 @@ impl CompiledXsdSchema {
                     None,
                     None,
                     vec![],
-                ));
+                );
             }
             let val = tape.element_string_value(raw, elem_idx);
             for (code, reason, expected) in self.check_named_simple(sb, &val) {
-                out.push(self.make_violation(
+                self.emit_violation(
+                    out,
                     raw,
                     tape,
                     elem_idx,
@@ -1081,7 +1095,7 @@ impl CompiledXsdSchema {
                     Some(val.to_string()),
                     expected,
                     Vec::new(),
-                ));
+                );
             }
             return;
         }
@@ -1090,7 +1104,8 @@ impl CompiledXsdSchema {
             && tape.spans[elem_idx].first_child == NO_NODE
             && !tape.element_string_value(raw, elem_idx).trim().is_empty()
         {
-            out.push(self.make_violation(
+            self.emit_violation(
+                out,
                 raw,
                 tape,
                 elem_idx,
@@ -1099,7 +1114,7 @@ impl CompiledXsdSchema {
                 None,
                 None,
                 vec![],
-            ));
+            );
         }
         // 3. Collect direct child element indices
         let mut children = Vec::new();
@@ -1113,7 +1128,8 @@ impl CompiledXsdSchema {
             if !children.is_empty() {
                 let cname =
                     String::from_utf8_lossy(tape.local_name_slice(raw, children[0])).into_owned();
-                out.push(self.make_violation(
+                self.emit_violation(
+                    out,
                     raw,
                     tape,
                     children[0],
@@ -1125,7 +1141,7 @@ impl CompiledXsdSchema {
                     Some(cname),
                     Some("empty content".into()),
                     Vec::new(),
-                ));
+                );
             }
             return;
         }
@@ -1158,7 +1174,8 @@ impl CompiledXsdSchema {
                     let bad_name =
                         String::from_utf8_lossy(tape.local_name_slice(raw, bad_idx)).into_owned();
                     let expected_tags = self.expected_first_tags(root_particle);
-                    out.push(self.make_violation(
+                    self.emit_violation(
+                        out,
                         raw,
                         tape,
                         bad_idx,
@@ -1174,7 +1191,7 @@ impl CompiledXsdSchema {
                             Some(expected_tags.join(" | "))
                         },
                         Vec::new(),
-                    ));
+                    );
                 }
                 for (child_idx, child_decl) in matched_bindings {
                     self.validate_element(raw, tape, child_idx, child_decl, out);
@@ -1206,7 +1223,8 @@ impl CompiledXsdSchema {
                         missing.join(", ")
                     )
                 };
-                out.push(self.make_violation(
+                self.emit_violation(
+                    out,
                     raw,
                     tape,
                     target_node,
@@ -1223,7 +1241,7 @@ impl CompiledXsdSchema {
                         Some(missing.join(", "))
                     },
                     missing,
-                ));
+                );
                 // Still validate any successfully bound prefix children so all datatype errors surface in 1 pass!
                 for (child_idx, child_decl) in matched_bindings {
                     self.validate_element(raw, tape, child_idx, child_decl, out);
@@ -1240,7 +1258,7 @@ impl CompiledXsdSchema {
         attr_name: &str,
         val: &str,
         tref: &TypeRef,
-        out: &mut Vec<RichViolation>,
+        out: &mut XsdOut,
     ) {
         let res = match tref {
             TypeRef::AnyType => vec![],
@@ -1253,7 +1271,8 @@ impl CompiledXsdSchema {
             )],
         };
         for (code, reason, expected) in res {
-            out.push(self.make_violation(
+            self.emit_violation(
+                out,
                 raw,
                 tape,
                 elem_idx,
@@ -1262,7 +1281,7 @@ impl CompiledXsdSchema {
                 Some(val.to_string()),
                 expected,
                 Vec::new(),
-            ));
+            );
         }
     }
 
@@ -1728,8 +1747,9 @@ impl CompiledXsdSchema {
     }
 
     #[allow(clippy::too_many_arguments)]
-    fn make_violation(
+    fn emit_violation(
         &self,
+        out: &mut XsdOut,
         raw: &[u8],
         tape: &DocumentTape,
         node_idx: usize,
@@ -1738,15 +1758,30 @@ impl CompiledXsdSchema {
         actual_value: Option<String>,
         expected_value: Option<String>,
         missing_elements: Vec<String>,
-    ) -> RichViolation {
+    ) {
+        let li = out
+            .lines
+            .get_or_insert_with(|| crate::location::LineIndex::build(raw));
         let (svrl_loc, pretty_loc) = tape.build_svrl_and_pretty_xpath(raw, node_idx);
-        let (line, end_line, column, snippet) = tape.locate_span_details(raw, node_idx);
+        let (line, end_line, column, snippet) = li.locate_details(raw, tape, node_idx);
         let matched_tag = String::from_utf8_lossy(tape.qname_slice(raw, node_idx)).into_owned();
-        RichViolation {
-            spans: crate::Locations::capture(raw,tape,node_idx,match id {
+        let spans = crate::Locations::capture_with_index(
+            raw,
+            tape,
+            node_idx,
+            match id {
                 "XSD-SIMPLE-ATTRIBUTE" | "XSD-UNDECLARED-ATTRIBUTE" => actual_value.as_deref(),
-                _ => message.split_once("Attribute '@").and_then(|(_,s)|s.split_once('\'')).map(|x|x.0),
-            },&[],!missing_elements.is_empty()),
+                _ => message
+                    .split_once("Attribute '@")
+                    .and_then(|(_, s)| s.split_once('\''))
+                    .map(|x| x.0),
+            },
+            &[],
+            !missing_elements.is_empty(),
+            li,
+        );
+        out.violations.push(RichViolation {
+            spans,
             source: self.source_label.clone(),
             layer_key: String::from("xsd"),
             id: id.to_string(),
@@ -1765,8 +1800,14 @@ impl CompiledXsdSchema {
             expected_value,
             missing_elements,
             formula_hint: None,
-        }
+        });
     }
+}
+
+#[derive(Default)]
+struct XsdOut {
+    violations: Vec<RichViolation>,
+    lines: Option<crate::location::LineIndex>,
 }
 
 fn apply_whitespace(s: &str, mode: WhiteSpaceMode) -> String {

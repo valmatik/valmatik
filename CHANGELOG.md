@@ -19,6 +19,9 @@ All notable changes to the ValMatik Open-Core Community Edition are documented i
 - **X-Ray dialog**: Open a local inspector from the playground, follow a root cause to its XML lines, and compare signed terms with the invoice total. The new language picker starts with the first supported browser language.
 
 ### Changed
+- Stripped non-runtime `custom:name` and `custom:producers` metadata sections from WebAssembly exports in `tools/offline_xray.py`, shrinking browser `valmatik.wasm` by ~518 KB (~33%) and reducing standalone offline X-Ray HTML size by ~690 KB while preserving `#![forbid(unsafe_code)]`.
+- Content-hashed all immutable `/assets/*.css` and `/assets/*.js` URLs across generated static HTML pages in `web/build.js` and `web/seo.js`.
+- Bundled `LICENSE` inside all four workspace crates, inlined self-contained fixtures in `crates/valmatik/tests/xray_blame_suite.rs`, excluded workspace-fixture tests from the `valmatik` crate tarball, and verified extracted `.crate` tarballs compile and pass tests offline in CI.
 - Updated CI to build the `wasm32` target with `--profile browser` and cache `target/parity-tools` with `actions/cache@v6`.
 - Keep the active document when an example fails to load and queue files dropped before the rule packs are ready.
 - Updated the 90-second launch film, captions and transcript with local processing, benchmark scope, X-Ray file handling and the PINT-SG rule ordering example.
@@ -30,6 +33,8 @@ All notable changes to the ValMatik Open-Core Community Edition are documented i
 - Updated CI and release workflows to Node 24 actions.
 
 ### Fixed
+- Lazily shared a single `O(B + V log L)` `LineIndex` per validation pass in `crates/valmatik-rules/src/schematron.rs`, `crates/valmatik-xsd/src/xsd_engine.rs`, and all proof builders in `crates/valmatik/src/xray_math.rs`, deduplicated the proof cascade DAG lookup to `O(V)`, and pre-indexed attribute spans in `crates/valmatik/src/xray.rs` to keep multi-violation 2,000-line invoices linear.
+- Restored keyboard focus on large-invoice X-Ray disclosure, suspect, and line-row activations (`aria-controls`, cached term indexing, page sync), added localized `sortBy` ARIA and term-aware summary labels in six languages, and normalized VAT rate percentages (`19` == `19.00`) in `xray_math.rs`.
 - Avoided wrapping already root-anchored parenthesized union Schematron contexts (such as `(/Invoice | /CreditNote)[$flag]`) with a redundant `//` descendant scan in `crates/valmatik-rules/src/schematron.rs`, eliminating `O(N²)` re-evaluation on large invoices (e.g., 2,000-line Peppol BIS 3.0 validation dropped from ~1.58 s to ~157 ms).
 - Fixed bytecode VM edge cases in `crates/valmatik-rules/src/cpu.rs`: excluded positional predicates (`//tag[1]` and unions `a/(b[1] | c)`) from global bucket/single-pick fast paths, fixed `Op::IsNan` boolean coercion so `number(true())` evaluates to `1` instead of `NaN`, and intercepted `u:checkSEOrgnr` before user-defined function fallback.
 - Honor type families in `index-of`, XML whitespace in token functions, negative infinity in `subsequence`, and atomic focus in `has-children()`. The tolerant evaluator returns false for atomic focus where Saxon raises XPTY0004.

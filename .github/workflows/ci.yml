@@ -29,8 +29,20 @@ jobs:
       - name: Verify wasm32-unknown-unknown browser profile compilation
         run: cargo build --locked --profile browser --lib --target wasm32-unknown-unknown --no-default-features --features safe-only
 
-      - name: Verify crates.io package dry-run
-        run: cargo package --workspace --locked --no-verify --allow-dirty
+      - name: Verify crates.io package tarballs, bundled LICENSE, and standalone compilation
+        run: |
+          cargo package --locked -p valmatik-tape
+          cargo package --workspace --locked --no-verify
+          for crate in valmatik-tape valmatik-xsd valmatik-rules valmatik; do
+            cargo package --locked -p "$crate" --list | grep -qx "LICENSE"
+          done
+          rm -rf target/pkg-verify && mkdir -p target/pkg-verify
+          for crate in valmatik-tape valmatik-xsd valmatik-rules valmatik; do
+            tar -xzf "target/package/${crate}-1.0.0.crate" -C target/pkg-verify
+          done
+          printf '\n[workspace]\n\n[patch.crates-io]\nvalmatik-tape = { path = "../valmatik-tape-1.0.0" }\nvalmatik-xsd = { path = "../valmatik-xsd-1.0.0" }\nvalmatik-rules = { path = "../valmatik-rules-1.0.0" }\n' >> target/pkg-verify/valmatik-1.0.0/Cargo.toml
+          cargo test --offline --manifest-path target/pkg-verify/valmatik-1.0.0/Cargo.toml
+          rm -rf target/pkg-verify
 
       - name: Verify Open-Core boundary, i18n rule catalogs, LSP, X-Ray CLI, rule prover, and artifact digests
         run: |

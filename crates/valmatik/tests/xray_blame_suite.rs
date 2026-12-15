@@ -4,8 +4,36 @@
 
 use valmatik::{CompiledLayer, SourceSpan, ValMatikPipeline, xray::inspect};
 
-const XML: &[u8] = include_bytes!("../../../examples/xray/invoice.xml");
-const RULE: &[u8] = include_bytes!("../../../examples/xray/total.sch");
+const XML: &[u8] = br#"<?xml version="1.0" encoding="UTF-8"?>
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
+ xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+ xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+  <cbc:ID>INV-2048</cbc:ID>
+  <cbc:IssueDate>2026-12-15</cbc:IssueDate>
+  <cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
+  <cac:InvoiceLine>
+    <cbc:ID>1</cbc:ID>
+    <cbc:LineExtensionAmount currencyID="EUR">60.00</cbc:LineExtensionAmount>
+  </cac:InvoiceLine>
+  <cac:InvoiceLine>
+    <cbc:ID>2</cbc:ID>
+    <cbc:LineExtensionAmount currencyID="EUR">40.00</cbc:LineExtensionAmount>
+  </cac:InvoiceLine>
+  <cac:LegalMonetaryTotal>
+    <cbc:LineExtensionAmount currencyID="EUR">150.00</cbc:LineExtensionAmount>
+  </cac:LegalMonetaryTotal>
+</Invoice>"#;
+const RULE: &[u8] = br#"<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright (c) 2025-2026 Can Matik. SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<schema xmlns="http://purl.oclc.org/dsdl/schematron" queryBinding="xslt2">
+ <title>Invoice net reconciliation</title>
+ <ns prefix="cbc" uri="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"/>
+ <ns prefix="cac" uri="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"/>
+ <ns prefix="xs" uri="http://www.w3.org/2001/XMLSchema"/>
+ <pattern id="Totals"><rule context="cac:LegalMonetaryTotal">
+ <assert id="BR-CO-10" flag="fatal" test="xs:decimal(cbc:LineExtensionAmount) = sum(//cac:InvoiceLine/cbc:LineExtensionAmount)">Net total must equal the sum of the invoice lines.</assert>
+ </rule></pattern>
+</schema>"#;
 
 fn pipeline(rule: &[u8]) -> ValMatikPipeline {
     let mut p = ValMatikPipeline::new("lab");
@@ -338,4 +366,82 @@ xmlns:cbc=\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2
     let dp = drift_res.proofs.iter().find(|p| p.violation_id == "BR-CO-10").unwrap();
     assert!(dp.rounding_drift);
     assert!(drift_res.json().contains("\"roundingDrift\":true"));
+}
+
+#[test]
+fn large_2000_line_all_failing_r120_is_linear_and_normalizes_vat_rates() {
+    let sch = br#"<schema xmlns="http://purl.oclc.org/dsdl/schematron">
+      <ns prefix="cac" uri="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"/>
+      <ns prefix="cbc" uri="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"/>
+      <pattern>
+        <rule context="cac:LegalMonetaryTotal">
+          <assert id="BR-CO-10" flag="fatal" test="xs:decimal(cbc:LineExtensionAmount) = sum(../cac:InvoiceLine/xs:decimal(cbc:LineExtensionAmount))">BR-CO-10</assert>
+        </rule>
+        <rule context="cac:InvoiceLine">
+          <assert id="PEPPOL-EN16931-R120" flag="fatal" test="xs:decimal(cbc:LineExtensionAmount) = xs:decimal(cbc:InvoicedQuantity) * xs:decimal(cac:Price/cbc:PriceAmount)">R120</assert>
+        </rule>
+      </pattern>
+    </schema>"#;
+
+    let mut xml = String::with_capacity(700_000);
+    xml.push_str(
+        "<Invoice xmlns=\"urn:oasis:names:specification:ubl:schema:xsd:Invoice-2\" \
+xmlns:cac=\"urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2\" \
+xmlns:cbc=\"urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2\">\n\
+<cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>\n\
+<cac:LegalMonetaryTotal>\n\
+  <cbc:LineExtensionAmount currencyID=\"EUR\">10000.00</cbc:LineExtensionAmount>\n\
+</cac:LegalMonetaryTotal>\n",
+    );
+    // Every single one of the 2,000 lines fails R120 (qty 2 * price 5.00 = 10.00 != 11.00)
+    // and mixes "19" and "19.00" VAT percents to verify normalization merges them into one "S 19%" bucket.
+    for i in 1..=2000usize {
+        let pct = if i % 2 == 0 { "19.00" } else { "19" };
+        xml.push_str(&format!(
+            "<cac:InvoiceLine><cbc:ID>{i}</cbc:ID><cbc:InvoicedQuantity unitCode=\"C62\">2</cbc:InvoicedQuantity>\
+<cbc:LineExtensionAmount currencyID=\"EUR\">11.00</cbc:LineExtensionAmount>\
+<cac:Item><cbc:Name>Faulty {i}</cbc:Name><cac:ClassifiedTaxCategory><cbc:ID>S</cbc:ID><cbc:Percent>{pct}</cbc:Percent></cac:ClassifiedTaxCategory></cac:Item>\
+<cac:Price><cbc:PriceAmount currencyID=\"EUR\">5.00</cbc:PriceAmount></cac:Price></cac:InvoiceLine>\n"
+        ));
+    }
+    xml.push_str("</Invoice>\n");
+
+    let t0 = std::time::Instant::now();
+    let res = inspect(&pipeline(sch), xml.as_bytes()).unwrap();
+    let elapsed_ms = t0.elapsed().as_millis();
+    assert_eq!(res.report.violations.len(), 2001);
+    assert_eq!(res.proofs.len(), 2001);
+    let p10 = res.proofs.iter().find(|p| p.violation_id == "BR-CO-10").unwrap();
+    assert_eq!(p10.groups.len(), 1, "19 and 19.00 must normalize into one VAT group");
+    assert_eq!(p10.groups[0].key, "S 19%");
+    assert_eq!(p10.groups[0].count, 2000);
+    assert_eq!(p10.groups[0].sum, "22000.00");
+    assert!(!p10.root_cause);
+    assert_eq!(p10.caused_by, vec!["PEPPOL-EN16931-R120".to_string()]);
+    assert_eq!(p10.suspects.len(), 5);
+    assert!(p10.suspects.iter().all(|s| s.kind == "line_fault"));
+    assert!(
+        elapsed_ms < 5000,
+        "2,000-violation xray::inspect should remain linear (took {} ms)",
+        elapsed_ms
+    );
+}
+
+#[test]
+fn line_index_locate_details_matches_tape_across_crlf_utf8_and_vmt() {
+    use valmatik_tape::{simd_indexer::index_xml_into_tape, tape::DocumentTape};
+    use valmatik_xsd::location::LineIndex;
+
+    let xml = "<?xml version=\"1.0\"?>\r\n<doc>\r\n  <a id=\"1\">😀ç</a>\n  <b>\r\n    42\r\n  </b>\n</doc>\n";
+    let raw = xml.as_bytes();
+    let mut tape = DocumentTape::with_capacity(8);
+    index_xml_into_tape(raw, &mut tape).unwrap();
+    let idx = LineIndex::build(raw);
+    for node in 0..tape.len() {
+        assert_eq!(
+            idx.locate_details(raw, &tape, node),
+            tape.locate_span_details(raw, node),
+            "mismatch at node {node}"
+        );
+    }
 }

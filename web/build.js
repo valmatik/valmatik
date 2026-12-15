@@ -1,4 +1,4 @@
-import { publish, versionLauncher } from "./seo.js";
+import { publish, versionAssets, versionLauncher } from "./seo.js";
 import { createHash } from "node:crypto";
 import { mkdirSync, readdirSync } from "node:fs";
 import { build } from "esbuild";
@@ -66,13 +66,19 @@ const { metafile } = await build({
   legalComments: "inline",
 });
 // Report compatibility chunks outside the publish directory. Cached launchers still need them.
-const launcherRevision = createHash("sha256").update(readFileSync(path("assets/playground.js"))).digest("hex").slice(0, 16);
+const hash16 = (file) => createHash("sha256").update(readFileSync(file)).digest("hex").slice(0, 16);
+const assetFiles = readdirSync(path("assets")).filter((file) => /\.(?:css|js)$/.test(file) && !/^xray-.+\.js$/.test(file)).sort();
+const assetRevisions = Object.fromEntries(assetFiles.map((file) => [file, hash16(path("assets/" + file))]));
+const launcherRevision = assetRevisions["playground.js"];
 const outputs = Object.keys(metafile.outputs).map((file) => basename(file)).sort();
 const retained = readdirSync(path("assets"))
   .filter((file) => /^xray-.+\.js$/.test(file) && !outputs.includes(file))
   .sort();
 mkdirSync("../target", { recursive: true });
-writeFileSync("../target/xray-assets.json", JSON.stringify({ launcherRevision, wasmRevision, outputs, retained }, null, 2) + "\n");
+writeFileSync(
+  "../target/xray-assets.json",
+  JSON.stringify({ launcherRevision, wasmRevision, assetRevisions, outputs, retained }, null, 2) + "\n",
+);
 console.log("Retained X-Ray chunks outside this build:", retained);
 copyFileSync(
   "node_modules/pdfjs-dist/build/pdf.worker.min.mjs",
@@ -93,7 +99,12 @@ for (const loc of ["en", "tr", "de", "fr", "pl", "ar"]) {
 copyFileSync("chapters.vtt", path("assets/chapters.vtt"));
 mkdirSync(path("docs"), { recursive: true });
 if (process.env.SKIP_SEO_PUBLISH !== "1") {
-  publish(read, (file, content) => writeFileSync(path(file), content), catalog, launcherRevision);
+  publish(read, (file, content) => writeFileSync(path(file), content), catalog, assetRevisions);
 } else {
-  writeFileSync(path("index.html"), versionLauncher(page, launcherRevision));
+  writeFileSync(path("index.html"), versionAssets(versionLauncher(page, launcherRevision), assetRevisions));
+  for (const extra of ["docs/index.html", "404.html"]) {
+    if (existsSync(path(extra))) {
+      writeFileSync(path(extra), versionAssets(read(path(extra)), assetRevisions));
+    }
+  }
 }
