@@ -16,6 +16,7 @@ ValMatik Community Edition (`Apache-2.0 OR MIT`) is a 4-crate **zero-external-Ru
 2. **100% English** across code, docs, tests, comments, and UI.
 3. **Zero real customer PII** in fixtures or tests — synthetic `CC0-1.0` or verified redistributable official samples only.
 4. **Permissive rules only:** `rules/` may only contain redistributable open standards (`CEN EN 16931`, `OpenPeppol BIS`). See `docs/ARTIFACT_LICENSES.md`.
+5. **Public Changelog Discipline:** Every user-facing feature, engine fix, or release PR must add a concise English entry under `## [Unreleased]` in `CHANGELOG.md` (Keep-a-Changelog format: `Added`, `Changed`, `Fixed`). Keep internal or commercial notes strictly out of this repository.
 
 ## 2. Research-First Protocol for `web/` & Tooling
 

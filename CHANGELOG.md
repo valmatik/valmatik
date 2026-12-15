@@ -2,6 +2,17 @@
 
 All notable changes to the ValMatik Open-Core Community Edition are documented in this file.
 
+## [Unreleased]
+
+### Added
+- **X-Ray v2 Arithmetic Proof & Root-Cause Cascade DAG (`crates/valmatik/src/xray_math.rs`)**: Read-only 128-bit base-10 arithmetic proof trees for `BR-CO-10`–`BR-CO-17`, `BR-S-09`, `PEPPOL-EN16931-R120`, and `ibr-co-10`–`17` across UBL 2.1 and UN/CEFACT CII D16B, showing signed terms, absent `0.00` terms (`BT-107`, `BT-108`), exact computed totals, signed delta, and root-cause vs. cascaded rule dependency grouping.
+- **Complete 164-Term CEN EN 16931 Business Term Registry (`crates/valmatik/src/bt_registry.json`)**: Maps all `BT-1`–`BT-165` fields across `BG-0`–`BG-32` for UBL `Invoice`, UBL `CreditNote`, and CII D16B (including attribute-bound BTs such as `BT-130`, `BT-150`, and `BT-125`), with 6-language labels and searchable populated/missing inspection.
+- **2-Tier Multi-Language Rule Explainer (`web/rule_explainer.js`, `web/i18n/rules.*.json`, `tools/audit_rule_i18n.py`)**: Deterministic 6-language explanations for structural/decimal/codelist rules paired with curated semantic rule catalogs (`en`, `tr`, `de`, `fr`, `pl`, `ar`) verified in CI.
+- **Calm 2-Bar X-Ray Browser Workbench (`web/workbench.html`, `web/workbench.css`, `web/playground.js`)**: Simplified 2-row controls using native Popover Export/Options menus, ARIA `tablist` panels, single-line inline editor badges, and safe local browser working-copy quick-fix previews while keeping the Rust engine strictly read-only.
+
+### Fixed
+- **XPath `u:slack(...)` RHS Blame Tracing (`crates/valmatik-rules/src/vm_expr.rs`)**: Preserved right-hand-side contributors when arithmetic tolerance assertions fail.
+
 ## [1.0.0] - 2026-12-15
 
 Initial public open-source release (`Apache-2.0 OR MIT`) of the 4-crate zero-dependency Rust 2024 and WebAssembly e-invoicing validation engine.
