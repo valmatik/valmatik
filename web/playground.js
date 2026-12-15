@@ -1071,9 +1071,11 @@ function focusNote() {
 function focusSpan(span, select) {
   const range = spanToRange(editor.state.doc, span);
   if (!range) return;
+  const pgRect = document.getElementById('playground')?.getBoundingClientRect();
+  const visible = Boolean(pgRect && pgRect.top < window.innerHeight && pgRect.bottom > 0);
   editor.dispatch({
     ...(select ? { selection: { anchor: range.from, head: range.to } } : {}),
-    effects: EditorView.scrollIntoView(range.from, { y: 'center' }),
+    ...(visible ? { effects: EditorView.scrollIntoView(range.from, { y: 'center' }) } : {}),
   });
 }
 function revealCard() {
