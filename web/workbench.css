@@ -788,6 +788,9 @@ details[open] > summary::before {
   border-radius: 7px;
   background: var(--surface);
 }
+#pg-root .pg-cell-row:has(.pg-info-btn) {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr) auto;
+}
 #pg-root .pg-cell-row.is-missing {
   color: var(--muted);
   border-style: dashed;
@@ -1140,6 +1143,15 @@ details[open] > summary::before {
   font-size: 12px;
   font-weight: 600;
   color: var(--accent);
+}
+.pg-snippet-bar .pg-copy-status.is-error {
+  color: var(--crimson);
+}
+.pg-plan-more {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-2, var(--text));
+  padding: 2px 8px;
 }
 .pg-xml-snippet {
   margin: 0;

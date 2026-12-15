@@ -516,6 +516,16 @@ try {
     await loc('.pg-repair-apply').first().click();
     await phase('valid');
 
+    // AUD-049 regression: 1-decimal XML values (336.9 in germany-xrechnung-ubl-valid.xml) apply cleanly!
+    const oneDecimal = xrBase.replace(
+      '<cbc:LineExtensionAmount currencyID="EUR">288.79</cbc:LineExtensionAmount>',
+      '<cbc:LineExtensionAmount currencyID="EUR">300.00</cbc:LineExtensionAmount>',
+    );
+    await upload('one-decimal-repair.xml', oneDecimal);
+    await phase('invalid');
+    await loc('.pg-repair-apply').first().click();
+    await phase('valid');
+
     // Reasoner Test 2: PaymentMeansCode = 59 (SEPA Direct Debit) -> Universal Field & XML Guide
     const sepa59 = xrBase.replace(
       /<cac:PaymentMeans>[\s\S]*?<\/cac:PaymentMeans>/,

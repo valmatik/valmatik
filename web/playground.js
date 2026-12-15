@@ -511,7 +511,7 @@ let worker;
 const pending = new Map();
 let seq = 0;
 function startWorker() {
-  worker = new Worker('/assets/validator.worker.js?v=9-' + __WASM_REVISION__, { type: 'module' });
+  worker = new Worker('/assets/validator.worker.js?v=' + __WORKER_REVISION__, { type: 'module' });
   worker.onmessage = ({ data }) => {
     const task = pending.get(data.id);
     if (!task) return;
@@ -540,11 +540,15 @@ function simulateEditsInWorker(edits) {
     if (!worker) startWorker();
     const id = ++seq;
     pending.set(id, { resolve, reject });
+    // Send exact WASM-aligned source (preserving CRLF if any) so byteStart/byteEnd match 1:1.
+    const docText = state.lastResult?.source && state.lastResult.source.replace(/\r\n/g, '\n') === text()
+      ? state.lastResult.source
+      : text();
     worker.postMessage({
       type: 'simulate',
       id,
       packId: pack().packId,
-      docText: text(),
+      docText,
       edits,
     });
   });
@@ -998,13 +1002,18 @@ function applyEdit(field, value) {
   return true;
 }
 
+function isSignedXmlSource(src) {
+  // Detect actual XMLDSig cryptographic signatures without false-positiving on unsigned UBL <cac:Signature> metadata.
+  return /http:\/\/www\.w3\.org\/2000\/09\/xmldsig#|<(?:\w[\w.-]*:)?(?:SignedInfo|SignatureValue)[\s>]/.test(src);
+}
+
 function canApplyFix(i) {
   const eq = state.view?.equations[i];
   if (
     !eq?.quickFixTarget ||
     state.view.report.profileMismatch ||
     state.file?.security ||
-    /<(?:[\w.-]+:)?Signature[\s>]/.test(text())
+    isSignedXmlSource(text())
   ) {
     return false;
   }
@@ -1016,41 +1025,47 @@ function canApplyPlan() {
     state.view &&
       !state.view.report.profileMismatch &&
       !state.file?.security &&
-      !/<(?:[\w.-]+:)?Signature[\s>]/.test(text()),
+      !isSignedXmlSource(text()),
   );
 }
 
 function applyMultiEdit(edits) {
   if (!canApplyPlan() || !Array.isArray(edits) || !edits.length) return false;
-  const source = text();
+  const doc = editor.state.doc;
+  const source = doc.toString();
   const encoder = new TextEncoder();
   const decoder = new TextDecoder('utf-8');
-  const bytes = encoder.encode(source);
+  let bytes = null;
   const sorted = [...edits].sort((a, b) => a.byteStart - b.byteStart);
   const changes = [];
-  let prevByte = 0;
-  let prevUtf16 = 0;
+  let prevTo = 0;
   for (const e of sorted) {
-    if (
-      e.byteStart < prevByte ||
-      e.byteEnd > bytes.length ||
-      e.byteStart > e.byteEnd ||
-      /[<>&\x00-\x1f]/.test(String(e.to))
-    ) {
+    if (/[<>&\x00-\x1f]/.test(String(e.to))) {
       alertUser(tLabel('invalid') + ' · ' + (e.bt || ''));
       return false;
     }
-    const gap = decoder.decode(bytes.subarray(prevByte, e.byteStart)).length;
-    const from = prevUtf16 + gap;
-    const spanStr = decoder.decode(bytes.subarray(e.byteStart, e.byteEnd));
-    const to = from + spanStr.length;
-    if (source.slice(from, to) !== e.from || /[<>&]/.test(spanStr)) {
+    let range = e.span ? spanToRange(doc, e.span) : null;
+    if (!range) {
+      if (!bytes) bytes = encoder.encode(source);
+      if (e.byteStart < 0 || e.byteEnd > bytes.length || e.byteStart > e.byteEnd) {
+        alertUser(tLabel('invalid') + ' · ' + (e.bt || ''));
+        return false;
+      }
+      const from = decoder.decode(bytes.subarray(0, e.byteStart)).length;
+      const to = from + decoder.decode(bytes.subarray(e.byteStart, e.byteEnd)).length;
+      range = { from, to };
+    }
+    if (range.from < prevTo || range.from > range.to || range.to > source.length) {
       alertUser(tLabel('invalid') + ' · ' + (e.bt || ''));
       return false;
     }
-    changes.push({ from, to, insert: String(e.to) });
-    prevByte = e.byteEnd;
-    prevUtf16 = to;
+    const slice = source.slice(range.from, range.to);
+    if (slice !== e.from || /[<>&]/.test(slice)) {
+      alertUser(tLabel('invalid') + ' · ' + (e.bt || ''));
+      return false;
+    }
+    changes.push({ from: range.from, to: range.to, insert: String(e.to) });
+    prevTo = range.to;
   }
   editor.dispatch({ changes });
   clearTimeout(timer);
@@ -1177,15 +1192,27 @@ function buildFieldGuideCard(code, view, { id = '', compact = false, onSelectCod
       const live = el('span', 'pg-copy-status', '');
       live.setAttribute('role', 'status');
       live.setAttribute('aria-live', 'polite');
+      let copyResetTimer = 0;
+      let copyPulse = false;
+      const announceCopy = (msg, isError = false) => {
+        clearTimeout(copyResetTimer);
+        copyPulse = !copyPulse;
+        live.classList.toggle('is-error', isError);
+        live.textContent = msg + (copyPulse ? '' : '\u00A0');
+        copyResetTimer = setTimeout(() => {
+          if (live.isConnected) {
+            live.textContent = '';
+            live.classList.remove('is-error');
+          }
+        }, 2200);
+      };
       const copyBtn = button('pg-btn pg-copy-xml', `⧉ ${tLabel('copyXml')}`, async () => {
         try {
+          if (!navigator.clipboard?.writeText) throw new Error('Clipboard unavailable');
           await navigator.clipboard.writeText(snippet);
-          live.textContent = tLabel('copied');
-          setTimeout(() => {
-            if (live.isConnected) live.textContent = '';
-          }, 2200);
+          announceCopy(tLabel('copied'), false);
         } catch {
-          live.textContent = tLabel('copied');
+          announceCopy(tLabel('copyFailed'), true);
         }
       });
       copyBtn.setAttribute('aria-label', `${tLabel('copyXml')} · ${code}`);
@@ -1778,6 +1805,11 @@ function redrawEquation() {
       edRow.append(edJump, diffVal);
       editsList.append(edRow);
     }
+    if (autoPlan.edits.length > 12) {
+      editsList.append(
+        el('div', 'pg-plan-more', `+${autoPlan.edits.length - 12} ${tLabel('moreEdits')}`),
+      );
+    }
     planCard.append(editsList);
 
     if (canApplyPlan()) {
@@ -1860,10 +1892,13 @@ function redrawEquation() {
           const active = pill.dataset.code === selectedCode;
           pill.classList.toggle('is-selected', active);
           pill.setAttribute('aria-expanded', String(active));
+          if (active) pill.setAttribute('aria-controls', guideId);
+          else pill.removeAttribute('aria-controls');
         }
         drawerSlot.replaceChildren();
+        let guideCard = null;
         if (selectedCode) {
-          const guideCard = buildFieldGuideCard(selectedCode, state.view, {
+          guideCard = buildFieldGuideCard(selectedCode, state.view, {
             id: guideId,
             onSelectCode: (nextCode) => {
               state.guideUI.set(guideKey, nextCode);
@@ -1874,7 +1909,12 @@ function redrawEquation() {
         }
         if (focusCode) {
           const matchPill = strip.querySelector(`.pg-bt-pill[data-code="${focusCode}"]`);
-          matchPill?.focus({ preventScroll: true });
+          if (matchPill) {
+            matchPill.focus({ preventScroll: true });
+          } else if (guideCard) {
+            guideCard.tabIndex = -1;
+            guideCard.focus({ preventScroll: true });
+          }
         }
       };
 
@@ -1898,7 +1938,6 @@ function redrawEquation() {
           },
         );
         pill.dataset.code = code;
-        pill.setAttribute('aria-controls', guideId);
         pill.setAttribute('aria-expanded', 'false');
         strip.append(pill);
       }
@@ -2285,26 +2324,35 @@ function renderFieldGroups(host, view, signed) {
       row.append(jump, input);
       if (bt && btRegistry) {
         const openKey = `p:${node}:${bt}`;
+        const slotId = `pg-fg-p-${node}-${bt}`;
         const guideSlot = el('div', 'pg-field-guide-slot');
         const infoBtn = button('pg-info-btn', 'ⓘ', () => {
           const isOpen = state.fieldGuideOpen.has(openKey);
           if (isOpen) {
             state.fieldGuideOpen.delete(openKey);
             guideSlot.replaceChildren();
+            infoBtn.removeAttribute('aria-controls');
           } else {
             state.fieldGuideOpen.add(openKey);
-            const gCard = buildFieldGuideCard(bt, view, { compact: true });
-            if (gCard) guideSlot.replaceChildren(gCard);
+            const gCard = buildFieldGuideCard(bt, view, { id: slotId, compact: true });
+            if (gCard) {
+              guideSlot.replaceChildren(gCard);
+              infoBtn.setAttribute('aria-controls', slotId);
+            }
           }
           infoBtn.setAttribute('aria-expanded', String(!isOpen));
         });
         infoBtn.setAttribute('aria-label', `${tLabel('fieldGuide')} · ${bt} ${label}`);
-        infoBtn.setAttribute('aria-expanded', String(state.fieldGuideOpen.has(openKey)));
+        const startOpen = state.fieldGuideOpen.has(openKey);
+        infoBtn.setAttribute('aria-expanded', String(startOpen));
         row.append(infoBtn);
         body.append(row, guideSlot);
-        if (state.fieldGuideOpen.has(openKey)) {
-          const gCard = buildFieldGuideCard(bt, view, { compact: true });
-          if (gCard) guideSlot.replaceChildren(gCard);
+        if (startOpen) {
+          const gCard = buildFieldGuideCard(bt, view, { id: slotId, compact: true });
+          if (gCard) {
+            guideSlot.replaceChildren(gCard);
+            infoBtn.setAttribute('aria-controls', slotId);
+          }
         }
       } else {
         body.append(row);
@@ -2329,26 +2377,35 @@ function renderFieldGroups(host, view, signed) {
       row.append(leftCol, pill);
       if (btRegistry) {
         const openKey = `m:${term.bt}`;
+        const slotId = `pg-fg-m-${term.bt}`;
         const guideSlot = el('div', 'pg-field-guide-slot');
         const infoBtn = button('pg-info-btn', 'ⓘ', () => {
           const isOpen = state.fieldGuideOpen.has(openKey);
           if (isOpen) {
             state.fieldGuideOpen.delete(openKey);
             guideSlot.replaceChildren();
+            infoBtn.removeAttribute('aria-controls');
           } else {
             state.fieldGuideOpen.add(openKey);
-            const gCard = buildFieldGuideCard(term.bt, view, { compact: true });
-            if (gCard) guideSlot.replaceChildren(gCard);
+            const gCard = buildFieldGuideCard(term.bt, view, { id: slotId, compact: true });
+            if (gCard) {
+              guideSlot.replaceChildren(gCard);
+              infoBtn.setAttribute('aria-controls', slotId);
+            }
           }
           infoBtn.setAttribute('aria-expanded', String(!isOpen));
         });
         infoBtn.setAttribute('aria-label', `${tLabel('fieldGuide')} · ${term.bt} ${label}`);
-        infoBtn.setAttribute('aria-expanded', String(state.fieldGuideOpen.has(openKey)));
+        const startOpen = state.fieldGuideOpen.has(openKey);
+        infoBtn.setAttribute('aria-expanded', String(startOpen));
         row.append(infoBtn);
         body.append(row, guideSlot);
-        if (state.fieldGuideOpen.has(openKey)) {
-          const gCard = buildFieldGuideCard(term.bt, view, { compact: true });
-          if (gCard) guideSlot.replaceChildren(gCard);
+        if (startOpen) {
+          const gCard = buildFieldGuideCard(term.bt, view, { id: slotId, compact: true });
+          if (gCard) {
+            guideSlot.replaceChildren(gCard);
+            infoBtn.setAttribute('aria-controls', slotId);
+          }
         }
       } else {
         body.append(row);
@@ -2641,7 +2698,7 @@ async function showEnvelope(rev, initial) {
     const details = await lib.inspectEnvelope(source, f, lang, tLabel);
     if (!active()) return;
     panel('security').replaceChildren(el('strong', '', tLabel('security')));
-    if (f.security || /<(?:[\w.-]+:)?Signature[\s>]/.test(source))
+    if (f.security || isSignedXmlSource(source))
       panel('security').append(el('p', '', tLabel('signed')));
     for (const [label, value] of details) {
       const row = el('p', '');
@@ -2657,8 +2714,8 @@ async function showEnvelope(rev, initial) {
 async function init() {
   localize();
   const [manifestRes, btRes] = await Promise.all([
-    fetch('/packs/ui_manifest.json?v=7'),
-    fetch('/packs/bt_registry.json?v=1').catch(() => null),
+    fetch('/packs/ui_manifest.json?v=' + __UI_MANIFEST_REVISION__),
+    fetch('/packs/bt_registry.json?v=' + __BT_REGISTRY_REVISION__).catch(() => null),
     ensureRuleCatalog(lang),
   ]);
   catalog = await manifestRes.json();

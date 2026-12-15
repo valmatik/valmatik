@@ -51,10 +51,29 @@ execFileSync(
   { cwd: "..", stdio: "inherit" },
 );
 const wasmRevision = createHash("sha256").update(readFileSync(path("wasm/valmatik.wasm"))).digest("hex").slice(0, 16);
-const { metafile } = await build({
+// Normalize CRLF -> LF when hashing text assets so Windows and Linux CI compute identical digests.
+const hash16 = (file) =>
+  createHash("sha256")
+    .update(readFileSync(file, "utf8").replace(/\r\n/g, "\n"))
+    .digest("hex")
+    .slice(0, 16);
+
+// Stage 1: Copy static packs & build worker + CSS first so playground embeds their exact content hashes.
+copyFileSync(
+  "../crates/valmatik/src/ui_manifest.json",
+  path("packs/ui_manifest.json"),
+);
+copyFileSync(
+  "../crates/valmatik/src/bt_registry.json",
+  path("packs/bt_registry.json"),
+);
+const uiManifestRevision = hash16(path("packs/ui_manifest.json"));
+const btRegistryRevision = hash16(path("packs/bt_registry.json"));
+
+const workerBuild = await build({
   metafile: true,
   absWorkingDir: process.cwd(),
-  entryPoints: { playground: "./launcher.js", "validator.worker": "./validator.worker.js", workbench: "./workbench.css" },
+  entryPoints: { "validator.worker": "./validator.worker.js", workbench: "./workbench.css" },
   define: { __WASM_REVISION__: JSON.stringify(wasmRevision) },
   bundle: true,
   format: "esm",
@@ -65,37 +84,61 @@ const { metafile } = await build({
   chunkNames: "xray-[name]-[hash]",
   legalComments: "inline",
 });
+const workerRevision = hash16(path("assets/validator.worker.js"));
+
+// Stage 2: Bundle playground launcher & split chunks with exact worker + pack revisions.
+const { metafile } = await build({
+  metafile: true,
+  absWorkingDir: process.cwd(),
+  entryPoints: { playground: "./launcher.js" },
+  define: {
+    __WASM_REVISION__: JSON.stringify(wasmRevision),
+    __WORKER_REVISION__: JSON.stringify(workerRevision),
+    __BT_REGISTRY_REVISION__: JSON.stringify(btRegistryRevision),
+    __UI_MANIFEST_REVISION__: JSON.stringify(uiManifestRevision),
+  },
+  bundle: true,
+  format: "esm",
+  target: "es2022",
+  splitting: true,
+  minify: true,
+  outdir: path("assets"),
+  chunkNames: "xray-[name]-[hash]",
+  legalComments: "inline",
+});
 // Report compatibility chunks outside the publish directory. Cached launchers still need them.
-// Normalize CRLF -> LF when hashing text assets so Windows and Linux CI compute identical digests.
-const hash16 = (file) =>
-  createHash("sha256")
-    .update(readFileSync(file, "utf8").replace(/\r\n/g, "\n"))
-    .digest("hex")
-    .slice(0, 16);
 const assetFiles = readdirSync(path("assets")).filter((file) => /\.(?:css|js)$/.test(file) && !/^xray-.+\.js$/.test(file)).sort();
 const assetRevisions = Object.fromEntries(assetFiles.map((file) => [file, hash16(path("assets/" + file))]));
 const launcherRevision = assetRevisions["playground.js"];
-const outputs = Object.keys(metafile.outputs).map((file) => basename(file)).sort();
+const outputs = [
+  ...Object.keys(workerBuild.metafile.outputs),
+  ...Object.keys(metafile.outputs),
+].map((file) => basename(file)).sort();
 const retained = readdirSync(path("assets"))
   .filter((file) => /^xray-.+\.js$/.test(file) && !outputs.includes(file))
   .sort();
 mkdirSync("../target", { recursive: true });
 writeFileSync(
   "../target/xray-assets.json",
-  JSON.stringify({ launcherRevision, wasmRevision, assetRevisions, outputs, retained }, null, 2) + "\n",
+  JSON.stringify(
+    {
+      launcherRevision,
+      wasmRevision,
+      workerRevision,
+      btRegistryRevision,
+      uiManifestRevision,
+      assetRevisions,
+      outputs,
+      retained,
+    },
+    null,
+    2,
+  ) + "\n",
 );
 console.log("Retained X-Ray chunks outside this build:", retained);
 copyFileSync(
   "node_modules/pdfjs-dist/build/pdf.worker.min.mjs",
   path("assets/pdf.worker.min.mjs"),
-);
-copyFileSync(
-  "../crates/valmatik/src/ui_manifest.json",
-  path("packs/ui_manifest.json"),
-);
-copyFileSync(
-  "../crates/valmatik/src/bt_registry.json",
-  path("packs/bt_registry.json"),
 );
 mkdirSync(path("packs/i18n"), { recursive: true });
 for (const loc of ["en", "tr", "de", "fr", "pl", "ar"]) {

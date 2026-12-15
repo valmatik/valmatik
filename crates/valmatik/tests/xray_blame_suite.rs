@@ -492,8 +492,8 @@ fn reasoner_detects_3_way_contradiction_ripple_and_verifies_consistent_mcs_repai
   <cac:LegalMonetaryTotal>
     <cbc:LineExtensionAmount currencyID="EUR">150.00</cbc:LineExtensionAmount>
     <cbc:TaxExclusiveAmount currencyID="EUR">150.00</cbc:TaxExclusiveAmount>
-    <cbc:TaxInclusiveAmount currencyID="EUR">180.00</cbc:TaxInclusiveAmount>
-    <cbc:PayableAmount currencyID="EUR">180.00</cbc:PayableAmount>
+    <cbc:TaxInclusiveAmount currencyID="EUR">180.0</cbc:TaxInclusiveAmount>
+    <cbc:PayableAmount currencyID="EUR">180</cbc:PayableAmount>
   </cac:LegalMonetaryTotal>
   <cac:InvoiceLine>
     <cbc:ID>1</cbc:ID>
@@ -533,12 +533,21 @@ fn reasoner_detects_3_way_contradiction_ripple_and_verifies_consistent_mcs_repai
     );
 
     // Consistent Repair Plan (MCS): reconciling all 7 coupled fields drops ALL errors to 0!
+    // Also verifies AUD-049: exact raw XML slices ("180.0", "180") are preserved in RepairEdit.from!
     let plan = diag
         .repair_plans
         .iter()
         .find(|p| p.id == "reconcile_to_lines")
         .expect("reconcile_to_lines MCS plan");
     assert_eq!(plan.edits.len(), 7);
+    assert_eq!(
+        plan.edits.iter().find(|e| e.bt == "BT-112").unwrap().from,
+        "180.0"
+    );
+    assert_eq!(
+        plan.edits.iter().find(|e| e.bt == "BT-115").unwrap().from,
+        "180"
+    );
     let imp = plan.impact.as_ref().expect("verified MCS dry-run");
     assert!(imp.verified);
     assert!(imp.introduces.is_empty());
@@ -575,8 +584,52 @@ fn reasoner_detects_3_way_contradiction_ripple_and_verifies_consistent_mcs_repai
     .is_err());
     assert!(valmatik::xray::simulate_raw_edits(
         &pipeline(sch),
-        b"<Invoice><ds:Signature/></Invoice>",
+        b"<Invoice><ds:Signature xmlns:ds=\"http://www.w3.org/2000/09/xmldsig#\"><ds:SignedInfo/></ds:Signature></Invoice>",
         &[(0, 1, "1".into())]
     )
     .is_err());
+
+    // AUD-050: Unsigned UBL <cac:Signature> metadata must NOT disable counterfactual dry-run,
+    // and prefixed cbc:ID on an unrelated rule must NOT fuse it into the math conflict cluster!
+    let sch_with_unrelated = br#"<schema xmlns="http://purl.oclc.org/dsdl/schematron">
+  <ns prefix="cbc" uri="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"/>
+  <ns prefix="cac" uri="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"/>
+  <pattern id="math">
+    <rule context="cac:LegalMonetaryTotal">
+      <assert id="BR-CO-10" flag="fatal" test="number(cbc:LineExtensionAmount) = sum(../cac:InvoiceLine/cbc:LineExtensionAmount)">BT-106 mismatch</assert>
+    </rule>
+    <rule context="cac:AccountingSupplierParty">
+      <assert id="UNRELATED-ID-CHECK" flag="fatal" test="string-length(cbc:ID) &gt; 99">Unrelated ID rule</assert>
+    </rule>
+  </pattern>
+</schema>"#;
+    let inv_with_cac_sig = br#"<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
+  xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+  xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+  <cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>
+  <cac:Signature><cbc:ID>urn:oasis:names:specification:ubl:dsig:enveloped:xades</cbc:ID></cac:Signature>
+  <cac:AccountingSupplierParty><cbc:ID>SUP-1</cbc:ID></cac:AccountingSupplierParty>
+  <cac:LegalMonetaryTotal>
+    <cbc:LineExtensionAmount currencyID="EUR">150.00</cbc:LineExtensionAmount>
+  </cac:LegalMonetaryTotal>
+  <cac:InvoiceLine><cbc:ID>1</cbc:ID><cbc:LineExtensionAmount currencyID="EUR">100.00</cbc:LineExtensionAmount></cac:InvoiceLine>
+</Invoice>"#;
+    let res2 = inspect(&pipeline(sch_with_unrelated), inv_with_cac_sig).unwrap();
+    // Prefixed cbc:ID must be normalized to local "ID" and filtered out so clusters stay separate!
+    assert!(
+        !res2.diagnosis.clusters.iter().any(|c| {
+            c.rule_ids.contains(&"BR-CO-10".to_string())
+                && c.rule_ids.contains(&"UNRELATED-ID-CHECK".to_string())
+        }),
+        "Prefixed cbc:ID must not fuse unrelated rules: {:?}",
+        res2.diagnosis.clusters
+    );
+    // Unsigned <cac:Signature> metadata must NOT block dry-run simulation!
+    assert!(
+        res2.diagnosis
+            .single_impacts
+            .iter()
+            .any(|s| s.rule_id == "BR-CO-10" && s.impact.verified),
+        "Unsigned <cac:Signature> falsely blocked dry-run"
+    );
 }

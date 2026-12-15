@@ -537,10 +537,13 @@ pub fn rule_field_deps(layer: &CompiledLayer) -> HashMap<String, Vec<String>> {
                 axis,
                 test: NameTest::LocalOnly(_, name) | NameTest::QName(_, _, name),
             } => {
+                // Always store unprefixed local names so generic container filtering
+                // and cross-syntax field matching work uniformly across UBL and CII.
+                let local = name.split_once(':').map_or(name.as_str(), |(_, l)| l);
                 if *axis == Axis::Attribute {
-                    tags.insert(format!("@{name}"));
+                    tags.insert(format!("@{local}"));
                 } else {
-                    tags.insert(name.clone());
+                    tags.insert(local.to_string());
                 }
             }
             E::Var(v) => {

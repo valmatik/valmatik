@@ -1471,6 +1471,22 @@
     "pl": "Skopiowano",
     "ar": "تم النسخ"
   },
+  "copyFailed": {
+    "en": "Copy failed",
+    "tr": "Kopyalanamadı",
+    "de": "Kopieren fehlgeschlagen",
+    "fr": "Échec de la copie",
+    "pl": "Kopiowanie nie powiodło się",
+    "ar": "فشل النسخ"
+  },
+  "moreEdits": {
+    "en": "more fields",
+    "tr": "alan daha",
+    "de": "weitere Felder",
+    "fr": "autres champs",
+    "pl": "kolejnych pól",
+    "ar": "حقول أخرى"
+  },
   "presentInInvoice": {
     "en": "Present",
     "tr": "Mevcut",

@@ -34,6 +34,9 @@ pub struct RepairEdit {
     pub label: String,
     pub node_id: u32,
     pub line: u32,
+    pub end_line: u32,
+    pub lsp_utf16_col: u32,
+    pub end_lsp_utf16_col: u32,
     pub byte_start: usize,
     pub byte_end: usize,
     pub from: String,
@@ -166,11 +169,15 @@ impl DiagnosisReport {
                     .iter()
                     .map(|e| {
                         format!(
-                            r#"{{"bt":{},"label":{},"nodeId":{},"line":{},"byteStart":{},"byteEnd":{},"from":{},"to":{},"currency":{}}}"#,
+                            r#"{{"bt":{},"label":{},"nodeId":{},"line":{},"span":{{"line":{},"end_line":{},"lsp_utf16_col":{},"end_lsp_utf16_col":{}}},"byteStart":{},"byteEnd":{},"from":{},"to":{},"currency":{}}}"#,
                             q(&e.bt),
                             q(&e.label),
                             e.node_id,
                             e.line,
+                            e.line,
+                            e.end_line,
+                            e.lsp_utf16_col,
+                            e.end_lsp_utf16_col,
                             e.byte_start,
                             e.byte_end,
                             q(&e.from),
@@ -376,7 +383,15 @@ fn is_math_or_vat_rule(id: &str) -> bool {
 }
 
 fn is_signed_xml(raw: &[u8]) -> bool {
-    raw.windows(10).any(|w| w == b":Signature" || w == b"<Signature")
+    // Detect actual XMLDSig cryptographic signatures without false-positiving on unsigned UBL <cac:Signature> metadata.
+    raw.windows(34)
+        .any(|w| w == b"http://www.w3.org/2000/09/xmldsig#")
+        || raw
+            .windows(11)
+            .any(|w| w == b":SignedInfo" || w == b"<SignedInfo")
+        || raw
+            .windows(15)
+            .any(|w| w == b":SignatureValue" || w == b"<SignatureValue")
 }
 
 /// Applies non-overlapping byte-range edits to an in-memory copy of `raw` and runs `pipeline`
@@ -474,6 +489,9 @@ pub fn simulate_raw_edits(
             label: String::new(),
             node_id: 0,
             line: 0,
+            end_line: 0,
+            lsp_utf16_col: 1,
+            end_lsp_utf16_col: 1,
             byte_start: *s,
             byte_end: *e,
             from: String::new(),
@@ -508,14 +526,18 @@ fn plain_value_edit(
     {
         return None;
     }
+    let raw_from = String::from_utf8_lossy(&raw[vs.byte_start..vs.byte_end]).into_owned();
     Some(RepairEdit {
         bt: bt.into(),
         label: label.into(),
         node_id: node as u32,
         line: vs.line,
+        end_line: vs.end_line,
+        lsp_utf16_col: vs.lsp_utf16_col,
+        end_lsp_utf16_col: vs.end_lsp_utf16_col,
         byte_start: vs.byte_start,
         byte_end: vs.byte_end,
-        from: actual.format_fixed_2(),
+        from: raw_from,
         to: expected.format_fixed_2(),
         currency: currency.into(),
     })
