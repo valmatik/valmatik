@@ -1,0 +1,119 @@
+// Keep the landing controls available without loading the inspector or its worker.
+import './contact.js';
+
+const $ = (id) => document.getElementById('pg-' + id);
+
+function initCopyButtons() {
+  document.querySelectorAll('.copy-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const text = btn.getAttribute('data-copy');
+      if (!text || !navigator.clipboard) return;
+      navigator.clipboard.writeText(text).then(() => {
+        const prev = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(() => {
+          btn.textContent = prev;
+        }, 1600);
+      });
+    });
+  });
+}
+
+function initThemeController(onThemeChange) {
+  const html = document.documentElement;
+  const toggleBtn = document.getElementById('theme-toggle');
+  const toggleLabel = document.getElementById('theme-toggle-label');
+  const sunIcon = document.getElementById('theme-icon-sun');
+  const moonIcon = document.getElementById('theme-icon-moon');
+  const benchChart = document.getElementById('bench-chart-img');
+
+  function currentTheme() {
+    return html.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+  }
+
+  function applyTheme(mode, persist) {
+    const isDark = mode !== 'light';
+    html.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', isDark ? 'dark' : 'light');
+    $('theme').setAttribute('aria-pressed', String(isDark));
+    const logo = document.querySelector('img#brand-logo');
+    if (logo) logo.src = isDark ? '/assets/logo-dark.svg' : '/assets/logo-light.svg';
+    if (benchChart) {
+      benchChart.src = isDark ? '/assets/saxon-benchmark-dark.svg' : '/assets/saxon-benchmark-light.svg';
+    }
+    if (toggleBtn) {
+      toggleBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+      toggleBtn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+    }
+    if (toggleLabel) {
+      toggleLabel.textContent = isDark ? 'Light' : 'Dark';
+    }
+    if (sunIcon && moonIcon) {
+      sunIcon.toggleAttribute('hidden', !isDark);
+      moonIcon.toggleAttribute('hidden', isDark);
+    }
+    if (persist) {
+      try {
+        localStorage.setItem('valmatik-theme', isDark ? 'dark' : 'light');
+      } catch (_e) {
+        // Ignore storage restrictions
+      }
+    }
+    if (typeof onThemeChange === 'function') {
+      onThemeChange(isDark ? 'dark' : 'light');
+    }
+  }
+
+  applyTheme(currentTheme(), false);
+
+  $('theme').onclick = () => applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true);
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true);
+    });
+  }
+
+  return currentTheme;
+}
+
+let inspector;
+let directLaunch = false;
+initCopyButtons();
+initThemeController((mode) => inspector?.updateTheme(mode));
+
+async function openInspector(fromHash = false) {
+  const dialog = $('root');
+  if (dialog.open) return;
+  directLaunch = fromHash;
+  dialog.showModal();
+  if (!inspector) {
+    dialog.setAttribute('aria-busy', 'true');
+    try {
+      inspector = await import('./playground.js');
+    } catch {
+      $('alert').textContent = 'X-Ray could not load. Check your connection and reload the page.';
+      $('alert').hidden = false;
+      return;
+    } finally {
+      dialog.removeAttribute('aria-busy');
+    }
+  }
+  if (dialog.open) inspector.showInspector();
+}
+
+$('launch').onclick = () => openInspector();
+for (const link of document.querySelectorAll('a[href="#playground"]')) {
+  link.addEventListener('click', (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    openInspector();
+  });
+}
+$('root').addEventListener('close', () => {
+  if (directLaunch && document.activeElement === document.body) $('launch').focus();
+  if (location.hash === '#playground') window.history.replaceState(window.history.state, '', location.pathname + location.search);
+});
+window.addEventListener('hashchange', () => {
+  if (location.hash === '#playground') openInspector(true);
+});
+if (location.hash === '#playground') openInspector(true);

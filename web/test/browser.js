@@ -73,12 +73,29 @@ async function audit(selector) {
   if (findings.length) errors.push(...findings);
 }
 try {
+  const retry = await browser.newPage();
+  retry.setDefaultTimeout(7000);
+  let attempts = 0;
+  await retry.route('**/wasm/valmatik.wasm*', (route) => {
+    attempts++;
+    return attempts === 1 ? route.abort() : route.continue();
+  });
+  await retry.goto(url);
+  assert.equal(await retry.locator('.cm-editor').count(), 0);
+  await retry.locator('#pg-launch').click();
+  await retry.waitForSelector('#pg-status[data-state=load_error]');
+  await retry.locator('#pg-sample').selectOption('peppol-valid');
+  await retry.waitForSelector('#pg-status[data-state=valid]');
+  assert.equal(attempts, 2);
+  await retry.close();
+
   await p.goto(url + '/#playground', { waitUntil: 'domcontentloaded' });
   await phase('invalid');
   const modal = p.getByRole('dialog', { name: 'X-Ray' });
   await modal.waitFor();
   await p.keyboard.press('Escape');
   await modal.waitFor({ state: 'hidden' });
+  await p.waitForFunction(() => document.activeElement.id === 'pg-launch');
   await loc('#pg-launch').click();
   assert.equal(await loc('#pg-language .pg-flag').count(), 1);
   await loc('#pg-close').click();

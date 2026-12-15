@@ -2,7 +2,7 @@
 // Runs #![forbid(unsafe_code)] valmatik.wasm inside an isolated Web Worker.
 'use strict';
 
-const WASM_URL = '/wasm/valmatik.wasm?v=8';
+const WASM_URL = '/wasm/valmatik.wasm?v=' + __WASM_REVISION__;
 const MAX_COMBINED_BYTES = 32 * 1024 * 1024;
 let wasmExports = null;
 let wasmInitPromise = null;
@@ -47,7 +47,11 @@ async function ensureWasm() {
       wasmLoadMs = performance.now() - t0;
       wasmExports = exp;
       return exp;
-    })();
+    })().catch((error) => {
+      // A failed fetch or compile must not poison future validations in this worker.
+      wasmInitPromise = null;
+      throw error;
+    });
   }
   return wasmInitPromise;
 }

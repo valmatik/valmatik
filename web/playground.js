@@ -1,7 +1,7 @@
 // ValMatik X-Ray v2 Browser Workbench (CodeMirror 6 + Isolated WASM Web Worker)
 // Safe DOM node creation only (textContent / createElement). Zero third-party requests. Zero uploads.
 'use strict';
-import './contact.js';
+
 
 import { Compartment, EditorState, StateEffect, StateField } from '@codemirror/state';
 import {
@@ -392,79 +392,6 @@ function formatBytes(n) {
   return (n / (1024 * 1024)).toFixed(2) + ' MB';
 }
 
-function initCopyButtons() {
-  document.querySelectorAll('.copy-btn').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const text = btn.getAttribute('data-copy');
-      if (!text || !navigator.clipboard) return;
-      navigator.clipboard.writeText(text).then(() => {
-        const prev = btn.textContent;
-        btn.textContent = 'Copied';
-        setTimeout(() => {
-          btn.textContent = prev;
-        }, 1600);
-      });
-    });
-  });
-}
-
-function initThemeController(onThemeChange) {
-  const html = document.documentElement;
-  const toggleBtn = document.getElementById('theme-toggle');
-  const toggleLabel = document.getElementById('theme-toggle-label');
-  const sunIcon = document.getElementById('theme-icon-sun');
-  const moonIcon = document.getElementById('theme-icon-moon');
-  const benchChart = document.getElementById('bench-chart-img');
-
-  function currentTheme() {
-    return html.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-  }
-
-  function applyTheme(mode, persist) {
-    const isDark = mode !== 'light';
-    html.setAttribute('data-theme', isDark ? 'dark' : 'light');
-    document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', isDark ? 'dark' : 'light');
-    $('theme').setAttribute('aria-pressed', String(isDark));
-    const logo = document.querySelector('img#brand-logo');
-    if (logo) logo.src = isDark ? '/assets/logo-dark.svg' : '/assets/logo-light.svg';
-    if (benchChart) {
-      benchChart.src = isDark ? '/assets/saxon-benchmark-dark.svg' : '/assets/saxon-benchmark-light.svg';
-    }
-    if (toggleBtn) {
-      toggleBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
-      toggleBtn.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
-    }
-    if (toggleLabel) {
-      toggleLabel.textContent = isDark ? 'Light' : 'Dark';
-    }
-    if (sunIcon && moonIcon) {
-      sunIcon.toggleAttribute('hidden', !isDark);
-      moonIcon.toggleAttribute('hidden', isDark);
-    }
-    if (persist) {
-      try {
-        localStorage.setItem('valmatik-theme', isDark ? 'dark' : 'light');
-      } catch (_e) {
-        // Ignore storage restrictions
-      }
-    }
-    if (typeof onThemeChange === 'function') {
-      onThemeChange(isDark ? 'dark' : 'light');
-    }
-  }
-
-  applyTheme(currentTheme(), false);
-
-  $('theme').onclick = () => applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true);
-  if (toggleBtn) {
-    toggleBtn.addEventListener('click', () => {
-      applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true);
-    });
-  }
-
-  return currentTheme;
-}
-
 const find = (id) => document.getElementById(id),
   $ = (id) => find('pg-' + id),
   all = (selector) => [...document.querySelectorAll('#playground ' + selector)];
@@ -549,7 +476,7 @@ let worker;
 const pending = new Map();
 let seq = 0;
 function startWorker() {
-  worker = new Worker('/assets/validator.worker.js?v=8', { type: 'module' });
+  worker = new Worker('/assets/validator.worker.js?v=9-' + __WASM_REVISION__, { type: 'module' });
   worker.onmessage = ({ data }) => {
     const task = pending.get(data.id);
     if (!task) return;
@@ -600,8 +527,9 @@ function createState(doc) {
 }
 
 const editor = new EditorView({ state: createState(''), parent: $('editor') });
-initCopyButtons();
-initThemeController((mode) => editor.dispatch({ effects: theme.reconfigure(getThemeExtensions(mode)) }));
+export function updateTheme(mode) {
+  editor.dispatch({ effects: theme.reconfigure(getThemeExtensions(mode)) });
+}
 $('wrap').onchange = () =>
   editor.dispatch({ effects: wrapping.reconfigure($('wrap').checked ? EditorView.lineWrapping : []) });
 
@@ -1880,10 +1808,7 @@ async function init() {
 }
 
 let initializing;
-function openInspector() {
-  const dialog = $('root');
-  if (dialog.open) return;
-  dialog.showModal();
+export function showInspector() {
   layout();
   if (!initializing) {
     $('open-file').disabled = true;
@@ -1896,19 +1821,3 @@ function openInspector() {
     focusSpan(j < 0 ? issue().span : issue().related_spans[j]?.span, false);
   }
 }
-
-$('launch').onclick = openInspector;
-for (const link of document.querySelectorAll('a[href="#playground"]')) {
-  link.addEventListener('click', (event) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    openInspector();
-  });
-}
-$('root').addEventListener('close', () => {
-  if (location.hash === '#playground') window.history.replaceState(window.history.state, '', location.pathname + location.search);
-});
-window.addEventListener('hashchange', () => {
-  if (location.hash === '#playground') openInspector();
-});
-if (location.hash === '#playground') openInspector();

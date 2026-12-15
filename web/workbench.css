@@ -63,6 +63,8 @@
   box-shadow: var(--shadow-workbench);
   font: 400 14px/1.5 var(--sans);
 }
+#pg-root[aria-busy=true] > :not(.pg-titlebar) { display: none; }
+#pg-root[aria-busy=true]::after { content: "Loading X-Ray…"; margin: auto; color: var(--muted); }
 #pg-root[open] { display: flex; flex-direction: column; }
 #pg-root::backdrop {
   overflow: hidden;

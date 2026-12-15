@@ -15,6 +15,8 @@ All notable changes to the ValMatik Open-Core Community Edition are documented i
 - Updated CI and release workflows to Node 24 actions.
 
 ### Fixed
+- The inspector can retry a failed WebAssembly load without reloading the page. Direct links return keyboard focus to the launcher when closed. Editor code loads on demand, and the build versions the WebAssembly URL from its content.
+
 - **XPath `u:slack(...)` RHS Blame Tracing (`crates/valmatik-rules/src/vm_expr.rs`)**: Preserved right-hand-side contributors when arithmetic tolerance assertions fail.
 
 ## [1.0.0] - 2026-12-15

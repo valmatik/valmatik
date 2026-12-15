@@ -1,4 +1,5 @@
 import { publish } from "./seo.js";
+import { createHash } from "node:crypto";
 import { mkdirSync } from "node:fs";
 import { build } from "esbuild";
 import { readFileSync, writeFileSync, copyFileSync, existsSync } from "node:fs";
@@ -49,16 +50,18 @@ execFileSync(
   ],
   { cwd: "..", stdio: "inherit" },
 );
+const wasmRevision = createHash("sha256").update(readFileSync(path("wasm/valmatik.wasm"))).digest("hex").slice(0, 16);
 await build({
   absWorkingDir: process.cwd(),
-  entryPoints: ["./playground.js", "./validator.worker.js", "./workbench.css"],
+  entryPoints: { playground: "./launcher.js", "validator.worker": "./validator.worker.js", workbench: "./workbench.css" },
+  define: { __WASM_REVISION__: JSON.stringify(wasmRevision) },
   bundle: true,
   format: "esm",
   target: "es2022",
   splitting: true,
   minify: true,
   outdir: path("assets"),
-  chunkNames: "xray-[name]",
+  chunkNames: "xray-[name]-[hash]",
   legalComments: "inline",
 });
 copyFileSync(
