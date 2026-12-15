@@ -49,7 +49,7 @@ The **ValMatik** emblem is a flat 2D Swiss-grid geometric monogram uniting **`V`
 
 The ValMatik name in Alata Regular and the slogan “A new era in e-invoice validation.” appear with the animated monogram. Keep the page interactive and the animation separate from the main heading.
 
-The site defers playback until after the first paint and records the visit locally. Deep links, reduced motion and prior interaction skip the animation. Keep a visible skip button and Escape support.
+The full-screen animation starts after paint on the first homepage visit per tab or on a manual reload at the top. Deep links, reduced motion and prior interaction skip automatic playback. The explicit /?intro=1 link requests a replay. Keep a visible skip button and Escape support.
 
 ## 6. Asset Inventory (`assets/brand/`)
 

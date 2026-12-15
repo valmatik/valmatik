@@ -73,6 +73,19 @@ async function audit(selector) {
   if (findings.length) errors.push(...findings);
 }
 try {
+  if (existsSync(resolve(dir, 'assets/intro.js'))) {
+    const intro = await browser.newPage({ reducedMotion: 'no-preference' });
+    await intro.goto(url + '/?intro=1');
+    await intro.locator('html.vm-intro-pending').waitFor();
+    await intro.keyboard.press('Tab');
+    assert.equal(await intro.locator('.vm-intro-pending').count(), 0);
+    assert.equal(await intro.locator('.skip-link:focus').count(), 1);
+    await intro.reload();
+    await intro.locator('html.vm-intro-pending').waitFor();
+    await intro.keyboard.press('Escape');
+    await intro.locator('#vm-intro').waitFor({ state: 'hidden' });
+    await intro.close();
+  }
   const retry = await browser.newPage();
   retry.setDefaultTimeout(7000);
   let attempts = 0;

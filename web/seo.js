@@ -23,7 +23,7 @@ export function seo(docs = false) {
   const description = docs
     ? "Choose a rule pack, diagnose BR-CO-10 errors and run ValMatik X-Ray offline. See coverage for Peppol, XRechnung, EN 16931 and UAE PINT-AE."
     : "Validate UBL and CII invoices locally with ValMatik. Check EN 16931, Peppol and XRechnung rules in your browser or Rust CLI without uploading invoices.";
-  const image = base + "assets/social-preview-1280x640.png";
+  const image = base + "assets/social-preview-1280x640.png?v=3";
   const entities = docs
     ? [
         {
@@ -49,9 +49,9 @@ export function seo(docs = false) {
           "@type": "VideoObject",
           name: "Introducing ValMatik 1.0",
           description:
-            "A one-minute overview of the Rust and WebAssembly e-invoice validator.",
-          thumbnailUrl: base + "assets/video-poster.jpg",
-          contentUrl: base + "assets/introducing-valmatik-1080p.mp4?v=2",
+            "Trace a €50 discrepancy to XML line 79 with X-Ray, compare benchmark results and see which checks were skipped in official Schematron files.",
+          thumbnailUrl: base + "assets/video-poster.jpg?v=3",
+          contentUrl: base + "assets/introducing-valmatik-1080p.mp4?v=3",
           uploadDate: "2026-12-15",
           duration: "PT1M",
         },

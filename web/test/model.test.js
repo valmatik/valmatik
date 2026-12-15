@@ -226,3 +226,16 @@ test('Rust math proofs sort root causes ahead of cascaded rules and expose safe 
   assert.equal(view.equations[0].quickFixTarget.value, '150.00');
   assert.equal(view.equations[0].expectedValue, '100.00');
 });
+
+test('film metadata matches the download, player, poster and captions', async () => {
+  const { seo } = await import('../seo.js');
+  const html = readFileSync(new URL('../site.html', import.meta.url), 'utf8');
+  const head = seo();
+  const video = html.match(/<source src="([^"]+\.mp4\?v=\d+)"/)[1];
+  const poster = html.match(/poster="([^"]+)"/)[1];
+  const version = video.split('?')[1];
+  assert.ok(html.includes('href="' + video + '" download'));
+  assert.ok(html.includes('introducing-valmatik-en.vtt?' + version));
+  assert.ok(poster.endsWith('?' + version));
+  assert.ok(head.includes(video) && head.includes(poster));
+});
