@@ -427,7 +427,9 @@ impl CompiledLayer {
         if root_local == "stylesheet" || root_local == "transform" {
             parse_xslt_stylesheet_node(raw, &tape, 0, &mut layer)?;
         } else {
-            parse_schema_children(raw, &tape, 0, base_dir, &mut layer, 0)?;
+            let mut state = SchematronParseState::default();
+            parse_schema_children(raw, &tape, 0, base_dir, &mut layer, &mut state, 0)?;
+            materialize_patterns(&state, &mut layer)?;
         }
 
         layer.link_calls()?;
@@ -1127,12 +1129,104 @@ fn get_attr(raw: &[u8], tape: &DocumentTape, elem_idx: usize, attr_local: &str) 
         .map(|ai| tape.attr_string_value(raw, ai).into_owned())
 }
 
+#[derive(Debug, Clone)]
+enum RawMsgSegment {
+    Lit(String),
+    ValueOf(String),
+    NodeName(Option<String>),
+}
+
+#[derive(Debug, Clone)]
+enum RawRuleItem {
+    Let(String, String),
+    Extends(String),
+    Check {
+        is_report: bool,
+        id: String,
+        flag: String,
+        test_raw: String,
+        msg_segs: Vec<RawMsgSegment>,
+    },
+}
+
+#[derive(Debug, Clone)]
+struct RawRuleTemplate {
+    context_raw: String,
+    items: Vec<RawRuleItem>,
+}
+
+#[derive(Debug, Clone)]
+struct RawPatternTemplate {
+    id: String,
+    lets: Vec<(String, String)>,
+    rules: Vec<RawRuleTemplate>,
+}
+
+#[derive(Debug, Clone)]
+enum PendingPattern {
+    Concrete(RawPatternTemplate),
+    Instantiate {
+        id: String,
+        is_a: String,
+        params: Vec<(String, String)>,
+    },
+}
+
+#[derive(Debug, Default)]
+struct SchematronParseState {
+    abstract_rules: HashMap<String, RawRuleTemplate>,
+    abstract_patterns: HashMap<String, RawPatternTemplate>,
+    pending_patterns: Vec<PendingPattern>,
+}
+
+fn subst_params(input: &str, params: &[(String, String)]) -> String {
+    if params.is_empty() || !input.contains('$') {
+        return input.to_string();
+    }
+    let bytes = input.as_bytes();
+    let n = bytes.len();
+    let mut out = String::with_capacity(input.len());
+    let mut i = 0usize;
+    while i < n {
+        if bytes[i] == b'$' {
+            let mut matched = None;
+            for (k, v) in params {
+                let kb = k.as_bytes();
+                let end = i + 1 + kb.len();
+                if !kb.is_empty()
+                    && end <= n
+                    && &bytes[i + 1..end] == kb
+                    && (end == n || !is_param_name_char(bytes[end]))
+                {
+                    matched = Some((end, v.as_str()));
+                    break;
+                }
+            }
+            if let Some((end, val)) = matched {
+                out.push_str(val);
+                i = end;
+                continue;
+            }
+        }
+        let ch = input[i..].chars().next().unwrap();
+        out.push(ch);
+        i += ch.len_utf8();
+    }
+    out
+}
+
+#[inline]
+fn is_param_name_char(b: u8) -> bool {
+    b.is_ascii_alphanumeric() || matches!(b, b'_' | b'-' | b'.') || b >= 0x80
+}
+
 fn parse_schema_children(
     raw: &[u8],
     tape: &DocumentTape,
     parent_idx: usize,
     base_dir: Option<&Path>,
     layer: &mut CompiledLayer,
+    state: &mut SchematronParseState,
     depth: usize,
 ) -> Result<(), String> {
     if depth > 48 {
@@ -1184,18 +1278,24 @@ fn parse_schema_children(
                     let inc_root = String::from_utf8_lossy(inc_tape.local_name_slice(&inc_raw, 0))
                         .into_owned();
                     if inc_root == "pattern" {
-                        let mut pat = parse_pattern_node(&inc_raw, &inc_tape, 0, &layer.ns_map)?;
-                        if pat.rules.is_empty() && !pat.lets.is_empty() {
-                            layer.global_lets.extend(std::mem::take(&mut pat.lets));
-                        }
-                        layer.patterns.push(pat);
+                        collect_pattern_node(&inc_raw, &inc_tape, 0, state)?;
                     } else if inc_root == "rule" {
-                        let rule = parse_rule_node(&inc_raw, &inc_tape, 0, &layer.ns_map)?;
-                        layer.patterns.push(CompiledPattern {
-                            id: fname.to_string(),
-                            lets: Vec::new(),
-                            rules: vec![rule],
-                        });
+                        if get_attr(&inc_raw, &inc_tape, 0, "abstract").as_deref() == Some("true") {
+                            if let Some(aid) = get_attr(&inc_raw, &inc_tape, 0, "id") {
+                                state
+                                    .abstract_rules
+                                    .insert(aid, collect_raw_rule_node(&inc_raw, &inc_tape, 0)?);
+                            }
+                        } else {
+                            let rule = collect_raw_rule_node(&inc_raw, &inc_tape, 0)?;
+                            state.pending_patterns.push(PendingPattern::Concrete(
+                                RawPatternTemplate {
+                                    id: fname.to_string(),
+                                    lets: Vec::new(),
+                                    rules: vec![rule],
+                                },
+                            ));
+                        }
                     } else {
                         parse_schema_children(
                             &inc_raw,
@@ -1203,6 +1303,7 @@ fn parse_schema_children(
                             0,
                             next_dir.as_deref(),
                             layer,
+                            state,
                             depth + 1,
                         )?;
                     }
@@ -1213,10 +1314,8 @@ fn parse_schema_children(
                     get_attr(raw, tape, ci, "name"),
                     get_attr(raw, tape, ci, "value"),
                 ) {
-                    {
-                        let expr = compile_xpath_to_vm_expr(&val_str, &layer.ns_map)?;
-                        layer.global_lets.push((name, val_str, expr));
-                    }
+                    let expr = compile_xpath_to_vm_expr(&val_str, &layer.ns_map)?;
+                    layer.global_lets.push((name, val_str, expr));
                 }
             }
             "variable" => {
@@ -1224,22 +1323,42 @@ fn parse_schema_children(
                     get_attr(raw, tape, ci, "name"),
                     get_attr(raw, tape, ci, "select"),
                 ) {
-                    {
-                        let expr = compile_xpath_to_vm_expr(&sel_str, &layer.ns_map)?;
-                        let local_n = name.split(':').next_back().unwrap_or(&name).to_string();
-                        layer.global_lets.push((local_n, sel_str, expr));
-                    }
+                    let expr = compile_xpath_to_vm_expr(&sel_str, &layer.ns_map)?;
+                    let local_n = name.split(':').next_back().unwrap_or(&name).to_string();
+                    layer.global_lets.push((local_n, sel_str, expr));
                 }
             }
             "function" => {
                 parse_xsl_function(raw, tape, ci, &layer.ns_map, &mut layer.user_funcs)?;
             }
-            "pattern" => {
-                let mut pat = parse_pattern_node(raw, tape, ci, &layer.ns_map)?;
-                if pat.rules.is_empty() && !pat.lets.is_empty() {
-                    layer.global_lets.extend(std::mem::take(&mut pat.lets));
+            "rules" => {
+                // ISO Schematron 2020 <sch:rules> container for schema-wide abstract rules.
+                let mut rc = tape.spans[ci].first_child;
+                while rc != NO_NODE {
+                    let rci = rc as usize;
+                    if tape.local_name_slice(raw, rci) == b"rule"
+                        && get_attr(raw, tape, rci, "abstract").as_deref() == Some("true")
+                    {
+                        if let Some(aid) = get_attr(raw, tape, rci, "id") {
+                            state
+                                .abstract_rules
+                                .insert(aid, collect_raw_rule_node(raw, tape, rci)?);
+                        }
+                    }
+                    rc = tape.spans[rci].next_sibling;
                 }
-                layer.patterns.push(pat);
+            }
+            "rule" => {
+                if get_attr(raw, tape, ci, "abstract").as_deref() == Some("true") {
+                    if let Some(aid) = get_attr(raw, tape, ci, "id") {
+                        state
+                            .abstract_rules
+                            .insert(aid, collect_raw_rule_node(raw, tape, ci)?);
+                    }
+                }
+            }
+            "pattern" => {
+                collect_pattern_node(raw, tape, ci, state)?;
             }
             _ => {}
         }
@@ -1375,16 +1494,41 @@ fn extract_first_select_in_block(
     Ok(None)
 }
 
-fn parse_pattern_node(
+fn collect_pattern_node(
     raw: &[u8],
     tape: &DocumentTape,
     pat_idx: usize,
-    ns_map: &HashMap<String, u64>,
-) -> Result<CompiledPattern, String> {
+    state: &mut SchematronParseState,
+) -> Result<(), String> {
     let id = get_attr(raw, tape, pat_idx, "id").unwrap_or_default();
+    if let Some(is_a) = get_attr(raw, tape, pat_idx, "is-a") {
+        let mut params = Vec::new();
+        let mut c = tape.spans[pat_idx].first_child;
+        while c != NO_NODE {
+            let ci = c as usize;
+            if tape.local_name_slice(raw, ci) == b"param" {
+                if let (Some(n), Some(v)) = (
+                    get_attr(raw, tape, ci, "name"),
+                    get_attr(raw, tape, ci, "value"),
+                ) {
+                    params.push((n, v));
+                }
+            }
+            c = tape.spans[ci].next_sibling;
+        }
+        // Longest parameter name first so `$foo_bar` wins over `$foo`.
+        params.sort_by(|a, b| b.0.len().cmp(&a.0.len()));
+        state.pending_patterns.push(PendingPattern::Instantiate {
+            id,
+            is_a,
+            params,
+        });
+        return Ok(());
+    }
+
+    let is_abstract = get_attr(raw, tape, pat_idx, "abstract").as_deref() == Some("true");
     let mut lets = Vec::new();
     let mut rules = Vec::new();
-
     let mut c = tape.spans[pat_idx].first_child;
     while c != NO_NODE {
         let ci = c as usize;
@@ -1395,38 +1539,64 @@ fn parse_pattern_node(
                     get_attr(raw, tape, ci, "name"),
                     get_attr(raw, tape, ci, "value"),
                 ) {
+                    lets.push((n, v));
+                }
+            }
+            "rules" => {
+                // ISO Schematron 2020 <sch:rules> container for schema-wide abstract rules.
+                let mut rc = tape.spans[ci].first_child;
+                while rc != NO_NODE {
+                    let rci = rc as usize;
+                    if tape.local_name_slice(raw, rci) == b"rule"
+                        && get_attr(raw, tape, rci, "abstract").as_deref() == Some("true")
                     {
-                        let ex = compile_xpath_to_vm_expr(&v, ns_map)?;
-                        lets.push((n, v, ex));
+                        if let Some(aid) = get_attr(raw, tape, rci, "id") {
+                            state
+                                .abstract_rules
+                                .insert(aid, collect_raw_rule_node(raw, tape, rci)?);
+                        }
                     }
+                    rc = tape.spans[rci].next_sibling;
                 }
             }
             "rule" => {
                 if get_attr(raw, tape, ci, "abstract").as_deref() == Some("true") {
-                    c = tape.spans[ci].next_sibling;
-                    continue;
+                    if let Some(aid) = get_attr(raw, tape, ci, "id") {
+                        state
+                            .abstract_rules
+                            .insert(aid, collect_raw_rule_node(raw, tape, ci)?);
+                    }
+                } else {
+                    rules.push(collect_raw_rule_node(raw, tape, ci)?);
                 }
-                rules.push(parse_rule_node(raw, tape, ci, ns_map)?);
             }
             _ => {}
         }
         c = tape.spans[ci].next_sibling;
     }
 
-    Ok(CompiledPattern { id, lets, rules })
+    let tpl = RawPatternTemplate {
+        id: id.clone(),
+        lets,
+        rules,
+    };
+    if is_abstract {
+        if !id.is_empty() {
+            state.abstract_patterns.insert(id, tpl);
+        }
+    } else {
+        state.pending_patterns.push(PendingPattern::Concrete(tpl));
+    }
+    Ok(())
 }
 
-fn parse_rule_node(
+fn collect_raw_rule_node(
     raw: &[u8],
     tape: &DocumentTape,
     rule_idx: usize,
-    ns_map: &HashMap<String, u64>,
-) -> Result<CompiledRule, String> {
+) -> Result<RawRuleTemplate, String> {
     let context_raw = get_attr(raw, tape, rule_idx, "context").unwrap_or_else(|| "/".into());
-    let branches = parse_context_pattern(&context_raw, ns_map)?;
-    let mut lets = Vec::new();
-    let mut checks = Vec::new();
-
+    let mut items = Vec::new();
     let mut c = tape.spans[rule_idx].first_child;
     while c != NO_NODE {
         let ci = c as usize;
@@ -1437,10 +1607,12 @@ fn parse_rule_node(
                     get_attr(raw, tape, ci, "name"),
                     get_attr(raw, tape, ci, "value"),
                 ) {
-                    {
-                        let ex = compile_xpath_to_vm_expr(&v, ns_map)?;
-                        lets.push((n, v, ex));
-                    }
+                    items.push(RawRuleItem::Let(n, v));
+                }
+            }
+            "extends" => {
+                if let Some(r) = get_attr(raw, tape, ci, "rule") {
+                    items.push(RawRuleItem::Extends(r));
                 }
             }
             "assert" | "report" => {
@@ -1448,36 +1620,174 @@ fn parse_rule_node(
                 let id = get_attr(raw, tape, ci, "id").unwrap_or_default();
                 let raw_flag = get_attr(raw, tape, ci, "flag")
                     .or_else(|| get_attr(raw, tape, ci, "role"))
+                    .or_else(|| get_attr(raw, tape, ci, "severity"))
                     .unwrap_or_else(|| "fatal".into());
                 let flag = normalize_severity_flag(&raw_flag);
                 let test_raw = get_attr(raw, tape, ci, "test")
                     .ok_or_else(|| format!("Missing test for {id}"))?;
-                let test_expr = compile_xpath_to_vm_expr(&test_raw, ns_map).map_err(|e| {
-                    format!("Rule '{}' test XPath error in `{}`: {}", id, test_raw, e)
-                })?;
-                let message_tpl = extract_mixed_message_tpl(raw, tape, ci, ns_map)?;
-                checks.push(CompiledCheck {
-                    program: None,
+                let msg_segs = extract_raw_message_tpl(raw, tape, ci);
+                items.push(RawRuleItem::Check {
                     is_report,
                     id,
                     flag,
                     test_raw,
-                    test_expr,
-                    message_tpl,
-                    custom_formula: None,
+                    msg_segs,
                 });
             }
             _ => {}
         }
         c = tape.spans[ci].next_sibling;
     }
+    Ok(RawRuleTemplate { context_raw, items })
+}
 
-    Ok(CompiledRule {
-        context_raw,
-        branches,
-        lets,
-        checks,
-    })
+fn materialize_patterns(
+    state: &SchematronParseState,
+    layer: &mut CompiledLayer,
+) -> Result<(), String> {
+    for pending in &state.pending_patterns {
+        let (pat_id, tpl, params): (String, &RawPatternTemplate, &[(String, String)]) =
+            match pending {
+                PendingPattern::Concrete(t) => (t.id.clone(), t, &[]),
+                PendingPattern::Instantiate { id, is_a, params } => {
+                    let abs = state
+                        .abstract_patterns
+                        .get(is_a)
+                        .ok_or_else(|| format!("Unknown abstract pattern '{is_a}'"))?;
+                    let final_id = if id.is_empty() {
+                        is_a.clone()
+                    } else {
+                        id.clone()
+                    };
+                    (final_id, abs, params.as_slice())
+                }
+            };
+        let mut lets = Vec::with_capacity(tpl.lets.len());
+        for (n, v) in &tpl.lets {
+            let sv = subst_params(v, params);
+            let ex = compile_xpath_to_vm_expr(&sv, &layer.ns_map)?;
+            lets.push((n.clone(), sv, ex));
+        }
+        let mut rules = Vec::with_capacity(tpl.rules.len());
+        for raw_rule in &tpl.rules {
+            let ctx = subst_params(&raw_rule.context_raw, params);
+            let branches = parse_context_pattern(&ctx, &layer.ns_map)?;
+            let mut rule_lets = Vec::new();
+            let mut checks = Vec::new();
+            let mut visiting = HashSet::new();
+            expand_raw_rule_items(
+                &raw_rule.items,
+                &state.abstract_rules,
+                &layer.ns_map,
+                params,
+                &mut visiting,
+                &mut rule_lets,
+                &mut checks,
+            )?;
+            rules.push(CompiledRule {
+                context_raw: ctx,
+                branches,
+                lets: rule_lets,
+                checks,
+            });
+        }
+        let mut pat = CompiledPattern {
+            id: pat_id,
+            lets,
+            rules,
+        };
+        if pat.rules.is_empty() && !pat.lets.is_empty() {
+            layer.global_lets.extend(std::mem::take(&mut pat.lets));
+        }
+        layer.patterns.push(pat);
+    }
+    Ok(())
+}
+
+fn expand_raw_rule_items(
+    items: &[RawRuleItem],
+    abstract_rules: &HashMap<String, RawRuleTemplate>,
+    ns_map: &HashMap<String, u64>,
+    params: &[(String, String)],
+    visiting: &mut HashSet<String>,
+    out_lets: &mut Vec<(String, String, VmExpr)>,
+    out_checks: &mut Vec<CompiledCheck>,
+) -> Result<(), String> {
+    for item in items {
+        match item {
+            RawRuleItem::Let(n, v) => {
+                let sv = subst_params(v, params);
+                let ex = compile_xpath_to_vm_expr(&sv, ns_map)?;
+                out_lets.push((n.clone(), sv, ex));
+            }
+            RawRuleItem::Extends(rule_id) => {
+                let target_id = subst_params(rule_id, params);
+                if !visiting.insert(target_id.clone()) {
+                    return Err(format!("Cyclic abstract rule extends '{target_id}'"));
+                }
+                let abs = abstract_rules
+                    .get(&target_id)
+                    .ok_or_else(|| format!("Unknown abstract rule '{target_id}'"))?;
+                expand_raw_rule_items(
+                    &abs.items,
+                    abstract_rules,
+                    ns_map,
+                    params,
+                    visiting,
+                    out_lets,
+                    out_checks,
+                )?;
+                visiting.remove(&target_id);
+            }
+            RawRuleItem::Check {
+                is_report,
+                id,
+                flag,
+                test_raw,
+                msg_segs,
+            } => {
+                let stest = subst_params(test_raw, params);
+                let test_expr = compile_xpath_to_vm_expr(&stest, ns_map).map_err(|e| {
+                    format!("Rule '{}' test XPath error in `{}`: {}", id, stest, e)
+                })?;
+                let mut compiled_msg = Vec::with_capacity(msg_segs.len());
+                for seg in msg_segs {
+                    match seg {
+                        RawMsgSegment::Lit(s) => {
+                            compiled_msg.push(MsgSegment::Lit(s.clone()));
+                        }
+                        RawMsgSegment::ValueOf(sel) => {
+                            let ssel = subst_params(sel, params);
+                            compiled_msg.push(MsgSegment::ValueOf(
+                                compile_xpath_to_vm_expr(&ssel, ns_map)?,
+                            ));
+                        }
+                        RawMsgSegment::NodeName(opt_p) => {
+                            let pexpr = opt_p
+                                .as_ref()
+                                .map(|ps| {
+                                    let sp = subst_params(ps, params);
+                                    compile_xpath_to_vm_expr(&sp, ns_map)
+                                })
+                                .transpose()?;
+                            compiled_msg.push(MsgSegment::NodeName(pexpr));
+                        }
+                    }
+                }
+                out_checks.push(CompiledCheck {
+                    program: None,
+                    is_report: *is_report,
+                    id: id.clone(),
+                    flag: flag.clone(),
+                    test_raw: stest,
+                    test_expr,
+                    message_tpl: compiled_msg,
+                    custom_formula: None,
+                });
+            }
+        }
+    }
+    Ok(())
 }
 
 fn normalize_severity_flag(raw: &str) -> String {
@@ -1491,18 +1801,17 @@ fn normalize_severity_flag(raw: &str) -> String {
     }
 }
 
-/// Extracts mixed text + `<value-of select="..."/>` + `<name path="..."/>` from raw XML slice of `<assert>`/`<report>`.
-fn extract_mixed_message_tpl(
+/// Extracts mixed raw text + `<value-of select="..."/>` + `<name path="..."/>` from raw XML slice of `<assert>`/`<report>`.
+fn extract_raw_message_tpl(
     raw: &[u8],
     tape: &DocumentTape,
     check_idx: usize,
-    ns_map: &HashMap<String, u64>,
-) -> Result<Vec<MsgSegment>, String> {
+) -> Vec<RawMsgSegment> {
     let sp = &tape.spans[check_idx];
     if sp.first_child == NO_NODE {
-        return Ok(vec![MsgSegment::Lit(
+        return vec![RawMsgSegment::Lit(
             tape.element_string_value(raw, check_idx).into_owned(),
-        )]);
+        )];
     }
 
     // Find end `>` of opening `<assert ...>` tag
@@ -1534,26 +1843,20 @@ fn extract_mixed_message_tpl(
         if cstart > cursor && cstart <= raw.len() {
             let txt = valmatik_tape::tape::decode_xml_entities(&raw[cursor..cstart]).into_owned();
             if !txt.is_empty() {
-                segs.push(MsgSegment::Lit(txt));
+                segs.push(RawMsgSegment::Lit(txt));
             }
         }
         let ctag = String::from_utf8_lossy(tape.local_name_slice(raw, ci));
         if ctag == "value-of" {
             if let Some(sel) = get_attr(raw, tape, ci, "select") {
-                {
-                    let ex = compile_xpath_to_vm_expr(&sel, ns_map)?;
-                    segs.push(MsgSegment::ValueOf(ex));
-                }
+                segs.push(RawMsgSegment::ValueOf(sel));
             }
         } else if ctag == "name" {
-            let pexpr = get_attr(raw, tape, ci, "path")
-                .map(|ps| compile_xpath_to_vm_expr(&ps, ns_map))
-                .transpose()?;
-            segs.push(MsgSegment::NodeName(pexpr));
+            segs.push(RawMsgSegment::NodeName(get_attr(raw, tape, ci, "path")));
         } else {
             let inner = tape.element_string_value(raw, ci).into_owned();
             if !inner.is_empty() {
-                segs.push(MsgSegment::Lit(inner));
+                segs.push(RawMsgSegment::Lit(inner));
             }
         }
         cursor = (csp.close_end_pos as usize).max(cstart);
@@ -1569,13 +1872,13 @@ fn extract_mixed_message_tpl(
                 let txt =
                     valmatik_tape::tape::decode_xml_entities(&raw[cursor..end_txt]).into_owned();
                 if !txt.is_empty() {
-                    segs.push(MsgSegment::Lit(txt));
+                    segs.push(RawMsgSegment::Lit(txt));
                 }
             }
         }
     }
 
-    Ok(segs)
+    segs
 }
 
 /// Splits top-level `|` union branches in `<rule context="...">` and compiles each XSLT pattern branch.

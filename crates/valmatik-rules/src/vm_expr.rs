@@ -165,6 +165,10 @@ pub enum VmExpr {
         left: Box<VmExpr>,
         right: Box<VmExpr>,
     },
+    SimpleMap {
+        left: Box<VmExpr>,
+        right: Box<VmExpr>,
+    },
     NodeIs(Box<VmExpr>, Box<VmExpr>),
     Union(Box<VmExpr>, Box<VmExpr>),
     UnaryNeg(Box<VmExpr>),
@@ -188,6 +192,11 @@ pub enum VmExpr {
     ForExpr {
         var: String,
         domain: Box<VmExpr>,
+        body: Box<VmExpr>,
+    },
+    LetExpr {
+        var: String,
+        value: Box<VmExpr>,
         body: Box<VmExpr>,
     },
     Quantified {
@@ -747,6 +756,47 @@ impl<'a> EvalEnv<'a> {
                 }
                 out
             }
+            VmExpr::SimpleMap { left, right } => {
+                let lseq = self.eval(left, focus, locals, None);
+                if lseq.is_empty() {
+                    return Vec::new();
+                }
+                let sz = lseq.len();
+                let mut out = Vec::new();
+                for (idx, item) in lseq.into_iter().enumerate() {
+                    let (sub_focus, pushed_dot) = match item {
+                        XItem::Node { doc_id, node } => (
+                            FocusCtx {
+                                doc_id,
+                                item: node,
+                                pos: idx + 1,
+                                size: sz,
+                                has_atomic_dot: false,
+                            },
+                            false,
+                        ),
+                        other => {
+                            locals.push((String::from("__dot__"), vec![other]));
+                            (
+                                FocusCtx {
+                                    doc_id: focus.doc_id,
+                                    item: focus.item,
+                                    pos: idx + 1,
+                                    size: sz,
+                                    has_atomic_dot: true,
+                                },
+                                true,
+                            )
+                        }
+                    };
+                    let rseq = self.eval(right, sub_focus, locals, trace.as_deref_mut());
+                    if pushed_dot {
+                        locals.pop();
+                    }
+                    out.extend(rseq);
+                }
+                out
+            }
             VmExpr::NodeIs(a, b) => {
                 let x = self.eval(a, focus, locals, None);
                 let y = self.eval(b, focus, locals, None);
@@ -992,6 +1042,13 @@ impl<'a> EvalEnv<'a> {
                     out.extend(part);
                 }
                 out
+            }
+            VmExpr::LetExpr { var, value, body } => {
+                let val = self.eval(value, focus, locals, None);
+                locals.push((var.clone(), val));
+                let res = self.eval(body, focus, locals, trace);
+                locals.pop();
+                res
             }
             VmExpr::Quantified {
                 is_every,
@@ -1731,6 +1788,9 @@ impl<'a> EvalEnv<'a> {
             "sum" => {
                 let a = self.eval(&args[0], focus, locals, None);
                 if let Some(tr)=trace.as_deref_mut(){ tr.contributors.extend(a.iter().filter_map(XItem::origin_elem)); }
+                if a.is_empty() && args.len() >= 2 {
+                    return self.eval(&args[1], focus, locals, trace);
+                }
                 let mut dec_acc = Some(VmDecimal::ZERO);
                 for it in &a {
                     let force_f64 = match self.numeric_mode {
@@ -1756,6 +1816,103 @@ impl<'a> EvalEnv<'a> {
                         acc += self.item_to_num(it);
                     }
                     vec![XItem::Num(acc, None)]
+                }
+            }
+            "avg" => {
+                let a = self.eval(&args[0], focus, locals, None);
+                if a.is_empty() {
+                    return Vec::new();
+                }
+                let n = VmDecimal::from_i64(a.len() as i64);
+                let mut dec_acc = Some(VmDecimal::ZERO);
+                for it in &a {
+                    let force_f64 = match self.numeric_mode {
+                        NumericMode::ExactDecimal => matches!(it, XItem::Num(_, _)),
+                        NumericMode::StrictXPath20 => !matches!(it, XItem::Dec(_, _)),
+                    };
+                    if force_f64 {
+                        dec_acc = None;
+                        break;
+                    }
+                    if let (Some(cur), Some(d)) = (dec_acc, self.item_to_dec(it)) {
+                        dec_acc = cur.checked_add(d);
+                    } else {
+                        dec_acc = None;
+                        break;
+                    }
+                }
+                if let Some(exact_avg) = dec_acc.and_then(|s| s.checked_div(n)) {
+                    vec![XItem::Dec(exact_avg, None)]
+                } else {
+                    let sum: f64 = a.iter().map(|it| self.item_to_num(it)).sum();
+                    vec![XItem::Num(sum / (a.len() as f64), None)]
+                }
+            }
+            "min" | "max" => {
+                let a = self.eval(&args[0], focus, locals, None);
+                if a.is_empty() {
+                    return Vec::new();
+                }
+                let is_max = local_fn == "max";
+                let all_temporal = a.iter().all(|x| matches!(x, XItem::Temporal(_, _)));
+                if all_temporal {
+                    let mut best = a[0].clone();
+                    for it in a.into_iter().skip(1) {
+                        let op = if is_max { CmpOp::ValGt } else { CmpOp::ValLt };
+                        if self.eval_comparison(op, std::slice::from_ref(&it), std::slice::from_ref(&best)) {
+                            best = it;
+                        }
+                    }
+                    return vec![best];
+                }
+                let all_str = a.iter().all(|x| matches!(x, XItem::Str(_, _)));
+                if all_str {
+                    let mut best = self.item_to_string(&a[0]);
+                    let mut best_origin = a[0].origin_elem();
+                    for it in a.iter().skip(1) {
+                        let s = self.item_to_string(it);
+                        if (is_max && s > best) || (!is_max && s < best) {
+                            best = s;
+                            best_origin = it.origin_elem();
+                        }
+                    }
+                    return vec![XItem::Str(best, best_origin)];
+                }
+                let use_dec = a.iter().all(|it| {
+                    let force_f64 = match self.numeric_mode {
+                        NumericMode::ExactDecimal => matches!(it, XItem::Num(_, _)),
+                        NumericMode::StrictXPath20 => !matches!(it, XItem::Dec(_, _)),
+                    };
+                    !force_f64 && self.item_to_dec(it).is_some()
+                });
+                if use_dec {
+                    let mut best = self.item_to_dec(&a[0]).unwrap();
+                    let mut best_origin = a[0].origin_elem();
+                    for it in a.iter().skip(1) {
+                        let d = self.item_to_dec(it).unwrap();
+                        if (is_max && d > best) || (!is_max && d < best) {
+                            best = d;
+                            best_origin = it.origin_elem();
+                        }
+                    }
+                    vec![XItem::Dec(best, best_origin)]
+                } else {
+                    let mut best = self.item_to_num(&a[0]);
+                    let mut best_origin = a[0].origin_elem();
+                    if best.is_nan() {
+                        return vec![XItem::Num(f64::NAN, best_origin)];
+                    }
+                    for it in a.iter().skip(1) {
+                        let v = self.item_to_num(it);
+                        if v.is_nan() {
+                            return vec![XItem::Num(f64::NAN, it.origin_elem())];
+                        }
+                        if (is_max && v > best) || (!is_max && v < best) {
+                            best = v;
+                            best_origin = it.origin_elem();
+                        }
+                    }
+                    vec![XItem::Num(best, best_origin)]
                 }
             }
             "abs" => {
@@ -2215,6 +2372,31 @@ impl<'a> EvalEnv<'a> {
                 }
                 vec![XItem::Str(out, sv.first().and_then(|x| x.origin_elem()))]
             }
+            "tokenize" if args.len() == 1 => {
+                let input = self.eval(&args[0], focus, locals, trace);
+                let s = input
+                    .first()
+                    .map(|x| self.item_to_string(x))
+                    .unwrap_or_default();
+                s.split_whitespace()
+                    .map(|tok| XItem::Str(tok.to_string(), None))
+                    .collect()
+            }
+            "contains-token" if args.len() == 2 => {
+                let input = self.eval(&args[0], focus, locals, trace);
+                let tok_seq = self.eval(&args[1], focus, locals, None);
+                let raw_tok = tok_seq
+                    .first()
+                    .map(|x| self.item_to_string(x))
+                    .unwrap_or_default();
+                let needle = raw_tok.trim();
+                let found = !needle.is_empty()
+                    && !needle.chars().any(char::is_whitespace)
+                    && input
+                        .iter()
+                        .any(|it| self.item_to_string(it).split_whitespace().any(|t| t == needle));
+                vec![XItem::Bool(found, input.first().and_then(XItem::origin_elem))]
+            }
             "tokenize" | "replace" => {
                 let input = self.eval(&args[0], focus, locals, trace);
                 let s = input
@@ -2447,6 +2629,110 @@ impl<'a> EvalEnv<'a> {
                 seq.reverse();
                 seq
             }
+            "head" if !args.is_empty() => {
+                let seq = self.eval(&args[0], focus, locals, trace);
+                seq.into_iter().take(1).collect()
+            }
+            "tail" if !args.is_empty() => {
+                let seq = self.eval(&args[0], focus, locals, trace);
+                seq.into_iter().skip(1).collect()
+            }
+            "has-children" => {
+                let target = if args.is_empty() {
+                    Some((focus.doc_id, focus.item))
+                } else {
+                    self.eval(&args[0], focus, locals, None)
+                        .first()
+                        .and_then(|x| match *x {
+                            XItem::Node { doc_id, node } => Some((doc_id, node)),
+                            _ => None,
+                        })
+                };
+                let ok = match target {
+                    Some((did, ItemNode::DocRoot)) => !self.get_doc(did).1.is_empty(),
+                    Some((did, ItemNode::Elem(e))) => {
+                        let (raw, tape) = self.get_doc(did);
+                        let sp = &tape.spans[e as usize];
+                        sp.first_child != NO_NODE
+                            || !tape.element_string_value(raw, e as usize).is_empty()
+                    }
+                    _ => false,
+                };
+                vec![XItem::Bool(ok, None)]
+            }
+            "subsequence" if args.len() >= 2 => {
+                let seq = self.eval(&args[0], focus, locals, None);
+                let start = self
+                    .eval(&args[1], focus, locals, None)
+                    .first()
+                    .map(|x| xpath_round_f64(self.item_to_num(x)))
+                    .unwrap_or(f64::NAN);
+                if start.is_nan() || start.is_infinite() {
+                    return Vec::new();
+                }
+                let end = if args.len() >= 3 {
+                    let len = self
+                        .eval(&args[2], focus, locals, None)
+                        .first()
+                        .map(|x| xpath_round_f64(self.item_to_num(x)))
+                        .unwrap_or(f64::NAN);
+                    if len.is_nan() {
+                        return Vec::new();
+                    }
+                    Some(start + len)
+                } else {
+                    None
+                };
+                seq.into_iter()
+                    .enumerate()
+                    .filter(|(i, _)| {
+                        let pos = (*i + 1) as f64;
+                        pos >= start && end.is_none_or(|e| pos < e)
+                    })
+                    .map(|(_, item)| item)
+                    .collect()
+            }
+            "index-of" if args.len() == 2 => {
+                let seq = self.eval(&args[0], focus, locals, None);
+                let needle = self.eval(&args[1], focus, locals, None);
+                if needle.is_empty() {
+                    return Vec::new();
+                }
+                let mut out = Vec::new();
+                for (i, item) in seq.iter().enumerate() {
+                    if self.eval_comparison(CmpOp::ValEq, std::slice::from_ref(item), &needle[..1]) {
+                        out.push(XItem::Dec(VmDecimal::from_i64((i + 1) as i64), None));
+                    }
+                }
+                out
+            }
+            "zero-or-one" if !args.is_empty() => {
+                let seq = self.eval(&args[0], focus, locals, trace);
+                if seq.len() > 1 {
+                    self.evaluation_error("FORG0003: zero-or-one called with a sequence containing more than one item".into());
+                    Vec::new()
+                } else {
+                    seq
+                }
+            }
+            "one-or-more" if !args.is_empty() => {
+                let seq = self.eval(&args[0], focus, locals, trace);
+                if seq.is_empty() {
+                    self.evaluation_error("FORG0004: one-or-more called with an empty sequence".into());
+                    Vec::new()
+                } else {
+                    seq
+                }
+            }
+            "exactly-one" if !args.is_empty() => {
+                let seq = self.eval(&args[0], focus, locals, trace);
+                if seq.len() != 1 {
+                    self.evaluation_error("FORG0005: exactly-one called with a sequence of length != 1".into());
+                    Vec::new()
+                } else {
+                    seq
+                }
+            }
             "document" if !args.is_empty() => {
                 let av = self.eval(&args[0], focus, locals, None);
                 let fname = av
@@ -2566,6 +2852,10 @@ enum Tok {
     At,
     Comma,
     Pipe,
+    PipePipe,
+    Bang,
+    FatArrow,
+    ColonEq,
     Star,
     Plus,
     Minus,
@@ -2668,8 +2958,17 @@ fn lex_xpath(src: &str) -> Result<Vec<Tok>, String> {
                 i += 1;
             }
             b'|' => {
-                out.push(Tok::Pipe);
-                i += 1;
+                if i + 1 < n && bytes[i + 1] == b'|' {
+                    out.push(Tok::PipePipe);
+                    i += 2;
+                } else {
+                    out.push(Tok::Pipe);
+                    i += 1;
+                }
+            }
+            b':' if i + 1 < n && bytes[i + 1] == b'=' => {
+                out.push(Tok::ColonEq);
+                i += 2;
             }
             b'@' => {
                 out.push(Tok::At);
@@ -2723,12 +3022,22 @@ fn lex_xpath(src: &str) -> Result<Vec<Tok>, String> {
                 }
             }
             b'=' => {
-                out.push(Tok::Eq);
-                i += 1;
+                if i + 1 < n && bytes[i + 1] == b'>' {
+                    out.push(Tok::FatArrow);
+                    i += 2;
+                } else {
+                    out.push(Tok::Eq);
+                    i += 1;
+                }
             }
-            b'!' if i + 1 < n && bytes[i + 1] == b'=' => {
-                out.push(Tok::Ne);
-                i += 2;
+            b'!' => {
+                if i + 1 < n && bytes[i + 1] == b'=' {
+                    out.push(Tok::Ne);
+                    i += 2;
+                } else {
+                    out.push(Tok::Bang);
+                    i += 1;
+                }
             }
             b'<' => {
                 if i + 1 < n && bytes[i + 1] == b'=' {
@@ -2930,6 +3239,42 @@ impl<'a> Parser<'a> {
             });
         }
 
+        // `let $v := E1 [, $v2 := E2] return Body` (XPath 3.0)
+        if matches!(self.peek(), Some(Tok::Name(s)) if s == "let")
+            && matches!(self.peek_n(1), Some(Tok::Var(_)))
+        {
+            self.pos += 1;
+            let mut bindings = Vec::new();
+            loop {
+                let Some(Tok::Var(v)) = self.next() else {
+                    return Err("Expected variable name after let".into());
+                };
+                if self.peek() != Some(&Tok::ColonEq) {
+                    return Err("Expected XPath ':=' in let binding".into());
+                }
+                self.pos += 1;
+                let val = self.parse_single()?;
+                bindings.push((v, val));
+                if self.peek() == Some(&Tok::Comma) {
+                    self.pos += 1;
+                } else {
+                    break;
+                }
+            }
+            if !self.eat_kw("return") {
+                return Err("Expected XPath keyword return".into());
+            }
+            let mut body = self.parse_single()?;
+            for (v, val) in bindings.into_iter().rev() {
+                body = VmExpr::LetExpr {
+                    var: v,
+                    value: Box::new(val),
+                    body: Box::new(body),
+                };
+            }
+            return Ok(body);
+        }
+
         // `for $v in E1 [, $v2 in E2] return Body`
         if matches!(self.peek(), Some(Tok::Name(s)) if s == "for")
             && matches!(self.peek_n(1), Some(Tok::Var(_)))
@@ -3025,12 +3370,12 @@ impl<'a> Parser<'a> {
     }
 
     fn parse_cmp(&mut self) -> Result<VmExpr, String> {
-        let left = self.parse_range()?;
+        let left = self.parse_concat()?;
         if self.is_kw_op("is") {
             self.pos += 1;
             return Ok(VmExpr::NodeIs(
                 Box::new(left),
-                Box::new(self.parse_range()?),
+                Box::new(self.parse_concat()?),
             ));
         }
         let op = match self.peek() {
@@ -3053,7 +3398,7 @@ impl<'a> Parser<'a> {
         };
         if let Some(cop) = op {
             self.pos += 1;
-            let right = self.parse_range()?;
+            let right = self.parse_concat()?;
             Ok(VmExpr::Cmp {
                 op: cop,
                 left: Box::new(left),
@@ -3062,6 +3407,22 @@ impl<'a> Parser<'a> {
         } else {
             Ok(left)
         }
+    }
+
+    fn parse_concat(&mut self) -> Result<VmExpr, String> {
+        let first = self.parse_range()?;
+        if self.peek() != Some(&Tok::PipePipe) {
+            return Ok(first);
+        }
+        let mut args = vec![first];
+        while self.peek() == Some(&Tok::PipePipe) {
+            self.pos += 1;
+            args.push(self.parse_range()?);
+        }
+        Ok(VmExpr::FuncCall {
+            name: String::from("concat"),
+            args,
+        })
     }
 
     fn parse_range(&mut self) -> Result<VmExpr, String> {
@@ -3139,7 +3500,7 @@ impl<'a> Parser<'a> {
     }
 
     fn parse_cast(&mut self) -> Result<VmExpr, String> {
-        let mut expr = self.parse_unary()?;
+        let mut expr = self.parse_arrow()?;
         loop {
             if self.is_kw_op("castable")
                 && matches!(self.peek_n(1), Some(Tok::Name(s)) if s == "as")
@@ -3196,6 +3557,37 @@ impl<'a> Parser<'a> {
         })
     }
 
+    fn parse_arrow(&mut self) -> Result<VmExpr, String> {
+        let mut expr = self.parse_unary()?;
+        while self.peek() == Some(&Tok::FatArrow) {
+            self.pos += 1;
+            let Some(Tok::Name(name)) = self.next() else {
+                return Err("Expected function name after XPath '=>'".into());
+            };
+            if self.peek() != Some(&Tok::LParen) {
+                return Err(format!("Expected '(' after arrow target {name}"));
+            }
+            self.pos += 1;
+            let mut args = vec![expr];
+            if self.peek() != Some(&Tok::RParen) {
+                loop {
+                    args.push(self.parse_single()?);
+                    if self.peek() == Some(&Tok::Comma) {
+                        self.pos += 1;
+                    } else {
+                        break;
+                    }
+                }
+            }
+            if self.peek() != Some(&Tok::RParen) {
+                return Err("Missing ')' in XPath arrow call".into());
+            }
+            self.pos += 1;
+            expr = VmExpr::FuncCall { name, args };
+        }
+        Ok(expr)
+    }
+
     fn parse_unary(&mut self) -> Result<VmExpr, String> {
         match self.peek() {
             Some(Tok::Minus) => {
@@ -3206,8 +3598,21 @@ impl<'a> Parser<'a> {
                 self.pos += 1;
                 self.parse_unary()
             }
-            _ => self.parse_path(),
+            _ => self.parse_simple_map(),
         }
+    }
+
+    fn parse_simple_map(&mut self) -> Result<VmExpr, String> {
+        let mut cur = self.parse_path()?;
+        while self.peek() == Some(&Tok::Bang) {
+            self.pos += 1;
+            let rhs = self.parse_path()?;
+            cur = VmExpr::SimpleMap {
+                left: Box::new(cur),
+                right: Box::new(rhs),
+            };
+        }
+        Ok(cur)
     }
 
     fn parse_path(&mut self) -> Result<VmExpr, String> {

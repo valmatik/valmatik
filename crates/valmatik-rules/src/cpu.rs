@@ -212,6 +212,7 @@ pub(crate) fn expr_calls_user_func<V>(e: &E, user_funcs: &HashMap<String, V>) ->
             E::Seq(items) => items.iter().any(|x| walk(x, uf)),
             E::Range(a, b)
             | E::MapSlash { left: a, right: b }
+            | E::SimpleMap { left: a, right: b }
             | E::NodeIs(a, b)
             | E::Union(a, b)
             | E::Arith { left: a, right: b, .. }
@@ -227,7 +228,13 @@ pub(crate) fn expr_calls_user_func<V>(e: &E, user_funcs: &HashMap<String, V>) ->
                 then_br,
                 else_br,
             } => walk(cond, uf) || walk(then_br, uf) || walk(else_br, uf),
-            E::ForExpr { domain, body, .. } | E::Quantified { domain, body, .. } => {
+            E::ForExpr { domain, body, .. }
+            | E::Quantified { domain, body, .. }
+            | E::LetExpr {
+                value: domain,
+                body,
+                ..
+            } => {
                 walk(domain, uf) || walk(body, uf)
             }
             E::FuncCall { name, args } => {

@@ -19,6 +19,7 @@ pub fn walk<'a>(root: &'a E, mut visit: impl FnMut(&'a E)) {
             | E::Or(a, b)
             | E::Union(a, b)
             | E::MapSlash { left: a, right: b }
+            | E::SimpleMap { left: a, right: b }
             | E::Arith {
                 left: a, right: b, ..
             }
@@ -30,6 +31,9 @@ pub fn walk<'a>(root: &'a E, mut visit: impl FnMut(&'a E)) {
             }
             | E::ForExpr {
                 domain: a, body: b, ..
+            }
+            | E::LetExpr {
+                value: a, body: b, ..
             } => {
                 stack.push(b);
                 stack.push(a)
@@ -93,7 +97,7 @@ fn builtin(name: &str, n: usize) -> bool {
         "true" | "false" | "position" | "last" | "current" | "current-dateTime"
         | "current-date" => n == 0,
         "local-name" | "name" | "namespace-uri" | "normalize-space" | "string-length"
-        | "string" | "data" | "number" => n <= 1,
+        | "string" | "data" | "number" | "has-children" => n <= 1,
         "boolean"
         | "not"
         | "exists"
@@ -108,17 +112,26 @@ fn builtin(name: &str, n: usize) -> bool {
         | "codepoints-to-string"
         | "distinct-values"
         | "reverse"
-        | "document"
-        | "sum" => n == 1,
+        | "head"
+        | "tail"
+        | "min"
+        | "max"
+        | "avg"
+        | "zero-or-one"
+        | "one-or-more"
+        | "exactly-one"
+        | "document" => n == 1,
         "format-number" => n == 2,
         "round"
         | "adjust-date-to-timezone"
         | "adjust-dateTime-to-timezone"
         | "round-half-to-even"
-        | "string-join" => (1..=2).contains(&n),
+        | "string-join"
+        | "sum" => (1..=2).contains(&n),
         "contains" | "starts-with" | "ends-with" | "substring-after" | "substring-before"
-        | "format-integer" => n == 2,
-        "substring" | "matches" | "tokenize" => (2..=3).contains(&n),
+        | "format-integer" | "contains-token" | "index-of" => n == 2,
+        "substring" | "matches" | "subsequence" => (2..=3).contains(&n),
+        "tokenize" => (1..=3).contains(&n),
         "replace" => (3..=4).contains(&n),
         "translate" => n == 3,
         "concat" => n >= 2,
