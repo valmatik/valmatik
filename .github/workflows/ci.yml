@@ -29,8 +29,9 @@ jobs:
       - name: Verify wasm32-unknown-unknown compilation
         run: cargo build --locked --release --lib --target wasm32-unknown-unknown --no-default-features --features safe-only
 
-      - name: Verify LSP, X-Ray CLI, rule prover, and artifact digests
+      - name: Verify Open-Core boundary, LSP, X-Ray CLI, rule prover, and artifact digests
         run: |
+          python3 tools/audit_public_boundary.py .
           cargo build --locked --release --bin valmatik
           python3 tools/protocol_check.py target/release/valmatik
           ./target/release/valmatik prove rules/CEN-EN16931-UBL.sch

@@ -226,10 +226,10 @@ In-process language bindings without subprocess overhead are provided in [`bindi
 
 ### Open-Core Scope and Enterprise Modules
 
-This repository contains the **ValMatik Community Edition** (`Apache-2.0 OR MIT`), bundling publicly redistributable **CEN EN 16931 (`EUPL-1.2`)** and **OpenPeppol BIS 3.0 / 3.1** Schematron rulesets. You can pass any external `.xsd` or `.sch` file from local disk to `valmatik validate`, `valmatik xray`, `valmatik prove`, or `valmatik lsp`.
+This repository contains the **ValMatik Community Edition** (`Apache-2.0 OR MIT`), bundling publicly redistributable **CEN EN 16931 (`EUPL-1.2`)** and **OpenPeppol BIS 3.0 / 3.1** Schematron rulesets. You can pass any external `.xsd` or `.sch` file from local disk to `valmatik validate`, `valmatik xray`, `valmatik prove`, or `valmatik lsp`. The live browser playground at [valmatik.com](https://valmatik.com/#playground) also hosts redistributable KoSIT XRechnung (`Apache-2.0`) and UAE PINT-AE (`OpenPeppol`) reference showcases.
 
 Commercial Enterprise / OEM modules (maintained separately from this repository) include:
-- Managed national `.vmpack` compliance bundles for restricted or commercially governed jurisdictions (France AFNOR XP Z12 / CTC-FR, Germany XRechnung / ZUGFeRD, Poland KSeF `FA(3)`, Saudi ZATCA Phase-2, and Peppol PINT country packs).
+- Managed national `.vmpack` compliance bundles with automated regulatory SLA updates across 25+ jurisdictions, including restricted or commercially governed regimes (France AFNOR XP Z12 / CTC-FR, Germany ZUGFeRD / managed XRechnung SLAs, Poland KSeF `FA(3)`, Saudi ZATCA Phase-2, Italy FatturaPA/SDI, Türkiye UBL-TR, and Peppol PINT country packs).
 - Zero-Chromium ISO 19005-3 PDF/A-3B Factur-X / ZUGFeRD rendering, automated invoice repair, ZATCA TLV QR / Italian SDI `.p7m` crypto, high-concurrency `valmatikd` HTTP / MCP servers, and Vulkan 1.3 SPIR-V batch acceleration.
 
 ---
