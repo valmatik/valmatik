@@ -3,6 +3,8 @@
 // Tier B: Lazy-loaded per-locale rule catalogs (/packs/i18n/rules.{lang}.json) with English fallback + BT-term annotator.
 'use strict';
 
+import ui from '../crates/valmatik/src/xray_i18n.json' with { type: 'json' };
+
 const CAT_LABELS = {
   math: { en: 'Math', tr: 'Matematik', de: 'Rechnung', fr: 'Calcul', pl: 'Matematyka', ar: 'حساب' },
   vat: { en: 'VAT / Tax', tr: 'KDV / Vergi', de: 'USt. / Steuer', fr: 'TVA / Taxe', pl: 'VAT / Podatek', ar: 'الضريبة' },
@@ -187,8 +189,8 @@ export function explainViolation(violation, lang, btLabelsByCode) {
     category: 'mandatory',
     title: shortTitle,
     hint: btSummary
-      ? `Check ${btSummary} on the highlighted XML line.`
-      : 'Inspect the highlighted XML element and technical rule details below.',
+      ? (ui.unknownTerm[lang] || ui.unknownTerm.en).replace('{terms}', () => btSummary)
+      : ui.unknownRule[lang] || ui.unknownRule.en,
     officialText,
     source: 'fallback',
   };

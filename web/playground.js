@@ -33,91 +33,78 @@ import { ensureRuleCatalog, explainViolation, categoryLabel } from './rule_expla
 const SAMPLES = [
   {
     id: 'peppol-math-mismatch',
-    label: 'Peppol BIS 3.0: BR-CO-10 Math Mismatch (X-Ray)',
     url: '/samples/peppol-math-mismatch.xml',
     defaultPack: 'peppol-bis-3-0',
     fileName: 'peppol-math-mismatch.xml',
   },
   {
     id: 'germany-xrechnung-brde-errors',
-    label: 'Germany XRechnung 3.0: BR-DE-15 + BR-DE-18 Errors',
     url: '/samples/germany-xrechnung-brde-errors.xml',
     defaultPack: 'germany-xrechnung-ubl',
     fileName: 'germany-xrechnung-brde-errors.xml',
   },
   {
     id: 'germany-xrechnung-ubl-valid',
-    label: 'Germany XRechnung 3.0: Valid KoSIT UBL Invoice',
     url: '/samples/germany-xrechnung-ubl-valid.xml',
     defaultPack: 'germany-xrechnung-ubl',
     fileName: 'germany-xrechnung-ubl-valid.xml',
   },
   {
     id: 'uae-pint-ae-invalid',
-    label: 'UAE PINT-AE 2026.11: Bad TRN & VAT Rate Errors',
     url: '/samples/uae-pint-ae-invalid.xml',
     defaultPack: 'uae-pint-ae-2026-11',
     fileName: 'uae-pint-ae-invalid.xml',
   },
   {
     id: 'uae-pint-ae-valid',
-    label: 'UAE PINT-AE 2026.11: Valid FTA Tax Invoice',
     url: '/samples/uae-pint-ae-valid.xml',
     defaultPack: 'uae-pint-ae-2026-11',
     fileName: 'uae-pint-ae-valid.xml',
   },
   {
     id: 'peppol-valid',
-    label: 'Peppol BIS 3.0: Valid Invoice (0 errors)',
     url: '/samples/peppol-valid.xml',
     defaultPack: 'peppol-bis-3-0',
     fileName: 'peppol-valid.xml',
   },
   {
     id: 'peppol-vat-mismatch',
-    label: 'Peppol BIS 3.0: VAT Category Mismatch',
     url: '/samples/peppol-vat-mismatch.xml',
     defaultPack: 'peppol-bis-3-0',
     fileName: 'peppol-vat-mismatch.xml',
   },
   {
     id: 'en16931-cii-sample',
-    label: 'CEN EN 16931 CII: Valid D16B Invoice',
     url: '/samples/en16931-cii-sample.xml',
     defaultPack: 'en16931-cii',
     fileName: 'en16931-cii-sample.xml',
   },
   {
     id: 'xray-br-co-10',
-    label: 'X-Ray Minimal: 2-Line Sum Blame (618 B pack)',
     url: '/samples/xray-br-co-10.xml',
     defaultPack: 'xray-demo',
     fileName: 'xray-br-co-10.xml',
   },
   {
     id: 'peppol-31-math',
-    label: 'Peppol BIS 3.1: Line total mismatch',
     url: '/samples/peppol-31-math.xml',
     defaultPack: 'peppol-bis-3-1',
     fileName: 'peppol-31-math.xml',
   },
   {
     id: 'germany-xrechnung-cii',
-    label: 'Germany XRechnung 3.0: CII invoice',
     url: '/samples/germany-xrechnung-cii.xml',
     defaultPack: 'germany-xrechnung-cii',
     fileName: 'germany-xrechnung-cii.xml',
   },
   {
     id: 'en16931-ubl-math',
-    label: 'EN 16931 UBL: Line total mismatch',
     url: '/samples/en16931-ubl-math.xml',
     defaultPack: 'en16931-ubl',
     fileName: 'en16931-ubl-math.xml',
   },
   {
     id: 'preview-invoice',
-    label: 'JSON: Invoice preview',
     url: '/samples/preview-invoice.json',
     defaultPack: 'preview',
     fileName: 'preview-invoice.json',
@@ -491,6 +478,17 @@ function localize() {
     }
   }
   $('languages').setAttribute('aria-label', tLabel('language'));
+  for (const [selector, key] of [
+    ['#pg-theme', 'theme'], ['#pg-close', 'close'], ['.pg-toolbar', 'controls'],
+    ['.pg-controls', 'packSample'], ['.pg-actions', 'fileOptions'], ['#pg-modes', 'viewMode'],
+    ['.pg-tablist', 'inspector'], ['#pg-export-pop', 'export'],
+  ]) section.querySelector(selector).setAttribute('aria-label', tLabel(key));
+  section.querySelector('.pg-toolbar').setAttribute('role', 'group');
+  $('export-json').textContent = tLabel('jsonReport');
+  $('sample').dir = section.dir;
+  for (const option of $('sample').options) {
+    if (option.value) option.textContent = tLabel(option.value);
+  }
   rebuildBtLabels();
   for (const elem of all('[data-i]')) elem.textContent = tLabel(elem.dataset.i);
   $('back').textContent = (lang === 'ar' ? '→ ' : '← ') + tLabel('back');
@@ -943,7 +941,7 @@ async function loadSample() {
     if (stale()) return;
     if (current) alertUser(tLabel('load_error') + ' · ' + e.message);
     else loadError(rev, e);
-    $('alert').append(button('pg-btn', '↻ ' + sample.label, () => {
+    $('alert').append(button('pg-btn', '↻ ' + tLabel(sample.id), () => {
       $('sample').value = sample.id;
       loadSample();
     }));
@@ -1907,7 +1905,7 @@ async function init() {
   for (const p of catalog.packs) $('pack').add(new Option(p.displayName, p.packId));
   $('pack').add(new Option(tLabel('preview'), 'preview'));
   $('sample').add(Object.assign(new Option('—', ''), { disabled: true, hidden: true }));
-  for (const s of SAMPLES) $('sample').add(new Option(s.label, s.id));
+  for (const s of SAMPLES) $('sample').add(new Option(tLabel(s.id), s.id));
   if (queuedOpen) {
     const open = queuedOpen;
     queuedOpen = null;

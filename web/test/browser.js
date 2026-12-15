@@ -193,6 +193,21 @@ try {
   await modal.waitFor({ state: 'hidden' });
   await p.waitForFunction(() => document.activeElement.id === 'pg-launch');
   await loc('#pg-launch').click();
+  const ui = JSON.parse(readFileSync('../crates/valmatik/src/xray_i18n.json', 'utf8'));
+  for (const lang of ['tr', 'de', 'fr', 'pl', 'ar', 'en']) {
+    const current = await loc('#pg-sample').inputValue();
+    await loc('#pg-language').click();
+    await loc('[data-lang=' + lang + ']').click();
+    assert.equal(await loc('#pg-root').getAttribute('dir'), lang === 'ar' ? 'rtl' : 'ltr');
+    assert.equal(await loc('html').getAttribute('lang'), 'en');
+    assert.equal(await loc('#pg-close').getAttribute('aria-label'), ui.close[lang]);
+    assert.equal(await txt('#pg-export-json'), ui.jsonReport[lang]);
+    assert.equal(await loc('#pg-sample').inputValue(), current);
+    for (const option of await loc('#pg-sample option').all()) {
+      const key = await option.getAttribute('value');
+      if (key) assert.equal(await option.textContent(), ui[key][lang]);
+    }
+  }
   assert.equal(await loc('#pg-language .pg-flag').count(), 1);
   await loc('#pg-close').click();
   assert.equal(await p.evaluate(() => document.activeElement.id), 'pg-launch');

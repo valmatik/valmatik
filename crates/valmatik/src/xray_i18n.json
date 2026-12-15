@@ -3,7 +3,7 @@
     "en": "Rule pack",
     "tr": "Kural paketi",
     "de": "Regelpaket",
-    "fr": "Règles",
+    "fr": "Jeu de règles",
     "pl": "Pakiet reguł",
     "ar": "حزمة القواعد"
   },
@@ -65,7 +65,7 @@
   },
   "diagnostics": {
     "en": "Diagnostics",
-    "tr": "Hatalar",
+    "tr": "Bulgular",
     "de": "Befunde",
     "fr": "Anomalies",
     "pl": "Diagnostyka",
@@ -105,10 +105,10 @@
   },
   "back": {
     "en": "Back to diagnostics",
-    "tr": "Hatalara dön",
+    "tr": "Bulgulara dön",
     "de": "Zurück zu Befunden",
     "fr": "Retour aux anomalies",
-    "pl": "Wróć do błędów",
+    "pl": "Wróć do diagnostyki",
     "ar": "العودة إلى التشخيص"
   },
   "strict": {
@@ -125,7 +125,7 @@
     "de": "Profilregeln",
     "fr": "Politique du profil",
     "pl": "Zasady profilu",
-    "ar": "سياسة الملف"
+    "ar": "سياسة ملف التعريف"
   },
   "wrap": {
     "en": "Wrap",
@@ -147,8 +147,8 @@
     "en": "Restore original",
     "tr": "Orijinale dön",
     "de": "Zurücksetzen",
-    "fr": "Restaurer",
-    "pl": "Przywróć",
+    "fr": "Restaurer l’original",
+    "pl": "Przywróć oryginał",
     "ar": "استعادة الأصل"
   },
   "download": {
@@ -161,7 +161,7 @@
   },
   "details": {
     "en": "Technical details",
-    "tr": "Teknik detay",
+    "tr": "Teknik ayrıntılar",
     "de": "Technische Details",
     "fr": "Détails techniques",
     "pl": "Szczegóły techniczne",
@@ -356,7 +356,7 @@
     "tr": "İrsaliye",
     "de": "Lieferschein",
     "fr": "Avis d’expédition",
-    "pl": "Wysyłka",
+    "pl": "Awizo wysyłki",
     "ar": "إشعار إرسال"
   },
   "lifecycle_status": {
@@ -444,7 +444,7 @@
     "tr": "Vergi temsilcisi",
     "de": "Steuervertreter",
     "fr": "Représentant fiscal",
-    "pl": "Przedstawiciel",
+    "pl": "Przedstawiciel podatkowy",
     "ar": "الممثل الضريبي"
   },
   "subtotal": {
@@ -497,8 +497,8 @@
   },
   "taxCode": {
     "en": "Tax category",
-    "tr": "Vergi türü",
-    "de": "Steuerart",
+    "tr": "Vergi kategorisi",
+    "de": "Steuerkategorie",
     "fr": "Catégorie fiscale",
     "pl": "Kategoria podatku",
     "ar": "فئة الضريبة"
@@ -891,7 +891,7 @@
     "en": "Show missing EN 16931 fields",
     "tr": "Eksik EN 16931 alanlarını göster",
     "de": "Fehlende EN-16931-Felder zeigen",
-    "fr": "Afficher les champs manquants",
+    "fr": "Afficher les champs EN 16931 manquants",
     "pl": "Pokaż brakujące pola EN 16931",
     "ar": "إظهار حقول EN 16931 المفقودة"
   },
@@ -958,5 +958,189 @@
     "fr": "X-Ray",
     "pl": "X-Ray",
     "ar": "X-Ray"
+  },
+  "peppol-math-mismatch": {
+    "en": "Peppol BIS 3.0: BR-CO-10 Math Mismatch (X-Ray)",
+    "tr": "Peppol BIS 3.0: BR-CO-10 toplam farkı (X-Ray)",
+    "de": "Peppol BIS 3.0: Summenfehler BR-CO-10 (X-Ray)",
+    "fr": "Peppol BIS 3.0 : écart de somme BR-CO-10 (X-Ray)",
+    "pl": "Peppol BIS 3.0: błąd sumy BR-CO-10 (X-Ray)",
+    "ar": "فرق المجموع BR-CO-10 في Peppol BIS 3.0 (X-Ray)"
+  },
+  "germany-xrechnung-brde-errors": {
+    "en": "Germany XRechnung 3.0: BR-DE-15 + BR-DE-18 Errors",
+    "tr": "Almanya XRechnung 3.0: BR-DE-15 ve BR-DE-18 hataları",
+    "de": "Deutschland XRechnung 3.0: Fehler BR-DE-15 und BR-DE-18",
+    "fr": "Allemagne XRechnung 3.0 : erreurs BR-DE-15 et BR-DE-18",
+    "pl": "Niemcy XRechnung 3.0: błędy BR-DE-15 i BR-DE-18",
+    "ar": "ألمانيا XRechnung 3.0: خطآن في BR-DE-15 وBR-DE-18"
+  },
+  "germany-xrechnung-ubl-valid": {
+    "en": "Germany XRechnung 3.0: Valid KoSIT UBL Invoice",
+    "tr": "Almanya XRechnung 3.0: Geçerli KoSIT UBL faturası",
+    "de": "Deutschland XRechnung 3.0: gültige KoSIT-UBL-Rechnung",
+    "fr": "Allemagne XRechnung 3.0 : facture UBL KoSIT valide",
+    "pl": "Niemcy XRechnung 3.0: poprawna faktura UBL KoSIT",
+    "ar": "ألمانيا XRechnung 3.0: فاتورة UBL صحيحة من KoSIT"
+  },
+  "uae-pint-ae-invalid": {
+    "en": "UAE PINT-AE 2026.11: Bad TRN & VAT Rate Errors",
+    "tr": "BAE PINT-AE 2026.11: TRN ve KDV oranı hataları",
+    "de": "VAE PINT-AE 2026.11: falsche TRN und falscher USt.-Satz",
+    "fr": "EAU PINT-AE 2026.11 : erreurs de TRN et de taux de TVA",
+    "pl": "ZEA PINT-AE 2026.11: błędny TRN i stawka VAT",
+    "ar": "الإمارات PINT-AE 2026.11: خطأ في TRN ونسبة ضريبة القيمة المضافة"
+  },
+  "uae-pint-ae-valid": {
+    "en": "UAE PINT-AE 2026.11: Valid FTA Tax Invoice",
+    "tr": "BAE PINT-AE 2026.11: Geçerli FTA vergi faturası",
+    "de": "VAE PINT-AE 2026.11: gültige FTA-Steuerrechnung",
+    "fr": "EAU PINT-AE 2026.11 : facture fiscale FTA valide",
+    "pl": "ZEA PINT-AE 2026.11: poprawna faktura podatkowa FTA",
+    "ar": "الإمارات PINT-AE 2026.11: فاتورة ضريبية صحيحة وفق FTA"
+  },
+  "peppol-valid": {
+    "en": "Peppol BIS 3.0: Valid Invoice (0 errors)",
+    "tr": "Peppol BIS 3.0: Geçerli fatura (0 hata)",
+    "de": "Peppol BIS 3.0: gültige Rechnung (0 Fehler)",
+    "fr": "Peppol BIS 3.0 : facture valide (0 erreur)",
+    "pl": "Peppol BIS 3.0: poprawna faktura (0 błędów)",
+    "ar": "فاتورة صحيحة وفق Peppol BIS 3.0 (0 أخطاء)"
+  },
+  "peppol-vat-mismatch": {
+    "en": "Peppol BIS 3.0: VAT Category Mismatch",
+    "tr": "Peppol BIS 3.0: KDV kategorisi uyuşmuyor",
+    "de": "Peppol BIS 3.0: abweichende USt.-Kategorie",
+    "fr": "Peppol BIS 3.0 : catégorie de TVA incohérente",
+    "pl": "Peppol BIS 3.0: niezgodna kategoria VAT",
+    "ar": "عدم تطابق فئة ضريبة القيمة المضافة في Peppol BIS 3.0"
+  },
+  "en16931-cii-sample": {
+    "en": "CEN EN 16931 CII: Valid D16B Invoice",
+    "tr": "CEN EN 16931 CII: Geçerli D16B faturası",
+    "de": "CEN EN 16931 CII: gültige D16B-Rechnung",
+    "fr": "CEN EN 16931 CII : facture D16B valide",
+    "pl": "CEN EN 16931 CII: poprawna faktura D16B",
+    "ar": "فاتورة D16B صحيحة وفق CEN EN 16931 CII"
+  },
+  "xray-br-co-10": {
+    "en": "X-Ray Minimal: 2-Line Sum Blame (618 B pack)",
+    "tr": "X-Ray: İki satırın toplamı (618 B paket)",
+    "de": "X-Ray: Summe zweier Zeilen (618 B)",
+    "fr": "X-Ray : somme de deux lignes (618 o)",
+    "pl": "X-Ray: suma dwóch pozycji (618 B)",
+    "ar": "X-Ray: مجموع بندين (حزمة 618 بايت)"
+  },
+  "close": {
+    "en": "Close X-Ray",
+    "tr": "X-Ray’i kapat",
+    "de": "X-Ray schließen",
+    "fr": "Fermer X-Ray",
+    "pl": "Zamknij X-Ray",
+    "ar": "إغلاق X-Ray"
+  },
+  "theme": {
+    "en": "Toggle theme",
+    "tr": "Temayı değiştir",
+    "de": "Design wechseln",
+    "fr": "Changer de thème",
+    "pl": "Zmień motyw",
+    "ar": "تبديل المظهر"
+  },
+  "controls": {
+    "en": "Invoice validation controls",
+    "tr": "Fatura doğrulama araçları",
+    "de": "Rechnungsprüfung",
+    "fr": "Commandes de validation de facture",
+    "pl": "Opcje weryfikacji faktury",
+    "ar": "أدوات التحقق من الفاتورة"
+  },
+  "packSample": {
+    "en": "Rule pack and sample",
+    "tr": "Kural paketi ve örnek",
+    "de": "Regelpaket und Beispiel",
+    "fr": "Jeu de règles et exemple",
+    "pl": "Pakiet reguł i przykład",
+    "ar": "حزمة القواعد والمثال"
+  },
+  "fileOptions": {
+    "en": "File and options",
+    "tr": "Dosya ve seçenekler",
+    "de": "Datei und Optionen",
+    "fr": "Fichier et options",
+    "pl": "Plik i opcje",
+    "ar": "الملف والخيارات"
+  },
+  "viewMode": {
+    "en": "View mode",
+    "tr": "Görünüm modu",
+    "de": "Ansichtsmodus",
+    "fr": "Mode d’affichage",
+    "pl": "Tryb widoku",
+    "ar": "وضع العرض"
+  },
+  "inspector": {
+    "en": "Inspector panels",
+    "tr": "İnceleme panelleri",
+    "de": "Prüfbereiche",
+    "fr": "Volets d’inspection",
+    "pl": "Panele inspekcji",
+    "ar": "لوحات الفحص"
+  },
+  "jsonReport": {
+    "en": "JSON report",
+    "tr": "JSON raporu",
+    "de": "JSON-Bericht",
+    "fr": "Rapport JSON",
+    "pl": "Raport JSON",
+    "ar": "تقرير JSON"
+  },
+  "unknownTerm": {
+    "en": "Check {terms} on the highlighted XML line.",
+    "tr": "Vurgulanan XML satırında şu alanları kontrol edin: {terms}.",
+    "de": "Prüfen Sie in der markierten XML-Zeile: {terms}.",
+    "fr": "Vérifiez les éléments suivants sur la ligne XML surlignée : {terms}.",
+    "pl": "Sprawdź na wyróżnionym wierszu XML: {terms}.",
+    "ar": "تحقق من الحقول في سطر XML المميز: {terms}."
+  },
+  "unknownRule": {
+    "en": "Inspect the highlighted XML element and technical rule details below.",
+    "tr": "Vurgulanan XML öğesini ve aşağıdaki teknik kural ayrıntılarını inceleyin.",
+    "de": "Prüfen Sie das markierte XML-Element und die technischen Regeldetails unten.",
+    "fr": "Examinez l’élément XML surligné et les détails techniques de la règle ci-dessous.",
+    "pl": "Sprawdź wyróżniony element XML i szczegóły techniczne reguły poniżej.",
+    "ar": "راجع عنصر XML المميز والتفاصيل التقنية للقاعدة أدناه."
+  },
+  "peppol-31-math": {
+    "en": "Peppol BIS 3.1: Line total mismatch",
+    "tr": "Peppol BIS 3.1: Satır toplamı uyuşmuyor",
+    "de": "Peppol BIS 3.1: abweichende Zeilensumme",
+    "fr": "Peppol BIS 3.1 : écart sur le total des lignes",
+    "pl": "Peppol BIS 3.1: niezgodna suma pozycji",
+    "ar": "عدم تطابق مجموع البنود في Peppol BIS 3.1"
+  },
+  "germany-xrechnung-cii": {
+    "en": "Germany XRechnung 3.0: CII invoice",
+    "tr": "Almanya XRechnung 3.0: CII faturası",
+    "de": "Deutschland XRechnung 3.0: CII-Rechnung",
+    "fr": "Allemagne XRechnung 3.0 : facture CII",
+    "pl": "Niemcy XRechnung 3.0: faktura CII",
+    "ar": "ألمانيا XRechnung 3.0: فاتورة CII"
+  },
+  "en16931-ubl-math": {
+    "en": "EN 16931 UBL: Line total mismatch",
+    "tr": "EN 16931 UBL: Satır toplamı uyuşmuyor",
+    "de": "EN 16931 UBL: abweichende Zeilensumme",
+    "fr": "EN 16931 UBL : écart sur le total des lignes",
+    "pl": "EN 16931 UBL: niezgodna suma pozycji",
+    "ar": "عدم تطابق مجموع البنود في EN 16931 UBL"
+  },
+  "preview-invoice": {
+    "en": "JSON: Invoice preview",
+    "tr": "JSON: Fatura önizlemesi",
+    "de": "JSON: Rechnungsvorschau",
+    "fr": "JSON : aperçu de facture",
+    "pl": "JSON: podgląd faktury",
+    "ar": "معاينة فاتورة JSON"
   }
 }

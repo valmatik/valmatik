@@ -1,9 +1,9 @@
 import { publish } from "./seo.js";
 import { createHash } from "node:crypto";
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readdirSync } from "node:fs";
 import { build } from "esbuild";
 import { readFileSync, writeFileSync, copyFileSync, existsSync } from "node:fs";
-import { resolve, join } from "node:path";
+import { resolve, join, basename } from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 process.chdir(fileURLToPath(new URL(".", import.meta.url)));
@@ -51,7 +51,8 @@ execFileSync(
   { cwd: "..", stdio: "inherit" },
 );
 const wasmRevision = createHash("sha256").update(readFileSync(path("wasm/valmatik.wasm"))).digest("hex").slice(0, 16);
-await build({
+const { metafile } = await build({
+  metafile: true,
   absWorkingDir: process.cwd(),
   entryPoints: { playground: "./launcher.js", "validator.worker": "./validator.worker.js", workbench: "./workbench.css" },
   define: { __WASM_REVISION__: JSON.stringify(wasmRevision) },
@@ -64,6 +65,14 @@ await build({
   chunkNames: "xray-[name]-[hash]",
   legalComments: "inline",
 });
+// Report compatibility chunks outside the publish directory. Cached launchers still need them.
+const outputs = Object.keys(metafile.outputs).map((file) => basename(file)).sort();
+const retained = readdirSync(path("assets"))
+  .filter((file) => /^xray-.+-[A-Z0-9]{8}\.js$/.test(file) && !outputs.includes(file))
+  .sort();
+mkdirSync("../target", { recursive: true });
+writeFileSync("../target/xray-assets.json", JSON.stringify({ wasmRevision, outputs, retained }, null, 2) + "\n");
+console.log("Retained X-Ray chunks outside this build:", retained);
 copyFileSync(
   "node_modules/pdfjs-dist/build/pdf.worker.min.mjs",
   path("assets/pdf.worker.min.mjs"),
