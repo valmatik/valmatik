@@ -19,7 +19,7 @@ export function seo(docs = false) {
   const url = docs ? base + "docs/" : base;
   const title = docs
     ? "E-invoice validation guide for UBL and CII | ValMatik"
-    : "ValMatik | EN 16931 and Peppol e-invoice validator";
+    : "ValMatik | A new era in e-invoice validation";
   const description = docs
     ? "Choose a rule pack, diagnose BR-CO-10 errors and run ValMatik X-Ray offline. See coverage for Peppol, XRechnung, EN 16931 and UAE PINT-AE."
     : "Validate UBL and CII invoices locally with ValMatik. Check EN 16931, Peppol and XRechnung rules in your browser or Rust CLI without uploading invoices.";
