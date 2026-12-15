@@ -121,7 +121,11 @@ Per-profile multi-layer throughput and `.vmt` wire compression measured on the i
 
 ## ValMatik X-Ray Inspector
 
-[Browser X-Ray](https://valmatik.com/#playground) checks files locally, identifies profiles, builds signed arithmetic proof trees with root-cause cascade grouping (`BR-CO-10`–`BR-CO-17`, `BR-S-09`, `PEPPOL-EN16931-R120`, `ibr-co-10`–`17`), maps all **164 CEN EN 16931 Business Terms (`BT-1`–`BT-165`)** across UBL and CII, explains **835 web-pack semantic rules** in plain English, Turkish, and German (with French, Polish, and Arabic coverage plus automatic English fallback), and lets you test edits on a local working copy. The offline report stays strictly read-only. See [supported packs and limitations](https://valmatik.com/docs/) and the [build and deployment guide](web/README.md).
+[Open X-Ray](https://valmatik.com/#playground) to check a local invoice, trace a failed total to its XML lines and test corrections on a working copy. The browser picks the first supported language from your preferences. You can switch languages in the dialog.
+
+**2,231 rule IDs in six languages.** Each [catalog](web/i18n) provides a title and a suggested fix in English, Turkish, German, French, Polish or Arabic. The [catalog audit](tools/audit_rule_i18n.py) checks matching identifiers and categories. This count spans profiles and includes both structural and business rules. The selected rule pack determines which checks actually run.
+
+X-Ray maps 164 EN 16931 business terms for UBL and CII. Signed arithmetic proofs distinguish root causes from downstream errors. The offline report is read-only. See the [supported packs](https://valmatik.com/docs/) and [build guide](web/README.md).
 
 `valmatik xray` maps byte-exact `SourceSpan` locations (`0`-based byte offset, `1`-based line, Unicode scalar, UTF-8 byte, and LSP UTF-16 columns) to visual invoice fields and contributing line items without modifying the source file.
 

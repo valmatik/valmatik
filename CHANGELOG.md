@@ -11,10 +11,12 @@ All notable changes to the ValMatik Open-Core Community Edition are documented i
 - **X-Ray dialog**: Open a local inspector from the playground, follow a root cause to its XML lines, and compare signed terms with the invoice total. The new language picker starts with the first supported browser language.
 
 ### Changed
-- French, Polish and Arabic now cover all 835 catalog rules alongside English, Turkish and German. CI checks matching IDs and categories across all six catalogs.
+- Set the ValMatik wordmark in Alata Regular and updated the vector logos and social card.
+- Added 1,396 individual explanations to the original 835 rules. Each of the 2,231 IDs now has a title and a suggested fix in English, Turkish, German, French, Polish and Arabic. CI checks matching IDs and categories.
 - Updated CI and release workflows to Node 24 actions.
 
 ### Fixed
+- Failed language downloads can be retried. Mobile XML navigation returns to the originating field.
 - The inspector can retry a failed WebAssembly load without reloading the page. Direct links return keyboard focus to the launcher when closed. Editor code loads on demand, and the build versions the WebAssembly URL from its content.
 
 - **XPath `u:slack(...)` RHS Blame Tracing (`crates/valmatik-rules/src/vm_expr.rs`)**: Preserved right-hand-side contributors when arithmetic tolerance assertions fail.

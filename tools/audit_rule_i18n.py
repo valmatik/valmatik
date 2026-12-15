@@ -13,6 +13,15 @@ VALID_CATEGORIES = {"math", "vat", "mandatory", "id", "payment", "code", "format
 
 errors: list[str] = []
 
+
+def unique_rules(pairs):
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            errors.append(f"Duplicate JSON key: {key}")
+        obj[key] = value
+    return obj
+
 bt = json.loads(BT_PATH.read_text(encoding="utf-8"))
 if bt.get("termCount") != len(bt.get("terms", [])) or bt.get("termCount", 0) < 160:
     errors.append(f"bt_registry.json termCount mismatch or < 160: {bt.get('termCount')}")
@@ -34,10 +43,10 @@ for loc in LOCALES:
         errors.append(f"Missing rule catalog {fp.name}")
         continue
     text = fp.read_text(encoding="utf-8")
-    data = json.loads(text)
+    data = json.loads(text, object_pairs_hook=unique_rules)
     catalogs[loc] = data
-    if loc in FULL_PARITY_LOCALES and len(data) < 835:
-        errors.append(f"{fp.name} has only {len(data)} entries (expected >= 835)")
+    if loc in FULL_PARITY_LOCALES and len(data) < 2231:
+        errors.append(f"{fp.name} has only {len(data)} entries (expected >= 2231)")
     for rid, row in data.items():
         cat = row.get("c", "")
         title = row.get("t", "")

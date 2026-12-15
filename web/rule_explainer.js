@@ -85,10 +85,15 @@ export async function ensureRuleCatalog(lang) {
     targets.map((code) => {
       if (cache.has(code)) return Promise.resolve();
       if (inflight.has(code)) return inflight.get(code);
-      const p = fetch(`/packs/i18n/rules.${code}.json?v=2`)
-        .then((r) => (r.ok ? r.json() : {}))
-        .then((data) => cache.set(code, data || {}))
-        .catch(() => cache.set(code, {}))
+      const p = fetch(`/packs/i18n/rules.${code}.json?v=3`)
+        .then((response) => response.ok ? response.json() : null)
+        .then((data) => {
+          if (data && Object.keys(data).length >= 2231 &&
+              Object.values(data).every((row) => typeof row?.t === 'string' && row.t.trim() &&
+                typeof row.h === 'string' && row.h.trim())) cache.set(code, data);
+        })
+        // Keep English and pattern fallbacks usable, but allow the next selection to retry.
+        .catch(() => {})
         .finally(() => inflight.delete(code));
       inflight.set(code, p);
       return p;
@@ -159,7 +164,7 @@ export function explainViolation(violation, lang, btLabelsByCode) {
     };
   }
 
-  // 2. Check Tier-A deterministic pattern engine (covers ~1,400+ structural/format/codelist rules in 6 locales)
+  // 2. Check Tier-A deterministic pattern engine for uncatalogued rules and network failures
   const pat = tierAExplain(violation, lang);
   if (pat) {
     return { ...pat, officialText };

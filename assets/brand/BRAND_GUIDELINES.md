@@ -1,4 +1,4 @@
-# ValMatik Brand Identity & Vector Logo Specification (`v1.3`)
+# ValMatik Brand Identity & Vector Logo Specification (`v1.4`)
 
 **Official Slogan:** `A new era in e-invoice validation.`  
 **Positioning:** Open-Source Financial Infrastructure & High-Performance Rust / WebAssembly Systems Engineering
@@ -17,12 +17,13 @@ The **ValMatik** emblem is a flat 2D Swiss-grid geometric monogram uniting **`V`
 
 | Context | Required Asset | Dimensions & Rules |
 | :--- | :--- | :--- |
-| **Web Navbars, Docs Headers & Admin Sidebar** | High-Res Lossless WebP (`mark-dark.webp` / `mark-light.webp`, `990×660 px`, `~7 KB`) rendered at 4× supersampling (`3960×2640`) from `mark-dark.svg` / `mark-light.svg` | Compact frameless lockup (`33×22 px` desktop, `30×20 px` compact sidebar / mobile) beside real HTML **Geist** (`700`, `19 px`, `-0.03em`) `ValMatik` wordmark (`~1.4×` cap-height balance). Guarantees smooth diagonal anti-aliasing on 1× Windows Chrome (bypassing GPU 4× MSAA) and ultra-sharp HD clarity at any zoom or retina DPI, cached `immutable`. Keep `backdrop-filter` isolated on `header::before`. |
+| **Web Navbars, Docs Headers & Admin Sidebar** | Original SVG monogram with Alata Regular wordmark | Use the 400 weight without synthetic bold or tracking. Use outlined logo assets where font loading is unavailable. |
 | **App Icons, Favicons & Social Avatars** | `icon-dark.svg` / `icon-light.svg` / `icons/*.png` | `1024×1024` rounded-square tile for GitHub Org avatar (`512px`), LinkedIn profile, VS Code Marketplace (`128px`), `favicon.ico`, and `apple-touch-icon.png`. |
 | **GitHub README / Light-Dark Lockups** | `logo-dark.svg` / `logo-light.svg` | Horizontal README hero lockups (`<picture>` `prefers-color-scheme`). |
 
 ## 3. Typography & Anti-Slop UI Discipline
 
+- **Wordmark:** Alata Regular (400) for the ValMatik name in the header, intro, logo artwork, social cards and films. Keep ordinary mentions in body copy set in the surrounding typeface. See [Alata license](Alata-OFL.txt).
 - **Primary UI & Display Font:** Self-hosted **Geist** Variable (`font-weight: 100–900`, tight display tracking `-0.03em` to `-0.038em`).
 - **Technical / Numeric Font:** Self-hosted **JetBrains Mono** with `font-variant-numeric: tabular-nums` for metrics, timestamps, XPath spans, and currency figures.
 - **Default Theme:** **Dark-First** (`#0B0F14` Obsidian Core) with an instant 1-click Light Mode toggle (`#FFFFFF`).

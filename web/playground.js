@@ -408,6 +408,7 @@ const state = {
   tab: 'diagnostics',
   mode: 'developer',
   mobile: 'diagnostics',
+  xmlOrigin: null,
   files: [],
   batchId: 0,
   fieldQuery: '',
@@ -564,7 +565,13 @@ function layout() {
   editor.requestMeasure();
 }
 
-function selectTab(tab) {
+function selectTab(tab, source = null) {
+  if (tab === 'xml') {
+    const origin = state.tab;
+    state.xmlOrigin = { tab: origin, source, scroll: panel(origin).scrollTop };
+    $('back').textContent = (lang === 'ar' ? '→ ' : '← ') +
+      (origin === 'diagnostics' ? tLabel('back') : find('tab-' + origin).innerText.split('\n')[0]);
+  }
   state.tab = tab;
   state.mobile = tab === 'cells' ? 'cells' : tab === 'xml' ? 'xml' : 'diagnostics';
   if (tab === 'xml') state.tab = 'diagnostics';
@@ -601,6 +608,14 @@ small.onchange = () => {
   renderFields();
 };
 $('back').onclick = () => {
+  const origin = state.xmlOrigin;
+  if (origin && origin.tab !== 'diagnostics' && !find('tab-' + origin.tab).hidden) {
+    selectTab(origin.tab);
+    panel(origin.tab).scrollTop = origin.scroll;
+    const target = origin.source?.isConnected ? origin.source : find('tab-' + origin.tab);
+    target.focus({ preventScroll: true });
+    return;
+  }
   selectTab('diagnostics');
   all('.pg-diag-card.is-active .pg-main')[0]?.focus({ preventScroll: true });
   revealCard();
@@ -1450,11 +1465,11 @@ function renderFieldGroups(host, view, signed) {
         const summaryMode = state.mode === 'summary';
         state.mode = 'developer';
         if (summaryMode) renderFields();
-        selectTab(small.matches ? 'xml' : 'cells');
+        selectTab(small.matches ? 'xml' : 'cells', jump);
         decorate(field);
         $('editor-focus-note').textContent = `${bt ? bt + ' · ' : ''}${label} · ${tLabel('line')} ${sourceSpan.line}`;
         focusSpan(sourceSpan, true);
-        if (small.matches) $('editor-shell').scrollIntoView({ block: 'center' });
+        if (small.matches) $('back').focus({ preventScroll: true });
       });
       const titleLine = el('span', '');
       if (bt) titleLine.append(el('span', 'pg-bt-tag', bt));

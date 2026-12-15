@@ -87,6 +87,24 @@ try {
   await retry.locator('#pg-sample').selectOption('peppol-valid');
   await retry.waitForSelector('#pg-status[data-state=valid]');
   assert.equal(attempts, 2);
+  let catalogAttempts = 0;
+  await retry.route('**/rules.fr.json*', (route) => {
+    catalogAttempts++;
+    return catalogAttempts === 1 ? route.abort() : route.continue();
+  });
+  await retry.selectOption('#pg-sample', 'peppol-math-mismatch');
+  await retry.waitForSelector('#pg-status[data-state=invalid]');
+  for (const lang of ['fr', 'en', 'fr']) {
+    await retry.click('#pg-language');
+    const request = lang === 'fr' ? retry.waitForEvent(catalogAttempts ? 'requestfinished' : 'requestfailed', {
+      predicate: (r) => r.url().includes('rules.fr.json'),
+    }) : null;
+    await retry.click('[data-lang=' + lang + ']');
+    await request;
+  }
+  const french = JSON.parse(readFileSync('i18n/rules.fr.json', 'utf8'));
+  await retry.getByText(french['BR-CO-10'].t, { exact: true }).first().waitFor();
+  assert.equal(catalogAttempts, 2);
   await retry.close();
 
   await p.goto(url + '/#playground', { waitUntil: 'domcontentloaded' });
@@ -212,6 +230,12 @@ try {
   assert.equal(await loc('#pg-root').getAttribute('dir'), 'rtl');
   assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   await audit('#pg-root');
+  const mobileField = loc('.pg-field-link:visible').first();
+  const fieldLabel = await mobileField.innerText();
+  await mobileField.click();
+  await loc('#pg-back').click();
+  assert.equal(await loc('#tab-cells').getAttribute('aria-selected'), 'true');
+  assert.equal(await p.evaluate(() => document.activeElement.innerText), fieldLabel);
   await upload('bad.xml', '<a>');
   await phase('parse_error');
   assert(await loc('#pg-export-sarif').isDisabled());
