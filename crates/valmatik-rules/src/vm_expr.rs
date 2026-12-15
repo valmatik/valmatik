@@ -1374,6 +1374,20 @@ impl<'a> EvalEnv<'a> {
         false
     }
 
+    // F&O index-of treats untyped nodes as strings and skips incomparable pairs.
+    fn index_equal(&self, a: &XItem, b: &XItem) -> bool {
+        use XItem::*;
+        match (a, b) {
+            (Node { .. } | Str(..), Node { .. } | Str(..)) =>
+                self.item_to_string(a) == self.item_to_string(b),
+            (Bool(x, _), Bool(y, _)) => x == y,
+            (Dec(x, _), Dec(y, _)) => x == y,
+            (Num(..) | Dec(..), Num(..) | Dec(..)) => self.item_to_num(a) == self.item_to_num(b),
+            (Temporal(..), Temporal(..)) => self.compare_pair(CmpOp::ValEq, a, b),
+            _ => false,
+        }
+    }
+
     fn compare_pair(&self, op: CmpOp, a: &XItem, b: &XItem) -> bool {
         if let (XItem::Temporal(a, _), XItem::Temporal(b, _)) = (a, b) {
             if let Some(Temporal::Seconds(n) | Temporal::Months(n)) = a.difference(*b) {
@@ -2378,7 +2392,7 @@ impl<'a> EvalEnv<'a> {
                     .first()
                     .map(|x| self.item_to_string(x))
                     .unwrap_or_default();
-                s.split_whitespace()
+                s.split(xml_space).filter(|t| !t.is_empty())
                     .map(|tok| XItem::Str(tok.to_string(), None))
                     .collect()
             }
@@ -2389,12 +2403,12 @@ impl<'a> EvalEnv<'a> {
                     .first()
                     .map(|x| self.item_to_string(x))
                     .unwrap_or_default();
-                let needle = raw_tok.trim();
+                let needle = raw_tok.trim_matches(xml_space);
                 let found = !needle.is_empty()
-                    && !needle.chars().any(char::is_whitespace)
+                    && !needle.contains(xml_space)
                     && input
                         .iter()
-                        .any(|it| self.item_to_string(it).split_whitespace().any(|t| t == needle));
+                        .any(|it| self.item_to_string(it).split(xml_space).any(|t| t == needle));
                 vec![XItem::Bool(found, input.first().and_then(XItem::origin_elem))]
             }
             "tokenize" | "replace" => {
@@ -2521,7 +2535,7 @@ impl<'a> EvalEnv<'a> {
             }
             "local-name" | "name" => {
                 let target = if args.is_empty() {
-                    Some((focus.doc_id, focus.item))
+                    (!focus.has_atomic_dot).then_some((focus.doc_id, focus.item))
                 } else {
                     let a = self.eval(&args[0], focus, locals, None);
                     a.first().and_then(|x| match *x {
@@ -2639,7 +2653,7 @@ impl<'a> EvalEnv<'a> {
             }
             "has-children" => {
                 let target = if args.is_empty() {
-                    Some((focus.doc_id, focus.item))
+                    (!focus.has_atomic_dot).then_some((focus.doc_id, focus.item))
                 } else {
                     self.eval(&args[0], focus, locals, None)
                         .first()
@@ -2667,7 +2681,7 @@ impl<'a> EvalEnv<'a> {
                     .first()
                     .map(|x| xpath_round_f64(self.item_to_num(x)))
                     .unwrap_or(f64::NAN);
-                if start.is_nan() || start.is_infinite() {
+                if start.is_nan() || start == f64::INFINITY {
                     return Vec::new();
                 }
                 let end = if args.len() >= 3 {
@@ -2700,7 +2714,7 @@ impl<'a> EvalEnv<'a> {
                 }
                 let mut out = Vec::new();
                 for (i, item) in seq.iter().enumerate() {
-                    if self.eval_comparison(CmpOp::ValEq, std::slice::from_ref(item), &needle[..1]) {
+                    if self.index_equal(item, &needle[0]) {
                         out.push(XItem::Dec(VmDecimal::from_i64((i + 1) as i64), None));
                     }
                 }
@@ -3879,4 +3893,15 @@ impl<'a> Parser<'a> {
             other => Err(format!("Expected XML NameTest, got {:?}", other)),
         }
     }
+}
+
+fn xml_space(c: char) -> bool {
+    matches!(c, ' ' | '\t' | '\r' | '\n')
+}
+
+#[test]
+fn form_feed_is_not_xml_space() {
+    assert!(!xml_space('\u{c}'));
+    assert!(!xml_space('\u{a0}'));
+    assert!(" \t\r\n".chars().all(xml_space));
 }

@@ -6,7 +6,7 @@
   <!-- seo -->
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <script src="/assets/theme-init.js?v=25"></script>
-  <link rel="stylesheet" href="/assets/site.css?v=25">
+  <link rel="stylesheet" href="/assets/site.css?v=26">
   <link rel="stylesheet" href="/assets/workbench.css?v=22">
 </head>
 <body>
@@ -104,10 +104,21 @@
           height="1080"
         >
           <source src="/assets/introducing-valmatik-1080p.mp4?v=4" type="video/mp4">
+          <track kind="chapters" src="/assets/chapters.vtt?v=1" srclang="en" label="Chapters">
           <track kind="captions" src="/assets/introducing-valmatik-en.vtt?v=4" srclang="en" label="English">
           Your browser does not support native HTML5 MP4 video playback. <a href="/assets/introducing-valmatik-1080p.mp4?v=4">Download the 1080p launch film</a>.
         </video>
       </div>
+
+      <nav class="film-chapters" aria-label="Film chapters">
+        <a href="#film-0" data-seconds="0">0:00 Invoice privacy</a>
+        <a href="#film-16" data-seconds="16.84">0:16 Local validation</a>
+        <a href="#film-24" data-seconds="24.84">0:24 CPU comparison</a>
+        <a href="#film-35" data-seconds="35.76">0:35 Rule packs</a>
+        <a href="#film-44" data-seconds="44.27">0:44 X-Ray and totals</a>
+        <a href="#film-55" data-seconds="55.76">0:55 Overlapping rules</a>
+        <a href="#film-74" data-seconds="74.22">1:14 Rust and WebAssembly</a>
+      </nav>
 
       <details id="film-transcript" class="film-transcript">
         <summary>Read the film transcript</summary>
@@ -251,7 +262,7 @@
               <td>ValMatik 1.0.0</td>
               <td>Rust 2024 (0 deps)</td>
               <td>Apache-2.0 / MIT</td>
-              <td>XPath 2.0 core (85.32% VM)</td>
+              <td>XPath 2.0 core (96.21% VM)</td>
               <td>XSD 1.0 (Thompson NFA)</td>
               <td>Native <code>.sch</code>, <code>.vmpack</code></td>
               <td>Yes</td>
@@ -328,7 +339,7 @@
             <li><strong>SINGLE (4,730) and CASCADE (1,223):</strong> 100.00% exact parity.</li>
             <li><strong>XSD (9,520) and MALFORMED (7,950):</strong> 100.00% rejected, 0 panics.</li>
             <li><strong>Total decision match:</strong> 128,429 / 128,466 (99.971%).</li>
-            <li><strong>Bytecode VM lowering:</strong> 11,282 / 13,223 (85.32%) checks lowered to 16-byte instructions.</li>
+            <li><strong>Bytecode VM lowering:</strong> 12,722 / 13,223 (96.21%) checks lowered to 16-byte instructions.</li>
             <li><strong>KoSIT XRechnung v2.6.0 differential check:</strong> 96 / 96 (100.00%) exact fatal, warning, and info parity against KoSIT precompiled XSLT on SaxonJS (86 official testsuite fixtures + 10 negative <code>BR-DE</code> mutations).</li>
           </ul>
           <div class="note-box" style="margin-bottom:0;">
@@ -414,6 +425,6 @@ cargo build --locked --release --bin valmatik</pre>
   </div>
 </footer>
 
-<script type="module" src="/assets/playground.js?v=26"></script>
+<script type="module" src="/assets/playground.js"></script>
 </body>
 </html>

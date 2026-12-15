@@ -5,6 +5,9 @@ All notable changes to the ValMatik Open-Core Community Edition are documented i
 ## [Unreleased]
 
 ### Added
+- Added CPU instructions for node-bound quantifiers, string and sum projections, relative unions, indexed code lists, dates, positions and mapped predicates. The 43-schema audit now lowers 12,722 of 13,223 checks (96.21%). Unsupported expressions retain interpreter fallback.
+- Compare severity-specific rule IDs with matching distributed EU and PHIVE Peppol stylesheets using `python tools/transpiler_parity.py --distributed target/distributed.json`. This is a correctness check separate from throughput measurements.
+- Added keyboard-accessible film chapters and direct timestamp links.
 - **XPath 3.0/3.1 & ISO Schematron 2020 (`queryBinding="xslt3"` / SchXslt2) Engine Support (`crates/valmatik-rules`)**: Added `let $v := ... return ...`, `||` string concatenation, `!` simple map, `=>` arrow operator, `contains-token`, 1-arg `tokenize`, `head`, `tail`, `has-children`, `min`, `max`, `avg`, 2-arg `sum`, `subsequence`, `index-of`, `zero-or-one`, `one-or-more`, `exactly-one`, ISO Schematron `<rule abstract="true">` / `<extends rule="..."/>` (including `<rules>` containers and cycle detection), `<pattern abstract="true">` / `is-a` / `<param>` query substitution, and `severity` attributes under `#![forbid(unsafe_code)]`.
 - **3-Transpiler Differential Parity Harness (`tools/transpiler_parity.py`, `tests/xpath3_and_schxslt2_suite.rs`)**: Compares ValMatik (`ExactDecimal` and `--xpath20-strict`) against pinned `ISO Schematron Skeleton`, `SchXslt 1.10.1` (XSLT 2.0), and `SchXslt2 1.11.4` (XSLT 3.0) on `Saxon-HE 13.1` across public EU/Peppol schemas and synthetic `queryBinding="xslt3"` rulesets.
 - Localized X-Ray example names, control labels and custom rule hints in six languages. The web build now reports retained chunks in `target/xray-assets.json`.
@@ -24,6 +27,9 @@ All notable changes to the ValMatik Open-Core Community Edition are documented i
 - Updated CI and release workflows to Node 24 actions.
 
 ### Fixed
+- Honor type families in `index-of`, XML whitespace in token functions, negative infinity in `subsequence`, and atomic focus in `has-children()`. The tolerant evaluator returns false for atomic focus where Saxon raises XPTY0004.
+- Apply declared abstract pattern defaults, reject missing parameters, preserve literals, nested comments and qualified names, and prefer explicit severity. Track local variable scope and map focus during incremental analysis.
+- Version the playground launcher from its SHA-256 digest on both publish paths. Exclude desktop QA, RPC, anonymization and standalone HTML rendering from the size-optimized browser build.
 - Failed language downloads can be retried. Mobile XML navigation returns to the originating field.
 - The inspector can retry a failed WebAssembly load without reloading the page. Direct links return keyboard focus to the launcher when closed. Editor code loads on demand, and the build versions the WebAssembly URL from its content.
 

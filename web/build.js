@@ -1,4 +1,4 @@
-import { publish } from "./seo.js";
+import { publish, versionLauncher } from "./seo.js";
 import { createHash } from "node:crypto";
 import { mkdirSync, readdirSync } from "node:fs";
 import { build } from "esbuild";
@@ -27,7 +27,7 @@ execFileSync(
     "-p",
     "valmatik",
     "--locked",
-    "--release",
+    "--profile", "browser",
     "--target",
     "wasm32-unknown-unknown",
     "--lib",
@@ -45,7 +45,7 @@ execFileSync(
   [
     "tools/offline_xray.py",
     "--web",
-    "target/wasm32-unknown-unknown/release/valmatik.wasm",
+    "target/wasm32-unknown-unknown/browser/valmatik.wasm",
     path("wasm/valmatik.wasm"),
   ],
   { cwd: "..", stdio: "inherit" },
@@ -66,12 +66,13 @@ const { metafile } = await build({
   legalComments: "inline",
 });
 // Report compatibility chunks outside the publish directory. Cached launchers still need them.
+const launcherRevision = createHash("sha256").update(readFileSync(path("assets/playground.js"))).digest("hex").slice(0, 16);
 const outputs = Object.keys(metafile.outputs).map((file) => basename(file)).sort();
 const retained = readdirSync(path("assets"))
-  .filter((file) => /^xray-.+-[A-Z0-9]{8}\.js$/.test(file) && !outputs.includes(file))
+  .filter((file) => /^xray-.+\.js$/.test(file) && !outputs.includes(file))
   .sort();
 mkdirSync("../target", { recursive: true });
-writeFileSync("../target/xray-assets.json", JSON.stringify({ wasmRevision, outputs, retained }, null, 2) + "\n");
+writeFileSync("../target/xray-assets.json", JSON.stringify({ launcherRevision, wasmRevision, outputs, retained }, null, 2) + "\n");
 console.log("Retained X-Ray chunks outside this build:", retained);
 copyFileSync(
   "node_modules/pdfjs-dist/build/pdf.worker.min.mjs",
@@ -89,7 +90,10 @@ mkdirSync(path("packs/i18n"), { recursive: true });
 for (const loc of ["en", "tr", "de", "fr", "pl", "ar"]) {
   copyFileSync(`i18n/rules.${loc}.json`, path(`packs/i18n/rules.${loc}.json`));
 }
+copyFileSync("chapters.vtt", path("assets/chapters.vtt"));
 mkdirSync(path("docs"), { recursive: true });
 if (process.env.SKIP_SEO_PUBLISH !== "1") {
-  publish(read, (file, content) => writeFileSync(path(file), content), catalog);
+  publish(read, (file, content) => writeFileSync(path(file), content), catalog, launcherRevision);
+} else {
+  writeFileSync(path("index.html"), versionLauncher(page, launcherRevision));
 }

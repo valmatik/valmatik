@@ -11,56 +11,60 @@ pub fn walk<'a>(root: &'a E, mut visit: impl FnMut(&'a E)) {
     let mut stack = vec![root];
     while let Some(e) = stack.pop() {
         visit(e);
-        match e {
-            E::Seq(items) | E::FuncCall { args: items, .. } => stack.extend(items.iter().rev()),
-            E::NodeIs(a, b)
-            | E::Range(a, b)
-            | E::And(a, b)
-            | E::Or(a, b)
-            | E::Union(a, b)
-            | E::MapSlash { left: a, right: b }
-            | E::SimpleMap { left: a, right: b }
-            | E::Arith {
-                left: a, right: b, ..
-            }
-            | E::Cmp {
-                left: a, right: b, ..
-            }
-            | E::Quantified {
-                domain: a, body: b, ..
-            }
-            | E::ForExpr {
-                domain: a, body: b, ..
-            }
-            | E::LetExpr {
-                value: a, body: b, ..
-            } => {
-                stack.push(b);
-                stack.push(a)
-            }
-            E::Filter { base, predicates } => {
-                stack.extend(predicates.iter().rev());
-                stack.push(base)
-            }
-            E::UnaryNeg(a) | E::Castable { expr: a, .. } | E::Cast { expr: a, .. } => stack.push(a),
-            E::IfThenElse {
-                cond,
-                then_br,
-                else_br,
-            } => {
-                stack.push(else_br);
-                stack.push(then_br);
-                stack.push(cond)
-            }
-            E::EmptySeq
-            | E::ContextItem
-            | E::Root
-            | E::LiteralDec(_)
-            | E::LiteralNum(_)
-            | E::LiteralStr(_)
-            | E::Var(_)
-            | E::AxisStep { .. } => {}
+        children(e, &mut stack);
+    }
+}
+
+fn children<'a>(e: &'a E, stack: &mut Vec<&'a E>) {
+    match e {
+        E::Seq(items) | E::FuncCall { args: items, .. } => stack.extend(items.iter().rev()),
+        E::NodeIs(a, b)
+        | E::Range(a, b)
+        | E::And(a, b)
+        | E::Or(a, b)
+        | E::Union(a, b)
+        | E::MapSlash { left: a, right: b }
+        | E::SimpleMap { left: a, right: b }
+        | E::Arith {
+            left: a, right: b, ..
         }
+        | E::Cmp {
+            left: a, right: b, ..
+        }
+        | E::Quantified {
+            domain: a, body: b, ..
+        }
+        | E::ForExpr {
+            domain: a, body: b, ..
+        }
+        | E::LetExpr {
+            value: a, body: b, ..
+        } => {
+            stack.push(b);
+            stack.push(a)
+        }
+        E::Filter { base, predicates } => {
+            stack.extend(predicates.iter().rev());
+            stack.push(base)
+        }
+        E::UnaryNeg(a) | E::Castable { expr: a, .. } | E::Cast { expr: a, .. } => stack.push(a),
+        E::IfThenElse {
+            cond,
+            then_br,
+            else_br,
+        } => {
+            stack.push(else_br);
+            stack.push(then_br);
+            stack.push(cond)
+        }
+        E::EmptySeq
+        | E::ContextItem
+        | E::Root
+        | E::LiteralDec(_)
+        | E::LiteralNum(_)
+        | E::LiteralStr(_)
+        | E::Var(_)
+        | E::AxisStep { .. } => {}
     }
 }
 fn builtin(name: &str, n: usize) -> bool {
@@ -278,20 +282,103 @@ fn covers(a: &str, b: &str) -> bool {
     let tail = b.strip_prefix('/').unwrap_or(b);
     plain(a) && plain(tail) && (tail == a || tail.strip_suffix(a).is_some_and(|s| s.ends_with('/')))
 }
-fn decimal(e: &E) -> bool {
-    matches!(
-        e,
-        E::Cast {
-            target: CastTarget::Decimal,
-            ..
-        }
-    ) || matches!(e,E::FuncCall{name,..} if name=="xs:decimal"||name=="xsd:decimal")
+#[derive(Clone, Copy, PartialEq)]
+enum Kind {
+    Decimal,
+    Node,
+    Other,
 }
-fn node(e: &E) -> bool {
-    matches!(
-        e,
-        E::AxisStep { .. } | E::MapSlash { .. } | E::ContextItem | E::Filter { .. }
-    )
+
+#[derive(Default)]
+struct Scope<'a> {
+    vars: Vec<(&'a str, Kind)>,
+    dot: Option<Kind>,
+}
+
+impl Scope<'_> {
+    fn lookup(&self, name: &str) -> Option<Kind> {
+        self.vars
+            .iter()
+            .rev()
+            .find(|(n, _)| *n == name)
+            .map(|(_, k)| *k)
+    }
+}
+
+// Visit initializers before introducing their bindings. A map changes the
+// focus only on the right, whereas for/let/quantifiers preserve it.
+fn analyze<'a>(
+    e: &'a E,
+    scope: &mut Scope<'a>,
+    visit: &mut impl FnMut(&E, &Scope, &[Kind]),
+) -> Kind {
+    use Kind::*;
+    if !matches!(e, E::Arith { .. } | E::Cmp { .. }) {
+        visit(e, scope, &[]);
+    }
+    match e {
+        E::LetExpr {
+            var,
+            value: domain,
+            body,
+        }
+        | E::ForExpr { var, domain, body }
+        | E::Quantified {
+            var, domain, body, ..
+        } => {
+            let kind = analyze(domain, scope, visit);
+            scope.vars.push((var, kind));
+            let result = analyze(body, scope, visit);
+            scope.vars.pop();
+            if matches!(e, E::Quantified { .. }) {
+                Other
+            } else {
+                result
+            }
+        }
+        E::SimpleMap { left, right } | E::MapSlash { left, right } => {
+            let kind = analyze(left, scope, visit);
+            let saved = scope.dot.replace(kind);
+            let result = analyze(right, scope, visit);
+            scope.dot = saved;
+            result
+        }
+        E::Filter { base, predicates } => {
+            let kind = analyze(base, scope, visit);
+            let saved = scope.dot.replace(kind);
+            for p in predicates {
+                analyze(p, scope, visit);
+            }
+            scope.dot = saved;
+            kind
+        }
+        E::Cmp { left, right, .. } | E::Arith { left, right, .. } => {
+            let pair = [analyze(left, scope, visit), analyze(right, scope, visit)];
+            visit(e, scope, &pair);
+            Other
+        }
+        E::Var(name) => scope.lookup(name).unwrap_or(Other),
+        E::ContextItem => scope.dot.unwrap_or(Node),
+        E::AxisStep { .. } | E::Root => Node,
+        _ => {
+            let mut args = Vec::new();
+            children(e, &mut args);
+            for a in args {
+                analyze(a, scope, visit);
+            }
+            match e {
+                E::Cast {
+                    target: CastTarget::Decimal,
+                    ..
+                } => Decimal,
+                E::FuncCall { name, .. } if name == "xs:decimal" || name == "xsd:decimal" => {
+                    Decimal
+                }
+                E::Union(..) => Node,
+                _ => Other,
+            }
+        }
+    }
 }
 /// Evidence refers to the compiled layer. Risk signals are not proof of a wrong invoice decision.
 pub fn prove(layer: &CompiledLayer) -> Vec<Finding> {
@@ -338,23 +425,29 @@ pub fn prove(layer: &CompiledLayer) -> Vec<Finding> {
                 .chain(r.lets.iter().map(|(n, s, e)| (n, s, e)))
             {
                 let (mut numeric, mut scan) = (false, false);
-                walk(e, |term| match term {
-                    E::Arith {
-                        left: a, right: b, ..
-                    }
-                    | E::Cmp {
-                        left: a, right: b, ..
-                    } if decimal(a) && node(b) || node(a) && decimal(b) => numeric = true,
-                    E::AxisStep {
-                        axis:
-                            Axis::FollowingSibling
-                            | Axis::PrecedingSibling
-                            | Axis::DescendantOrSelf
-                            | Axis::Descendant,
-                        ..
-                    } => scan = true,
-                    _ => {}
-                });
+                analyze(
+                    e,
+                    &mut Scope::default(),
+                    &mut |term, _, operands| match term {
+                        E::Arith { .. } | E::Cmp { .. }
+                            if matches!(
+                                operands,
+                                [Kind::Decimal, Kind::Node] | [Kind::Node, Kind::Decimal]
+                            ) =>
+                        {
+                            numeric = true
+                        }
+                        E::AxisStep {
+                            axis:
+                                Axis::FollowingSibling
+                                | Axis::PrecedingSibling
+                                | Axis::DescendantOrSelf
+                                | Axis::Descendant,
+                            ..
+                        } => scan = true,
+                        _ => {}
+                    },
+                );
                 if numeric {
                     emit("promotion-risk", id.clone(), src.clone())
                 }
@@ -378,7 +471,7 @@ pub fn text_dependencies(layer: &CompiledLayer) -> Vec<Option<Vec<u64>>> {
             let mut keys = Vec::new();
             let mut unknown = false;
             let mut scan = |e: &E| {
-                walk(e, |term| match term {
+                analyze(e, &mut Scope::default(), &mut |term, scope, _| match term {
                     E::AxisStep {
                         axis: Axis::Child | Axis::Descendant,
                         test: NameTest::LocalOnly(h, _) | NameTest::QName(_, h, _),
@@ -387,10 +480,13 @@ pub fn text_dependencies(layer: &CompiledLayer) -> Vec<Option<Vec<u64>>> {
                         axis: Axis::Attribute,
                         ..
                     } => {}
+                    E::Var(n) if scope.lookup(n).is_some() => {}
+                    E::ContextItem if scope.dot.is_some() => {}
                     E::AxisStep { .. } | E::Var(_) | E::ContextItem | E::Root => unknown = true,
                     E::FuncCall { name, args }
                         if layer.user_funcs.contains_key(name)
                             || args.is_empty()
+                                && scope.dot.is_none()
                                 && !matches!(
                                     name.as_str(),
                                     "true" | "false" | "last" | "position"
@@ -402,7 +498,7 @@ pub fn text_dependencies(layer: &CompiledLayer) -> Vec<Option<Vec<u64>>> {
                 })
             };
             for (_, _, e) in layer.global_lets.iter().chain(&p.lets) {
-                scan(e)
+                scan(e);
             }
             for r in &p.rules {
                 // All contexts must be direct pure paths. Predicates may read any text.
@@ -415,10 +511,10 @@ pub fn text_dependencies(layer: &CompiledLayer) -> Vec<Option<Vec<u64>>> {
                     return None;
                 }
                 for (_, _, e) in &r.lets {
-                    scan(e)
+                    scan(e);
                 }
                 for c in &r.checks {
-                    scan(&c.test_expr)
+                    scan(&c.test_expr);
                 }
             }
             keys.sort_unstable();
@@ -426,4 +522,54 @@ pub fn text_dependencies(layer: &CompiledLayer) -> Vec<Option<Vec<u64>>> {
             (!unknown).then_some(keys)
         })
         .collect()
+}
+
+#[test]
+fn scoped_dependencies_and_promotion() {
+    let layer = |test: &str| {
+        let schema = format!(
+            r#"<schema xmlns="http://purl.oclc.org/dsdl/schematron">
+          <ns prefix="xs" uri="http://www.w3.org/2001/XMLSchema"/>
+          <pattern><rule context="Invoice"><assert id="test" test="{test}">test</assert></rule></pattern>
+        </schema>"#
+        );
+        CompiledLayer::compile_sch_bytes(schema.as_bytes(), None, "test", "test").unwrap()
+    };
+    for test in [
+        "let $x := Line return $x ! string(.)",
+        "for $x in Line return $x ! .",
+        "every $x in Line satisfies (some $x in $x satisfies exists($x))",
+    ] {
+        assert_eq!(
+            text_dependencies(&layer(test))[0].as_ref().unwrap().len(),
+            1,
+            "{test}"
+        );
+    }
+    for test in [
+        "let $x := $x return $x",
+        "(Line ! .), .",
+        "(for $x in Line return $x), $x",
+    ] {
+        assert!(text_dependencies(&layer(test))[0].is_none(), "{test}");
+    }
+    for (test, risk) in [
+        ("let $d := xs:decimal(1) return $d = (Line ! .)", true),
+        (
+            "let $d := xs:decimal(1) return $d = (Line ! xs:decimal(.))",
+            false,
+        ),
+        (
+            "let $d := xs:decimal(1) return (let $d := Line return $d = Line)",
+            false,
+        ),
+    ] {
+        assert_eq!(
+            prove(&layer(test))
+                .iter()
+                .any(|f| f.kind == "promotion-risk"),
+            risk,
+            "{test}"
+        );
+    }
 }

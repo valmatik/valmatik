@@ -20,6 +20,25 @@ export function previewServer(dir) {
       if (!file.startsWith(dir + sep) && file !== dir) throw Error();
       const target = file === dir ? resolve(dir, 'index.html') : file;
       const body = readFileSync(target);
+      // Video players request byte ranges when seeking to chapter timestamps.
+      const range = extname(target) === '.mp4' && /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || '');
+      if (range) {
+        const start = Number(range[1]);
+        const end = Math.min(range[2] ? Number(range[2]) : body.length - 1, body.length - 1);
+        if (start > end) {
+          res.writeHead(416, { 'Content-Range': 'bytes */' + body.length });
+          res.end();
+          return;
+        }
+        res.writeHead(206, {
+          'Content-Type': 'video/mp4',
+          'Accept-Ranges': 'bytes',
+          'Content-Range': 'bytes ' + start + '-' + end + '/' + body.length,
+          'Content-Length': end - start + 1,
+        });
+        res.end(body.subarray(start, end + 1));
+        return;
+      }
       res.writeHead(200, {
         'Content-Type':
           {

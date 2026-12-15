@@ -46,12 +46,16 @@ enum Op {
     IfFalse,
     Jump,
     VarEbv,
+    BindStart,
+    BindNext,
     // Node-set navigation (`scratch.current`)
     Reset,
     Root,
     Bucket,
     VarNodes,
     PushNodes,
+    SwapNodes,
+    CodeMember,
     UnionNodes,
     SortDedup,
     Child,
@@ -68,6 +72,16 @@ enum Op {
     CountImm,
     NodeBoolCmp,
     CastablePath,
+    CastableString,
+    DateCmp,
+    PickNode,
+    PushFocus,
+    PopFocus,
+    Number,
+    IsNan,
+    CountDistinct,
+    StrRemoveDots,
+    RegexVar,
     // String stack (`scratch.str_pool` + `scratch.str_marks`)
     StrSeqFromPath,
     StrSeqFromVar,
@@ -152,6 +166,7 @@ const SC_CF: u8 = 8;
 const SC_CF16: u8 = 9;
 const SC_ALLOWED_DEC_STR: u8 = 10;
 const SC_ALLOWED_DEC_IMM: u8 = 11;
+const SC_ORGNR: u8 = 12;
 
 // Decimal unary transforms (`Op::DecUnary` in `aux`)
 const DU_NEG: u8 = 0;
@@ -172,6 +187,15 @@ pub(crate) struct Program {
     uses_decimal: bool,
 }
 
+#[derive(Clone, Copy)]
+#[repr(u8)]
+enum Binding {
+    Some,
+    Every,
+    Sum,
+    Strings,
+}
+
 #[derive(Clone, Copy, Debug)]
 struct LoopState {
     cand_start: usize,
@@ -190,6 +214,9 @@ pub(crate) struct Scratch {
     node_marks: Vec<usize>,
     ctx_stack: Vec<ItemNode>,
     loops: Vec<LoopState>,
+    // Interned variable slot and its singleton. Unlike a path loop, a binding
+    // does not change the focus of the body.
+    bindings: Vec<(u32, XItem)>,
     dec_stack: Vec<Option<VmDecimal>>,
     str_pool: Vec<String>,
     str_marks: Vec<usize>,
@@ -359,6 +386,7 @@ fn is_statically_decimal(e: &E) -> bool {
             matches!(
                 local,
                 "decimal"
+                    | "number"
                     | "integer"
                     | "count"
                     | "sum"
@@ -592,6 +620,13 @@ impl Program {
 
     fn compile_predicates(&mut self, predicates: &[E]) -> Option<()> {
         for pred in predicates {
+            if let E::LiteralDec(d) = pred
+                && d.scale == 0 && d.mantissa > 0
+            {
+                let position = u32::try_from(d.mantissa).ok()?;
+                self.emit(Op::PickNode, 0, 0, position - 1, 0);
+                continue;
+            }
             let start_idx = self.code.len();
             self.emit(Op::FilterStart, 0, 0, 0, 0);
             let body_pc = self.code.len() as u32;
@@ -616,15 +651,14 @@ impl Program {
                 self.emit(Op::VarNodes, 0, 0, idx, 0);
                 Some(())
             }
-            E::Union(_, _) => {
-                // Both branches of `a | b` evaluate from the SAME starting node-set!
-                // Save starting node-set, run `a`, save `a` result, restore starting node-set, run `b`, union!
-                // When `a` and `b` are top-level paths inside `Union`, evaluate each cleanly via `path_from_reset`
-                // if current is `[ctx]`, or clone current via `PushNodes`.
-                //Wait: inside `a / (b | c)`, `b` and `c` evaluate per-node of `a`. Let's compile `Union` cleanly
-                // at top-level or step-level by evaluating `path_from_reset(a)` + `PushNodes` + `path_from_reset(b)` + `UnionNodes`
-                // ONLY when `Union` is at the start of a path, OR for `MapSlash(left, Union(b, c))` which equals `(left/b) | (left/c)`!
-                None
+            E::Union(a, b) => {
+                // Both branches start from the same sequence, even mid-path.
+                self.emit(Op::PushNodes, 0, 0, 0, 0);
+                self.path_rel(a)?;
+                self.emit(Op::SwapNodes, 0, 0, 0, 0);
+                self.path_rel(b)?;
+                self.emit(Op::UnionNodes, 0, 0, 0, 0);
+                Some(())
             }
             E::MapSlash { left, right } => {
                 // `//tag` nested on LHS of `MapSlash` (e.g. `//cac:InvoiceLine/cbc:LineExtensionAmount`)
@@ -695,6 +729,12 @@ impl Program {
                     return Some(());
                 }
                 self.path_rel(left)?;
+                // Positional steps apply separately to each left-hand node.
+                if let E::Filter { predicates, .. } = right.as_ref()
+                    && predicates.iter().any(|p| matches!(p, E::LiteralDec(_)))
+                {
+                    self.emit(Op::PickNode, 1, 0, 0, 0);
+                }
                 self.path_rel(right)?;
                 self.emit(Op::SortDedup, 0, 0, 0, 0);
                 Some(())
@@ -774,6 +814,11 @@ impl Program {
             E::FuncCall { name, args } => {
                 let local = std_fn(name)?;
                 match local {
+                    "replace" if matches!(args.as_slice(), [_, E::LiteralStr(p), E::LiteralStr(r)] if p == r"\." && r.is_empty()) => {
+                        self.str_first(&args[0])?;
+                        self.emit(Op::StrRemoveDots, 0, 0, 0, 0);
+                        Some(())
+                    }
                     "string" | "data" if args.len() <= 1 => {
                         if args.is_empty() {
                             self.str_first(&E::ContextItem)
@@ -862,9 +907,27 @@ impl Program {
         }
     }
 
-    /// Compiles an expression that pushes a mark onto `scratch.str_marks` and 0..N
-    /// strings onto `scratch.str_pool` for existential / value string comparisons!
+    // Only node domains are lowered. Unsupported bodies fall back to EvalEnv.
+    fn binding(&mut self, var: &str, domain: &E, body: &E, mode: Binding) -> Option<()> {
+        self.node_seq(domain)?;
+        let slot = self.intern_var(var);
+        let start = self.code.len();
+        self.emit(Op::BindStart, mode as u8, 0, 0, u64::from(slot));
+        match mode {
+            Binding::Some | Binding::Every => self.boolean(body, false)?,
+            Binding::Sum => self.dec(body)?,
+            Binding::Strings => self.single_str_fn(body)?,
+        }
+        self.emit(Op::BindNext, mode as u8, 0, (start + 1) as u32, 0);
+        self.code[start].operand = self.code.len() as u32;
+        Some(())
+    }
+
+    /// Push a sequence of strings for existential or value comparisons.
     fn str_seq(&mut self, e: &E) -> Option<()> {
+        if let E::ForExpr { var, domain, body } = e {
+            return self.binding(var, domain, body, Binding::Strings);
+        }
         if let E::Seq(items) = e {
             let cp_seq = self.checkpoint();
             self.emit(Op::StrSeqSingletonStart, 0, 0, 0, 0);
@@ -991,6 +1054,11 @@ impl Program {
                 }
                 let local = std_fn(name)?;
                 match local {
+                    "number" if args.len() <= 1 => {
+                        self.str_first(args.first().unwrap_or(&E::ContextItem))?;
+                        self.emit(Op::Number, 0, 0, 0, 0);
+                        Some(())
+                    }
                     "decimal" | "integer" if args.len() <= 1 => {
                         if args.is_empty() {
                             self.dec_cast_inner(&E::ContextItem)?;
@@ -1003,12 +1071,22 @@ impl Program {
                         Some(())
                     }
                     "count" if args.len() == 1 => {
+                        if let E::FuncCall { name, args } = &args[0]
+                            && std_fn(name) == Some("distinct-values") && args.len() == 1
+                        {
+                            self.node_seq(&args[0])?;
+                            self.emit(Op::CountDistinct, 0, 0, 0, 0);
+                            return Some(());
+                        }
                         self.node_seq(&args[0])?;
                         self.emit(Op::DecCountNodes, 0, 0, 0, 0);
                         Some(())
                     }
                     "sum" if args.len() == 1 => {
                         let arg = &args[0];
+                        if let E::ForExpr { var, domain, body } = arg {
+                            return self.binding(var, domain, body, Binding::Sum);
+                        }
                         let cp = self.checkpoint();
                         if self.node_seq(arg).is_some() {
                             self.emit(Op::DecSumNodes, 0, 0, 0, 0);
@@ -1184,6 +1262,25 @@ impl Program {
     }
 
     fn compile_cmp(&mut self, op: CmpOp, left: &E, right: &E) -> Option<()> {
+        if let (E::FuncCall { name: a, args: xs }, E::FuncCall { name: b, args: ys }) = (left, right)
+            && matches!(a.as_str(), "xs:date" | "xsd:date") && a == b && xs.len() == 1 && ys.len() == 1
+        {
+            self.str_first(&xs[0])?;
+            self.str_first(&ys[0])?;
+            self.emit(Op::DateCmp, encode_cmp(op), 0, 0, 0);
+            return Some(());
+        }
+        if let E::FuncCall { name, args } = left
+            && std_fn(name) == Some("string")
+            && let [E::FuncCall { name, args }] = args.as_slice()
+            && std_fn(name) == Some("number") && args.len() == 1
+            && matches!(right, E::LiteralStr(s) if s == "NaN")
+            && matches!(op, CmpOp::GenEq | CmpOp::GenNe | CmpOp::ValEq | CmpOp::ValNe)
+        {
+            self.str_first(&args[0])?;
+            self.emit(Op::IsNan, encode_cmp(op), 0, 0, 0);
+            return Some(());
+        }
         // 1. Fast path preserved from v4.1: `count(path) cmp INT` & `normalize-space(path) = '' / != ''`
         if let E::FuncCall { name, args } = left
             && args.len() <= 1
@@ -1328,8 +1425,42 @@ impl Program {
         None
     }
 
+    // Recognize a code-list membership test only in effective-boolean context.
+    // Keep arbitrary document() navigation and non-string keys in EvalEnv.
+    fn code_member(&mut self, e: &E) -> Option<()> {
+        fn step(e: &E, axis: Axis, local: &str) -> bool {
+            matches!(e, E::AxisStep { axis: a, test: NameTest::LocalOnly(_, n) | NameTest::QName(None, _, n) }
+                if *a == axis && n == local)
+        }
+        fn filter<'a>(e: &'a E, element: &str, attribute: &str) -> Option<&'a E> {
+            let E::Filter { base, predicates } = e else { return None };
+            let [E::Cmp { op: CmpOp::GenEq, left, right }] = predicates.as_slice() else { return None };
+            (step(base, Axis::Child, element) && step(left, Axis::Attribute, attribute))
+                .then_some(right.as_ref())
+        }
+        let E::MapSlash { left, right } = e else { return None };
+        let E::Var(var) = filter(right, "enumeration", "value")? else { return None };
+        let E::MapSlash { left, right } = left.as_ref() else { return None };
+        let E::LiteralDec(id) = filter(right, "cl", "id")? else { return None };
+        let E::MapSlash { left, right } = left.as_ref() else { return None };
+        let E::FuncCall { name, args } = left.as_ref() else { return None };
+        let [E::LiteralStr(file)] = args.as_slice() else { return None };
+        if name != "document" || !step(right, Axis::Child, "codedb") { return None; }
+        let doc = self.intern_str(file.rsplit('/').next()?);
+        let key = self.intern_var(var);
+        let list = self.intern_dec(*id);
+        self.emit(Op::CodeMember, 0, 0, key, (u64::from(doc) << 32) | u64::from(list));
+        Some(())
+    }
+
     fn boolean(&mut self, e: &E, in_predicate: bool) -> Option<()> {
+        if matches!(e, E::MapSlash { .. }) && self.code_member(e).is_some() {
+            return Some(());
+        }
         match e {
+            E::Quantified { is_every, var, domain, body } => {
+                self.binding(var, domain, body, if *is_every { Binding::Every } else { Binding::Some })
+            }
             E::And(a, b) | E::Or(a, b) => {
                 self.boolean(a, false)?;
                 let jump = self.code.len();
@@ -1376,7 +1507,8 @@ impl Program {
                     CastTarget::Boolean => 2,
                     CastTarget::String => 3,
                     CastTarget::Double => 4,
-                    _ => return None,
+                    CastTarget::Date => 5,
+                    CastTarget::Time => 6,
                 };
                 let cp = self.checkpoint();
                 if self.node_seq(expr).is_some() {
@@ -1384,7 +1516,17 @@ impl Program {
                     return Some(());
                 }
                 self.restore(cp);
-                None
+                self.single_str_fn(expr)?;
+                self.emit(Op::CastableString, code, 0, 0, 0);
+                Some(())
+            }
+            E::MapSlash { left, right } if matches!(right.as_ref(), E::Cmp { .. }) => {
+                // Multiple atomic booleans require EvalEnv cardinality handling.
+                self.node_seq(left)?;
+                self.emit(Op::PushFocus, 0, 0, 0, 0);
+                self.boolean(right, false)?;
+                self.emit(Op::PopFocus, 0, 0, 0, 0);
+                Some(())
             }
             E::Cmp { op, left, right } => self.compile_cmp(*op, left, right),
             E::FuncCall { name, args } => {
@@ -1398,12 +1540,13 @@ impl Program {
                             self.emit(Op::DecUSlack, 0, 0, 0, 0);
                             return Some(());
                         }
-                        "gln" | "abn" | "mod11" | "mod97-0208" | "iban" | "checkPIVA"
+                        "gln" | "abn" | "mod11" | "mod97-0208" | "iban" | "checkSEOrgnr" | "checkPIVA"
                         | "checkPIVAseIT" | "checkCodiceIPA" | "checkCF" | "checkCF16"
                             if args.len() == 1 =>
                         {
                             self.str_first(&args[0])?;
                             let code = match u_local {
+                                "checkSEOrgnr" => SC_ORGNR,
                                 "gln" => SC_GLN,
                                 "abn" => SC_ABN,
                                 "mod11" => SC_MOD11,
@@ -1524,6 +1667,12 @@ impl Program {
                         Some(())
                     }
                     "matches" if args.len() == 2 || args.len() == 3 => {
+                        if args.len() == 2 && let E::Var(v) = &args[1] {
+                            self.str_first(&args[0])?;
+                            let slot = self.intern_var(v);
+                            self.emit(Op::RegexVar, 0, 0, slot, 0);
+                            return Some(());
+                        }
                         let E::LiteralStr(pat) = &args[1] else {
                             return None;
                         };
@@ -1596,6 +1745,7 @@ impl Program {
         numeric_mode: NumericMode,
         locals: &[(String, Vec<XItem>)],
         global_lets: &HashMap<String, Vec<XItem>>,
+        ext_docs: &HashMap<String, (u16, Arc<crate::vm_expr::ExternalDoc>)>,
         scratch: &mut Scratch,
     ) -> Option<bool> {
         if self.uses_decimal && numeric_mode == NumericMode::StrictXPath20 {
@@ -1608,6 +1758,7 @@ impl Program {
         scratch.ctx_stack.clear();
         scratch.ctx_stack.push(ctx);
         scratch.loops.clear();
+        scratch.bindings.clear();
         scratch.dec_stack.clear();
         scratch.str_pool.clear();
         scratch.str_marks.clear();
@@ -1639,8 +1790,56 @@ impl Program {
                     }
                 }
                 Op::Jump => pc = operand as usize,
+                Op::BindStart => {
+                    if aux == Binding::Strings as u8 {
+                        scratch.str_marks.push(scratch.str_pool.len());
+                    }
+                    if scratch.current.is_empty() {
+                        if aux == Binding::Sum as u8 {
+                            scratch.dec_stack.push(Some(VmDecimal::ZERO));
+                        } else {
+                            reg = aux == Binding::Every as u8;
+                        }
+                        pc = operand as usize;
+                        continue;
+                    }
+                    let start = scratch.saved_nodes.len();
+                    scratch.saved_nodes.extend_from_slice(&scratch.current);
+                    let end = scratch.saved_nodes.len();
+                    scratch.loops.push(LoopState {
+                        cand_start: start, cand_end: end, cursor: start, out_start: end,
+                        str_mark: 0, acc: VmDecimal::ZERO,
+                    });
+                    scratch.bindings.push((hash as u32, XItem::Node {
+                        doc_id: 0, node: scratch.saved_nodes[start],
+                    }));
+                }
+                Op::BindNext => {
+                    let st = scratch.loops.last_mut()?;
+                    if aux == Binding::Sum as u8 {
+                        if let Some(d) = scratch.dec_stack.pop()? {
+                            st.acc = st.acc.checked_add(d)?;
+                        }
+                    }
+                    let decided = (aux == Binding::Some as u8 && reg)
+                        || (aux == Binding::Every as u8 && !reg);
+                    st.cursor += 1;
+                    if !decided && st.cursor < st.cand_end {
+                        scratch.bindings.last_mut()?.1 = XItem::Node {
+                            doc_id: 0, node: scratch.saved_nodes[st.cursor],
+                        };
+                        pc = operand as usize;
+                    } else {
+                        let st = scratch.loops.pop()?;
+                        scratch.bindings.pop()?;
+                        scratch.saved_nodes.truncate(st.cand_start);
+                        if aux == Binding::Sum as u8 {
+                            scratch.dec_stack.push(Some(st.acc));
+                        }
+                    }
+                }
                 Op::VarEbv => {
-                    let seq = lookup_var(&self.vars[operand as usize], locals, global_lets);
+                    let seq = lookup_var(operand, &scratch.bindings, &self.vars[operand as usize], locals, global_lets);
                     reg = ebv_items(seq);
                 }
                 Op::Reset => {
@@ -1665,7 +1864,7 @@ impl Program {
                     }
                 }
                 Op::VarNodes => {
-                    let seq = lookup_var(&self.vars[operand as usize], locals, global_lets);
+                    let seq = lookup_var(operand, &scratch.bindings, &self.vars[operand as usize], locals, global_lets);
                     scratch.current.clear();
                     for it in seq {
                         match *it {
@@ -1677,6 +1876,34 @@ impl Program {
                 Op::PushNodes => {
                     scratch.node_marks.push(scratch.saved_nodes.len());
                     scratch.saved_nodes.extend_from_slice(&scratch.current);
+                }
+                Op::CodeMember => {
+                    let file = &self.strings[(hash >> 32) as usize];
+                    let list = self.decimals[hash as u32 as usize];
+                    let (_, doc) = ext_docs.get(file)?;
+                    let seq = lookup_var(operand, &scratch.bindings, &self.vars[operand as usize], locals, global_lets);
+                    let [item @ (XItem::Str(..) | XItem::Node { .. })] = seq else { return None };
+                    let key = item_str_main_doc(raw, tape, item)?;
+                    let t = &doc.tape;
+                    reg = !t.is_empty() && t.local_name_slice(&doc.raw, 0) == b"codedb"
+                        && doc.enumeration.iter().any(|(&parent, values)| {
+                            if parent == NO_NODE || !values.contains_key(&key) { return false; }
+                            let i = parent as usize;
+                            if t.parents[i] != 0 || t.local_name_slice(&doc.raw, i) != b"cl" { return false; }
+                            let sp = &t.spans[i];
+                            (sp.attr_first..sp.attr_first + u32::from(sp.attr_count)).any(|a| {
+                                t.attrs[a as usize].local_hash == valmatik_tape::hash::fnv1a_64(b"id")
+                                    && VmDecimal::parse_str(t.attr_string_value(&doc.raw, a as usize).trim()) == Some(list)
+                            })
+                        });
+                }
+                Op::SwapNodes => {
+                    let mark = *scratch.node_marks.last()?;
+                    scratch.next.clear();
+                    scratch.next.extend_from_slice(&scratch.saved_nodes[mark..]);
+                    scratch.saved_nodes.truncate(mark);
+                    scratch.saved_nodes.extend_from_slice(&scratch.current);
+                    std::mem::swap(&mut scratch.current, &mut scratch.next);
                 }
                 Op::UnionNodes => {
                     let mark = scratch.node_marks.pop()?;
@@ -1923,20 +2150,66 @@ impl Program {
                         }
                     }
                 }
-                Op::CastablePath => {
-                    if let Some(&first) = scratch.current.first() {
-                        let s = node_str_cow(raw, tape, first);
+                Op::PushFocus => {
+                    let [only] = scratch.current.as_slice() else { return None };
+                    scratch.ctx_stack.push(*only);
+                }
+                Op::PopFocus => { scratch.ctx_stack.pop()?; }
+                Op::PickNode => {
+                    if aux == 1 {
+                        if scratch.current.len() > 1 { return None; }
+                    } else {
+                        let selected = scratch.current.get(operand as usize).copied();
+                        scratch.current.clear();
+                        scratch.current.extend(selected);
+                    }
+                }
+                Op::StrRemoveDots => scratch.str_pool.last_mut()?.retain(|c| c != '.'),
+                Op::Number => {
+                    let text = scratch.str_pool.pop()?;
+                    scratch.dec_stack.push(Some(VmDecimal::parse_str(text.trim())?));
+                }
+                Op::IsNan => {
+                    let s = scratch.str_pool.pop()?;
+                    let nan = VmDecimal::parse_str(s.trim()).is_none()
+                        && s.trim().parse::<f64>().unwrap_or(f64::NAN).is_nan();
+                    reg = matches!(decode_cmp(aux), CmpOp::GenEq | CmpOp::ValEq) == nan;
+                }
+                Op::CountDistinct => {
+                    let values: std::collections::HashSet<_> = scratch.current.iter()
+                        .map(|&n| node_str_cow(raw, tape, n)).collect();
+                    scratch.dec_stack.push(Some(VmDecimal::from_i64(values.len() as i64)));
+                }
+                Op::RegexVar => {
+                    let seq = lookup_var(operand, &scratch.bindings, &self.vars[operand as usize], locals, global_lets);
+                    let [XItem::Str(pattern, _)] = seq else { return None };
+                    reg = CompiledRegex::compile(pattern, "").ok()?.is_xpath_match(&scratch.str_pool.pop()?);
+                }
+                Op::DateCmp => {
+                    use crate::calendar::Temporal;
+                    let b = Temporal::parse("date", &scratch.str_pool.pop()?)?;
+                    let a = Temporal::parse("date", &scratch.str_pool.pop()?)?;
+                    let Temporal::Seconds(delta) = a.difference(b)? else { return None };
+                    reg = cmp_ord(decode_cmp(aux), delta.cmp(&0));
+                }
+                Op::CastablePath | Op::CastableString => {
+                    let value = if op == Op::CastableString {
+                        Some(std::borrow::Cow::Owned(scratch.str_pool.pop()?))
+                    } else {
+                        scratch.current.first().map(|&n| node_str_cow(raw, tape, n))
+                    };
+                    reg = value.is_some_and(|s| {
                         let t = s.trim();
-                        reg = match aux {
+                        match aux {
                             0 => VmDecimal::parse_str(t).is_some(),
                             1 => !t.is_empty() && t.parse::<i64>().is_ok(),
                             2 => matches!(t, "true" | "false" | "1" | "0"),
                             3 => true,
+                            5 => crate::calendar::date(t).is_some(),
+                            6 => crate::calendar::valid_time(t),
                             _ => !t.is_empty() && t.parse::<f64>().is_ok(),
-                        };
-                    } else {
-                        reg = false;
-                    }
+                        }
+                    });
                 }
                 // ---------------- String Stack ----------------
                 Op::StrSeqSingletonStart => {
@@ -1951,7 +2224,7 @@ impl Program {
                     }
                 }
                 Op::StrSeqFromVar => {
-                    let seq = lookup_var(&self.vars[operand as usize], locals, global_lets);
+                    let seq = lookup_var(operand, &scratch.bindings, &self.vars[operand as usize], locals, global_lets);
                     scratch.str_marks.push(scratch.str_pool.len());
                     for it in seq {
                         match it {
@@ -2012,7 +2285,7 @@ impl Program {
                     scratch.str_pool.push(s);
                 }
                 Op::StrFromVarFirst => {
-                    let seq = lookup_var(&self.vars[operand as usize], locals, global_lets);
+                    let seq = lookup_var(operand, &scratch.bindings, &self.vars[operand as usize], locals, global_lets);
                     let s = match seq.first() {
                         None => String::new(),
                         Some(it) => item_str_main_doc(raw, tape, it)?,
@@ -2150,6 +2423,7 @@ impl Program {
                             let s = scratch.str_pool.pop()?;
                             let t = s.trim();
                             reg = match aux {
+                                SC_ORGNR => valmatik_tape::hash::verify_swedish_orgnr(s.as_bytes()),
                                 SC_GLN => verify_gs1_gln(s.as_bytes()),
                                 SC_ABN => verify_australian_abn(s.as_bytes()),
                                 SC_MOD11 => verify_norwegian_mod11(s.as_bytes()),
@@ -2200,7 +2474,7 @@ impl Program {
                     }
                 }
                 Op::DecFromVar => {
-                    let seq = lookup_var(&self.vars[operand as usize], locals, global_lets);
+                    let seq = lookup_var(operand, &scratch.bindings, &self.vars[operand as usize], locals, global_lets);
                     if seq.is_empty() {
                         scratch.dec_stack.push(None);
                     } else if seq.len() == 1 {
@@ -2417,7 +2691,7 @@ impl Program {
                 Op::DecSeqCmpVar => {
                     let cmp = decode_cmp(aux);
                     let d_opt = scratch.dec_stack.pop()?;
-                    let seq = lookup_var(&self.vars[operand as usize], locals, global_lets);
+                    let seq = lookup_var(operand, &scratch.bindings, &self.vars[operand as usize], locals, global_lets);
                     if is_val_cmp(cmp) && seq.len() > 1 {
                         return None;
                     }
@@ -2508,10 +2782,15 @@ impl Program {
 
 #[inline]
 fn lookup_var<'a>(
+    slot: u32,
+    bindings: &'a [(u32, XItem)],
     name: &str,
     locals: &'a [(String, Vec<XItem>)],
     global_lets: &'a HashMap<String, Vec<XItem>>,
 ) -> &'a [XItem] {
+    if let Some((_, item)) = bindings.iter().rev().find(|(idx, _)| *idx == slot) {
+        return std::slice::from_ref(item);
+    }
     for (k, v) in locals.iter().rev() {
         if k == name {
             return v.as_slice();

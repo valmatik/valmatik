@@ -100,6 +100,11 @@ const XSLT3_SCHEMA: &[u8] = br#"<?xml version="1.0" encoding="UTF-8"?>
       </assert>
 
       <!-- min, max, avg, subsequence, index-of, cardinality -->
+      <assert id="X3-INDEX" test="count(index-of(('1','01',1),1)) = 1 and index-of(('1','01',1),1) = 3 and count(index-of((true(),'true'),true())) = 1 and empty(index-of(cac:InvoiceLine/cbc:ID,1)) and index-of(cac:InvoiceLine/cbc:ID,'1') = 1">Type families</assert>
+      <assert id="X3-INF" test="count(subsequence((1,2),xs:double('-INF'))) = 2 and empty(subsequence((1,2),xs:double('-INF'),xs:double('INF'))) and empty(subsequence((1,2),xs:double('INF')))">Infinite bounds</assert>
+      <assert id="X3-SPACE" test="count(tokenize('a&#160;b c')) = 2 and contains-token('a&#160;b c','a&#160;b') and not(contains-token('a&#160;b c','b'))">XML whitespace</assert>
+      <assert id="X3-ATOMIC" test="not(('a') ! has-children())">Atomic focus</assert>
+      <assert id="X3-NODE" test="cac:LegalMonetaryTotal ! has-children()">Node focus</assert>
       <assert id="X3-AGG-PASS" flag="fatal"
               test="min(cac:InvoiceLine/xs:decimal(cbc:LineExtensionAmount)) = 0.00
                     and max(cac:InvoiceLine/xs:decimal(cbc:LineExtensionAmount)) = 60.00
@@ -119,12 +124,15 @@ const XSLT3_SCHEMA: &[u8] = br#"<?xml version="1.0" encoding="UTF-8"?>
     <rule abstract="true" id="abs-currency">
       <let name="cur" value="string(cbc:DocumentCurrencyCode)"/>
       <assert id="ABS-CUR-PASS" flag="fatal" test="string-length($cur) = 3">Currency must be 3 chars.</assert>
-      <assert id="ABS-CUR-FAIL" severity="info" test="$cur = 'USD'">Info check for non-USD.</assert>
+      <assert id="ABS-CUR-FAIL" severity="info" flag="fatal" role="warning" test="$cur = 'USD'">Info check for non-USD.</assert>
     </rule>
   </rules>
 
   <!-- Abstract pattern + concrete is-a instantiation -->
   <pattern abstract="true" id="abs-amount-check">
+    <param name="ctx"/>
+    <param name="elem"/>
+    <param name="min" value="50.00"/>
     <rule context="$ctx">
       <assert id="ABS-PAT-CHECK" flag="fatal" test="xs:decimal($elem) &gt;= $min">
         Amount must meet minimum threshold.
@@ -135,7 +143,6 @@ const XSLT3_SCHEMA: &[u8] = br#"<?xml version="1.0" encoding="UTF-8"?>
   <pattern id="line-amount-min" is-a="abs-amount-check">
     <param name="ctx" value="cac:LegalMonetaryTotal"/>
     <param name="elem" value="cbc:PayableAmount"/>
-    <param name="min" value="50.00"/>
   </pattern>
 
   <pattern id="line-amount-high" is-a="abs-amount-check">
@@ -197,4 +204,59 @@ fn test_cyclic_abstract_rule_extends_is_rejected_cleanly() {
         err.contains("Cyclic abstract rule"),
         "expected cycle error, got: {err}"
     );
+}
+
+#[test]
+fn missing_required_pattern_parameter() {
+    let sch = std::str::from_utf8(XSLT3_SCHEMA).unwrap()
+        .replacen(r#"<param name="elem" value="cbc:PayableAmount"/>"#, "", 1);
+    let err = CompiledLayer::compile_sch_bytes(sch.as_bytes(), None, "missing", "missing").unwrap_err();
+    assert!(err.contains("Missing required parameter 'elem'"), "{err}");
+}
+
+#[test]
+fn node_bindings_preserve_focus_shadow_and_short_circuit() {
+    let sch = br#"<schema xmlns="http://purl.oclc.org/dsdl/schematron">
+      <ns prefix="xs" uri="http://www.w3.org/2001/XMLSchema"/>
+      <pattern><rule context="Root">
+        <assert id="union" test="count((X | Y | X)/C) = 2 and count(./(A | B)) = 3">union</assert>
+        <assert id="a" test="every $x in Missing satisfies false()">empty</assert>
+        <assert id="b" test="not(some $x in Missing satisfies true())">empty</assert>
+        <assert id="c" test="some $x in A satisfies $x = B">focus</assert>
+        <assert id="d" test="every $x in A satisfies (some $x in B satisfies $x = '2') and $x != '3'">shadow</assert>
+        <assert id="e" test="sum(for $x in A return xs:decimal($x)) = 3">sum</assert>
+        <assert id="f" test="(for $x in A return normalize-space($x)) = '1'">strings</assert>
+        <assert id="g" test="every $x in A satisfies $x = '2'">negative</assert>
+        <assert id="h" test="some $x in A satisfies $x = '1'">early</assert>
+      </rule></pattern>
+    </schema>"#;
+    let layer = CompiledLayer::compile_sch_bytes(sch, None, "test", "test").unwrap();
+    #[cfg(not(feature = "safe-only"))]
+    assert_eq!(layer.compiled_test_count(), 9);
+    let mut pipe = ValMatikPipeline::new("bindings");
+    pipe.layers.push(layer);
+    let report = pipe.validate_bytes(b"<Root><A>1</A><A>2</A><B>2</B><X><C/></X><Y><C/></Y></Root>").unwrap();
+    assert_eq!(report.violations.iter().map(|v| v.id.as_str()).collect::<Vec<_>>(), ["g"]);
+}
+
+#[test]
+fn lowered_dates_positions_and_mapped_predicates() {
+    let schema = br#"<schema xmlns="http://purl.oclc.org/dsdl/schematron">
+      <ns prefix="xs" uri="http://www.w3.org/2001/XMLSchema"/>
+      <pattern><rule context="Root">
+        <let name="rx" value="'^[A-Z]$'"/>
+        <assert id="dates" test="xs:date(End) &gt; xs:date(Start) and (string(Start) castable as xs:date) and (string(Time) castable as xs:time)">dates</assert>
+        <assert id="pos" test="A[2] = 'B' and count(distinct-values(A)) = 2 and matches(A[1],$rx)">names</assert>
+        <assert id="nested" test="exists(Group[Key/(normalize-space(.) = 'X')])">map</assert>
+        <assert id="number" test="number('42') &gt; 40 and string(number('bad')) = 'NaN'">number</assert>
+        <assert id="dots" test="replace('a.b','\.','') = 'ab'">replace</assert>
+        <assert id="negative" test="A[3] = 'B'">position</assert>
+      </rule></pattern>
+    </schema>"#;
+    let layer = CompiledLayer::compile_sch_bytes(schema, None, "test", "test").unwrap();
+    assert_eq!(layer.compiled_test_count(), 6);
+    let mut pipe = ValMatikPipeline::new("dates");
+    pipe.layers.push(layer);
+    let report = pipe.validate_bytes(b"<Root><Start>2026-01-01</Start><End>2026-02-01</End><Time>09:30:00</Time><A>A</A><A>B</A><A>A</A><Group><Key>X</Key></Group></Root>").unwrap();
+    assert_eq!(report.violations.iter().map(|v| v.id.as_str()).collect::<Vec<_>>(), ["negative"]);
 }

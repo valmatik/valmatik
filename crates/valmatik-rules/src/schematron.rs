@@ -803,6 +803,7 @@ impl CompiledLayer {
                                 numeric_mode,
                                 &pat_locals,
                                 &global_lets_map,
+                                &self.ext_docs,
                                 &mut scratch,
                             )
                         }) {
@@ -1157,6 +1158,7 @@ struct RawRuleTemplate {
 
 #[derive(Debug, Clone)]
 struct RawPatternTemplate {
+    declarations: Vec<(String, Option<String>)>,
     id: String,
     lets: Vec<(String, String)>,
     rules: Vec<RawRuleTemplate>,
@@ -1188,6 +1190,39 @@ fn subst_params(input: &str, params: &[(String, String)]) -> String {
     let mut out = String::with_capacity(input.len());
     let mut i = 0usize;
     while i < n {
+        // Skip complete XPath literals (including doubled quotes) and nested comments.
+        if matches!(bytes[i], b'\'' | b'"') || bytes[i..].starts_with(b"(:") {
+            let begin = i;
+            if bytes[i] == b'(' {
+                let mut depth = 1;
+                i += 2;
+                while i < n && depth > 0 {
+                    if bytes[i..].starts_with(b"(:") {
+                        depth += 1;
+                        i += 2;
+                    } else if bytes[i..].starts_with(b":)") {
+                        depth -= 1;
+                        i += 2;
+                    } else {
+                        i += 1;
+                    }
+                }
+            } else {
+                let quote = bytes[i];
+                i += 1;
+                while i < n {
+                    i += 1;
+                    if bytes[i - 1] == quote {
+                        if bytes.get(i) != Some(&quote) {
+                            break;
+                        }
+                        i += 1;
+                    }
+                }
+            }
+            out.push_str(&input[begin..i]);
+            continue;
+        }
         if bytes[i] == b'$' {
             let mut matched = None;
             for (k, v) in params {
@@ -1217,7 +1252,7 @@ fn subst_params(input: &str, params: &[(String, String)]) -> String {
 
 #[inline]
 fn is_param_name_char(b: u8) -> bool {
-    b.is_ascii_alphanumeric() || matches!(b, b'_' | b'-' | b'.') || b >= 0x80
+    b.is_ascii_alphanumeric() || matches!(b, b'_' | b'-' | b'.' | b':') || b >= 0x80
 }
 
 fn parse_schema_children(
@@ -1291,6 +1326,7 @@ fn parse_schema_children(
                             state.pending_patterns.push(PendingPattern::Concrete(
                                 RawPatternTemplate {
                                     id: fname.to_string(),
+                                    declarations: Vec::new(),
                                     lets: Vec::new(),
                                     rules: vec![rule],
                                 },
@@ -1529,11 +1565,17 @@ fn collect_pattern_node(
     let is_abstract = get_attr(raw, tape, pat_idx, "abstract").as_deref() == Some("true");
     let mut lets = Vec::new();
     let mut rules = Vec::new();
+    let mut declarations = Vec::new();
     let mut c = tape.spans[pat_idx].first_child;
     while c != NO_NODE {
         let ci = c as usize;
         let tag = String::from_utf8_lossy(tape.local_name_slice(raw, ci));
         match tag.as_ref() {
+            "param" if is_abstract => {
+                let name = get_attr(raw, tape, ci, "name")
+                    .ok_or_else(|| format!("Missing parameter name in pattern '{id}'"))?;
+                declarations.push((name, get_attr(raw, tape, ci, "value")));
+            }
             "let" => {
                 if let (Some(n), Some(v)) = (
                     get_attr(raw, tape, ci, "name"),
@@ -1576,6 +1618,7 @@ fn collect_pattern_node(
     }
 
     let tpl = RawPatternTemplate {
+        declarations,
         id: id.clone(),
         lets,
         rules,
@@ -1618,9 +1661,9 @@ fn collect_raw_rule_node(
             "assert" | "report" => {
                 let is_report = tag == "report";
                 let id = get_attr(raw, tape, ci, "id").unwrap_or_default();
-                let raw_flag = get_attr(raw, tape, ci, "flag")
+                let raw_flag = get_attr(raw, tape, ci, "severity")
+                    .or_else(|| get_attr(raw, tape, ci, "flag"))
                     .or_else(|| get_attr(raw, tape, ci, "role"))
-                    .or_else(|| get_attr(raw, tape, ci, "severity"))
                     .unwrap_or_else(|| "fatal".into());
                 let flag = normalize_severity_flag(&raw_flag);
                 let test_raw = get_attr(raw, tape, ci, "test")
@@ -1646,6 +1689,7 @@ fn materialize_patterns(
     layer: &mut CompiledLayer,
 ) -> Result<(), String> {
     for pending in &state.pending_patterns {
+        let mut resolved = Vec::new();
         let (pat_id, tpl, params): (String, &RawPatternTemplate, &[(String, String)]) =
             match pending {
                 PendingPattern::Concrete(t) => (t.id.clone(), t, &[]),
@@ -1659,7 +1703,16 @@ fn materialize_patterns(
                     } else {
                         id.clone()
                     };
-                    (final_id, abs, params.as_slice())
+                    resolved.extend_from_slice(params);
+                    for (name, default) in &abs.declarations {
+                        if !params.iter().any(|(key, _)| key == name) {
+                            let value = default.as_ref().ok_or_else(|| {
+                                format!("Missing required parameter '{name}' for pattern '{is_a}'")
+                            })?;
+                            resolved.push((name.clone(), value.clone()));
+                        }
+                    }
+                    (final_id, abs, resolved.as_slice())
                 }
             };
         let mut lets = Vec::with_capacity(tpl.lets.len());
@@ -2437,4 +2490,32 @@ fn find_unquoted_arrow(s: &str) -> Option<usize> {
         i += 1;
     }
     None
+}
+
+#[test]
+fn parameter_lexical_boundaries() {
+    let expr = r#"$ns + $ns:var + '$ns''$ns' + "$ns" (: (: $ns :) $ns :) + $ns"#;
+    assert_eq!(subst_params(expr, &[("ns".into(), "42".into())]),
+        r#"42 + $ns:var + '$ns''$ns' + "$ns" (: (: $ns :) $ns :) + 42"#);
+}
+
+#[test]
+fn indexed_code_membership_checks_the_selected_list() {
+    let schema = br#"<schema xmlns="http://purl.oclc.org/dsdl/schematron">
+      <pattern><rule context="Root"><let name="key" value="string(Code)"/>
+        <assert id="member" test="document('codes.xml')/codedb/cl[@id=3]/enumeration[@value=$key]">code</assert>
+      </rule></pattern></schema>"#;
+    let codes = br#"<codedb><cl id="2"><enumeration value="A"/></cl><cl id="3"><enumeration value="B"/></cl></codedb>"#;
+    let layer = CompiledLayer::compile_resources(schema, None, "test".into(), "test".into(),
+        Default::default(), vec![("codes.xml".into(), codes.to_vec())]).unwrap();
+    assert_eq!(layer.compiled_test_count(), 1);
+    for (key, expected) in [("A", 1), ("B", 0), ("C", 1)] {
+        let xml = format!("<Root><Code>{key}</Code></Root>");
+        let raw = xml.as_bytes();
+        let mut tape = DocumentTape::with_capacity(4);
+        index_xml_into_tape(raw, &mut tape).unwrap();
+        let mut out = vec![];
+        layer.evaluate_into(raw, &tape, &TagBucketIndex::build(&tape), &mut HashMap::new(), &mut out);
+        assert_eq!(out.len(), expected);
+    }
 }

@@ -117,3 +117,37 @@ window.addEventListener('hashchange', () => {
   if (location.hash === '#playground') openInspector(true);
 });
 if (location.hash === '#playground') openInspector(true);
+
+// Chapter links can be bookmarked. Seeking preserves the viewer's playback choice.
+const film = document.getElementById('valmatik-launch-video');
+if (film) {
+  const chapters = [...document.querySelectorAll('.film-chapters a[data-seconds]')];
+  function seekChapter() {
+    const link = chapters.find((item) => item.hash === location.hash);
+    if (!link) return;
+    const seek = () => {
+      if (location.hash === link.hash) film.currentTime = Number(link.dataset.seconds);
+    };
+    if (film.readyState === 0) {
+      film.addEventListener('loadedmetadata', seek, { once: true });
+      film.preload = 'metadata';
+      film.loading = 'eager';
+      film.load();
+    } else {
+      seek();
+    }
+    film.scrollIntoView({ block: 'center' });
+    film.focus({ preventScroll: true });
+  }
+  for (const link of chapters) {
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (location.hash === link.hash) {
+        event.preventDefault();
+        seekChapter();
+      }
+    });
+  }
+  window.addEventListener('hashchange', seekChapter);
+  seekChapter();
+}

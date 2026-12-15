@@ -82,10 +82,17 @@ export function seo(docs = false) {
       "</script>",
   ].join("\n  ");
 }
-export function publish(read, write, catalog) {
+export function versionLauncher(html, revision) {
+  const launcher = /\/assets\/playground\.js(?:\?v=[\w-]+)?(?=")/g;
+  if (!/^[a-f0-9]{16}$/.test(revision) || html.match(launcher)?.length !== 1)
+    throw Error("Expected one playground launcher and its SHA-256 revision");
+  return html.replace(launcher, "/assets/playground.js?v=" + revision);
+}
+
+export function publish(read, write, catalog, revision) {
   write(
     "index.html",
-    read("site.html")
+    versionLauncher(read("site.html"), revision)
       .replace("<!-- seo -->", seo())
       .replace("<!-- workbench -->", () => read("workbench.html").trim())
       .replace("  <!-- contact -->", () => read("contact.html").trimEnd()),

@@ -303,6 +303,7 @@ impl Inspection {
         )
     }
 
+    #[cfg(not(target_arch = "wasm32"))]
     pub fn html(&self) -> String {
         include_str!("xray.html")
             .replace("__ENGINE__", ENGINE_VERSION)
@@ -360,6 +361,7 @@ impl Inspection {
         if fmt == "json" {
             return Ok(self.json());
         }
+        #[cfg(not(target_arch = "wasm32"))]
         if fmt == "html" {
             return Ok(self.html());
         }

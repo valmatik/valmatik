@@ -38,3 +38,6 @@ jobs:
           ./target/release/valmatik prove rules/CEN-EN16931-UBL.sch
           python3 tools/verify_public_artifacts.py
           python3 bench/competitors/phase2.py --verify --out bench/competitors/data/phase2
+
+      - name: Check SchXslt2 XPath and severity parity
+        run: python3 tools/transpiler_parity.py --xslt3-only

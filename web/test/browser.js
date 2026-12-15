@@ -20,7 +20,7 @@ invoke(cli, [
 invoke(cli, ['transcode', 'examples/xray/invoice.xml', '-o', 'target/sample.vmt']);
 invoke(process.platform === 'win32' ? 'python' : 'python3', [
   'tools/offline_xray.py',
-  'target/wasm32-unknown-unknown/release/valmatik.wasm',
+  resolve(dir, 'wasm/valmatik.wasm'),
   resolve(dir, 'packs/xray-demo.vmpack'),
   'examples/xray/invoice.xml',
   'target/standalone.html',
@@ -94,6 +94,16 @@ try {
     return attempts === 1 ? route.abort() : route.continue();
   });
   await retry.goto(url);
+  if (await retry.locator('.film-chapters').count()) {
+    const film = retry.locator('#valmatik-launch-video');
+    assert.equal(await film.locator('track[kind=chapters]').count(), 1);
+    await retry.locator('.film-chapters a[href="#film-44"]').click();
+    await retry.waitForFunction(() => Math.abs(document.querySelector('#valmatik-launch-video').currentTime - 44.27) < 0.1);
+    await retry.goto(url + '/#film-35');
+    await retry.reload();
+    await retry.waitForFunction(() => Math.abs(document.querySelector('#valmatik-launch-video').currentTime - 35.76) < 0.1);
+    await retry.goto(url);
+  }
   assert.equal(await retry.locator('.cm-editor').count(), 0);
   await retry.locator('#pg-launch').click();
   await retry.waitForSelector('#pg-status[data-state=load_error]');

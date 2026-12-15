@@ -13,17 +13,22 @@
 
 #![cfg_attr(feature = "safe-only", forbid(unsafe_code))]
 
+#[cfg(not(target_arch = "wasm32"))]
 pub mod anonymizer;
 pub mod incremental;
 #[cfg(all(feature = "c-abi", not(feature = "safe-only")))]
 pub mod napi_bridge;
+#[cfg(not(target_arch = "wasm32"))]
 pub mod qa_runner;
+#[cfg(not(target_arch = "wasm32"))]
 mod qa_xsd;
+#[cfg(not(target_arch = "wasm32"))]
 pub mod rpc;
 #[cfg(target_arch = "wasm32")]
 pub mod wasm_inspector;
 pub mod xray;
 
+#[cfg(not(target_arch = "wasm32"))]
 pub use anonymizer::{AnonymizeReport, anonymize_invoice_xml};
 pub use valmatik_rules::schematron::{CompiledLayer, RichViolation, ValidationReportV2};
 pub use valmatik_rules::vm_expr::NumericMode;
@@ -322,11 +327,14 @@ impl ValMatikPipeline {
     ) -> Result<ValidationReportV2, String> {
         let mut layer_keys: Vec<String> = Vec::new();
 
+        #[cfg(target_arch = "wasm32")]
+        let _ = schema_export;
         for xsd in &self.xsd_schemas {
             if !layer_keys.iter().any(|k| k == "xsd") {
                 layer_keys.push(String::from("xsd"));
             }
             violations.extend(xsd.validate_document(raw, tape));
+            #[cfg(not(target_arch = "wasm32"))]
             if let Some(located) = schema_export
                 && !violations.is_empty()
             {
@@ -358,6 +366,7 @@ impl ValMatikPipeline {
             );
         }
 
+        #[cfg(not(target_arch = "wasm32"))]
         if schema_export.is_some() {
             for v in &mut violations {
                 qa_runner::label_anonymous(v)
