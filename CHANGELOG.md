@@ -11,7 +11,7 @@ All notable changes to the ValMatik Open-Core Community Edition are documented i
 - **X-Ray dialog**: Open a local inspector from the playground, follow a root cause to its XML lines, and compare signed terms with the invoice total. The new language picker starts with the first supported browser language.
 
 ### Changed
-- Set the ValMatik wordmark in Alata Regular and updated the vector logos and social card.
+- Set the ValMatik wordmark in Alata Regular and updated the vector logos, social card and first-visit animation guidance.
 - Added 1,396 individual explanations to the original 835 rules. Each of the 2,231 IDs now has a title and a suggested fix in English, Turkish, German, French, Polish and Arabic. CI checks matching IDs and categories.
 - Updated CI and release workflows to Node 24 actions.
 

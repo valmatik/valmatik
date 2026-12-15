@@ -6,6 +6,8 @@
   <img alt="ValMatik" src="assets/brand/logo-light.svg" width="340">
 </picture>
 
+**A new era in e-invoice validation.**
+
 <br>
 
 [![CI](https://github.com/valmatik/valmatik/actions/workflows/ci.yml/badge.svg)](https://github.com/valmatik/valmatik/actions/workflows/ci.yml)

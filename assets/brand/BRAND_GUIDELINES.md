@@ -45,14 +45,11 @@ The **ValMatik** emblem is a flat 2D Swiss-grid geometric monogram uniting **`V`
 | **System Slate** | `#64748B` | `100, 116, 139` | Secondary technical subtitles, borders, and muted metadata |
 | **Violation Crimson** | `#E11D48` | `225, 29, 72` | Reserved exclusively for semantic `FAIL / Fatal` diagnostics |
 
-## 5. Motion Signature (`ValMatik` First-Tab Intro)
+## 5. First-visit animation
 
-- **Choreography (`~3.80s`, GSAP `3.15+` `CustomEase` + `SplitText` on a 2-pass 4× SSAA HTML5 `<canvas>`):**
-  1. **`ValMatik`** (Geist `800`) and **`A new era in e-invoice validation.`** (JetBrains Mono) write in cleanly first from masked baselines (`0.16s–1.10s`).
-  2. Right Arctic **`M`** (16-Byte VM) draws smoothly above the lockup (`1.08s–1.92s`, `source-in` composited against the exact unmodified `M` polygon at `4×` resolution and 2-pass downsampled `4× → 2× → 1×` onto a `1:1` device-pixel canvas at `clamp(180px, 24vw, 234px)` for 256-level smooth diagonals on Windows 1× displays).
-  3. Left emerald **`V`** draws **last** as the final validation checkmark (`✓`) stamp (`1.86s–2.48s`, exact unmodified `V` polygon), followed by a `0.60s` stillness hold and a smooth upward curtain lift (`expo.inOut`) into the live hero.
-- **Frequency & Accessibility:** Plays once per fresh browser tab (`sessionStorage`), never replays on in-tab navigation, pauses cleanly when the tab is backgrounded (`visibilitychange`), supports click/`Escape` instant skip and `?intro=1` replay, and disables automatically under `prefers-reduced-motion: reduce` and search/audit crawlers.
-- **Open-Core License Boundary:** GSAP lives strictly in private `valmatik-web` — public `valmatik/valmatik` remains `100%` OSI `Apache-2.0 OR MIT`.
+The ValMatik name in Alata Regular and the slogan “A new era in e-invoice validation.” appear with the animated monogram. Keep the page interactive and the animation separate from the main heading.
+
+The site defers playback until after the first paint and records the visit locally. Deep links, reduced motion and prior interaction skip the animation. Keep a visible skip button and Escape support.
 
 ## 6. Asset Inventory (`assets/brand/`)
 
