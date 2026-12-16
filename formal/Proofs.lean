@@ -6,11 +6,11 @@ namespace kernels
 
 /-- The accumulated units are exact or the mathematical sum is out of range. -/
 theorem add_units_exact (a b : I128) :
-    add_units a b ⦃ out =>
+    ∃ out, add_units a b = ok out ∧ (
       match out with
       | some z => z.val = a.val + b.val
-      | none => ¬ (I128.min ≤ a.val + b.val ∧ a.val + b.val ≤ I128.max) ⦄ := by
-  unfold add_units
+      | none => ¬ (I128.min ≤ a.val + b.val ∧ a.val + b.val ≤ I128.max)) := by
+  refine ⟨I128.checked_add a b, rfl, ?_⟩
   have h := I128.checked_add_bv_spec a b
   unfold I128.checked_add
   cases he : core.num.checked_add_IScalar a b <;> rw [he] at h
@@ -26,5 +26,5 @@ theorem rounding_error (q r half : I128)
       -half.val < (z.val - q.val) * (2 * half.val) - r.val ∧
       (z.val - q.val) * (2 * half.val) - r.val ≤ half.val ⦄ := by
   unfold round_parts
-  step* <;> first | scalar_tac | (simp_all <;> scalar_tac)
+  step* <;> scalar_tac
 end kernels
