@@ -4,6 +4,8 @@ All notable changes to the ValMatik Open-Core Community Edition are documented i
 
 ## [Unreleased]
 
+- Connect the landing sections with a pointer-responsive network, support dropping files anywhere in the introduction, and improve selection contrast in both themes.
+
 - Restore the bundled Peppol VM-QL example by inlining the Greek tax ID checksum from the source schema.
 
 - Add visible local drop targets and progress for up to 50 invoices, plus interactive Kani and Lean networks, a motion toggle and collapsible technical details.

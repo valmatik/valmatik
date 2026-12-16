@@ -116,18 +116,31 @@ picker.onchange = () => {
   picker.value = '';
   inspectLocal(files);
 };
-for (const host of [zone, $('root')]) {
+const landing = zone.closest('.hero');
+const message = document.getElementById('vm-drop-state');
+function clearDrag(host) {
+  host.classList.remove('vm-dragging');
+  if (host === landing) message.textContent = '';
+}
+for (const host of [landing, $('root')]) {
   host.addEventListener('dragover', (e) => {
     if (!e.dataTransfer.types.includes('Files')) return;
     e.preventDefault();
     host.classList.add('vm-dragging');
+    if (host === landing) {
+      const count = [...e.dataTransfer.items].filter(item => item.kind === 'file').length;
+      const label = count > 50 ? 'Choose up to 50 files' :
+        count > 0 ? 'Release to check ' + count + (count === 1 ? ' file' : ' files') : 'Release to check your files';
+      if (message.textContent !== label) message.textContent = label;
+      e.dataTransfer.dropEffect = 'copy';
+    }
   }, true);
   host.addEventListener('dragleave', e => {
-    if (!host.contains(e.relatedTarget)) host.classList.remove('vm-dragging');
+    if (!host.contains(e.relatedTarget)) clearDrag(host);
   });
   host.addEventListener('drop', e => {
-    host.classList.remove('vm-dragging');
-    if (host !== zone || !e.dataTransfer.files.length) return;
+    clearDrag(host);
+    if (host !== landing || !e.dataTransfer.files.length) return;
     e.preventDefault();
     const entries = [...e.dataTransfer.items].map(i=>i.webkitGetAsEntry?.()).filter(Boolean);
     inspectLocal([...e.dataTransfer.files], entries);

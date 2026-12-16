@@ -119,11 +119,14 @@ try {
   await bulk.getByRole('button', {name:'Pause motion'}).waitFor();
   const good=readFileSync(resolve(dir,'samples/peppol-valid.xml'),'utf8');
   const bad=readFileSync(resolve(dir,'samples/peppol-math-mismatch.xml'),'utf8');
-  await bulk.locator('#pg-drop').evaluate((zone,[good,bad])=>{
+  await bulk.locator('.hero h1').evaluate((zone,[good,bad])=>{
     const dt=new DataTransfer();
     for(let i=0;i<50;i++) dt.items.add(new File([i%2 ? good : bad], 'batch-'+i+'.xml', {type:'application/xml'}));
+    zone.dispatchEvent(new DragEvent('dragover',{bubbles:true,cancelable:true,dataTransfer:dt}));
+    if(!document.querySelector('#vm-drop-state').textContent.includes('50 files')) throw Error('No batch size on drag');
     zone.dispatchEvent(new DragEvent('drop',{bubbles:true,cancelable:true,dataTransfer:dt}));
   },[good,bad]);
+  assert.equal(await bulk.locator('#vm-drop-state').textContent(),'');
   await bulk.locator('#pg-count').filter({hasText:'50 / 50'}).waitFor();
   assert.match(await bulk.innerText('#pg-breakdown'),/25$/);
   const still = await bulk.locator('#filaments').evaluate(async (canvas) => {

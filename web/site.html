@@ -40,30 +40,25 @@
 </header>
 
 <main id="main">
+  <canvas id="filaments" aria-hidden="true"></canvas>
   <div class="hero">
-    <canvas id="filaments" aria-hidden="true"></canvas>
     <div class="wrap">
       <div class="vm-intro-grid">
-        <div>
-          <a class="hero-eyebrow" href="#proofs">Explore the proof networks ↗</a>
-          <h1>See inside your<br>e-invoices.</h1>
-          <p class="lead">Validate UBL and CII against Peppol and EN 16931. Trace errors to the XML line and try a fix in your browser. Your files stay on your device.</p>
-          <div class="cta-row">
-            <button id="pg-launch" type="button" class="btn btn-primary" aria-haspopup="dialog">Try an example <span aria-hidden="true">→</span></button>
-            <a class="btn" href="#overview">Watch 90s Launch Film</a>
-          </div>
-        </div>
-        <div>
-          <button class="vm-drop" id="pg-drop" type="button" aria-haspopup="dialog">
-            <svg width="54" height="54" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 10V6h15l9 9v22h-4M29 6v10h9"/><rect x="6" y="13" width="25" height="29" rx="4"/><path d="m14 23-4 4 4 4m9-8 4 4-4 4m-3-10-3 12"/></svg>
-            <strong>Drop XML files here</strong>
-            <span>Up to 50 files at once · Processed on your device</span>
-            <span class="vm-choose">Choose files</span>
+        <a class="hero-eyebrow" href="#proofs">Explore the proof networks <span aria-hidden="true">↗</span></a>
+        <h1>See inside your<br>e-invoices.</h1>
+        <p class="lead">Validate UBL and CII against Peppol and EN 16931. Trace errors to the XML line and try a fix in your browser.</p>
+        <div class="cta-row">
+          <button id="pg-drop" type="button" class="btn btn-primary" aria-haspopup="dialog" aria-describedby="file-hint">
+            <svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+            Choose XML files
           </button>
-          <input type="file" id="pg-landing-files" multiple hidden accept=".xml,.json,.pdf,.p7m,.vmt" />
+          <button id="pg-launch" type="button" class="btn" aria-haspopup="dialog">Try an example <span aria-hidden="true">→</span></button>
         </div>
+        <input type="file" id="pg-landing-files" multiple hidden accept=".xml,.json,.pdf,.p7m,.vmt" />
+        <p id="file-hint">Or drop up to 50 XML files anywhere here. Files stay on your device.</p>
       </div>
       <button type="button" id="vm-motion" hidden>Pause motion</button>
+      <div id="vm-drop-state" role="status" aria-live="polite"></div>
       <div class="metrics" role="region" aria-label="Key verified metrics">
         <div class="metric">
           <div class="val accent">376.25 docs/s</div>
@@ -96,8 +91,8 @@
           </p>
         </div>
         <div class="film-badges">
-          <span class="film-pill">1080p · 90s · Self-Hosted MP4</span>
-          <a class="btn" href="/assets/introducing-valmatik-1080p.mp4?v=4" download="introducing-valmatik-1080p.mp4">Download MP4 (13.0 MB)</a>
+          <span class="film-pill">90s Launch Film</span>
+          <a class="btn" href="/assets/introducing-valmatik-1080p.mp4?v=4" download="introducing-valmatik-1080p.mp4">Download film ↓</a>
         </div>
       </div>
 
