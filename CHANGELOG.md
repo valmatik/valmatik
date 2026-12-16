@@ -4,6 +4,8 @@ All notable changes to the ValMatik Open-Core Community Edition are documented i
 
 ## [Unreleased]
 
+- Fixed a form routing conflict that could send newsletter subscriptions to the contact endpoint.
+
 - Changed the benchmark section to show multi-core results and JVM controls directly, with accessible comparison tables and higher-contrast charts.
 - Updated the ValMatik 1.1 overview, chapter links, transcript and metadata. The player now exposes native controls when JavaScript is unavailable.
 - Added company and inquiry topic fields to the contact form and included the proofs page in the sitemap.

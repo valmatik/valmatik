@@ -162,6 +162,48 @@ try {
       await page.close();
     }
   }
+  // Exercise both forms without sending data to a live service.
+  const forms = await browser.newPage({ reducedMotion: 'reduce' });
+  forms.setDefaultTimeout(7000);
+  const submissions = [];
+  await forms.route('**/api/**', async (route) => {
+    const request = route.request();
+    submissions.push([new URL(request.url()).pathname, request.postDataJSON()]);
+    if (submissions.length % 2) {
+      await route.fulfill({ status: 429, contentType: 'text/plain', body: 'Rate limited' });
+    } else {
+      await route.fulfill({ json: { ok: true } });
+    }
+  });
+  await forms.goto(url);
+  for (const endpoint of ['/api/subscribe', '/api/contact']) {
+    const form = forms.locator('form[action="' + endpoint + '"]');
+    if (endpoint === '/api/subscribe' && !(await form.count())) continue;
+    await form.locator('[name=email]').fill('test@example.invalid');
+    if (endpoint === '/api/contact') {
+      await form.locator('[name=name]').fill('Test');
+      await form.locator('[name=message]').fill('Synthetic form routing test');
+      await form.locator('[name=company]').fill('Example');
+      await form.locator('[name=inquiryType]').selectOption('poc_pilot');
+    }
+    const before = submissions.length;
+    await form.locator('button[type=submit]').click();
+    await form.getByRole('status').filter({ hasText: /Too many attempts/ }).waitFor();
+    assert.equal(submissions.length, before + 1);
+    const [path, payload] = submissions[before];
+    assert.equal(path, endpoint);
+    assert.equal(payload.email, 'test@example.invalid');
+    if (endpoint === '/api/contact') {
+      assert.equal(payload.company, 'Example');
+      assert.equal(payload.inquiryType, 'poc_pilot');
+    }
+    await form.locator('button[type=submit]').click();
+    await form.getByRole('status').filter({ hasText: /Subscribed|Message sent/ }).waitFor();
+    assert.equal(submissions.length, before + 2);
+    assert.deepEqual(submissions.at(-1), [path, payload]);
+    assert.equal(await form.locator('[name=email]').inputValue(), '');
+  }
+  await forms.close();
   for (const [name, count, query] of [['lean', 2, 'kernels.rounding_error'], ['kani', 5, 'cpu::decimal_compare_matches_evaluator']]) {
     await p.goto(url + '/proofs/?graph=' + name);
     await loc('#roots button').first().waitFor({timeout:12000});

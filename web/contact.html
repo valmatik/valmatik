@@ -5,7 +5,7 @@
         <p class="sub">Ask about rule packs, integration or commercial licensing. For validation errors, start with the <a href="/docs/">X-Ray guide</a>.</p>
         <p>Only the fields in this form are sent by email through Resend. Your invoice stays in your browser. Please leave out invoice data, passwords and API keys.</p>
       </div>
-      <form class="card" method="post" action="/api/contact">
+      <form data-contact-handler class="card" method="post" action="/api/contact">
         <label>Name<input name="name" autocomplete="name" maxlength="100" required></label>
         <label>Email<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
         <label>Company (optional)<input name="company" autocomplete="organization" maxlength="120"></label>

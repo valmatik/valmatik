@@ -1,4 +1,4 @@
-const form = document.querySelector("#contact form");
+const form = document.querySelector("form[data-contact-handler]");
 if (form) {
   const button = form.querySelector("button");
   const status = form.querySelector("[role=status]");
@@ -19,7 +19,7 @@ if (form) {
       } else {
         status.textContent =
           res.status === 429
-            ? "Too many attempts. Please wait a minute."
+            ? "Too many attempts. Please try again later."
             : "Could not send. Check the fields and try again.";
       }
     } catch {
