@@ -4,7 +4,7 @@ All notable changes to the ValMatik Open-Core Community Edition are documented i
 
 ## [Unreleased]
 
-- Align X-Ray modal toolbar controls, titlebar actions, and split pane headers to uniform pixel heights across desktop and mobile viewports.
+- Use high-contrast white text on the primary emerald hero button, add a theme-matched cover overlay for the launch film player, and align X-Ray modal toolbar, titlebar, and split pane header heights across desktop and mobile viewports.
 
 - Color the landing validation network with valid emerald and invalid crimson document clusters, pause it during the opening animation, and verify the two-color intro split in both themes.
 
