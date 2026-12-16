@@ -33,11 +33,16 @@ jobs:
           python3 tools/audit_public_boundary.py .
           python3 bench/competitors/test_bench_v110.py
           python3 -O bench/competitors/bench_v110.py --verify
+      - name: Restore the CI tool cache before checking pinned hashes
+        uses: actions/cache/restore@v6
+        with:
+          path: target/parity-tools
+          key: parity-tools-${{ hashFiles('tools/transpiler_parity.py') }}
       - name: Prepare pinned tools and stylesheets
-        run: python3 bench/competitors/bench_v110.py --prepare
+        run: python3 bench/competitors/bench_v110.py --cache target/parity-tools --prepare
       - name: Measure three rounds on one host
         run: |
-          python3 -u bench/competitors/bench_v110.py --trials 3 --out target/measured
+          python3 -u bench/competitors/bench_v110.py --cache target/parity-tools --trials 3 --out target/measured
           python3 -O bench/competitors/bench_v110.py --verify --out target/measured
           cp target/v110-work/prepared.json target/measured/
           echo "$GITHUB_SHA" > target/measured/commit.txt
