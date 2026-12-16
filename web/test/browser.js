@@ -154,6 +154,11 @@ try {
 
   await p.goto(url + '/#playground', { waitUntil: 'domcontentloaded' });
   await phase('invalid');
+  assert.doesNotMatch(await txt('#pg-panel-diagnostics'), /PEPPOL-COMMON-R040/);
+  await loc('.pg-repair-plan button').last().click();
+  await phase('valid');
+  await loc('#pg-reset').click();
+  await phase('invalid');
   for (const [packId, sampleId] of [
     ['xray-demo', 'xray-br-co-10'],
     ['uae-pint-ae-2026-11', 'uae-pint-ae-invalid'],

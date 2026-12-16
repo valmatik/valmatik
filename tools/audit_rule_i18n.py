@@ -106,6 +106,13 @@ if "en" in catalogs:
                     f"{catalogs[loc][rid].get('c')} != {catalogs['en'][rid].get('c')}"
                 )
 
+from xml_order import edges
+for syntax in ("ubl", "cii"):
+    for parent, child in set(edges(bt, syntax)):
+        seq = bt.get("xmlOrder", {}).get(syntax, {}).get(parent, [])
+        if not isinstance(seq, list) or child not in seq or len(seq) != len(set(seq)):
+            errors.append(f"Invalid {syntax} xmlOrder for {parent}/{child}")
+
 if errors:
     print("AUDIT FAILED:", len(errors), "issues")
     for e in errors[:25]:

@@ -17,7 +17,7 @@
 
 </div>
 
-**ValMatik 1.0.0** is a zero-dependency Rust 2024 and WebAssembly validation engine for electronic invoicing (`EN 16931` and `Peppol BIS 3.0 / 3.1`). It implements W3C XML 1.0 well-formedness checking, W3C XSD 1.0 validation, and an ISO Schematron (`queryBinding="xslt2"` and `xslt3` / XPath 3.1 core) 16-byte bytecode VM in four crates with zero third-party Rust dependencies.
+**ValMatik 1.1.0** is a zero-dependency Rust 2024 and WebAssembly validation engine for electronic invoicing (`EN 16931` and `Peppol BIS 3.0 / 3.1`). It implements W3C XML 1.0 well-formedness checking, W3C XSD 1.0 validation, and an ISO Schematron (`queryBinding="xslt2"` and `xslt3` / XPath 3.1 core) 16-byte bytecode VM in four crates with zero third-party Rust dependencies.
 
 It compiles natively for Linux, macOS, and Windows, targets `wasm32-unknown-unknown` for offline browser inspection, and builds under `#![forbid(unsafe_code)]` via `--features safe-only`. Try the zero-upload WebAssembly inspector or watch the 90-second launch film at **[valmatik.com](https://valmatik.com)**.
 
@@ -66,7 +66,7 @@ XSD-only parsers (`libxml2`, `Apache Xerces`), XSLT/XPath processors (`Saxon-HE`
 
 | Engine | Language / Runtime | License | XPath Coverage | W3C XSD | ISO Schematron | Cold Start / Peak RAM | Browser WASM | Zero-ReDoS Regex | Best Fit and Known Trade-Offs |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **ValMatik 1.0.0** (Community Edition) | Rust 2024 (0 external crates) | Apache-2.0 OR MIT | XPath 2.0 / 3.1 core (96.21% bytecode lowered, AST fallback) | W3C XSD 1.0 (catalog-free) | Native `.sch`, `VM-QL`, `.vmpack` | < 1 ms / ~10 MiB | Yes (`wasm32`, `safe-only`, ~1.10 MiB) | Yes (Thompson NFA) | Fast native/WASM/FFI validation with exact 128-bit decimal, byte-exact spans, X-Ray Reasoner diagnostics, and verified 96/96 KoSIT XRechnung v2.6.0 parity. Does not cover full XSLT 3.0 or XSD 1.1. |
+| **ValMatik 1.1.0** (Community Edition) | Rust 2024 (0 external crates) | Apache-2.0 OR MIT | XPath 2.0 / 3.1 core (96.21% bytecode lowered, AST fallback) | W3C XSD 1.0 (catalog-free) | Native `.sch`, `VM-QL`, `.vmpack` | < 1 ms / ~10 MiB | Yes (`wasm32`, `safe-only`, ~1.10 MiB) | Yes (Thompson NFA) | Fast native/WASM/FFI validation with exact 128-bit decimal, byte-exact spans, X-Ray Reasoner diagnostics, and verified 96/96 KoSIT XRechnung v2.6.0 parity. Does not cover full XSLT 3.0 or XSD 1.1. |
 | **Saxon-HE 13.1** | Java / .NET | MPL-2.0 | Full XPath 3.1 | None (pair with Xerces) | Via SchXslt / XSLT2 | 300-800 ms JVM / ~257 MiB | No | Engine-dependent | Reference oracle for XSLT 2.0/3.0 and full XPath 3.1 semantics. High memory footprint per container; no built-in XSD. |
 | **SaxonJS 2.7.0** | JavaScript (Node.js / Browser) | Proprietary (Saxonica) | XPath 3.1 (via SEF) | None | Via pre-compiled SEF | High (Node + SEF load) / ~543 MiB | Yes (JS runtime) | JS RegExp | Runs pre-compiled XSLT/Schematron SEF packages in Node/browser, but ~46.6x slower than ValMatik on 1,276-rule Peppol invoices. |
 | **Saxon-PE / EE / SaxonC** | Java / .NET / C++ | Commercial (Saxonica) | Full XPath 3.1 + HOF | W3C XSD 1.0 and 1.1 | Via SchXslt / compiled XSLT | Moderate-High (JVM or GraalVM native) | No | Engine-dependent | Complete commercial standard for schema-aware XSLT 3.0 and XSD 1.1. Requires paid per-core/commercial licensing. |

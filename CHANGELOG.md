@@ -4,6 +4,11 @@ All notable changes to the ValMatik Open-Core Community Edition are documented i
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-16
+
+- Generate UBL 2.1 and CII D16B sibling positions from pinned schema archives. Show related rules and supporting amounts in offline X-Ray reports.
+- Check the Peppol demo from initial diagnosis through repair, revalidation and restore.
+
 ### Added
 - **ValMatik X-Ray Reasoner — Constraint Diagnosis, Counterfactual What-If Verification & Universal XML Field Guide (`crates/valmatik-rules/src/analysis.rs`, `crates/valmatik/src/xray_diagnose.rs`, `crates/valmatik/src/xray_guide.mjs`, `crates/valmatik/src/bt_registry.json` v2.0, `web/playground.js`)**:
   - Static per-assert AST XML field/attribute read-set extraction (`rule_field_deps`) across any compiled Schematron schema.

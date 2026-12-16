@@ -9,8 +9,8 @@ readme.workspace = true
 license.workspace = true
 keywords.workspace = true
 categories.workspace = true
-description = "ValMatik v1.0.0 (by Can Matik): 100% safe Rust (#![forbid(unsafe_code)]) 16-byte bytecode VM, exact 128-bit decimal VmExpr, BlameTrace, ISO Schematron, VM-QL & .vmpack compiler"
+description = "ValMatik v1.1.0 (by Can Matik): 100% safe Rust (#![forbid(unsafe_code)]) 16-byte bytecode VM, exact 128-bit decimal VmExpr, BlameTrace, ISO Schematron, VM-QL & .vmpack compiler"
 
 [dependencies]
-valmatik-tape = { version = "1.0.0", path = "../valmatik-tape" }
-valmatik-xsd = { version = "1.0.0", path = "../valmatik-xsd" }
+valmatik-tape = { version = "1.1.0", path = "../valmatik-tape" }
+valmatik-xsd = { version = "1.1.0", path = "../valmatik-xsd" }

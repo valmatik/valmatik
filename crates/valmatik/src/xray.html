@@ -43,6 +43,7 @@ summary{border:0;color:#475569;padding-inline:0}#hint{white-space:pre-wrap;font-
 <main>
 <div class="bar"><h1 id="title"></h1><div class="tools"><button id="download" hidden></button><button id="fix" hidden></button></div></div>
 <div class="report" aria-live="polite"><div id="cards"></div><strong id="msg"></strong><div class="calc" id="calc"></div>
+<details id="diagnosis" hidden><summary id="cluster"></summary><ul id="facts" dir="ltr"></ul></details>
 <details id="technical"><summary id="details"></summary><div dir="ltr" id="hint"></div></details></div>
 <div class="panes">
 <section><div class="head"><span id="type"></span><span class="push" id="pos"></span><label><input type="checkbox" id="wrap" checked><span id="wrapping"></span></label></div><div id="source" tabindex="0" dir="ltr"></div></section>
@@ -76,6 +77,23 @@ function inspect(i){
  const label=(rel)=>rel?'∑ '+t('contributor'):(bad==='bad'?'✕ ':'⚠ ')+t(severity);
  for(const [j,b] of [...$('cards').children].entries()){
   b.classList.toggle('active',j===i);b.setAttribute('aria-pressed',String(j===i));
+ }
+ const cluster=v&&data.diagnosis?.clusters?.find(c=>c.ruleIds.includes(v.id));
+ $('diagnosis').hidden=!cluster;
+ $('facts').replaceChildren();
+ $('cluster').textContent=cluster?'X-Ray Reasoner ? '+cluster.ruleIds.join(' ? '):'';
+ if(cluster){
+  for(const f of cluster.contradictions){
+   const li=el($('facts'),'li');
+   const label=f.bt+' ? '+f.label+' = '+f.value;
+   if(f.line&&f.nodeId!=null){
+    const b=el(li,'button',label+' ? '+t('line')+' '+f.line);
+    b.onclick=()=>choose(f.nodeId,f.line);
+   }else el(li,'span',label);
+  }
+  if(!cluster.contradictions.length&&cluster.sharedFields.length)
+   el($('facts'),'li',cluster.sharedFields.join(' ? '));
+  $('diagnosis').hidden=!$('facts').childElementCount&&cluster.ruleIds.length<2;
  }
  $('technical').hidden=!v;
  $('msg').textContent=v?label(false)+' · '+(eq.rule.template?t(eq.rule.template):v.message):$('state').textContent;
