@@ -251,8 +251,14 @@ impl CompiledLayer {
         Ok(())
     }
 }
+#[derive(Debug, Clone, Copy, Eq, PartialEq)]
+pub enum Certainty {
+    Proven,
+    Warning,
+}
 #[derive(Debug)]
 pub struct Finding {
+    pub certainty: Certainty,
     pub pattern: usize,
     pub rule: usize,
     pub id: String,
@@ -266,21 +272,119 @@ fn raw(b: &ContextBranch) -> &str {
         ContextBranch::Expr { raw, .. } => raw,
     }
 }
-fn covers(a: &str, b: &str) -> bool {
+fn covers(a: &str, b: &str, layer: &CompiledLayer) -> bool {
     if a == b {
         return true;
     }
-    // Only prove suffix containment for uncomplicated element paths.
-    let plain = |s: &str| {
-        !s.is_empty()
-            && s.split('/').all(|t| {
-                !t.is_empty()
-                    && t.bytes()
-                        .all(|c| c.is_ascii_alphanumeric() || b"_.:-".contains(&c))
+    fn steps<'a>(
+        path: &'a str,
+        layer: &'a CompiledLayer,
+    ) -> Option<Vec<(&'a str, &'a str, &'a str)>> {
+        path.strip_prefix('/')
+            .unwrap_or(path)
+            .split('/')
+            .map(|step| {
+                let (tag, pred) = step.split_once('[').unwrap_or((step, ""));
+                if tag.is_empty()
+                    || !tag
+                        .bytes()
+                        .all(|b| b.is_ascii_alphanumeric() || b"_.:-".contains(&b))
+                {
+                    return None;
+                }
+                let (uri, name) = match tag.split_once(':') {
+                    Some((p, n)) => (layer.ns_uris.get(p)?.as_str(), n),
+                    None => ("", tag),
+                };
+                if !pred.is_empty() {
+                    let attr = pred.strip_prefix('@')?.strip_suffix(']')?;
+                    let key = attr.split_once('=').map_or(attr, |x| x.0);
+                    if key.is_empty()
+                        || !key
+                            .bytes()
+                            .all(|b| b.is_ascii_alphanumeric() || b"_-".contains(&b))
+                    {
+                        return None;
+                    }
+                    if let Some((_, v)) = attr.split_once('=') {
+                        let value = v.strip_prefix('\'')?.strip_suffix('\'')?;
+                        if value.contains('\'') {
+                            return None;
+                        }
+                    }
+                }
+                Some((uri, name, pred))
             })
+            .collect()
+    }
+    let (Some(x), Some(y)) = (steps(a, layer), steps(b, layer)) else {
+        return false;
     };
-    let tail = b.strip_prefix('/').unwrap_or(b);
-    plain(a) && plain(tail) && (tail == a || tail.strip_suffix(a).is_some_and(|s| s.ends_with('/')))
+    if x.len() > y.len() || (a.starts_with('/') && (!b.starts_with('/') || x.len() != y.len())) {
+        return false;
+    }
+    x.iter()
+        .zip(&y[y.len() - x.len()..])
+        .all(|((u, n, p), (v, m, q))| {
+            u == v
+                && n == m
+                && (p.is_empty()
+                    || p == q
+                    || (p.ends_with(']')
+                        && q.split_once('=')
+                            .is_some_and(|(attr, _)| Some(attr) == p.strip_suffix(']'))))
+        })
+}
+
+// Constant truth whenever evaluation succeeds. A general XPath comparison
+// always produces one boolean item, including on empty input.
+fn constant(e: &E) -> Option<bool> {
+    use crate::vm_expr::CmpOp::*;
+    match e {
+        E::Or(a, b) => match (constant(a), constant(b)) {
+            (Some(true), _) | (_, Some(true)) => Some(true),
+            (Some(false), x) => x,
+            _ => None,
+        },
+        E::And(a, b) => match (constant(a), constant(b)) {
+            (Some(false), _) | (_, Some(false)) => Some(false),
+            (Some(true), x) => x,
+            _ => None,
+        },
+        E::Cmp { left, right, op } => {
+            let E::FuncCall { name, args } = left.as_ref() else {
+                return None;
+            };
+            if name != "count" || args.len() != 1 {
+                return None;
+            }
+            let E::LiteralDec(k) = right.as_ref() else {
+                return None;
+            };
+            if k.scale != 0 {
+                return None;
+            }
+            let one = matches!(
+                args[0],
+                E::Cmp {
+                    op: GenEq | GenNe | GenLt | GenLe | GenGt | GenGe,
+                    ..
+                }
+            );
+            let n = k.mantissa;
+            let min = i128::from(one);
+            match op {
+                GenGe | ValGe | GenLt | ValLt => count_bound(min, n, matches!(op, GenGe | ValGe)),
+                GenGt | ValGt | GenLe | ValLe => {
+                    count_bound(min, n.checked_add(1)?, matches!(op, GenGt | ValGt))
+                }
+                GenEq | ValEq if one || n < 0 => Some(min == n),
+                GenNe | ValNe if one || n < 0 => Some(min != n),
+                _ => None,
+            }
+        }
+        _ => None,
+    }
 }
 #[derive(Clone, Copy, PartialEq)]
 enum Kind {
@@ -387,6 +491,12 @@ pub fn prove(layer: &CompiledLayer) -> Vec<Finding> {
         for (ri, r) in p.rules.iter().enumerate() {
             let mut emit = |kind, id: String, evidence: String| {
                 out.push(Finding {
+                    certainty: match kind {
+                        // XSLT templates can differ by priority and mode.
+                        "covered-context" if p.id == "xslt-compiled" => Certainty::Warning,
+                        "covered-context" | "constant-true" | "constant-false" => Certainty::Proven,
+                        _ => Certainty::Warning,
+                    },
                     pattern: pi + 1,
                     rule: ri + 1,
                     kind,
@@ -402,7 +512,9 @@ pub fn prove(layer: &CompiledLayer) -> Vec<Finding> {
                     .map(|b| {
                         p.rules[..ri]
                             .iter()
-                            .position(|prev| prev.branches.iter().any(|a| covers(raw(a), raw(b))))
+                            .position(|prev| {
+                                prev.branches.iter().any(|a| covers(raw(a), raw(b), layer))
+                            })
                             .map(|n| n + 1)
                     })
                     .collect();
@@ -416,6 +528,19 @@ pub fn prove(layer: &CompiledLayer) -> Vec<Finding> {
                             .join(","),
                         format!("Earlier rules by branch {w:?}"),
                     )
+                }
+            }
+            for c in &r.checks {
+                if let Some(value) = constant(&c.test_expr) {
+                    emit(
+                        if value {
+                            "constant-true"
+                        } else {
+                            "constant-false"
+                        },
+                        c.id.clone(),
+                        c.test_raw.clone(),
+                    );
                 }
             }
             for (id, src, e) in r
@@ -561,17 +686,10 @@ pub fn rule_field_deps(layer: &CompiledLayer) -> HashMap<String, Vec<String>> {
 
     let mut out: HashMap<String, BTreeSet<String>> = HashMap::new();
     for p in &layer.patterns {
-        let pat_map: HashMap<&str, &E> = p
-            .lets
-            .iter()
-            .map(|(n, _, e)| (n.as_str(), e))
-            .collect();
+        let pat_map: HashMap<&str, &E> = p.lets.iter().map(|(n, _, e)| (n.as_str(), e)).collect();
         for r in &p.rules {
-            let rule_map: HashMap<&str, &E> = r
-                .lets
-                .iter()
-                .map(|(n, _, e)| (n.as_str(), e))
-                .collect();
+            let rule_map: HashMap<&str, &E> =
+                r.lets.iter().map(|(n, _, e)| (n.as_str(), e)).collect();
             let mut ctx_tags = BTreeSet::new();
             let mut ctx_vars = BTreeSet::new();
             for b in &r.branches {

@@ -29,7 +29,7 @@ fn print_usage() {
          \x20 valmatik validate [--xpath20-strict] [--label NAME] [--xsd LBL=FILE] [--sch K=LBL=FILE] [--vmql K=LBL=FILE] [--vmpack FILE] <doc.xml|.json|.vmt|.pdf>\n\
          \x20 valmatik xray <file> [--sch FILE] [--xsd FILE] [--format html|pretty|json|sarif|github] [-o FILE]\n\
          \x20 valmatik transcode <input.xml|.json|.vmt> -o <output.vmt|.json|.xml> [--raw-vmt]\n\
-         \x20 valmatik prove <file.sch> ...\n\
+         \x20 valmatik prove [--proven-only] [--xsd FILE] [--emit-smt2 --cross-layer] <file.sch|xsl|vmql> ...\n\
          \x20 valmatik anonymize <invoice.xml> [-o <clean_synthetic.xml>] [--seed N]\n\
          \x20 valmatik lsp [--sch FILE] [--xsd FILE]\n\
          \x20 valmatik pack-rules [--sch K=LBL=FILE ...] -o <bundle.vmpack>\n\
@@ -230,17 +230,71 @@ fn main() {
             }
             use valmatik_rules::{analysis::prove, schematron::json_escape as esc};
             let mut failed = false;
-            for file in &args[1..] {
-                match CompiledLayer::compile_sch_file(Path::new(file), file, "analysis") {
+            let mut files = vec![];
+            let mut proven_only = false;
+            let (mut smt, mut cross) = (false, false);
+            let mut layers = vec![];
+            let mut schema = None;
+            let mut iter = args[1..].iter();
+            while let Some(arg) = iter.next() {
+                match arg.as_str() {
+                    "--xsd" => {
+                        let path = iter.next().unwrap_or_else(|| input_error("Missing schema"));
+                        schema = Some(
+                            valmatik::CompiledXsdSchema::compile_from_file(Path::new(path), path)
+                                .unwrap_or_else(|e| input_error(e)),
+                        );
+                    }
+                    "--proven-only" => proven_only = true,
+                    "--emit-smt2" => smt = true,
+                    "--cross-layer" => cross = true,
+                    _ => files.push(arg),
+                }
+            }
+            if smt && schema.is_some() {
+                input_error("XSD checks must run separately from SMT export")
+            }
+            if files.is_empty() {
+                input_error("Expected at least one rule file")
+            }
+            if cross && (!smt || files.len() < 2)
+                || smt && (proven_only || (!cross && files.len() > 1))
+            {
+                input_error(
+                    "Use --emit-smt2 --cross-layer with multiple files, or --emit-smt2 with one file",
+                )
+            }
+            for file in files {
+                let result = if file.ends_with(".vmql") {
+                    std::fs::read_to_string(file)
+                        .map_err(|e| e.to_string())
+                        .and_then(|s| CompiledLayer::compile_vmql_str(&s, file, "analysis"))
+                } else {
+                    CompiledLayer::compile_sch_file(Path::new(file), file, "analysis")
+                };
+                match result {
                     Ok(layer) => {
-                        let findings = prove(&layer);
+                        if smt {
+                            layers.push(layer);
+                            continue;
+                        }
+                        let mut findings = prove(&layer);
+                        if let Some(s) = &schema {
+                            findings.extend(valmatik_rules::xsd_bridge::prove(s, &layer));
+                        }
+                        if proven_only {
+                            findings.retain(|f| {
+                                f.certainty == valmatik_rules::analysis::Certainty::Proven
+                            });
+                        }
                         for f in &findings {
                             println!(
-                                r#"{{"file":"{}","pattern":{},"rule":{},"kind":"{}","id":"{}","context":"{}","evidence":"{}"}}"#,
+                                r#"{{"file":"{}","pattern":{},"rule":{},"kind":"{}","certainty":"{:?}","id":"{}","context":"{}","evidence":"{}"}}"#,
                                 esc(file),
                                 f.pattern,
                                 f.rule,
                                 f.kind,
+                                f.certainty,
                                 esc(&f.id),
                                 esc(&f.context),
                                 esc(&f.evidence)
@@ -267,6 +321,12 @@ fn main() {
             }
             if failed {
                 std::process::exit(2)
+            }
+            if smt {
+                print!(
+                    "{}",
+                    valmatik_rules::smt2::export(&layers).unwrap_or_else(|e| input_error(e))
+                );
             }
         }
         "qa-bench" | "diff" => {

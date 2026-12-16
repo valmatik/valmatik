@@ -9,6 +9,8 @@
 #![forbid(unsafe_code)]
 
 pub mod analysis;
+pub mod smt2;
+pub mod xsd_bridge;
 mod path_vm;
 pub mod schematron;
 pub mod vm_expr;

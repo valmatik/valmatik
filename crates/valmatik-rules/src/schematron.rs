@@ -84,6 +84,8 @@ pub struct CompiledLayer {
     pub source_label: String, // e.g. "CEN (EN16931 1.3.16)"
     pub layer_key: String,    // e.g. "cen", "peppol", "national"
     pub ns_map: HashMap<String, u64>,
+    pub ns_uris: HashMap<String, String>,
+    pub ns_hash_to_uri: HashMap<u64, String>,
     pub global_lets: Vec<(String, String, VmExpr)>,
     pub user_funcs: HashMap<String, UserFunction>,
     pub patterns: Vec<CompiledPattern>,
@@ -167,7 +169,8 @@ impl ValidationReportV2 {
             json_escape(&self.ruleset_label)
         ));
         out.push_str(&format!(
-            "  \"engine\": \"valmatik v{} (by Can Matik)\",\n  \"author\": \"Can Matik\",\n",env!("CARGO_PKG_VERSION")
+            "  \"engine\": \"valmatik v{} (by Can Matik)\",\n  \"author\": \"Can Matik\",\n",
+            env!("CARGO_PKG_VERSION")
         ));
         out.push_str(&format!("  \"elapsedMicros\": {:.2},\n", self.elapsed_us));
         out.push_str(&format!("  \"nodeCount\": {},\n", self.node_count));
@@ -204,7 +207,8 @@ impl ValidationReportV2 {
                     out.push(',');
                 }
                 out.push_str("\n      {\n");
-                out.push_str(&v.spans.fields_json()); out.push_str(",\n");
+                out.push_str(&v.spans.fields_json());
+                out.push_str(",\n");
                 out.push_str(&format!(
                     "        \"source\": \"{}\",\n",
                     json_escape(&v.source)
@@ -385,6 +389,8 @@ impl CompiledLayer {
             source_label: source_label.into(),
             layer_key: layer_key.into(),
             ns_map: HashMap::new(),
+            ns_uris: HashMap::new(),
+            ns_hash_to_uri: HashMap::new(),
             global_lets: Vec::new(),
             user_funcs: HashMap::new(),
             patterns: Vec::new(),
@@ -415,7 +421,7 @@ impl CompiledLayer {
         );
 
         // 1. Collect xmlns attributes on root element AND `<ns prefix="..." uri="..."/>` children first
-        collect_ns_declarations(raw, &tape, 0, &mut layer.ns_map);
+        collect_ns_declarations(raw, &tape, 0, &mut layer.ns_map, &mut layer.ns_uris);
 
         // 2. Scan raw text for `document('...xml')` references and pre-index external code databases!
         if let Some(dir) = base_dir {
@@ -432,6 +438,11 @@ impl CompiledLayer {
             materialize_patterns(&state, &mut layer)?;
         }
 
+        layer.ns_hash_to_uri = layer
+            .ns_uris
+            .values()
+            .map(|u| (fnv1a_64(u.as_bytes()), u.clone()))
+            .collect();
         layer.link_calls()?;
         layer.prepare_paths();
         Ok(layer)
@@ -462,6 +473,8 @@ impl CompiledLayer {
             source_label: source_label.into(),
             layer_key: layer_key.into(),
             ns_map: HashMap::new(),
+            ns_uris: HashMap::new(),
+            ns_hash_to_uri: HashMap::new(),
             global_lets: Vec::new(),
             user_funcs: HashMap::new(),
             patterns: Vec::new(),
@@ -472,6 +485,11 @@ impl CompiledLayer {
             .ns_map
             .insert("xs".into(), fnv1a_64(b"http://www.w3.org/2001/XMLSchema"));
         parse_vmql_into_layer(src, &mut layer)?;
+        layer.ns_hash_to_uri = layer
+            .ns_uris
+            .values()
+            .map(|u| (fnv1a_64(u.as_bytes()), u.clone()))
+            .collect();
         layer.link_calls()?;
         layer.prepare_paths();
         Ok(layer)
@@ -795,19 +813,20 @@ impl CompiledLayer {
                     // Run all `<assert>` and `<report>` checks on `ctx_node`
                     for chk in &rule.checks {
                         // Fast path: evaluate WITHOUT `BlameTrace` allocation first!
-                        let passed_ebv = if let Some(fast) = chk.program.as_ref().and_then(|program| {
-                            program.run(
-                                raw,
-                                tape,
-                                buckets,
-                                ctx_node,
-                                numeric_mode,
-                                &pat_locals,
-                                &global_lets_map,
-                                &self.ext_docs,
-                                &mut scratch,
-                            )
-                        }) {
+                        let passed_ebv = if let Some(fast) =
+                            chk.program.as_ref().and_then(|program| {
+                                program.run(
+                                    raw,
+                                    tape,
+                                    buckets,
+                                    ctx_node,
+                                    numeric_mode,
+                                    &pat_locals,
+                                    &global_lets_map,
+                                    &self.ext_docs,
+                                    &mut scratch,
+                                )
+                            }) {
                             fast
                         } else {
                             let mut env = EvalEnv {
@@ -874,9 +893,14 @@ impl CompiledLayer {
                             tape.build_svrl_and_pretty_xpath(raw, ctx_elem_idx);
 
                         // Only origins on the primary tape qualify, including ancestors and sibling branches.
-                        let focal_idx = trace.focal_elem.map(|f|f as usize).filter(|&i|i<tape.len()).unwrap_or(ctx_elem_idx);
+                        let focal_idx = trace
+                            .focal_elem
+                            .map(|f| f as usize)
+                            .filter(|&i| i < tape.len())
+                            .unwrap_or(ctx_elem_idx);
                         let (_, focal_pretty) = tape.build_svrl_and_pretty_xpath(raw, focal_idx);
-                        let li = line_index.get_or_insert_with(|| valmatik_xsd::location::LineIndex::build(raw));
+                        let li = line_index
+                            .get_or_insert_with(|| valmatik_xsd::location::LineIndex::build(raw));
                         let (line, end_line, column, snippet) =
                             li.locate_details(raw, tape, focal_idx);
                         let mut matched_tag =
@@ -929,7 +953,7 @@ impl CompiledLayer {
         }
         if let Some(message) = diagnostic {
             out_violations.push(RichViolation {
-                spans:Default::default(),
+                spans: Default::default(),
                 source: self.source_label.clone(),
                 layer_key: self.layer_key.clone(),
                 id: message.split(':').next().unwrap_or("XPATH").into(),
@@ -1035,6 +1059,7 @@ fn collect_ns_declarations(
     tape: &DocumentTape,
     root_idx: usize,
     ns_map: &mut HashMap<String, u64>,
+    uris: &mut HashMap<String, String>,
 ) {
     let sp = &tape.spans[root_idx];
     let mut end = raw.len();
@@ -1058,7 +1083,10 @@ fn collect_ns_declarations(
     for tok in tag_s.split_whitespace().skip(1) {
         if let Some(rest) = tok.strip_prefix("xmlns:") {
             if let Some((pfx, qv)) = rest.split_once('=') {
-                let uri = qv.trim_matches(|c| c == '"' || c == '\'' || c == '/');
+                let uri = qv
+                    .trim_end_matches('/')
+                    .trim_matches(|c| c == '"' || c == '\'');
+                uris.insert(pfx.to_string(), uri.to_string());
                 ns_map.insert(pfx.to_string(), fnv1a_64(uri.as_bytes()));
             }
         }
@@ -1070,6 +1098,7 @@ fn collect_ns_declarations(
             let pfx = get_attr(raw, tape, ci, "prefix").unwrap_or_default();
             let uri = get_attr(raw, tape, ci, "uri").unwrap_or_default();
             if !pfx.is_empty() && !uri.is_empty() {
+                uris.insert(pfx.clone(), uri.clone());
                 ns_map.insert(pfx, fnv1a_64(uri.as_bytes()));
             }
         }
@@ -1277,7 +1306,7 @@ fn parse_schema_children(
     if depth > 48 {
         return Err("Schematron include depth exceeded".into());
     }
-    collect_ns_declarations(raw, tape, parent_idx, &mut layer.ns_map);
+    collect_ns_declarations(raw, tape, parent_idx, &mut layer.ns_map, &mut layer.ns_uris);
 
     let mut c = tape.spans[parent_idx].first_child;
     while c != NO_NODE {
@@ -1564,11 +1593,9 @@ fn collect_pattern_node(
         }
         // Longest parameter name first so `$foo_bar` wins over `$foo`.
         params.sort_by(|a, b| b.0.len().cmp(&a.0.len()));
-        state.pending_patterns.push(PendingPattern::Instantiate {
-            id,
-            is_a,
-            params,
-        });
+        state
+            .pending_patterns
+            .push(PendingPattern::Instantiate { id, is_a, params });
         return Ok(());
     }
 
@@ -1810,9 +1837,8 @@ fn expand_raw_rule_items(
                 msg_segs,
             } => {
                 let stest = subst_params(test_raw, params);
-                let test_expr = compile_xpath_to_vm_expr(&stest, ns_map).map_err(|e| {
-                    format!("Rule '{}' test XPath error in `{}`: {}", id, stest, e)
-                })?;
+                let test_expr = compile_xpath_to_vm_expr(&stest, ns_map)
+                    .map_err(|e| format!("Rule '{}' test XPath error in `{}`: {}", id, stest, e))?;
                 let mut compiled_msg = Vec::with_capacity(msg_segs.len());
                 for seg in msg_segs {
                     match seg {
@@ -1821,9 +1847,9 @@ fn expand_raw_rule_items(
                         }
                         RawMsgSegment::ValueOf(sel) => {
                             let ssel = subst_params(sel, params);
-                            compiled_msg.push(MsgSegment::ValueOf(
-                                compile_xpath_to_vm_expr(&ssel, ns_map)?,
-                            ));
+                            compiled_msg.push(MsgSegment::ValueOf(compile_xpath_to_vm_expr(
+                                &ssel, ns_map,
+                            )?));
                         }
                         RawMsgSegment::NodeName(opt_p) => {
                             let pexpr = opt_p
@@ -2276,6 +2302,7 @@ fn parse_vmql_into_layer(src: &str, layer: &mut CompiledLayer) -> Result<(), Str
                 .split_once('=')
                 .ok_or_else(|| "VM-QL: expected `namespace pfx = \"uri\";`".to_string())?;
             let uri = unquote_vmql_str(rhs.trim())?;
+            layer.ns_uris.insert(pfx.trim().into(), uri.clone());
             layer
                 .ns_map
                 .insert(pfx.trim().to_string(), fnv1a_64(uri.as_bytes()));
@@ -2550,8 +2577,10 @@ fn find_unquoted_arrow(s: &str) -> Option<usize> {
 #[test]
 fn parameter_lexical_boundaries() {
     let expr = r#"$ns + $ns:var + '$ns''$ns' + "$ns" (: (: $ns :) $ns :) + $ns"#;
-    assert_eq!(subst_params(expr, &[("ns".into(), "42".into())]),
-        r#"42 + $ns:var + '$ns''$ns' + "$ns" (: (: $ns :) $ns :) + 42"#);
+    assert_eq!(
+        subst_params(expr, &[("ns".into(), "42".into())]),
+        r#"42 + $ns:var + '$ns''$ns' + "$ns" (: (: $ns :) $ns :) + 42"#
+    );
 }
 
 #[test]
@@ -2561,8 +2590,15 @@ fn indexed_code_membership_checks_the_selected_list() {
         <assert id="member" test="document('codes.xml')/codedb/cl[@id=3]/enumeration[@value=$key]">code</assert>
       </rule></pattern></schema>"#;
     let codes = br#"<codedb><cl id="2"><enumeration value="A"/></cl><cl id="3"><enumeration value="B"/></cl></codedb>"#;
-    let layer = CompiledLayer::compile_resources(schema, None, "test".into(), "test".into(),
-        Default::default(), vec![("codes.xml".into(), codes.to_vec())]).unwrap();
+    let layer = CompiledLayer::compile_resources(
+        schema,
+        None,
+        "test".into(),
+        "test".into(),
+        Default::default(),
+        vec![("codes.xml".into(), codes.to_vec())],
+    )
+    .unwrap();
     assert_eq!(layer.compiled_test_count(), 1);
     for (key, expected) in [("A", 1), ("B", 0), ("C", 1)] {
         let xml = format!("<Root><Code>{key}</Code></Root>");
@@ -2570,7 +2606,13 @@ fn indexed_code_membership_checks_the_selected_list() {
         let mut tape = DocumentTape::with_capacity(4);
         index_xml_into_tape(raw, &mut tape).unwrap();
         let mut out = vec![];
-        layer.evaluate_into(raw, &tape, &TagBucketIndex::build(&tape), &mut HashMap::new(), &mut out);
+        layer.evaluate_into(
+            raw,
+            &tape,
+            &TagBucketIndex::build(&tape),
+            &mut HashMap::new(),
+            &mut out,
+        );
         assert_eq!(out.len(), expected);
     }
 }
@@ -2579,7 +2621,9 @@ fn indexed_code_membership_checks_the_selected_list() {
 fn root_anchored_parenthesized_union_context_avoids_descendant_prefix() {
     assert!(is_root_anchored_context("/a"));
     assert!(is_root_anchored_context("(/a | /b)[$flag]"));
-    assert!(is_root_anchored_context("((/a/c[x = (1,2)] | /b/c[x = (1,2)]))[$x and $y]"));
+    assert!(is_root_anchored_context(
+        "((/a/c[x = (1,2)] | /b/c[x = (1,2)]))[$x and $y]"
+    ));
     assert!(is_root_anchored_context("(/a | /b)/c"));
     assert!(!is_root_anchored_context("a/b"));
     assert!(!is_root_anchored_context("(a | b)[$flag]"));

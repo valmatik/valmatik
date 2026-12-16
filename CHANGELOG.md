@@ -4,6 +4,10 @@ All notable changes to the ValMatik Open-Core Community Edition are documented i
 
 ## [Unreleased]
 
+- Export direct child count constraints as SMT-LIB and check anchored paths against a compiled XSD. Unknown schema types and wildcards remain advisory.
+
+- Separate proven findings from performance warnings, resolve namespace aliases, and identify constant count tests in the rule prover.
+
 - Add opt-in bounded checks for rounding, indexing, comparisons and count bounds. Extract the shared integer kernels with Charon and Aeneas.
 
 - Use native PowerShell archive extraction on Windows release runners.

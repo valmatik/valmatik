@@ -13,3 +13,4 @@ cp "$root/Kernels.lean" .
 lake env lean -o .lake/build/lib/lean/Kernels.olean Kernels.lean
 cp "$root/Proofs.lean" .
 lake env lean -DwarningAsError=true Proofs.lean
+echo "Verified rounding_error and add_units_exact from extracted Rust"
