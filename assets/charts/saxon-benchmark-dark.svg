@@ -1,90 +1,94 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="516" viewBox="0 0 880 516" fill="none">
-  <rect x="1" y="1" width="878" height="514" rx="16" fill="#0B0F14" stroke="#1E293B" stroke-width="2"/>
-  <text x="28" y="38" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="18.5" font-weight="800">ValMatik 1.1.0 vs. XSLT 3.0 Validators — Multi-Core &amp; Single-Core</text>
-  <text x="28" y="60" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif" font-size="12.5" font-weight="500">22 Public Peppol BIS 3.1 (2026-05) Fixtures (1,141 Checks) · AMD Ryzen 7 9700X (8C/16T) · 22/22 Exact Parity</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="548" viewBox="0 0 880 548" fill="none">
+  <rect x="1" y="1" width="878" height="546" rx="14" fill="#0B0F14" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="28" y="38" fill="#F8FAFC" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="18.5" font-weight="800">ValMatik 1.1.0 vs. XSLT 3.0 Validators — Multi-Core &amp; Single-Core</text>
+  <text x="28" y="60" fill="#94A3B8" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="12.5" font-weight="500">22 Public Peppol BIS 3.1 (2026-05) Fixtures (1,141 Checks) · AMD Ryzen 7 9700X (8C/16T) · 22/22 Exact Parity</text>
 
   <!-- Section 1: Multi-Core -->
-  <text x="28" y="92" fill="#00D58A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="0.8">MULTI-CORE SCALING (8–16 THREADS)</text>
-  <text x="648" y="92" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="0.6">THROUGHPUT</text>
-  <text x="816" y="92" text-anchor="middle" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="0.6">PEAK RAM</text>
+  <text x="28" y="92" fill="#00D58A" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="0.8">MULTI-CORE SCALING (8–16 THREADS)</text>
+  <text x="648" y="92" fill="#94A3B8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="0.6">THROUGHPUT</text>
+  <text x="816" y="92" text-anchor="middle" fill="#94A3B8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="0.6">PEAK RAM</text>
 
   <!-- Row 1: ValMatik 16T -->
-  <text x="28" y="118" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="700">ValMatik 1.1.0 (16T)</text>
-  <text x="28" y="134" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Rust 2024 · 96.2% VM · 7.88x vs 1T</text>
-  <rect x="266" y="103" width="368" height="26" rx="6" fill="#162032"/>
+  <text x="28" y="118" fill="#F8FAFC" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="700">ValMatik 1.1.0 (16T)</text>
+  <text x="28" y="134" fill="#94A3B8" font-family="'Geist', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Rust 2024 · 96.2% VM · 7.88x vs 1T</text>
+  <rect x="266" y="103" width="368" height="26" rx="6" fill="#131D2E" stroke="#1E293B" stroke-width="1"/>
   <rect x="266" y="103" width="368" height="26" rx="6" fill="#00D58A"/>
-  <text x="648" y="121" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="800">6,788 docs/s</text>
-  <rect x="778" y="104" width="76" height="24" rx="6" fill="#062E22"/>
-  <text x="816" y="120" text-anchor="middle" fill="#00D58A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">24.0 MiB</text>
+  <text x="648" y="121" fill="#F8FAFC" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="800">6,788 docs/s</text>
+  <rect x="778" y="104" width="76" height="24" rx="6" fill="#062E22" stroke="#0A523B" stroke-width="1"/>
+  <text x="816" y="120" text-anchor="middle" fill="#00D58A" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">24.0 MiB</text>
 
   <!-- Row 2: ValMatik 8T -->
-  <text x="28" y="164" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="700">ValMatik 1.1.0 (8T)</text>
-  <text x="28" y="180" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">8 physical cores · P50 1.00 ms · 6.40x</text>
-  <rect x="266" y="149" width="368" height="26" rx="6" fill="#162032"/>
+  <text x="28" y="164" fill="#F8FAFC" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="700">ValMatik 1.1.0 (8T)</text>
+  <text x="28" y="180" fill="#94A3B8" font-family="'Geist', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11">8 physical cores · P50 1.00 ms · 6.40x</text>
+  <rect x="266" y="149" width="368" height="26" rx="6" fill="#131D2E" stroke="#1E293B" stroke-width="1"/>
   <rect x="266" y="149" width="299" height="26" rx="6" fill="#10B981"/>
-  <text x="648" y="167" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="700">5,517 docs/s</text>
-  <rect x="778" y="150" width="76" height="24" rx="6" fill="#062E22"/>
-  <text x="816" y="166" text-anchor="middle" fill="#00D58A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">20.5 MiB</text>
+  <text x="648" y="167" fill="#E2E8F0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="700">5,517 docs/s</text>
+  <rect x="778" y="150" width="76" height="24" rx="6" fill="#062E22" stroke="#0A523B" stroke-width="1"/>
+  <text x="816" y="166" text-anchor="middle" fill="#00D58A" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">20.5 MiB</text>
 
   <!-- Row 3: Saxon-HE 13.1 XSLT 3.0 16T -->
-  <text x="28" y="210" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="600">Saxon-HE 13.1 (16T)</text>
-  <text x="28" y="226" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">OpenJDK 17 · SchXslt2 1.11.4 (XSLT 3.0)</text>
-  <rect x="266" y="195" width="368" height="26" rx="6" fill="#162032"/>
-  <rect x="266" y="195" width="75" height="26" rx="6" fill="#64748B"/>
-  <text x="648" y="213" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="600">1,389 docs/s</text>
-  <rect x="778" y="196" width="76" height="24" rx="6" fill="#1E293B"/>
-  <text x="816" y="212" text-anchor="middle" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">973 MiB</text>
+  <text x="28" y="210" fill="#E2E8F0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="600">Saxon-HE 13.1 (16T)</text>
+  <text x="28" y="226" fill="#94A3B8" font-family="'Geist', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11">OpenJDK 17 · SchXslt2 1.11.4 (XSLT 3.0)</text>
+  <rect x="266" y="195" width="368" height="26" rx="6" fill="#131D2E" stroke="#1E293B" stroke-width="1"/>
+  <rect x="266" y="195" width="75" height="26" rx="6" fill="#94A3B8"/>
+  <text x="648" y="213" fill="#CBD5E1" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="600">1,389 docs/s</text>
+  <rect x="778" y="196" width="76" height="24" rx="6" fill="#1A2538" stroke="#2D3F59" stroke-width="1"/>
+  <text x="816" y="212" text-anchor="middle" fill="#E2E8F0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">973 MiB</text>
 
   <!-- Row 4: SaxonJS 2.7.0 XSLT 3.0 16T -->
-  <text x="28" y="256" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="600">SaxonJS 2.7.0 (16T)</text>
-  <text x="28" y="272" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Node 24 · SchXslt2 1.11.4 (XSLT 3.0 SEF)</text>
-  <rect x="266" y="241" width="368" height="26" rx="6" fill="#162032"/>
-  <rect x="266" y="241" width="6" height="26" rx="3" fill="#475569"/>
-  <text x="648" y="259" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="600">48.7 docs/s</text>
-  <rect x="778" y="242" width="76" height="24" rx="6" fill="#2A1219"/>
-  <text x="816" y="258" text-anchor="middle" fill="#FDA4AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">6.6 GiB</text>
+  <text x="28" y="256" fill="#E2E8F0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="600">SaxonJS 2.7.0 (16T)</text>
+  <text x="28" y="272" fill="#94A3B8" font-family="'Geist', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Node 24 · SchXslt2 1.11.4 (XSLT 3.0 SEF)</text>
+  <rect x="266" y="241" width="368" height="26" rx="6" fill="#131D2E" stroke="#1E293B" stroke-width="1"/>
+  <rect x="266" y="241" width="6" height="26" rx="3" fill="#7D93B0"/>
+  <text x="648" y="259" fill="#CBD5E1" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="600">48.7 docs/s</text>
+  <rect x="778" y="242" width="76" height="24" rx="6" fill="#2D121A" stroke="#6B2135" stroke-width="1"/>
+  <text x="816" y="258" text-anchor="middle" fill="#FDA4AF" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">6.6 GiB</text>
 
   <!-- Row 5: SaxonJS-HE 3.0.0-beta2 XSLT 3.0 16T -->
-  <text x="28" y="302" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="600">SaxonJS-HE 3b2 (16T)</text>
-  <text x="28" y="318" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Node 24 · SchXslt2 1.11.4 (XSLT 3.0 SEF)</text>
-  <rect x="266" y="287" width="368" height="26" rx="6" fill="#162032"/>
-  <rect x="266" y="287" width="4" height="26" rx="2" fill="#475569"/>
-  <text x="648" y="305" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="600">15.2 docs/s</text>
-  <rect x="778" y="288" width="76" height="24" rx="6" fill="#2A1219"/>
-  <text x="816" y="304" text-anchor="middle" fill="#FDA4AF" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">8.1 GiB</text>
+  <text x="28" y="302" fill="#E2E8F0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="600">SaxonJS-HE 3b2 (16T)</text>
+  <text x="28" y="318" fill="#94A3B8" font-family="'Geist', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11">Node 24 · SchXslt2 1.11.4 (XSLT 3.0 SEF)</text>
+  <rect x="266" y="287" width="368" height="26" rx="6" fill="#131D2E" stroke="#1E293B" stroke-width="1"/>
+  <rect x="266" y="287" width="4" height="26" rx="2" fill="#7D93B0"/>
+  <text x="648" y="305" fill="#CBD5E1" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="600">15.2 docs/s</text>
+  <rect x="778" y="288" width="76" height="24" rx="6" fill="#2D121A" stroke="#6B2135" stroke-width="1"/>
+  <text x="816" y="304" text-anchor="middle" fill="#FDA4AF" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">8.1 GiB</text>
 
   <!-- Divider -->
   <line x1="28" y1="338" x2="852" y2="338" stroke="#1E293B" stroke-width="1"/>
 
   <!-- Section 2: Single-Core -->
-  <text x="28" y="362" fill="#00D58A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="0.8">SINGLE-CORE BASELINE (1 THREAD · OWN SCALE)</text>
-  <text x="648" y="362" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="0.6">THROUGHPUT</text>
-  <text x="816" y="362" text-anchor="middle" fill="#64748B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="0.6">PEAK RAM</text>
+  <text x="28" y="362" fill="#00D58A" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="0.8">SINGLE-CORE BASELINE (1 THREAD · OWN SCALE)</text>
+  <text x="648" y="362" fill="#94A3B8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="0.6">THROUGHPUT</text>
+  <text x="816" y="362" text-anchor="middle" fill="#94A3B8" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" letter-spacing="0.6">PEAK RAM</text>
 
   <!-- Row 6: ValMatik 1T -->
-  <text x="28" y="388" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="700">ValMatik 1.1.0 (1T)</text>
-  <text x="28" y="404" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">P50 0.74 ms · Compile 7.2 ms</text>
-  <rect x="266" y="373" width="368" height="26" rx="6" fill="#162032"/>
+  <text x="28" y="388" fill="#F8FAFC" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="700">ValMatik 1.1.0 (1T)</text>
+  <text x="28" y="404" fill="#94A3B8" font-family="'Geist', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11">P50 0.74 ms · Compile 7.2 ms</text>
+  <rect x="266" y="373" width="368" height="26" rx="6" fill="#131D2E" stroke="#1E293B" stroke-width="1"/>
   <rect x="266" y="373" width="368" height="26" rx="6" fill="#00D58A"/>
-  <text x="648" y="391" fill="#F8FAFC" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="800">861.7 docs/s</text>
-  <rect x="778" y="374" width="76" height="24" rx="6" fill="#062E22"/>
-  <text x="816" y="390" text-anchor="middle" fill="#00D58A" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">15.7 MiB</text>
+  <text x="648" y="391" fill="#F8FAFC" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="800">861.7 docs/s</text>
+  <rect x="778" y="374" width="76" height="24" rx="6" fill="#062E22" stroke="#0A523B" stroke-width="1"/>
+  <text x="816" y="390" text-anchor="middle" fill="#00D58A" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700">15.7 MiB</text>
 
   <!-- Row 7: Saxon-HE 13.1 XSLT 3.0 1T -->
-  <text x="28" y="434" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="600">Saxon-HE 13.1 (1T)</text>
-  <text x="28" y="450" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">XSLT 3.0 · SchXslt2 · Compile 1,476 ms</text>
-  <rect x="266" y="419" width="368" height="26" rx="6" fill="#162032"/>
-  <rect x="266" y="419" width="169" height="26" rx="6" fill="#64748B"/>
-  <text x="648" y="437" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="600">395.0 docs/s</text>
-  <rect x="778" y="420" width="76" height="24" rx="6" fill="#1E293B"/>
-  <text x="816" y="436" text-anchor="middle" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">622 MiB</text>
+  <text x="28" y="434" fill="#E2E8F0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="600">Saxon-HE 13.1 (1T)</text>
+  <text x="28" y="450" fill="#94A3B8" font-family="'Geist', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11">XSLT 3.0 · SchXslt2 · Compile 1,476 ms</text>
+  <rect x="266" y="419" width="368" height="26" rx="6" fill="#131D2E" stroke="#1E293B" stroke-width="1"/>
+  <rect x="266" y="419" width="169" height="26" rx="6" fill="#94A3B8"/>
+  <text x="648" y="437" fill="#CBD5E1" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="600">395.0 docs/s</text>
+  <rect x="778" y="420" width="76" height="24" rx="6" fill="#1A2538" stroke="#2D3F59" stroke-width="1"/>
+  <text x="816" y="436" text-anchor="middle" fill="#E2E8F0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">622 MiB</text>
 
   <!-- Row 8: SaxonJS 2.7.0 XSLT 3.0 1T -->
-  <text x="28" y="480" fill="#E2E8F0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="600">SaxonJS 2.7.0 (1T)</text>
-  <text x="28" y="496" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11">XSLT 3.0 SEF · P50 64 ms · HE 3b2: 4.7/s</text>
-  <rect x="266" y="465" width="368" height="26" rx="6" fill="#162032"/>
-  <rect x="266" y="465" width="6" height="26" rx="3" fill="#475569"/>
-  <text x="648" y="483" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="600">11.9 docs/s</text>
-  <rect x="778" y="466" width="76" height="24" rx="6" fill="#1E293B"/>
-  <text x="816" y="482" text-anchor="middle" fill="#CBD5E1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">595 MiB</text>
+  <text x="28" y="480" fill="#E2E8F0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="600">SaxonJS 2.7.0 (1T)</text>
+  <text x="28" y="496" fill="#94A3B8" font-family="'Geist', -apple-system, BlinkMacSystemFont, sans-serif" font-size="11">XSLT 3.0 SEF · P50 64 ms · HE 3b2: 4.7/s</text>
+  <rect x="266" y="465" width="368" height="26" rx="6" fill="#131D2E" stroke="#1E293B" stroke-width="1"/>
+  <rect x="266" y="465" width="6" height="26" rx="3" fill="#7D93B0"/>
+  <text x="648" y="483" fill="#CBD5E1" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="600">11.9 docs/s</text>
+  <rect x="778" y="466" width="76" height="24" rx="6" fill="#1A2538" stroke="#2D3F59" stroke-width="1"/>
+  <text x="816" y="482" text-anchor="middle" fill="#E2E8F0" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600">595 MiB</text>
+
+  <!-- Footnote -->
+  <line x1="28" y1="512" x2="852" y2="512" stroke="#1E293B" stroke-width="1"/>
+  <text x="28" y="532" fill="#94A3B8" font-family="'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11" font-weight="500">Note: Sub-4 px bars (SaxonJS 2.7.0 / HE 3b2) are clamped to 4–6 px for legibility; exact throughput values are shown at right.</text>
 </svg>

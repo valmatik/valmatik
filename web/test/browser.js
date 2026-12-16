@@ -84,22 +84,26 @@ try {
     assert.equal(await landing.locator('#vm-intro').isVisible(), false);
     await landing.close();
 
-    // Opt-in intro replay works cleanly via /?intro=1 and /#intro.
+    // Opt-in intro replay works cleanly via /?intro=1 and /#intro, and strips the trigger URL on dismiss.
     const intro = await browser.newPage({ reducedMotion: 'no-preference' });
     await intro.goto(url + '/?intro=1');
     await intro.locator('.vm-intro-mark').waitFor();
     await intro.locator('html.vm-intro-pending').waitFor();
     await intro.getByRole('button',{name:'Skip intro'}).click();
     await intro.locator('#vm-intro').waitFor({ state: 'hidden' });
+    assert.equal(await intro.evaluate(() => location.href), url + '/');
+    await intro.goto('about:blank');
     await intro.goto(url + '/#intro');
     await intro.locator('html.vm-intro-pending').waitFor();
     await intro.keyboard.press('Tab');
     assert.equal(await intro.locator('.vm-intro-pending').count(), 0);
     assert.equal(await intro.locator('.skip-link:focus').count(), 1);
+    assert.equal(await intro.evaluate(() => location.href), url + '/');
     await intro.goto(url + '/?intro=1');
     await intro.locator('html.vm-intro-pending').waitFor();
     await intro.keyboard.press('Escape');
     await intro.locator('#vm-intro').waitFor({ state: 'hidden' });
+    assert.equal(await intro.evaluate(() => location.href), url + '/');
     await intro.close();
 
     // Exercise uninterrupted opt-in intro playback in both themes without waiting for wall-clock time.
@@ -154,6 +158,7 @@ try {
       assert.ok(splitColors.invalidPixels > 80, `${theme} intro missing invalid crimson output (${splitColors.invalidPixels})`);
       await page.clock.runFor(1650);
       assert.equal(await page.locator('#vm-intro').count(), 0);
+      assert.equal(await page.evaluate(() => location.href), url + '/');
       await page.close();
     }
   }
@@ -225,11 +230,17 @@ try {
   if (await retry.locator('.film-chapters').count()) {
     const film = retry.locator('#valmatik-launch-video');
     assert.equal(await film.locator('track[kind=chapters]').count(), 1);
-    await retry.locator('.film-chapters a[href="#film-44"]').click();
-    await retry.waitForFunction(() => Math.abs(document.querySelector('#valmatik-launch-video').currentTime - 44.27) < 0.1);
-    await retry.goto(url + '/#film-35');
+    await retry.locator('#vm-film-cover:visible').waitFor();
+    assert.equal(await film.evaluate(video => video.inert), true);
+    await retry.locator('.film-badges a[download]').focus();
+    await retry.keyboard.press('Tab');
+    assert.equal(await retry.evaluate(() => document.activeElement.id), 'vm-film-cover');
+    await retry.locator('.film-chapters a[href="#film-45"]').click();
+    await retry.waitForFunction(() => Math.abs(document.querySelector('#valmatik-launch-video').currentTime - 45.5) < 0.1);
+    assert.equal(await film.evaluate(video => video.inert), false);
+    await retry.goto(url + '/#film-37');
     await retry.reload();
-    await retry.waitForFunction(() => Math.abs(document.querySelector('#valmatik-launch-video').currentTime - 35.76) < 0.1);
+    await retry.waitForFunction(() => Math.abs(document.querySelector('#valmatik-launch-video').currentTime - 37.5) < 0.1);
     await retry.goto(url);
   }
   assert.equal(await retry.locator('.cm-editor').count(), 0);

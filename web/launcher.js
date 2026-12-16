@@ -41,9 +41,9 @@ function initThemeController(onThemeChange) {
     if (logo) logo.src = isDark ? '/assets/logo-dark.svg' : '/assets/logo-light.svg';
     if (benchChart) {
       const target = isDark
-        ? benchChart.getAttribute('data-dark-src') || '/assets/saxon-benchmark-dark.svg?v=1.1.0'
-        : benchChart.getAttribute('data-light-src') || '/assets/saxon-benchmark-light.svg?v=1.1.0';
-      benchChart.src = target;
+        ? benchChart.getAttribute('data-dark-src')
+        : benchChart.getAttribute('data-light-src');
+      if (target) benchChart.src = target;
     }
     if (toggleBtn) {
       toggleBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
@@ -176,9 +176,12 @@ const film = document.getElementById('valmatik-launch-video');
 if (film) {
   const cover = document.getElementById('vm-film-cover');
   const revealFilm = () => {
-    if (cover && !cover.hidden) cover.hidden = true;
+    film.inert = false;
+    if (cover) cover.hidden = true;
   };
   if (cover) {
+    film.inert = true;
+    cover.hidden = false;
     cover.addEventListener('click', () => {
       revealFilm();
       film.play().catch(() => {});

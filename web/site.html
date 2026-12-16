@@ -20,7 +20,7 @@
     <nav class="nav-links" aria-label="Primary">
       <a href="#overview">Film</a>
       <a class="nav-pg" href="#playground">Playground</a>
-      <a href="#benchmarks">Verification</a>
+      <a href="#benchmarks">Benchmarks</a>
       <a href="/docs/">Docs</a>
       <a href="#contact">Contact</a>
       <a href="#quickstart">Quickstart</a>
@@ -92,7 +92,7 @@
         </div>
         <div class="film-badges">
           <span class="film-pill">90s Launch Film</span>
-          <a class="btn" href="/assets/introducing-valmatik-1080p.mp4?v=4" download="introducing-valmatik-1080p.mp4">Download film ↓</a>
+          <a class="btn" href="/assets/introducing-valmatik-1080p.mp4?v=11" download="introducing-valmatik-1080p.mp4">Download film ↓</a>
         </div>
       </div>
 
@@ -104,17 +104,17 @@
           playsinline
           loading="lazy"
           preload="none"
-          poster="/assets/video-poster.jpg?v=4"
+          poster="/assets/video-poster.jpg?v=11"
           aria-details="film-transcript"
           width="1920"
           height="1080"
         >
-          <source src="/assets/introducing-valmatik-1080p.mp4?v=4" type="video/mp4">
-          <track kind="chapters" src="/assets/chapters.vtt?v=1" srclang="en" label="Chapters">
-          <track kind="captions" src="/assets/introducing-valmatik-en.vtt?v=4" srclang="en" label="English">
-          Your browser does not support native HTML5 MP4 video playback. <a href="/assets/introducing-valmatik-1080p.mp4?v=4">Download the 1080p launch film</a>.
+          <source src="/assets/introducing-valmatik-1080p.mp4?v=11" type="video/mp4">
+          <track kind="chapters" src="/assets/chapters.vtt?v=11" srclang="en" label="Chapters">
+          <track kind="captions" src="/assets/introducing-valmatik-en.vtt?v=11" srclang="en" label="English">
+          Your browser does not support native HTML5 MP4 video playback. <a href="/assets/introducing-valmatik-1080p.mp4?v=11">Download the 1080p launch film</a>.
         </video>
-        <button type="button" id="vm-film-cover" class="film-cover" aria-label="Play 90-second launch film: Introducing ValMatik 1.0">
+        <button type="button" id="vm-film-cover" class="film-cover" hidden>
           <span class="film-cover-grid" aria-hidden="true"></span>
           <span class="film-cover-top" aria-hidden="true">
             <span class="film-cover-brand">
@@ -127,8 +127,8 @@
             <span class="film-cover-play" aria-hidden="true">
               <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
             </span>
-            <span class="film-cover-title">Introducing ValMatik 1.0</span>
-            <span class="film-cover-sub">Local validation · 82% less CPU · X-Ray in 6 languages · Shadowed rule proof</span>
+            <span class="film-cover-title"><span class="visually-hidden">Play 90-second launch film: </span>Introducing ValMatik 1.1</span>
+            <span class="film-cover-sub" aria-hidden="true">Local validation · Multi-core benchmarks · X-Ray in six languages</span>
           </span>
           <span class="film-cover-hint" aria-hidden="true">Click to play · 7 chapters below</span>
         </button>
@@ -136,29 +136,25 @@
 
       <nav class="film-chapters" aria-label="Film chapters">
         <a href="#film-0" data-seconds="0">0:00 Invoice privacy</a>
-        <a href="#film-16" data-seconds="16.84">0:16 Local validation</a>
-        <a href="#film-24" data-seconds="24.84">0:24 CPU comparison</a>
-        <a href="#film-35" data-seconds="35.76">0:35 Rule packs</a>
-        <a href="#film-44" data-seconds="44.27">0:44 X-Ray and totals</a>
-        <a href="#film-55" data-seconds="55.76">0:55 Overlapping rules</a>
-        <a href="#film-74" data-seconds="74.22">1:14 Rust and WebAssembly</a>
+        <a href="#film-14" data-seconds="14">0:14 ValMatik 1.1</a>
+        <a href="#film-22" data-seconds="22.5">0:22 Multi-core benchmarks</a>
+        <a href="#film-37" data-seconds="37.5">0:37 X-Ray Reasoner</a>
+        <a href="#film-45" data-seconds="45.5">0:45 Testing a correction</a>
+        <a href="#film-58" data-seconds="58.5">0:58 Shadowed rules</a>
+        <a href="#film-74" data-seconds="74.5">1:14 Proofs and source code</a>
       </nav>
 
       <details id="film-transcript" class="film-transcript">
         <summary>Read the film transcript</summary>
         <div class="film-transcript-body">
-          <p>Europe’s push for digital sovereignty raises a practical question. When you check an electronic invoice, where does the data go?</p>
-          <p>For teams working under the GDPR, why send an invoice to the cloud if it can be checked on your own Linux server?</p>
-          <p>Introducing ValMatik. A complete open-source engine built for servers, ERPs, tax portals, and offline browsers.</p>
-          <p>Think of a national portal checking one billion invoices a year.</p>
-          <p>ValMatik used eighty-two percent less CPU time in our test. That can lower energy use.</p>
-          <p>Choose a rule pack and a matching example opens. Open your own file, and it stays in place as you switch packs.</p>
-          <p>X-Ray explains over two thousand rules in six languages.</p>
-          <p>Sixty plus forty makes a hundred. Line seventy-nine says a hundred and fifty. Try the fix on a copy.</p>
-          <p>ValMatik compared the rules in order. In Singapore’s file, an earlier match blocked two decimal checks.</p>
-          <p>Errors in official Schematron files were detected using ValMatik. Fixes were proposed for Europe and France. Singapore’s issue was reported.</p>
-          <p>From XML parsing to Schematron bytecode, the engine is written in Rust with zero third-party dependencies. WebAssembly brings it to your browser.</p>
-          <p>Try it at ValMatik dot com, or explore the open-source code on GitHub.</p>
+          <p>Europe’s push for digital sovereignty raises a practical question. When you check an invoice, where does the data go? Under GDPR, why upload invoices to the cloud when validation runs on your own server or browser?</p>
+          <p>Introducing ValMatik 1.1 — zero-dependency Rust and WebAssembly, with XPath 3.1 and 96.21% bytecode lowering.</p>
+          <p>On 16 threads, ValMatik hits 6,788 invoices/sec in 24 MiB of RAM. After JVM warmup and heap caps, that beats Saxon-HE by 3.57×–4.89×, and SaxonJS by over 139×.</p>
+          <p>X-Ray Reasoner 1.1 finds coupled contradictions, shows XSD insertion lines, and scales locally to 2,000-line invoices. X-Ray explains 2,231 rules in six languages inside a 1.10 MiB WASM module.</p>
+          <p>€60 plus €40 makes €100, not €150. Counterfactual dry-run verifies 0 new errors on a local copy.</p>
+          <p>ValMatik’s static prover checks rule order. In Singapore’s PINT file, an earlier rule shadowed two decimal checks. ValMatik detected shadowed rules, proposing fixes for Europe and France and reporting Singapore upstream, with full KoSIT parity.</p>
+          <p>Bounded Lean 4 and Kani checks verify core Rust math and parsing — targeted proofs, not full validator certification.</p>
+          <p>Try ValMatik 1.1 at valmatik.com, or explore the open-source Rust code on GitHub.</p>
         </div>
       </details>
 
@@ -168,8 +164,8 @@
           <span>Explore 2,231 rule explanations across profiles. Your invoice stays on your device.</span>
         </div>
         <div class="film-hl">
-          <strong>Projected CPU time</strong>
-          <span>For one billion invoices, the benchmark projects 738 CPU hours with ValMatik and 4,194 with Saxon-HE 13.1 and SchXslt 1.10.1. Energy use was not measured.</span>
+          <strong>16-thread benchmark</strong>
+          <span>ValMatik processed 6,788 documents per second with 24 MiB peak memory in the <a href="#benchmarks">22-invoice rule benchmark</a>. This test excludes XSD validation and disk I/O.</span>
         </div>
         <div class="film-hl">
           <strong>Schematron findings</strong>
@@ -184,321 +180,520 @@
 
   <section id="benchmarks" class="vm-evidence">
     <div class="wrap">
-      <h2 id="proofs">Explore the proofs</h2>
-      <p class="sub">Trace the dependencies of two Lean theorems or inspect five bounded Rust checks in Kani. These <a href="https://github.com/valmatik/valmatik/actions/runs/49804974090">experimental checks</a> cover selected operations. Full engine and Schematron coverage remains open.</p>
-      <div class="vm-proofs">
-        <a href="/proofs/?graph=lean"><img src="/assets/lean-preview.webp?v=45e6758" width="1080" height="1180" alt="Lean proofs of a rounding error bound and aligned addition or overflow" loading="lazy">Explore Lean 4 ↗</a>
-        <a href="/proofs/?graph=kani"><img src="/assets/kani-preview.webp?v=45e6758" width="1080" height="1180" alt="Kani verified five bounded harnesses. 576 properties passed and 15 were unreachable." loading="lazy">Explore Kani ↗</a>
-      </div>
-      <details class="vm-fold" id="performance"><summary>Performance benchmarks (Multi-Core &amp; XSLT 3.0)</summary>
-      <p class="sub">
-        <strong>ValMatik 1.1.0 multi-core &amp; single-core suite:</strong> AMD Ryzen 7 9700X (8 cores / 16 threads, Windows 11 x86-64, Rust 1.100.1, OpenJDK 17, Node.js 24), validating all 22 public in-repo UBL fixtures (229,684 bytes) against <code>CEN-EN16931-UBL.sch</code> + <code>PEPPOL-EN16931-UBL-2026-05.sch</code> (1,141 checks) using current XSLT 3.0 toolchains (<strong>SchXslt2 1.11.4</strong>, <strong>Saxon-HE 13.1</strong>, <strong>SaxonJS 2.7.0</strong>, and <strong>SaxonJS-HE 3.0.0-beta2</strong>, plus SchXslt 1.10.1 XSLT 2.0). All 15 runs achieved <strong>22 / 22 exact fatal, warning, and info parity</strong>.
-      </p>
-
-      <div class="figure-frame">
-        <img id="bench-chart-img" src="/assets/saxon-benchmark-light.svg?v=1.1.0" data-dark-src="/assets/saxon-benchmark-dark.svg?v=1.1.0" data-light-src="/assets/saxon-benchmark-light.svg?v=1.1.0" alt="ValMatik 1.1.0 vs Saxon-HE 13.1, SaxonJS 2.7.0, and SaxonJS-HE 3.0.0-beta2 multi-core and single-core XSLT 3.0 throughput and peak RAM chart" width="880" height="516">
+      <div class="vm-evidence-head">
+        <p class="vm-section-kicker">Benchmarks &amp; verification</p>
+        <h2>Measured performance, rule parity &amp; formal proofs</h2>
+        <p class="sub">
+          Reproducible offline from the public repository with exact parity against official XSLT 3.0 and KoSIT reference suites.
+        </p>
       </div>
 
-      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="bench-v110-caption">
-        <table>
-          <caption id="bench-v110-caption">ValMatik 1.1.0 vs. XSLT 3.0 / 2.0 validators across 1, 8, and 16 threads (1,141 Peppol BIS 3.1 checks, 22/22 exact parity)</caption>
-          <thead>
-            <tr>
-              <th scope="col">Engine &amp; Pipeline</th>
-              <th scope="col">XSLT</th>
-              <th scope="col" class="num">Threads</th>
-              <th scope="col" class="num">Compile</th>
-              <th scope="col" class="num">P50 (ms)</th>
-              <th scope="col" class="num">P99 (ms)</th>
-              <th scope="col" class="num">Throughput</th>
-              <th scope="col" class="num">Peak RAM</th>
-              <th scope="col" class="num">Relative</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr class="highlight">
-              <th scope="row">ValMatik 1.1.0 (Rust 2024, 96.2% VM)</th>
-              <td>Native</td>
-              <td class="num">16T</td>
-              <td class="num">7.1 ms</td>
-              <td class="num">1.608</td>
-              <td class="num">13.060</td>
-              <td class="num">6,787.58 docs/s</td>
-              <td class="num">24.0 MiB</td>
-              <td class="num">1.00x (7.88x vs 1T)</td>
-            </tr>
-            <tr class="highlight">
-              <th scope="row">ValMatik 1.1.0 (Rust 2024, 96.2% VM)</th>
-              <td>Native</td>
-              <td class="num">8T</td>
-              <td class="num">7.3 ms</td>
-              <td class="num">1.002</td>
-              <td class="num">8.229</td>
-              <td class="num">5,516.72 docs/s</td>
-              <td class="num">20.5 MiB</td>
-              <td class="num">1.00x (6.40x vs 1T)</td>
-            </tr>
-            <tr class="highlight">
-              <th scope="row">ValMatik 1.1.0 (Rust 2024, 96.2% VM)</th>
-              <td>Native</td>
-              <td class="num">1T</td>
-              <td class="num">7.2 ms</td>
-              <td class="num">0.744</td>
-              <td class="num">6.556</td>
-              <td class="num">861.74 docs/s</td>
-              <td class="num">15.7 MiB</td>
-              <td class="num">1.00x (1T baseline)</td>
-            </tr>
-            <tr>
-              <th scope="row">Saxon-HE 13.1 + SchXslt2 1.11.4</th>
-              <td>XSLT 3.0</td>
-              <td class="num">16T</td>
-              <td class="num">1,523.3 ms</td>
-              <td class="num">6.172</td>
-              <td class="num">76.544</td>
-              <td class="num">1,388.66 docs/s</td>
-              <td class="num">973.1 MiB</td>
-              <td class="num">4.89x slower</td>
-            </tr>
-            <tr>
-              <th scope="row">Saxon-HE 13.1 + SchXslt2 1.11.4</th>
-              <td>XSLT 3.0</td>
-              <td class="num">8T</td>
-              <td class="num">1,551.9 ms</td>
-              <td class="num">3.527</td>
-              <td class="num">39.626</td>
-              <td class="num">1,403.76 docs/s</td>
-              <td class="num">701.7 MiB</td>
-              <td class="num">3.93x slower</td>
-            </tr>
-            <tr>
-              <th scope="row">Saxon-HE 13.1 + SchXslt2 1.11.4</th>
-              <td>XSLT 3.0</td>
-              <td class="num">1T</td>
-              <td class="num">1,476.1 ms</td>
-              <td class="num">1.668</td>
-              <td class="num">13.642</td>
-              <td class="num">394.97 docs/s</td>
-              <td class="num">621.6 MiB</td>
-              <td class="num">2.18x slower</td>
-            </tr>
-            <tr>
-              <th scope="row">Saxon-HE 13.1 + SchXslt 1.10.1</th>
-              <td>XSLT 2.0</td>
-              <td class="num">16T</td>
-              <td class="num">1,111.5 ms</td>
-              <td class="num">5.981</td>
-              <td class="num">88.785</td>
-              <td class="num">1,316.04 docs/s</td>
-              <td class="num">753.9 MiB</td>
-              <td class="num">5.16x slower</td>
-            </tr>
-            <tr>
-              <th scope="row">SaxonJS 2.7.0 + SchXslt2 1.11.4</th>
-              <td>XSLT 3.0 SEF</td>
-              <td class="num">16T</td>
-              <td class="num">152.9 ms</td>
-              <td class="num">267.157</td>
-              <td class="num">1,369.087</td>
-              <td class="num">48.66 docs/s</td>
-              <td class="num">6,747.8 MiB</td>
-              <td class="num">139.5x slower</td>
-            </tr>
-            <tr>
-              <th scope="row">SaxonJS-HE 3.0.0-beta2 + SchXslt2 1.11.4</th>
-              <td>XSLT 3.0 SEF</td>
-              <td class="num">16T</td>
-              <td class="num">123.2 ms</td>
-              <td class="num">955.181</td>
-              <td class="num">2,700.301</td>
-              <td class="num">15.19 docs/s</td>
-              <td class="num">8,267.6 MiB</td>
-              <td class="num">446.8x slower</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <!-- PRIMARY BENCHMARKS STAGE (IMMEDIATELY VISIBLE) -->
+      <article id="performance" class="vm-panel vm-bench-stage">
+        <div class="vm-panel-head">
+          <h3>ValMatik 1.1.0 multi-core &amp; XSLT 3.0 benchmarks</h3>
+          <p class="vm-panel-sub">
+            Measured on <strong>AMD Ryzen 7 9700X</strong> (8 cores / 16 threads, Windows 11 x86-64, <code>rustc 1.100.1</code>, OpenJDK 17, Node.js 24), validating all 22 public in-repo UBL fixtures (229,684 bytes) against <code>CEN-EN16931-UBL.sch</code> + <code>PEPPOL-EN16931-UBL-2026-05.sch</code> (1,141 checks) with <strong>SchXslt2 1.11.4</strong>, <strong>Saxon-HE 13.1</strong>, <strong>SaxonJS 2.7.0</strong>, and <strong>SaxonJS-HE 3.0.0-beta2</strong> (plus SchXslt 1.10.1 XSLT 2.0). All 15 runs achieved <strong>22 / 22 exact fatal, warning, and info parity</strong>.
+          </p>
+        </div>
 
-      <div class="table-wrap" tabindex="0" role="region" aria-labelledby="bench-phase2-caption">
-        <table>
-          <caption id="bench-phase2-caption">Archived v1.0.0 single-core Linux EPYC 7763 baseline (100 EU-BIS-3.1 invoices, 1,276 checks, 100/100 parity — launch film dataset)</caption>
-          <thead>
-            <tr>
-              <th scope="col">Engine and Runtime</th>
-              <th scope="col" class="num">P50 (ms)</th>
-              <th scope="col" class="num">P95 (ms)</th>
-              <th scope="col" class="num">P99 (ms)</th>
-              <th scope="col" class="num">Throughput</th>
-              <th scope="col" class="num">Bandwidth</th>
-              <th scope="col" class="num">Peak RSS</th>
-              <th scope="col" class="num">Relative</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr class="highlight">
-              <th scope="row">ValMatik 1.0.0 (Pure Rust 2024)</th>
-              <td class="num">2.253</td>
-              <td class="num">4.560</td>
-              <td class="num">9.465</td>
-              <td class="num">376.25 docs/s</td>
-              <td class="num">2.421 MiB/s</td>
-              <td class="num">10.1 MiB</td>
-              <td class="num">1.00x</td>
-            </tr>
-            <tr>
-              <th scope="row">Saxon-HE 13.1 + SchXslt 1.10.1 (OpenJDK 21)</th>
-              <td class="num">10.178</td>
-              <td class="num">33.898</td>
-              <td class="num">51.678</td>
-              <td class="num">66.24 docs/s</td>
-              <td class="num">0.426 MiB/s</td>
-              <td class="num">256.9 MiB</td>
-              <td class="num">5.68x slower</td>
-            </tr>
-            <tr>
-              <th scope="row">SaxonJS 2.7.0 + SchXslt 1.10.1 (Node.js 24)</th>
-              <td class="num">119.774</td>
-              <td class="num">166.766</td>
-              <td class="num">228.118</td>
-              <td class="num">8.08 docs/s</td>
-              <td class="num">0.052 MiB/s</td>
-              <td class="num">543.3 MiB</td>
-              <td class="num">46.57x slower</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="note-box">
-        <strong>Methodology note:</strong> Every engine parses each XML document once per validation on persistent warm thread/worker pools, excluding rule compilation, worker startup, XSD, and disk I/O from steady-state wall time. ValMatik shares one immutable compiled rule graph across threads (<code>+8.3 MiB</code> from 1T to 16T), whereas JVM GC caps Saxon-HE near <code>1,400 docs/s</code> and Node.js <code>worker_threads</code> duplicate V8 + SEF state per isolate (<code>6.6–8.1 GiB</code> at 16T). <code>SchXslt</code> / <code>SchXslt2</code> materialize two SVRL XML trees per document, whereas ValMatik emits native diagnostic structs. Verify all archived TSV outputs offline without Java or Node using <code>python3 bench/competitors/bench_v110.py --verify --out bench/competitors/data/v110</code> and <code>python3 bench/competitors/phase2.py --verify --out bench/competitors/data/phase2</code>.
-      </div>
-          </details>
-      <details class="vm-fold" id="conformance"><summary>Invoice conformance and rule analysis</summary>
-      <p class="sub">
-        Audited across 53 profiles and 20 jurisdictions (923.37 MiB synthetic XML, zero customer data) with <strong>0 differences</strong> against an independent <code>--features safe-only</code> AST oracle build.
-      </p>
-
-      <div class="grid-2">
-        <div class="card">
-          <h3>QA Decision Parity (128,466 docs)</h3>
-          <ul>
-            <li><strong>OK (53,000):</strong> 100.00% exact decision and ID parity.</li>
-            <li><strong>SINGLE (4,730) and CASCADE (1,223):</strong> 100.00% exact parity.</li>
-            <li><strong>XSD (9,520) and MALFORMED (7,950):</strong> 100.00% rejected, 0 panics.</li>
-            <li><strong>Total decision match:</strong> 128,429 / 128,466 (99.971%).</li>
-            <li><strong>Bytecode VM lowering:</strong> 12,722 / 13,223 (96.21%) checks lowered to 16-byte instructions.</li>
-            <li><strong>KoSIT XRechnung v2.6.0 differential check:</strong> 96 / 96 (100.00%) exact fatal, warning, and info parity against KoSIT precompiled XSLT on SaxonJS (86 official testsuite fixtures + 10 negative <code>BR-DE</code> mutations).</li>
-          </ul>
-          <div class="note-box" style="margin-bottom:0;">
-            <strong>Note on 128K QA snapshot:</strong> The 37 archived false accepts in the synthetic QA snapshot occurred because the German <code>XRechnung-*.sch</code> layer was omitted there due to missing trailing newlines on synthetic Skonto strings (<code>BR-DE-18</code>). With official KoSIT v2.6.0 rules loaded directly, ValMatik achieves 100.00% parity on all 86 official KoSIT XRechnung 3.0 fixtures.
+        <div class="vm-kpi-row" aria-label="Benchmark highlights">
+          <div class="vm-kpi">
+            <div class="vm-kpi-val accent">6,788 docs/s</div>
+            <div class="vm-kpi-lbl">16T throughput (7.88× vs 1T · 3.57×–4.89× faster than Saxon-HE)</div>
+          </div>
+          <div class="vm-kpi">
+            <div class="vm-kpi-val">24.0 MiB</div>
+            <div class="vm-kpi-lbl">16T OS peak RAM (+8.3 MiB over 1T · 14.8×–42.6× less than Saxon-HE)</div>
+          </div>
+          <div class="vm-kpi">
+            <div class="vm-kpi-val">7.2 ms</div>
+            <div class="vm-kpi-lbl">Raw <code>.sch</code> compile time (vs. 1,476 ms Saxon-HE XSLT 3.0)</div>
           </div>
         </div>
 
-        <div class="card">
-          <h3>Upstream bugs found by <code>valmatik prove</code></h3>
-          <p>
-            Compile-time ISO/IEC 19757-3 §6.5 reachability analysis identified shadowed <code>&lt;rule&gt;</code> blocks across three official specifications, with upstream issues and fix PRs submitted:
+        <figure class="vm-chart-frame">
+          <img id="bench-chart-img" src="/assets/saxon-benchmark-light.svg" data-dark-src="/assets/saxon-benchmark-dark.svg" data-light-src="/assets/saxon-benchmark-light.svg" alt="ValMatik 1.1.0 vs Saxon-HE 13.1, SaxonJS 2.7.0, and SaxonJS-HE 3.0.0-beta2 multi-core and single-core XSLT 3.0 throughput and peak RAM chart" width="880" height="548" loading="lazy" decoding="async">
+          <figcaption>Bars show throughput. The shortest bars are enlarged for visibility. The table lists exact measurements.</figcaption>
+        </figure>
+
+        <div class="table-wrap" tabindex="0" role="region" aria-labelledby="bench-v110-caption">
+          <table>
+            <caption id="bench-v110-caption">ValMatik 1.1.0 vs. XSLT 3.0 / 2.0 validators across 1, 8, and 16 threads (1,141 Peppol BIS 3.1 checks, 22/22 exact parity)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Engine &amp; Pipeline</th>
+                <th scope="col">XSLT</th>
+                <th scope="col" class="num">Threads</th>
+                <th scope="col" class="num">Compile</th>
+                <th scope="col" class="num">P50 (ms)</th>
+                <th scope="col" class="num">P99 (ms)</th>
+                <th scope="col" class="num">Throughput</th>
+                <th scope="col" class="num">Peak RAM</th>
+                <th scope="col" class="num">Relative</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight">
+                <th scope="row">ValMatik 1.1.0 (Rust 2024, 96.2% VM)</th>
+                <td>Native</td>
+                <td class="num">16T</td>
+                <td class="num">7.1 ms</td>
+                <td class="num">1.608</td>
+                <td class="num">13.060</td>
+                <td class="num">6,787.58 docs/s</td>
+                <td class="num">24.0 MiB</td>
+                <td class="num">1.00x (7.88x vs 1T)</td>
+              </tr>
+              <tr class="highlight">
+                <th scope="row">ValMatik 1.1.0 (Rust 2024, 96.2% VM)</th>
+                <td>Native</td>
+                <td class="num">8T</td>
+                <td class="num">7.3 ms</td>
+                <td class="num">1.002</td>
+                <td class="num">8.229</td>
+                <td class="num">5,516.72 docs/s</td>
+                <td class="num">20.5 MiB</td>
+                <td class="num">1.00x (6.40x vs 1T)</td>
+              </tr>
+              <tr class="highlight">
+                <th scope="row">ValMatik 1.1.0 (Rust 2024, 96.2% VM)</th>
+                <td>Native</td>
+                <td class="num">1T</td>
+                <td class="num">7.2 ms</td>
+                <td class="num">0.744</td>
+                <td class="num">6.556</td>
+                <td class="num">861.74 docs/s</td>
+                <td class="num">15.7 MiB</td>
+                <td class="num">1.00x (1T baseline)</td>
+              </tr>
+              <tr>
+                <th scope="row">Saxon-HE 13.1 + SchXslt2 1.11.4</th>
+                <td>XSLT 3.0</td>
+                <td class="num">16T</td>
+                <td class="num">1,523.3 ms</td>
+                <td class="num">6.172</td>
+                <td class="num">76.544</td>
+                <td class="num">1,388.66 docs/s</td>
+                <td class="num">973.1 MiB</td>
+                <td class="num">4.89x slower</td>
+              </tr>
+              <tr>
+                <th scope="row">Saxon-HE 13.1 + SchXslt2 1.11.4</th>
+                <td>XSLT 3.0</td>
+                <td class="num">8T</td>
+                <td class="num">1,551.9 ms</td>
+                <td class="num">3.527</td>
+                <td class="num">39.626</td>
+                <td class="num">1,403.76 docs/s</td>
+                <td class="num">701.7 MiB</td>
+                <td class="num">3.93x slower</td>
+              </tr>
+              <tr>
+                <th scope="row">Saxon-HE 13.1 + SchXslt2 1.11.4</th>
+                <td>XSLT 3.0</td>
+                <td class="num">1T</td>
+                <td class="num">1,476.1 ms</td>
+                <td class="num">1.668</td>
+                <td class="num">13.642</td>
+                <td class="num">394.97 docs/s</td>
+                <td class="num">621.6 MiB</td>
+                <td class="num">2.18x slower</td>
+              </tr>
+              <tr>
+                <th scope="row">Saxon-HE 13.1 + SchXslt 1.10.1</th>
+                <td>XSLT 2.0</td>
+                <td class="num">16T</td>
+                <td class="num">1,111.5 ms</td>
+                <td class="num">5.981</td>
+                <td class="num">88.785</td>
+                <td class="num">1,316.04 docs/s</td>
+                <td class="num">753.9 MiB</td>
+                <td class="num">5.16x slower</td>
+              </tr>
+              <tr>
+                <th scope="row">SaxonJS 2.7.0 + SchXslt2 1.11.4</th>
+                <td>XSLT 3.0 SEF</td>
+                <td class="num">16T</td>
+                <td class="num">152.9 ms</td>
+                <td class="num">267.157</td>
+                <td class="num">1,369.087</td>
+                <td class="num">48.66 docs/s</td>
+                <td class="num">6,747.8 MiB</td>
+                <td class="num">139.5x slower</td>
+              </tr>
+              <tr>
+                <th scope="row">SaxonJS-HE 3.0.0-beta2 + SchXslt2 1.11.4</th>
+                <td>XSLT 3.0 SEF</td>
+                <td class="num">16T</td>
+                <td class="num">123.2 ms</td>
+                <td class="num">955.181</td>
+                <td class="num">2,700.301</td>
+                <td class="num">15.19 docs/s</td>
+                <td class="num">8,267.6 MiB</td>
+                <td class="num">446.8x slower</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="vm-method-grid">
+          <div class="vm-callout vm-callout-accent">
+            <h4>JVM tuning control (<code>-Xmx</code> &amp; 5,500-doc C2 warmup)</h4>
+            <p>
+              Re-running <code>Saxon-HE 13.1 + SchXslt2 1.11.4</code> with 250 warmup passes (5,500 validations, 22/22 parity, zero OOM) lifted 16T default-heap throughput to <strong>1,900.80 docs/s</strong> (P50 4.965 ms, 1,022.4 MiB OS peak — ValMatik remains <strong>3.57x faster</strong> at <strong>42.6x lower RAM</strong>). Capping heap memory lowered OS peak RAM to <strong>402.6 MiB</strong> at <code>-Xmx128m</code> (1,619.82 docs/s, 4.19x slower, 16.8x RAM) and <strong>355.0 MiB</strong> at <code>-Xmx96m</code> (1,187.54 docs/s, 5.72x slower, 14.8x RAM).
+            </p>
+          </div>
+          <div class="vm-callout">
+            <h4>Methodology &amp; offline replay</h4>
+            <p>
+              Every engine parses each XML document once per validation on persistent warm thread/worker pools, excluding rule compilation, worker startup, XSD, and disk I/O from steady-state wall time. <code>SchXslt</code> / <code>SchXslt2</code> materialize two SVRL XML trees per document, whereas ValMatik emits native diagnostic structs. Verify archived TSV logs offline without Java or Node via <code>python3 bench/competitors/bench_v110.py --verify --out bench/competitors/data/v110</code> and <code>phase2.py --verify</code>.
+            </p>
+          </div>
+        </div>
+
+        <div class="vm-subfold-group">
+          <details class="vm-fold vm-subfold" id="jvm-control">
+            <summary>
+              <span class="vm-fold-label">Supplemental JVM tuning control table</span>
+              <span class="vm-fold-meta">7 runs · -Xmx96m / -Xmx128m &amp; 5,500-doc C2 warmup</span>
+            </summary>
+            <div class="vm-fold-body">
+              <div class="table-wrap table-wrap-flush" tabindex="0" role="region" aria-labelledby="bench-jvm-caption">
+                <table>
+                  <caption id="bench-jvm-caption">Saxon-HE 13.1 + SchXslt2 1.11.4 (XSLT 3.0, OpenJDK 17) supplemental heap-cap and extended C2 warmup controls (5,500 warmup docs, 22/22 exact parity)</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Saxon-HE 13.1 Control</th>
+                      <th scope="col" class="num">Threads</th>
+                      <th scope="col" class="num">P50 (ms)</th>
+                      <th scope="col" class="num">P95 (ms)</th>
+                      <th scope="col" class="num">P99 (ms)</th>
+                      <th scope="col" class="num">Throughput</th>
+                      <th scope="col" class="num">Peak RAM (OS)</th>
+                      <th scope="col" class="num">vs. ValMatik 1.1.0</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <th scope="row"><code>-Xmx96m</code> (heap-capped)</th>
+                      <td class="num">1T</td>
+                      <td class="num">1.997</td>
+                      <td class="num">8.269</td>
+                      <td class="num">20.807</td>
+                      <td class="num">333.61 docs/s</td>
+                      <td class="num">359.8 MiB</td>
+                      <td class="num">2.58x slower · 22.9x RAM</td>
+                    </tr>
+                    <tr>
+                      <th scope="row"><code>-Xmx128m</code> (heap-capped)</th>
+                      <td class="num">1T</td>
+                      <td class="num">1.777</td>
+                      <td class="num">6.788</td>
+                      <td class="num">18.430</td>
+                      <td class="num">370.01 docs/s</td>
+                      <td class="num">391.4 MiB</td>
+                      <td class="num">2.33x slower · 24.9x RAM</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Default heap (extended C2 warmup)</th>
+                      <td class="num">1T</td>
+                      <td class="num">1.691</td>
+                      <td class="num">6.168</td>
+                      <td class="num">13.944</td>
+                      <td class="num">396.46 docs/s</td>
+                      <td class="num">611.8 MiB</td>
+                      <td class="num">2.17x slower · 39.0x RAM</td>
+                    </tr>
+                    <tr>
+                      <th scope="row"><code>-Xmx128m</code> (heap-capped)</th>
+                      <td class="num">8T</td>
+                      <td class="num">3.531</td>
+                      <td class="num">11.029</td>
+                      <td class="num">34.926</td>
+                      <td class="num">1,483.67 docs/s</td>
+                      <td class="num">395.1 MiB</td>
+                      <td class="num">3.72x slower · 19.3x RAM</td>
+                    </tr>
+                    <tr>
+                      <th scope="row"><code>-Xmx96m</code> (heap-capped)</th>
+                      <td class="num">16T</td>
+                      <td class="num">8.774</td>
+                      <td class="num">28.179</td>
+                      <td class="num">89.983</td>
+                      <td class="num">1,187.54 docs/s</td>
+                      <td class="num">355.0 MiB</td>
+                      <td class="num">5.72x slower · 14.8x RAM</td>
+                    </tr>
+                    <tr>
+                      <th scope="row"><code>-Xmx128m</code> (heap-capped)</th>
+                      <td class="num">16T</td>
+                      <td class="num">6.004</td>
+                      <td class="num">25.840</td>
+                      <td class="num">68.642</td>
+                      <td class="num">1,619.82 docs/s</td>
+                      <td class="num">402.6 MiB</td>
+                      <td class="num">4.19x slower · 16.8x RAM</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Default heap (extended C2 warmup)</th>
+                      <td class="num">16T</td>
+                      <td class="num">4.965</td>
+                      <td class="num">18.043</td>
+                      <td class="num">58.688</td>
+                      <td class="num">1,900.80 docs/s</td>
+                      <td class="num">1,022.4 MiB</td>
+                      <td class="num">3.57x slower · 42.6x RAM</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+
+          <details class="vm-fold vm-subfold" id="phase2-baseline">
+            <summary>
+              <span class="vm-fold-label">Archived v1.0.0 single-core Linux EPYC 7763 baseline</span>
+              <span class="vm-fold-meta">100 EU-BIS-3.1 docs · 1,276 checks · Archived baseline</span>
+            </summary>
+            <div class="vm-fold-body">
+              <div class="table-wrap table-wrap-flush" tabindex="0" role="region" aria-labelledby="bench-phase2-caption">
+                <table>
+                  <caption id="bench-phase2-caption">Archived v1.0.0 single-core Linux EPYC 7763 baseline (100 EU-BIS-3.1 invoices, 1,276 checks, 100/100 parity)</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Engine and Runtime</th>
+                      <th scope="col" class="num">P50 (ms)</th>
+                      <th scope="col" class="num">P95 (ms)</th>
+                      <th scope="col" class="num">P99 (ms)</th>
+                      <th scope="col" class="num">Throughput</th>
+                      <th scope="col" class="num">Bandwidth</th>
+                      <th scope="col" class="num">Peak RSS</th>
+                      <th scope="col" class="num">Relative</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="highlight">
+                      <th scope="row">ValMatik 1.0.0 (Pure Rust 2024)</th>
+                      <td class="num">2.253</td>
+                      <td class="num">4.560</td>
+                      <td class="num">9.465</td>
+                      <td class="num">376.25 docs/s</td>
+                      <td class="num">2.421 MiB/s</td>
+                      <td class="num">10.1 MiB</td>
+                      <td class="num">1.00x</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Saxon-HE 13.1 + SchXslt 1.10.1 (OpenJDK 21)</th>
+                      <td class="num">10.178</td>
+                      <td class="num">33.898</td>
+                      <td class="num">51.678</td>
+                      <td class="num">66.24 docs/s</td>
+                      <td class="num">0.426 MiB/s</td>
+                      <td class="num">256.9 MiB</td>
+                      <td class="num">5.68x slower</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">SaxonJS 2.7.0 + SchXslt 1.10.1 (Node.js 24)</th>
+                      <td class="num">119.774</td>
+                      <td class="num">166.766</td>
+                      <td class="num">228.118</td>
+                      <td class="num">8.08 docs/s</td>
+                      <td class="num">0.052 MiB/s</td>
+                      <td class="num">543.3 MiB</td>
+                      <td class="num">46.57x slower</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <!-- CONFORMANCE & UPSTREAM FINDINGS -->
+      <div id="conformance" class="vm-evidence-block">
+        <div class="vm-block-head">
+          <h3>Invoice conformance &amp; static rule analysis</h3>
+          <p class="sub">
+            Audited across 53 profiles and 20 jurisdictions (923.37 MiB synthetic XML, zero customer data) with <strong>0 differences</strong> against an independent <code>--features safe-only</code> AST oracle build.
           </p>
-          <ul>
-            <li><strong>EU CEN EN 16931 CII:</strong> <code>CII-SR-039</code> to <code>CII-SR-044</code> and <code>CII-DT-010</code> to <code>CII-DT-012</code> shadowed in <code>EN16931-CII-Syntax</code> (<a href="https://github.com/ConnectingEurope/eInvoicing-EN16931/pull/559">PR #559</a>).</li>
-            <li><strong>France FNFE-MPE RFE:</strong> Fatal shadowed rules across CDAR (<code>BR-FR-CDV-07_MDT-38_no</code> + <code>DFH</code> tautology), Flux2 CII, and Flux2 UBL (<code>BR-FR-16_BT-103</code>, <code>BR-FR-DEC-01_BT-111</code>) (<a href="https://github.com/fnfempe/France_RFE/issues/130">Issue #130</a>, <a href="https://github.com/fnfempe/France_RFE/pull/131">PR #131</a>).</li>
-            <li><strong>Singapore PINT-SG (1.2.0-1.5.0):</strong> Fatal GST decimal checks <code>BR-DEC-19-SG</code> and <code>BR-DEC-20-SG</code> shadowed by an earlier <code>cac:TaxSubtotal</code> rule (<a href="https://github.com/phax/phive-rules/issues/117">phive-rules#117</a>). In the <a href="https://github.com/phax/phive-rules/blob/a1753dc2cb90c52c82bc114b4dfd6d96edf5ac37/phive-rules-peppol-pint/src/main/resources/external/schematron/pint-sg/1.5.0/xslt/PINT-jurisdiction-aligned-rules.xslt#L1839-L1860">distributed 1.5.0 XSLT</a>, the general rule has higher priority. Separating the rules in a local test made both checks flag the four-decimal amounts.</li>
-          </ul>
+        </div>
+
+        <div class="grid-2">
+          <article class="vm-card">
+            <h4>QA decision parity (128,466 docs)</h4>
+            <ul>
+              <li><strong>OK (53,000):</strong> 100.00% exact decision and ID parity.</li>
+              <li><strong>SINGLE (4,730) and CASCADE (1,223):</strong> 100.00% exact parity.</li>
+              <li><strong>XSD (9,520) and MALFORMED (7,950):</strong> 100.00% rejected, 0 panics.</li>
+              <li><strong>Total decision match:</strong> 128,429 / 128,466 (99.971%).</li>
+              <li><strong>Bytecode VM lowering:</strong> 12,722 / 13,223 (96.21%) checks lowered to 16-byte instructions.</li>
+              <li><strong>KoSIT XRechnung v2.6.0 differential check:</strong> 96 / 96 (100.00%) exact fatal, warning, and info parity against KoSIT precompiled XSLT on SaxonJS (86 official testsuite fixtures + 10 negative <code>BR-DE</code> mutations).</li>
+            </ul>
+            <div class="vm-card-note">
+              <strong>Note on 128K QA snapshot:</strong> The 37 archived false accepts in the synthetic QA snapshot occurred because the German <code>XRechnung-*.sch</code> layer was omitted there due to missing trailing newlines on synthetic Skonto strings (<code>BR-DE-18</code>). With official KoSIT v2.6.0 rules loaded directly, ValMatik achieves 100.00% parity on all 86 official KoSIT XRechnung 3.0 fixtures.
+            </div>
+          </article>
+
+          <article class="vm-card">
+            <h4>Upstream findings detected by <code>valmatik prove</code></h4>
+            <p>
+              Compile-time ISO/IEC 19757-3 §6.5 reachability analysis detected shadowed <code>&lt;rule&gt;</code> blocks across three official specifications. Issues and proposed fixes have been submitted upstream (pending maintainer review):
+            </p>
+            <ul>
+              <li><strong>EU CEN EN 16931 CII:</strong> <code>CII-SR-039</code> to <code>CII-SR-044</code> and <code>CII-DT-010</code> to <code>CII-DT-012</code> shadowed in <code>EN16931-CII-Syntax</code> — fix proposed in <a href="https://github.com/ConnectingEurope/eInvoicing-EN16931/pull/559">PR #559</a>.</li>
+              <li><strong>France FNFE-MPE RFE:</strong> Fatal shadowed rules across CDAR (<code>BR-FR-CDV-07_MDT-38_no</code> + <code>DFH</code> tautology), Flux2 CII, and Flux2 UBL (<code>BR-FR-16_BT-103</code>, <code>BR-FR-DEC-01_BT-111</code>) — reported in <a href="https://github.com/fnfempe/France_RFE/issues/130">Issue #130</a> with a fix proposed in <a href="https://github.com/fnfempe/France_RFE/pull/131">PR #131</a>.</li>
+              <li><strong>Singapore PINT-SG (1.2.0–1.5.0):</strong> Fatal GST decimal checks <code>BR-DEC-19-SG</code> and <code>BR-DEC-20-SG</code> shadowed by an earlier <code>cac:TaxSubtotal</code> rule — reported in <a href="https://github.com/phax/phive-rules/issues/117">phive-rules#117</a>. In the <a href="https://github.com/phax/phive-rules/blob/a1753dc2cb90c52c82bc114b4dfd6d96edf5ac37/phive-rules-peppol-pint/src/main/resources/external/schematron/pint-sg/1.5.0/xslt/PINT-jurisdiction-aligned-rules.xslt#L1839-L1860">distributed 1.5.0 XSLT</a>, the general rule has higher priority. Separating the rules in a local test made both checks flag four-decimal amounts.</li>
+            </ul>
+          </article>
         </div>
       </div>
-          </details>
-      <details class="vm-fold" id="compare"><summary>Compare validators</summary>
-      <p class="sub">
-        Different tools cover different layers of the XML stack. Use ValMatik for low-memory native, FFI, and WebAssembly validation; keep Saxon-HE, PHIVE, or KoSIT when you require full XPath 3.1, XSD 1.1, or official KoSIT preprocessing today.
-      </p>
 
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Validator</th>
-              <th scope="col">Runtime</th>
-              <th scope="col">License</th>
-              <th scope="col">XPath</th>
-              <th scope="col">W3C XSD</th>
-              <th scope="col">Schematron</th>
-              <th scope="col">WASM32</th>
-              <th scope="col">Notes and trade-offs</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr class="highlight">
-              <td>ValMatik 1.1.0</td>
-              <td>Rust 2024 (0 deps)</td>
-              <td>Apache-2.0 / MIT</td>
-              <td>XPath 2.0 and selected XPath 3.1 features</td>
-              <td>XSD 1.0 (Thompson NFA)</td>
-              <td>Native <code>.sch</code>, <code>.vmpack</code></td>
-              <td>Yes</td>
-              <td>Sub-ms start, ~10 MiB RSS, 128-bit decimal, X-Ray spans, LSP. Partial XPath 3.1 support. No XSD 1.1.</td>
-            </tr>
-            <tr>
-              <td>Saxon-HE 13.1</td>
-              <td>Java / .NET</td>
-              <td>MPL-2.0</td>
-              <td>Full XPath 3.1</td>
-              <td>None</td>
-              <td>Via SchXslt / XSLT2</td>
-              <td>No</td>
-              <td>Reference XSLT/XPath oracle. Heavy JVM memory footprint (~257 MiB); no built-in XSD.</td>
-            </tr>
-            <tr>
-              <td>SaxonJS 2.7.0</td>
-              <td>Node.js / JS</td>
-              <td>Proprietary</td>
-              <td>XPath 3.1 (SEF)</td>
-              <td>None</td>
-              <td>Via compiled SEF</td>
-              <td>JS</td>
-              <td>Runs SEF bundles in JS environments, ~46.6x slower than ValMatik on Peppol BIS 3.1.</td>
-            </tr>
-            <tr>
-              <td>PHIVE + ph-schematron</td>
-              <td>Java 21</td>
-              <td>Apache-2.0</td>
-              <td>XPath 1.0 / 2.0 / 3.1</td>
-              <td>XSD 1.0 (Xerces)</td>
-              <td>Pure, SchXslt, XSLT2</td>
-              <td>No</td>
-              <td>Broadest open-source Java rule repository (25+ country modules). Needs persistent JVM.</td>
-            </tr>
-            <tr>
-              <td>KoSIT Validator</td>
-              <td>Java</td>
-              <td>Apache-2.0</td>
-              <td>XPath 2.0 / 3.1</td>
-              <td>XSD 1.0 (Xerces)</td>
-              <td>Pre-compiled XSLT</td>
-              <td>No</td>
-              <td>Official German XRechnung reference validator with authority preprocessing scenarios.</td>
-            </tr>
-            <tr>
-              <td>libxml2</td>
-              <td>C</td>
-              <td>MIT</td>
-              <td>XPath 1.0 only</td>
-              <td>XSD 1.0 (partial)</td>
-              <td>XPath 1.0 only</td>
-              <td>Emscripten</td>
-              <td>Fast C parser, cannot execute modern XPath 2.0 / <code>xslt2</code> EN 16931 Schematron rules.</td>
-            </tr>
-          </tbody>
-        </table>
+      <!-- FORMAL VERIFICATION PREVIEWS -->
+      <div id="proofs" class="vm-evidence-block">
+        <div class="vm-block-head">
+          <h3>Experimental formal proofs</h3>
+          <p class="sub">
+            Trace the dependencies of two Lean theorems or inspect five bounded Rust checks in Kani. These <a href="https://github.com/valmatik/valmatik/actions/runs/49804974090">experimental checks</a> cover selected operations. Full engine and Schematron coverage remains open.
+          </p>
+        </div>
+        <div class="vm-proofs">
+          <a class="vm-proof-card" href="/proofs/?graph=lean">
+            <img src="/assets/lean-preview.webp?v=45e6758" width="1080" height="1180" alt="Lean proofs of a rounding error bound and aligned addition or overflow" loading="lazy">
+            <span class="vm-proof-foot">
+              <span class="vm-proof-meta">Lean 4 · 2 decimal theorems · 4,827 declarations</span>
+              <span class="vm-proof-cta">Explore Lean 4 <span aria-hidden="true">↗</span></span>
+            </span>
+          </a>
+          <a class="vm-proof-card" href="/proofs/?graph=kani">
+            <img src="/assets/kani-preview.webp?v=45e6758" width="1080" height="1180" alt="Kani verified five bounded harnesses. 576 properties passed and 15 were unreachable." loading="lazy">
+            <span class="vm-proof-foot">
+              <span class="vm-proof-meta">Kani · 5 bounded harnesses · 576 properties passed</span>
+              <span class="vm-proof-cta">Explore Kani <span aria-hidden="true">↗</span></span>
+            </span>
+          </a>
+        </div>
       </div>
+
+      <!-- VALIDATOR COMPARISON & ENGINE ARCHITECTURE -->
+      <div class="vm-evidence-block">
+        <div class="vm-block-head">
+          <h3>Validator comparison &amp; engine architecture</h3>
+          <p class="sub">
+            Honest trade-offs across XML, XSD, and Schematron toolchains alongside ValMatik's four-stage validation pipeline.
+          </p>
+        </div>
+
+        <div class="vm-fold-stack">
+          <details class="vm-fold" id="compare">
+            <summary>
+              <span class="vm-fold-label">Compare validators</span>
+              <span class="vm-fold-meta">ValMatik 1.1.0 vs. Saxon-HE, SaxonJS, PHIVE, KoSIT &amp; libxml2</span>
+            </summary>
+            <div class="vm-fold-body">
+              <p class="vm-panel-sub">
+                Different tools cover different layers of the XML stack. Use ValMatik for low-memory native, FFI, and WebAssembly validation; keep Saxon-HE, PHIVE, or KoSIT when you require full XPath 3.1, XSD 1.1, or official KoSIT preprocessing today.
+              </p>
+
+              <div class="table-wrap table-wrap-flush" tabindex="0" role="region" aria-labelledby="compare-table-caption">
+                <table>
+                  <caption id="compare-table-caption">Feature and runtime comparison across XML and Schematron validators</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Validator</th>
+                      <th scope="col">Runtime</th>
+                      <th scope="col">License</th>
+                      <th scope="col">XPath</th>
+                      <th scope="col">W3C XSD</th>
+                      <th scope="col">Schematron</th>
+                      <th scope="col">WASM32</th>
+                      <th scope="col">Notes and trade-offs</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="highlight">
+                      <th scope="row">ValMatik 1.1.0</th>
+                      <td>Rust 2024 (0 deps)</td>
+                      <td>Apache-2.0 / MIT</td>
+                      <td>XPath 2.0 and selected XPath 3.1 features</td>
+                      <td>XSD 1.0 (Thompson NFA)</td>
+                      <td>Native <code>.sch</code>, <code>.vmpack</code></td>
+                      <td>Yes</td>
+                      <td>Sub-ms start, ~10–24 MiB RAM, 128-bit decimal, X-Ray spans, LSP. Partial XPath 3.1 support. No XSD 1.1.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">Saxon-HE 13.1</th>
+                      <td>Java / .NET</td>
+                      <td>MPL-2.0</td>
+                      <td>Full XPath 3.1</td>
+                      <td>None</td>
+                      <td>Via SchXslt / XSLT 2.0 or 3.0</td>
+                      <td>No</td>
+                      <td>Reference XSLT/XPath runtime. The 16-thread XSLT 3.0 baseline used 973.1 MiB of peak memory.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">SaxonJS 2.7.0</th>
+                      <td>Node.js / JS</td>
+                      <td>Proprietary</td>
+                      <td>XPath 3.1 (SEF)</td>
+                      <td>None</td>
+                      <td>Via compiled SEF</td>
+                      <td>JS</td>
+                      <td>With 16 Node.js workers, SaxonJS 2.7.0 processed 48.66 documents/s and SaxonJS-HE 3.0.0-beta2 processed 15.19 documents/s.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">PHIVE + ph-schematron</th>
+                      <td>Java 21</td>
+                      <td>Apache-2.0</td>
+                      <td>XPath 1.0 / 2.0 / 3.1</td>
+                      <td>XSD 1.0 (Xerces)</td>
+                      <td>Pure, SchXslt, XSLT2</td>
+                      <td>No</td>
+                      <td>Broadest open-source Java rule repository (25+ country modules). Needs persistent JVM.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">KoSIT Validator</th>
+                      <td>Java</td>
+                      <td>Apache-2.0</td>
+                      <td>XPath 2.0 / 3.1</td>
+                      <td>XSD 1.0 (Xerces)</td>
+                      <td>Pre-compiled XSLT</td>
+                      <td>No</td>
+                      <td>Official German XRechnung reference validator with authority preprocessing scenarios.</td>
+                    </tr>
+                    <tr>
+                      <th scope="row">libxml2</th>
+                      <td>C</td>
+                      <td>MIT</td>
+                      <td>XPath 1.0 only</td>
+                      <td>XSD 1.0 (partial)</td>
+                      <td>XPath 1.0 only</td>
+                      <td>Emscripten</td>
+                      <td>Fast C parser, cannot execute modern XPath 2.0 / <code>xslt2</code> EN 16931 Schematron rules.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </details>
-      <details class="vm-fold" id="pipeline"><summary>How the engine works</summary>
-      <p class="sub">
-        One tape model indexes XML, JSON, <code>.vmt</code> binary wire packets, and embedded Factur-X PDF/A-3 XML streams, feeding both W3C XSD 1.0 and the 16-byte Schematron VM with exact 128-bit base-10 decimal arithmetic.
-      </p>
-      <div class="figure-frame">
-        <img src="/assets/architecture-pipeline.png" alt="ValMatik four-stage validation pipeline: Input Formats, valmatik-tape, valmatik-xsd + rules, Outputs" width="1344" height="438">
+
+          <details class="vm-fold" id="pipeline">
+            <summary>
+              <span class="vm-fold-label">How the engine works</span>
+              <span class="vm-fold-meta">4-stage SIMD tape, W3C XSD 1.0 &amp; 16-byte Schematron VM</span>
+            </summary>
+            <div class="vm-fold-body">
+              <p class="vm-panel-sub">
+                One tape model indexes XML, JSON, <code>.vmt</code> binary wire packets, and embedded Factur-X PDF/A-3 XML streams, feeding both W3C XSD 1.0 and the 16-byte Schematron VM with exact 128-bit base-10 decimal arithmetic.
+              </p>
+              <div class="figure-frame vm-pipeline-frame">
+                <img src="/assets/architecture-pipeline.png" alt="ValMatik four-stage validation pipeline: Input Formats, valmatik-tape, valmatik-xsd + rules, Outputs" width="1344" height="438" loading="lazy" decoding="async">
+              </div>
+            </div>
+          </details>
+        </div>
       </div>
-          </details>
     </div>
   </section>
 
@@ -558,7 +753,7 @@ cargo build --locked --release --bin valmatik</pre>
       Created and maintained by <a href="https://github.com/cannmatik">Can Matik</a>
     </div>
     <div>
-      <a href="/docs/">Documentation</a> &nbsp;|&nbsp; <a href="#contact">Contact</a> &nbsp;|&nbsp; <a href="https://github.com/valmatik/valmatik">Repository</a> &nbsp;|&nbsp;
+      <a href="/docs/">Documentation</a> &nbsp;|&nbsp; <a href="#contact">Contact</a> &nbsp;|&nbsp; <a href="/?intro=1" rel="nofollow">Replay intro</a> &nbsp;|&nbsp; <a href="https://github.com/valmatik/valmatik">Repository</a> &nbsp;|&nbsp;
       <a href="https://github.com/valmatik/valmatik/releases/tag/v1.1.0">v1.1.0 Release</a> &nbsp;|&nbsp;
       <a href="https://github.com/valmatik/valmatik/blob/main/LICENSE">Apache-2.0 OR MIT</a>
     </div>

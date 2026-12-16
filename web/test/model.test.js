@@ -241,6 +241,35 @@ test('film metadata matches the download, player, poster and captions', async ()
   assert.ok(head.includes(video) && head.includes(poster));
 });
 
+test('seo escapes HTML metadata, sets softwareVersion 1.1.0, and includes /proofs/ in sitemap.xml', async () => {
+  const { seo, publish } = await import('../seo.js');
+  const head = seo();
+  const escapedTitle =
+    'ValMatik — Zero-dependency Rust &amp; WASM e-invoice validator (EN 16931 / Peppol)';
+  assert.ok(head.includes(`<title>${escapedTitle}</title>`));
+  assert.ok(head.includes(`<meta property="og:title" content="${escapedTitle}">`));
+  assert.ok(head.includes(`<meta name="twitter:title" content="${escapedTitle}">`));
+  assert.ok(!head.includes('Rust & WASM'));
+  const ldMatch = head.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/);
+  assert.ok(ldMatch);
+  const graph = JSON.parse(ldMatch[1])['@graph'];
+  const software = graph.find((item) => item['@type'] === 'SoftwareSourceCode');
+  assert.equal(software?.softwareVersion, '1.1.0');
+
+  const written = new Map();
+  const fakeRead = (name) => {
+    if (name === 'site.html')
+      return '<!-- seo --><!-- workbench -->  <!-- contact --><script src="/assets/playground.js"></script>';
+    if (name === 'guide.html') return '<!-- seo --><!-- packs -->';
+    return '';
+  };
+  publish(fakeRead, (name, content) => written.set(name, content), { packs: [] }, '0123456789abcdef');
+  const sitemap = written.get('sitemap.xml');
+  assert.ok(sitemap.includes('<loc>https://valmatik.com/</loc>'));
+  assert.ok(sitemap.includes('<loc>https://valmatik.com/docs/</loc>'));
+  assert.ok(sitemap.includes('<loc>https://valmatik.com/proofs/</loc>'));
+});
+
 test('universal field guide resolves SEPA 59, Reverse Charge AE, CreditNote 384, CII and custom prefixes', async () => {
   const {
     extractReferencedTerms,

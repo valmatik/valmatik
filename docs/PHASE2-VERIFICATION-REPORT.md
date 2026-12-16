@@ -149,7 +149,7 @@ Measured in offline Chromium (`10` warmup + `100` timed iterations, [`lab/phase2
 
 ## Compiler Coverage & W3C Standards Matrix
 
-Across `676` patterns in `43` bundled schemas ([`lab/phase2/coverage.txt`](lab/phase2/coverage.txt)), **11,282 / 13,223 (`85.32%`)** checks compile directly to the 16-byte CPU bytecode program (`1,941` fall back to the AST expression evaluator; the `96%` bytecode lowering target remains open). Static analysis ([`lab/phase2/findings.jsonl`](lab/phase2/findings.jsonl)) flagged `54` repeated-scan candidates, `13` shadowed rule contexts, and `6` numeric type-promotion candidates.
+In the historical pre-split `v5.1.0` snapshot across `676` patterns in `43` schemas ([`lab/phase2/coverage.txt`](lab/phase2/coverage.txt)), **11,282 / 13,223 (`85.32%`)** checks compiled directly to the 16-byte CPU bytecode program (`1,941` fell back to the AST expression evaluator; the `96%` bytecode lowering target was subsequently achieved at **`12,722 / 13,223` (`96.21%`)** in `v1.1.0`, see item 2 below). Static analysis ([`lab/phase2/findings.jsonl`](lab/phase2/findings.jsonl)) flagged `54` repeated-scan candidates, `13` shadowed rule contexts, and `6` numeric type-promotion candidates.
 
 In the [W3C Conformance Subset Study](W3C-QT3-XSTS-CONFORMANCE.md), QT3 recorded `274` matches, `33` discrepancies, `301` inconclusive cases, and `353` out-of-scope cases; XSTS recorded `396` matches, `6` discrepancies, and `98` inconclusive cases.
 
@@ -183,7 +183,7 @@ cargo test --release --no-default-features --features safe-only
 cargo build --release --lib --target wasm32-unknown-unknown --no-default-features --features safe-only
 sh tools/build_xray.sh ValMatik-XRay.html
 python3 tools/protocol_check.py target/release/valmatik
-python3 tools/check_xray_browser.py ValMatik-XRay.html
+cd web && node test/browser.js
 ~~~
 
 To verify recorded Saxon-HE & SaxonJS benchmark outputs offline without installing Java or Node.js:

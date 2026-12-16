@@ -15,6 +15,13 @@ const site = {
   url: base,
   publisher: { "@id": org["@id"] },
 };
+const esc = (s) =>
+  String(s)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+
 export function seo(docs = false) {
   const url = docs ? base + "docs/" : base;
   const title = docs
@@ -39,6 +46,7 @@ export function seo(docs = false) {
         {
           "@type": "SoftwareSourceCode",
           name: "ValMatik",
+          softwareVersion: "1.1.0",
           url: base,
           codeRepository: git,
           programmingLanguage: "Rust",
@@ -47,19 +55,19 @@ export function seo(docs = false) {
         },
         {
           "@type": "VideoObject",
-          name: "Introducing ValMatik 1.0",
+          name: "Introducing ValMatik 1.1",
           description:
             "See how invoices stay on your own systems, how X-Ray explains an incorrect subtotal and why two GST checks were skipped in PINT-SG.",
-          thumbnailUrl: base + "assets/video-poster.jpg?v=4",
-          contentUrl: base + "assets/introducing-valmatik-1080p.mp4?v=4",
-          uploadDate: "2026-12-15",
+          thumbnailUrl: base + "assets/video-poster.jpg?v=11",
+          contentUrl: base + "assets/introducing-valmatik-1080p.mp4?v=11",
+          uploadDate: "2026-12-16",
           duration: "PT1M30S",
         },
       ];
   return [
-    "<title>" + title + "</title>",
-    '<meta name="description" content="' + description + '">',
-    '<link rel="canonical" href="' + url + '">',
+    "<title>" + esc(title) + "</title>",
+    '<meta name="description" content="' + esc(description) + '">',
+    '<link rel="canonical" href="' + esc(url) + '">',
     ...Object.entries({
       title,
       description,
@@ -67,13 +75,13 @@ export function seo(docs = false) {
       image,
       type: docs ? "article" : "website",
       site_name: "ValMatik",
-    }).map(([k, v]) => '<meta property="og:' + k + '" content="' + v + '">'),
+    }).map(([k, v]) => '<meta property="og:' + k + '" content="' + esc(v) + '">'),
     ...Object.entries({
       title,
       description,
       image,
       card: "summary_large_image",
-    }).map(([k, v]) => '<meta name="twitter:' + k + '" content="' + v + '">'),
+    }).map(([k, v]) => '<meta name="twitter:' + k + '" content="' + esc(v) + '">'),
     '<script type="application/ld+json">' +
       JSON.stringify({
         "@context": "https://schema.org",
@@ -83,7 +91,7 @@ export function seo(docs = false) {
   ].join("\n  ");
 }
 export function versionAssets(html, revisions) {
-  return html.replace(/\/assets\/([a-zA-Z0-9._-]+\.(?:css|js))(?:\?v=[\w-]+)?(?=")/g, (match, file) => {
+  return html.replace(/\/assets\/([a-zA-Z0-9._-]+\.(?:css|js)|saxon-benchmark-(?:dark|light)\.svg)(?:\?v=[\w.-]+)?(?=")/g, (match, file) => {
     const rev = revisions[file];
     if (!rev) return match;
     if (!/^[a-f0-9]{16}$/.test(rev)) throw Error("Invalid SHA-256 revision for " + file);
@@ -92,7 +100,7 @@ export function versionAssets(html, revisions) {
 }
 
 export function versionLauncher(html, revision) {
-  const launcher = /\/assets\/playground\.js(?:\?v=[\w-]+)?(?=")/g;
+  const launcher = /\/assets\/playground\.js(?:\?v=[\w.-]+)?(?=")/g;
   if (!/^[a-f0-9]{16}$/.test(revision) || html.match(launcher)?.length !== 1)
     throw Error("Expected one playground launcher and its SHA-256 revision");
   return html.replace(launcher, "/assets/playground.js?v=" + revision);
@@ -133,7 +141,7 @@ export function publish(read, write, catalog, revisions) {
   write(
     "sitemap.xml",
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-      [base, base + "docs/"]
+      [base, base + "docs/", base + "proofs/"]
         .map((url) => "<url><loc>" + url + "</loc></url>")
         .join("") +
       "</urlset>\n",

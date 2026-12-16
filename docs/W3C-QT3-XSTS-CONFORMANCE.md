@@ -3,7 +3,7 @@
 **ValMatik 5.1.0** · December 15, 2026 · **Can Matik**  
 Copyright (c) 2025–2026 Can Matik · `SPDX-License-Identifier: Apache-2.0 OR MIT`
 
-> **Community Edition `v1.1.0` Archive Note:** This conformance subset probe was recorded on the pre-split internal `5.1.0` build (the same core `valmatik-xsd` and `valmatik-rules` engine shipped in ValMatik Community Edition `v1.1.0`). The `29` targeted `QT3` `fn:matches` discrepancies arise from niche XPath 2.0 regex edge cases (such as character-class subtraction and Unicode category edge syntax) and do not affect official EN 16931, Peppol BIS, or KoSIT XRechnung regex assertions.
+> **Community Edition `v1.1.0` Archive Note:** This conformance subset probe was recorded on the pre-split internal `5.1.0` build (the same core `valmatik-xsd` and `valmatik-rules` engine shipped in ValMatik Community Edition `v1.1.0`). Per [`lab/phase2/standards.csv`](lab/phase2/standards.csv), the `29` targeted `QT3` `fn:matches` discrepancies break down as `14/29` negated Unicode categories (`\P{...}`), `6/29` regex backreferences (`\1..\11`, deliberately omitted to guarantee linear-time zero-ReDoS Thompson NFA execution), `3/29` XML `\i`/`\I`/`\C` escapes, `3/29` `x`-flag whitespace, `2/29` character-class subtraction under `i`, and `1/29` Kelvin sign (`U+212A`) — with zero impact on official EN 16931, Peppol BIS, or KoSIT XRechnung regex assertions.
 
 This empirical probe evaluates a targeted subset of official W3C test suites relevant to electronic invoicing schemas. It does **not** claim full W3C XPath 2.0, XPath 3.1, or XML Schema 1.0 specification conformance. Both the [detailed case log](lab/phase2/standards.csv) and [group summary](lab/phase2/standards-summary.csv) were generated in the same automated run.
 
@@ -25,7 +25,16 @@ This empirical probe evaluates a targeted subset of official W3C test suites rel
 
 ## Methodology & Interpretation
 
-Across nine QT3 function test files (`961` total records), the runner selects self-contained expressions requiring no external test environment, variable bindings (`$`), external documents, or higher-order dependencies, carrying a single `assert-true` or `assert-false` expectation. Each expression is wrapped in a synthetic Schematron assertion evaluated against a minimal root element in `--xpath20-strict` numeric mode. Expected `false` outcomes require an active assertion failure (compilation or runtime evaluation errors are classified as inconclusive rather than successful rejections). For example, `fn:deep-equal` is not implemented in `v5.1.0` (`152` inconclusive), and remaining behavioral differences concentrate in `fn:matches` regex edge cases (`29`) and `fn:not` (`4`).
+Across nine QT3 function test files (`961` total records), the runner selects self-contained expressions requiring no external test environment, variable bindings (`$`), external documents, or higher-order dependencies, carrying a single `assert-true` or `assert-false` expectation. Each expression is wrapped in a synthetic Schematron assertion evaluated against a minimal root element in `--xpath20-strict` numeric mode. Expected `false` outcomes require an active assertion failure (compilation or runtime evaluation errors are classified as inconclusive rather than successful rejections). For example, `fn:deep-equal` is not implemented in `v5.1.0` (`152` inconclusive), and remaining behavioral differences concentrate in `fn:matches` (`29`) and `fn:not` (`4`).
+
+Verified breakdown of the `29` `QT3 fn:matches` discrepancies logged in [`lab/phase2/standards.csv`](lab/phase2/standards.csv) (zero impact on official EN 16931, Peppol BIS, or KoSIT XRechnung regex assertions):
+
+- **`14/29`** — negated Unicode general categories (`\P{...}`)
+- **`6/29`** — regex backreferences (`\1..\11`), deliberately omitted to guarantee linear-time zero-ReDoS Thompson NFA execution
+- **`3/29`** — XML NameChar escapes (`\i`, `\I`, `\C`)
+- **`3/29`** — `x`-flag insignificant whitespace handling
+- **`2/29`** — character-class subtraction under the case-insensitive (`i`) flag
+- **`1/29`** — Kelvin sign (`U+212A`) case-folding edge case
 
 For XSTS, the runner selects accepted single-schema instance tests expecting valid schemas without XSD 1.1-exclusive requirements, taking the first `250` qualifying entries in catalog order from each of `DataTypes` and `Regex`. Each case runs in an isolated temporary directory. Multi-file schema imports and schema-validity meta-tests are outside this probe; unsupported list and duration facets appear under `Inconclusive` with exact reasons logged in [`lab/phase2/standards.csv`](lab/phase2/standards.csv).
 

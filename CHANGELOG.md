@@ -4,6 +4,10 @@ All notable changes to the ValMatik Open-Core Community Edition are documented i
 
 ## [Unreleased]
 
+- Changed the benchmark section to show multi-core results and JVM controls directly, with accessible comparison tables and higher-contrast charts.
+- Updated the ValMatik 1.1 overview, chapter links, transcript and metadata. The player now exposes native controls when JavaScript is unavailable.
+- Added company and inquiry topic fields to the contact form and included the proofs page in the sitemap.
+
 - Reconciled public documentation for `v1.1.0`: renamed `docs/AUTONOMOUS-FRONTIER-RND-REPORT.md` to `docs/PHASE2-VERIFICATION-REPORT.md` with updated KoSIT `BR-DE` `96/96` resolution and Community vs. archived pre-split Enterprise scope notes, aligned `README.md`, `docs/VALIDATOR_COMPARISON.md`, and `docs/W3C-QT3-XSTS-CONFORMANCE.md` to `1.1.0`, added `v1.1.0` prebuilt binary download links, clarified pure-Rust `#![forbid(unsafe_code)]` RFC 1950/1951 Zlib/DEFLATE (`flate.rs`) and targeted `QT3` `fn:matches` edge cases, and simplified `AGENTS.md` contributor guidance.
 - Added reproducible supplemental JVM tuning control runs (`-Xmx96m`, `-Xmx128m`, and default heap with `5,500`-document C2 warmup) for `Saxon-HE 13.1 + SchXslt2 1.11.4` (`22/22` parity, zero OOM) in `bench/competitors/README.md` and `README.md`.
 - Updated `web/seo.js` landing metadata title and `web/test/browser.js` to verify immediate splash-free `/` landing alongside opt-in `/?intro=1` and `/#intro` intro playback.

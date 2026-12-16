@@ -125,6 +125,7 @@ const { metafile } = await build({
 });
 // Report compatibility chunks outside the publish directory. Cached launchers still need them.
 const assetFiles = readdirSync(path("assets")).filter((file) => /\.(?:css|js)$/.test(file) && !/^xray-.+\.js$/.test(file)).sort();
+assetFiles.push("saxon-benchmark-dark.svg", "saxon-benchmark-light.svg");
 const assetRevisions = Object.fromEntries(assetFiles.map((file) => [file, hash16(path("assets/" + file))]));
 function proofUrls(html) {
   return html.replace(/\/assets\/((?:lean|kani)-(?:preview\.webp|verification\.webp|graph\.json))(?:\?v=[\w-]+)?/g,

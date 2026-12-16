@@ -8,6 +8,8 @@
       <form class="card" method="post" action="/api/contact">
         <label>Name<input name="name" autocomplete="name" maxlength="100" required></label>
         <label>Email<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+        <label>Company (optional)<input name="company" autocomplete="organization" maxlength="120"></label>
+        <label>Topic<select name="inquiryType"><option value="general">General question</option><option value="poc_pilot">Paid PoC / OEM pilot</option><option value="enterprise_packs">Enterprise rule packs &amp; SLA</option><option value="security">Security or bug report</option></select></label>
         <label hidden>Website<input name="website" tabindex="-1" autocomplete="off"></label>
         <label>Message<textarea name="message" maxlength="3000" rows="4" required></textarea></label>
         <button type="submit" class="btn btn-primary" disabled>Send message</button>
