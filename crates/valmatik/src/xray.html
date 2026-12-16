@@ -81,18 +81,18 @@ function inspect(i){
  const cluster=v&&data.diagnosis?.clusters?.find(c=>c.ruleIds.includes(v.id));
  $('diagnosis').hidden=!cluster;
  $('facts').replaceChildren();
- $('cluster').textContent=cluster?'X-Ray Reasoner ? '+cluster.ruleIds.join(' ? '):'';
+ $('cluster').textContent=cluster?'X-Ray Reasoner · '+cluster.ruleIds.join(' · '):'';
  if(cluster){
   for(const f of cluster.contradictions){
    const li=el($('facts'),'li');
-   const label=f.bt+' ? '+f.label+' = '+f.value;
+   const label=f.bt+' · '+f.label+' = '+f.value;
    if(f.line&&f.nodeId!=null){
-    const b=el(li,'button',label+' ? '+t('line')+' '+f.line);
+    const b=el(li,'button',label+' · '+t('line')+' '+f.line);
     b.onclick=()=>choose(f.nodeId,f.line);
    }else el(li,'span',label);
   }
   if(!cluster.contradictions.length&&cluster.sharedFields.length)
-   el($('facts'),'li',cluster.sharedFields.join(' ? '));
+   el($('facts'),'li',cluster.sharedFields.join(' · '));
   $('diagnosis').hidden=!$('facts').childElementCount&&cluster.ruleIds.length<2;
  }
  $('technical').hidden=!v;

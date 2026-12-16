@@ -6,6 +6,7 @@ All notable changes to the ValMatik Open-Core Community Edition are documented i
 
 ## [1.1.0] - 2026-12-16
 
+- Package the CLI for Linux x86-64 and ARM64, macOS ARM64 and Windows x86-64 with SHA-256 checksums.
 - Generate UBL 2.1 and CII D16B sibling positions from pinned schema archives. Show related rules and supporting amounts in offline X-Ray reports.
 - Check the Peppol demo from initial diagnosis through repair, revalidation and restore.
 
