@@ -1,0 +1,65 @@
+name: Publish Crates to crates.io
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run cargo publish --dry-run instead of publishing"
+        type: boolean
+        required: true
+        default: true
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    name: Publish workspace crates in dependency order
+    runs-on: ubuntu-latest
+    environment: crates-io
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Run Open-Core boundary audit
+        run: python3 tools/audit_public_boundary.py .
+
+      - name: Authenticate via crates.io Trusted Publishing (when configured)
+        id: crates_auth
+        if: ${{ !inputs.dry_run && vars.CRATES_IO_TRUSTED_PUBLISHING == 'true' }}
+        uses: rust-lang/crates-io-auth-action@v1
+
+      - name: Configure registry token
+        if: ${{ !inputs.dry_run }}
+        shell: bash
+        run: |
+          if [ -n "${{ steps.crates_auth.outputs.token }}" ]; then
+            echo "::add-mask::${{ steps.crates_auth.outputs.token }}"
+            echo "CARGO_REGISTRY_TOKEN=${{ steps.crates_auth.outputs.token }}" >> "$GITHUB_ENV"
+          elif [ -n "${{ secrets.CARGO_REGISTRY_TOKEN }}" ]; then
+            echo "CARGO_REGISTRY_TOKEN=${{ secrets.CARGO_REGISTRY_TOKEN }}" >> "$GITHUB_ENV"
+          else
+            echo "::error::Neither CRATES_IO_TRUSTED_PUBLISHING=true nor secrets.CARGO_REGISTRY_TOKEN is configured."
+            exit 1
+          fi
+
+      - name: Publish or dry-run workspace crates
+        shell: bash
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            echo "=== Dry-run packaging check (cargo package --locked) ==="
+            cargo package --locked -p valmatik-tape
+            cargo package --workspace --locked --no-verify
+            exit 0
+          fi
+          for crate in valmatik-tape valmatik-xsd valmatik-rules valmatik; do
+            echo "=== Publishing $crate ==="
+            cargo publish --locked -p "$crate"
+            if [ "$crate" != "valmatik" ]; then
+              echo "Waiting 30s for crates.io index propagation..."
+              sleep 30
+            fi
+          done

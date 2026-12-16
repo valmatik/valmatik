@@ -31,6 +31,7 @@ jobs:
 
       - name: Verify crates.io package tarballs, bundled LICENSE, and standalone compilation
         run: |
+          ver=$(python3 -c 'import tomllib; print(tomllib.load(open("Cargo.toml","rb"))["workspace"]["package"]["version"])')
           cargo package --locked -p valmatik-tape
           cargo package --workspace --locked --no-verify
           for crate in valmatik-tape valmatik-xsd valmatik-rules valmatik; do
@@ -38,10 +39,10 @@ jobs:
           done
           rm -rf target/pkg-verify && mkdir -p target/pkg-verify
           for crate in valmatik-tape valmatik-xsd valmatik-rules valmatik; do
-            tar -xzf "target/package/${crate}-1.1.0.crate" -C target/pkg-verify
+            tar -xzf "target/package/${crate}-${ver}.crate" -C target/pkg-verify
           done
-          printf '\n[workspace]\n\n[patch.crates-io]\nvalmatik-tape = { path = "../valmatik-tape-1.1.0" }\nvalmatik-xsd = { path = "../valmatik-xsd-1.1.0" }\nvalmatik-rules = { path = "../valmatik-rules-1.1.0" }\n' >> target/pkg-verify/valmatik-1.1.0/Cargo.toml
-          cargo test --offline --manifest-path target/pkg-verify/valmatik-1.1.0/Cargo.toml
+          printf "\n[workspace]\n\n[patch.crates-io]\nvalmatik-tape = { path = \"../valmatik-tape-${ver}\" }\nvalmatik-xsd = { path = \"../valmatik-xsd-${ver}\" }\nvalmatik-rules = { path = \"../valmatik-rules-${ver}\" }\n" >> "target/pkg-verify/valmatik-${ver}/Cargo.toml"
+          cargo test --offline --manifest-path "target/pkg-verify/valmatik-${ver}/Cargo.toml"
           rm -rf target/pkg-verify
 
       - name: Verify Open-Core boundary, i18n rule catalogs, LSP, X-Ray CLI, rule prover, and artifact digests

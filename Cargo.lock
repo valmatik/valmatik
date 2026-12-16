@@ -4,7 +4,7 @@ version = 4
 
 [[package]]
 name = "valmatik"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "valmatik-rules",
  "valmatik-tape",
@@ -13,7 +13,7 @@ dependencies = [
 
 [[package]]
 name = "valmatik-rules"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "valmatik-tape",
  "valmatik-xsd",
@@ -21,11 +21,11 @@ dependencies = [
 
 [[package]]
 name = "valmatik-tape"
-version = "1.1.0"
+version = "1.1.1"
 
 [[package]]
 name = "valmatik-xsd"
-version = "1.1.0"
+version = "1.1.1"
 dependencies = [
  "valmatik-tape",
 ]

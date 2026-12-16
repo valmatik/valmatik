@@ -4,6 +4,10 @@ All notable changes to the ValMatik Open-Core Community Edition are documented i
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-16
+
+- Added GitHub build provenance attestations (`actions/attest-build-provenance`, verifiable via `gh attestation verify`) to `release.yml` for all four prebuilt CLI archives and `SHA256SUMS.txt`.
+- Added `[package.metadata.binstall]` for `cargo-binstall` binary installs and a manual `publish-crates.yml` workflow supporting `crates.io` Trusted Publishing or `CARGO_REGISTRY_TOKEN`.
 - Added a repeatable 1/8/16-thread benchmark workflow with pinned preparation, independent trials, median throughput, IQR and offline evidence checks. Historical measurements remain separate.
 
 - Fixed a form routing conflict that could send newsletter subscriptions to the contact endpoint.
