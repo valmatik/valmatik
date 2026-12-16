@@ -1,4 +1,4 @@
-// Decorative field. Proof data lives in the separate explorer.
+// Decorative validation field: Valid (Emerald/Mint) and Invalid (Violation Crimson) document clusters. Proof data lives in the separate explorer.
 const canvas = document.querySelector("#filaments");
 const ctx = canvas?.getContext("2d");
 if (ctx) {
@@ -37,7 +37,7 @@ if (ctx) {
   }
   const smooth = () => random() - 0.5;
   // Each arc is a bundle of cubic curves with shared terminal points.
-  function bundle(a, b, bend, count, spread, tint, weight = 1) {
+  function bundle(a, b, bend, count, spread, tint, weight = 1, pure = false) {
     const dx = b.x - a.x,
       dy = b.y - a.y,
       l = Math.hypot(dx, dy) || 1;
@@ -55,6 +55,10 @@ if (ctx) {
         cy = a.y + dy * f + ny * k;
       const ex = a.x + dx * g + nx * j,
         ey = a.y + dy * g + ny * j;
+      const hue = pure ? tint : (tint + (random() < 0.22 ? 1 : 0)) % 3;
+      const offset = random(),
+        phase = random() * 6.28;
+      if (count > 5 && i % 3 === 2) continue;
       paths.push({
         a,
         b,
@@ -64,18 +68,18 @@ if (ctx) {
         ey,
         min: Math.min(a.y, b.y, cy, ey),
         max: Math.max(a.y, b.y, cy, ey),
-        tint: (tint + (random() < 0.22 ? 1 : 0)) % 3,
+        tint: hue,
         depth,
         weight,
-        seed: random(),
-        phase: random() * 6.28,
+        seed: offset,
+        phase,
       });
     }
   }
   function neuron(x, y, r, tint) {
     const node = { x, y, r, tint, phase: random() * 6.28 };
     junctions.push(node);
-    // Dendrites share a trunk before dividing into smaller twigs.
+    // Dendrites share a trunk before dividing into smaller twigs, preserving the node's valid/invalid status.
     for (let i = 0; i < 7; i++) {
       const angle = random() * 6.283;
       const branch = (from, angle, l, level) => {
@@ -91,6 +95,7 @@ if (ctx) {
           l * 0.31,
           tint,
           0.66,
+          true,
         );
         if (level > 0) {
           branch(end, angle + random() * 0.8, l * 0.68, level - 1);
@@ -109,15 +114,23 @@ if (ctx) {
     junctions = [];
     const bounds = main.getBoundingClientRect();
     w = innerWidth;
+    small = w <= 850;
     h = innerHeight;
-    dpr = Math.min(devicePixelRatio, 1.5);
+    dpr = Math.min(
+      devicePixelRatio,
+      small ? 1.35 : 1.15,
+      Math.sqrt(2350000 / (w * h)),
+    );
     offset = bounds.top + scrollY;
     metrics =
       hero.querySelector(".metrics").getBoundingClientRect().top - bounds.top;
-    canvas.width = w * dpr;
-    canvas.height = h * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    small = w <= 850;
+    const nextW = Math.round(w * dpr),
+      nextH = Math.round(h * dpr);
+    if (canvas.width !== nextW || canvas.height !== nextH) {
+      canvas.width = nextW;
+      canvas.height = nextH;
+    }
+    ctx.setTransform(canvas.width / w, 0, 0, canvas.height / h, 0, 0);
     const scale = Math.min(1.18, w / 1340);
     const axis = w / 2 + Math.min(w * 0.25, 385);
     const knot = (x, y, r, i) =>
@@ -145,7 +158,7 @@ if (ctx) {
     arc(d, f, 92, 37, 165, 1);
     arc(c, e, -128, 50, 190, 2);
     arc(c, f, 101, 26, 113, 0);
-    arc(f, e, 94, 42, 114, 1);
+    arc(f, e, 94, 42, 114, 0);
     if (!small) {
       arc({ x: w * 0.62, y: -127 }, b, -89, 34, 123, 0);
       arc({ x: w + 104, y: 146 }, c, 79, 38, 140, 1);
@@ -185,20 +198,31 @@ if (ctx) {
         phase: random() * 6,
         tint: i % 3,
       });
-    draw();
+    if (!document.documentElement.matches(".vm-intro-loading,.vm-intro-pending"))
+      draw();
   }
+  // Semantic document states: Valid (Emerald/Mint: tints 0 & 2) and Invalid (Violation Crimson: tint 1).
   const palette = [
-    ["#6f61d5", "#2166bf", "#10b981"],
-    ["#9750fc", "#636cff", "#00d58a"],
+    ["#10b981", "#e11d48", "#059669"],
+    ["#00d58a", "#f43f5e", "#2dd4a8"],
   ];
+  const sprites = new Map();
   function glow(x, y, size, color, alpha) {
-    const g = ctx.createRadialGradient(x, y, 0, x, y, size);
-    g.addColorStop(0, color);
-    g.addColorStop(0.25, color + "63");
-    g.addColorStop(1, color + "00");
+    let sprite = sprites.get(color);
+    if (!sprite) {
+      sprite = document.createElement("canvas");
+      sprite.width = sprite.height = 128;
+      const s = sprite.getContext("2d");
+      const g = s.createRadialGradient(64, 64, 0, 64, 64, 64);
+      g.addColorStop(0, color);
+      g.addColorStop(0.25, color + "63");
+      g.addColorStop(1, color + "00");
+      s.fillStyle = g;
+      s.fillRect(0, 0, 128, 128);
+      sprites.set(color, sprite);
+    }
     ctx.globalAlpha = alpha;
-    ctx.fillStyle = g;
-    ctx.fillRect(x - size, y - size, size * 2, size * 2);
+    ctx.drawImage(sprite, x - size, y - size, size * 2, size * 2);
   }
   function point(x, y, r, color, alpha) {
     ctx.globalAlpha = alpha;
@@ -260,7 +284,7 @@ if (ctx) {
       ctx.globalAlpha = Math.min(
         0.94,
         weight *
-          (0.08 + 0.26 * depth + 0.33 * heat + 0.13 * focus + 0.32 * beat),
+          (0.12 + 0.3 * depth + 0.33 * heat + 0.13 * focus + 0.32 * beat),
       );
       ctx.lineWidth = 0.39 + 0.88 * depth + heat * 0.64;
       ctx.strokeStyle = color;
@@ -287,7 +311,7 @@ if (ctx) {
           x,
           y,
           (0.6 + depth * 1.15) * amp,
-          light ? color : "#f4eaff",
+          light ? color : "#f8fafc",
           power * 0.81,
         );
         if (depth > 0.47) glow(x, y, 7 * amp, color, power * 0.58);
@@ -310,11 +334,11 @@ if (ctx) {
         r = (1 + push * 0.9 + 0.11 * Math.cos(t + p.phase)) * p.r;
       glow(x, y, r * 0.77, colors[p.tint], light ? 0.33 : 0.46);
       glow(x, y, r * 0.27, colors[p.tint], 0.86);
-      point(x, y, 3 + push * 3, light ? "#fff" : "#fffaff", 1);
+      point(x, y, 3 + push * 3, "#ffffff", 1);
     }
-    if (near > 0.03) glow(mx, my, 120, colors[2], near * (light ? 0.18 : 0.29));
+    if (near > 0.03) glow(mx, my, 120, colors[0], near * (light ? 0.16 : 0.26));
     if (energy > 0.02)
-      glow(focusX, focusY, small ? 150 : 365, colors[2], energy * 0.52);
+      glow(focusX, focusY, small ? 150 : 365, colors[0], energy * 0.48);
     // Keep paragraphs clear of bright nodes at narrow viewport widths.
     if (w < 1240) {
       const fade = ctx.createLinearGradient(0, metrics + 60, 0, metrics + 220);
@@ -327,9 +351,12 @@ if (ctx) {
     }
     ctx.restore();
   }
+  let lastInput = -1000;
   function tick(now) {
-    if (now - previous >= 32) {
-      t += Math.min(0.06, (now - previous) / 1000);
+    const interacting = now - lastInput < 550;
+    const interval = interacting ? 15 : scrollY > metrics ? 78 : 40;
+    if (now - previous >= interval) {
+      t += Math.min(0.1, (now - previous) / 1000);
       previous = now;
       if (wave && t - wave.t > 3) wave = null;
       px += (tx - px) * 0.21;
@@ -347,7 +374,14 @@ if (ctx) {
     cancelAnimationFrame(frame);
     toggle.hidden = false;
     toggle.textContent = paused ? "Play motion" : "Pause motion";
-    const playing = !paused && !document.hidden && !inspector.open;
+    const playing =
+      !paused &&
+      !document.hidden &&
+      !inspector.open &&
+      !document.documentElement.matches(
+        ".vm-intro-loading,.vm-intro-pending",
+      ) &&
+      document.querySelector("#valmatik-launch-video")?.paused !== false;
     toggle.toggleAttribute("data-playing", playing);
     if (playing) frame = requestAnimationFrame(tick);
   }
@@ -360,6 +394,7 @@ if (ctx) {
     sync();
   });
   function follow(e) {
+    lastInput = performance.now();
     if (!inside) {
       px = e.clientX;
       py = e.clientY;
@@ -374,9 +409,16 @@ if (ctx) {
     inside = false;
   });
   main.addEventListener("pointerdown", (e) => {
-    wave = { x: e.clientX, y: e.clientY + scrollY - offset, t };
+    if (!paused) wave = { x: e.clientX, y: e.clientY + scrollY - offset, t };
   });
   document.addEventListener("visibilitychange", sync);
+  new MutationObserver(sync).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["class"],
+  });
+  const movie = document.querySelector("#valmatik-launch-video");
+  movie?.addEventListener("play", sync);
+  movie?.addEventListener("pause", sync);
   new MutationObserver(sync).observe(inspector, {
     attributes: true,
     attributeFilter: ["open"],
@@ -385,14 +427,31 @@ if (ctx) {
     attributes: true,
     attributeFilter: ["data-theme"],
   });
-  const resize = new ResizeObserver(layout);
+  let resizeFrame = 0;
+  const scheduleLayout = () => {
+    if (resizeFrame) return;
+    resizeFrame = requestAnimationFrame(() => {
+      resizeFrame = 0;
+      layout();
+    });
+  };
+  let scrollFrame = 0;
+  const scheduleScrollDraw = () => {
+    if (scrollFrame) return;
+    scrollFrame = requestAnimationFrame(() => {
+      scrollFrame = 0;
+      draw();
+    });
+  };
+  const resize = new ResizeObserver(scheduleLayout);
   resize.observe(main);
   resize.observe(hero);
-  window.addEventListener("resize", layout);
+  window.addEventListener("resize", scheduleLayout);
   window.addEventListener(
     "scroll",
     () => {
-      if (paused) draw();
+      lastInput = performance.now();
+      if (paused || movie?.paused === false) scheduleScrollDraw();
     },
     { passive: true },
   );

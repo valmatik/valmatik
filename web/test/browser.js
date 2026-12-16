@@ -75,6 +75,11 @@ async function audit(selector) {
 try {
   if (existsSync(resolve(dir, 'assets/intro.js'))) {
     const intro = await browser.newPage({ reducedMotion: 'no-preference' });
+    await intro.goto(url + '/');
+    await intro.locator('.vm-intro-mark').waitFor();
+    await intro.locator('html.vm-intro-pending').waitFor();
+    await intro.getByRole('button',{name:'Skip intro'}).click();
+    await intro.locator('#vm-intro').waitFor({ state: 'hidden' });
     await intro.goto(url + '/?intro=1');
     await intro.locator('html.vm-intro-pending').waitFor();
     await intro.keyboard.press('Tab');
@@ -85,6 +90,61 @@ try {
     await intro.keyboard.press('Escape');
     await intro.locator('#vm-intro').waitFor({ state: 'hidden' });
     await intro.close();
+
+    // Exercise uninterrupted first visits without waiting for wall-clock time.
+    for (const theme of ['dark', 'light']) {
+      const page = await browser.newPage({
+        reducedMotion: 'no-preference',
+        viewport: theme === 'dark' ? { width: 390, height: 844 } : { width: 1440, height: 900 },
+      });
+      await page.addInitScript((name) => localStorage.setItem('valmatik-theme', name), theme);
+      const epoch = Date.now();
+      await page.clock.install({ time: new Date(epoch) });
+      await page.clock.pauseAt(new Date(epoch + 1000));
+      await page.goto(url + '/');
+      const mark = page.locator('.vm-intro-mark');
+      await mark.waitFor({ state: 'attached', timeout: 3000 });
+      for (const [delta, m, check] of [
+        [500, 'hidden', 'hidden'],
+        [1000, 'drawing', 'hidden'],
+        [750, 'done', 'hidden'],
+        [550, 'done', 'drawing'],
+        [800, 'done', 'done'],
+      ]) {
+        await page.clock.runFor(delta);
+        const parts = await mark.evaluate((logo) =>
+          ['.brand-m', '.brand-v'].map((selector) => {
+            const part = logo.querySelector(selector);
+            const original = document.querySelector('#brand-logo ' + selector);
+            if (getComputedStyle(part).fill !== getComputedStyle(original).fill) return 'recolored';
+            if (getComputedStyle(part).visibility === 'hidden') return 'hidden';
+            return part.hasAttribute('mask') ? 'drawing' : 'done';
+          }),
+        );
+        assert.deepEqual(parts, [m, check], theme);
+      }
+      // Verify the outgoing canvas splits into both Valid (emerald/mint) and Invalid (crimson) branches.
+      const splitColors = await page.locator('#vm-intro-canvas').evaluate((canvas) => {
+        const ctx = canvas.getContext('2d');
+        const { width, height } = canvas;
+        const leftData = ctx.getImageData(0, 0, Math.floor(width * 0.45), height).data;
+        let validPixels = 0;
+        let invalidPixels = 0;
+        for (let i = 0; i < leftData.length; i += 4) {
+          const a = leftData[i + 3];
+          if (a < 25) continue;
+          const r = leftData[i], g = leftData[i + 1], b = leftData[i + 2];
+          if (g > r + 25 && g > b) validPixels++;
+          if (r > g + 30 && r > b) invalidPixels++;
+        }
+        return { validPixels, invalidPixels };
+      });
+      assert.ok(splitColors.validPixels > 100, `${theme} intro missing valid emerald output (${splitColors.validPixels})`);
+      assert.ok(splitColors.invalidPixels > 80, `${theme} intro missing invalid crimson output (${splitColors.invalidPixels})`);
+      await page.clock.runFor(1650);
+      assert.equal(await page.locator('#vm-intro').count(), 0);
+      await page.close();
+    }
   }
   for (const [name, count, query] of [['lean', 2, 'kernels.rounding_error'], ['kani', 5, 'cpu::decimal_compare_matches_evaluator']]) {
     await p.goto(url + '/proofs/?graph=' + name);
