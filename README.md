@@ -11,6 +11,8 @@
 <br>
 
 [![CI](https://github.com/valmatik/valmatik/actions/workflows/ci.yml/badge.svg)](https://github.com/valmatik/valmatik/actions/workflows/ci.yml)
+[![crates.io](https://img.shields.io/crates/v/valmatik.svg?style=flat-square)](https://crates.io/crates/valmatik)
+[![docs.rs](https://img.shields.io/docsrs/valmatik?style=flat-square)](https://docs.rs/valmatik)
 [![License: Apache-2.0 OR MIT](https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-slate?style=flat-square)](LICENSE)
 
 [Website](https://valmatik.com) | [Validation guide](https://valmatik.com/docs/) | [Contact](https://valmatik.com/#contact) | [Live WASM Playground](https://valmatik.com/#playground) | [90s Launch Film](https://valmatik.com/#overview) | [Benchmarks](#benchmarks-valmatik-110-vs-xslt-30-multi-core-and-single-core) | [Competitor Comparison](#comparison-with-other-validation-engines) | [128K Conformance](#128466-document-conformance-and-throughput) | [Quickstart](#quickstart) | [X-Ray Inspector](#valmatik-x-ray-inspector) | [Workspace](#4-crate-open-core-workspace)
@@ -185,9 +187,13 @@ Supported output formats: `html` (standalone report), `pretty` (terminal), `json
 
 ## Quickstart
 
-### Install via Homebrew, GitHub Action, or Prebuilt Binaries
+### Install via Cargo, Homebrew, GitHub Action, or Prebuilt Binaries
 
 ```bash
+# crates.io (compile from source, or fast prebuilt download via cargo-binstall)
+cargo install valmatik
+cargo binstall valmatik
+
 # macOS (Apple Silicon) & Linux via Homebrew
 brew install valmatik/tap/valmatik
 ```
