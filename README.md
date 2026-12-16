@@ -185,9 +185,24 @@ Supported output formats: `html` (standalone report), `pretty` (terminal), `json
 
 ## Quickstart
 
-### Download Prebuilt Binaries (`v1.1.0`)
+### Install via Homebrew, GitHub Action, or Prebuilt Binaries
 
-Prebuilt native executables with verified SHA-256 checksums are published on the **[`v1.1.0` GitHub Release](https://github.com/valmatik/valmatik/releases/tag/v1.1.0)**:
+```bash
+# macOS (Apple Silicon) & Linux via Homebrew
+brew install valmatik/tap/valmatik
+```
+
+Or validate invoices offline in GitHub Actions with **[`valmatik/validate-action`](https://github.com/valmatik/validate-action)**:
+
+```yaml
+- uses: valmatik/validate-action@v1
+  with:
+    files: "fixtures/*.xml"
+    schematron: "rules/CEN-EN16931-UBL.sch rules/PEPPOL-EN16931-UBL.sch"
+    format: "github"
+```
+
+Prebuilt native executables with verified SHA-256 checksums (and GitHub build provenance attestations starting with `v1.1.1`, verifiable via `gh attestation verify`) are published on **[GitHub Releases](https://github.com/valmatik/valmatik/releases)**:
 
 | Platform | Archive |
 | :--- | :--- |
