@@ -40,6 +40,24 @@ All **15 runs** validated the exact same **22 public in-repo UBL fixtures** (`fi
 - **Rule compilation latency:** Compiling both raw `.sch` files directly to 16-byte VM instructions takes **`7.2 ms`** in ValMatik versus **`1,476.1 ms`** (`~206x` slower) to compile pre-transpiled `SchXslt2` XSLT 3.0 stylesheets in `Saxon-HE 13.1`.
 - **Fairness caveat:** `SchXslt` and `SchXslt2` materialize two SVRL XML trees per document, whereas ValMatik emits native diagnostic structs. Timed runs exclude XSD validation and disk I/O. Do not generalize this two-layer Peppol benchmark to arbitrary general-purpose XSLT 3.0 stylesheets.
 
+### Supplemental JVM Tuning Control (`-Xmx` + Extended C2 Warmup)
+
+To address two common JVM benchmarking variables — HotSpot C2 JIT compilation thresholds (`CompileThreshold = 10,000`) and uncapped JVM heap ergonomics — we ran supplemental control measurements of `BenchMulti.java` (`Saxon-HE 13.1 + SchXslt2 1.11.4`, XSLT 3.0, OpenJDK `17.0.21.1`) on the exact same host (`AMD Ryzen 7 9700X`, Windows 11 `x86-64`) and 22-fixture corpus (`1,141` checks) with **`250` warmup passes (`5,500` document validations)** and explicit **`-Xmx96m`** / **`-Xmx128m`** heap caps. Every run completed cleanly with **`22 / 22` exact parity** and zero `OutOfMemoryError`:
+
+| Saxon-HE 13.1 + SchXslt2 1.11.4 Control | Threads | Warmup Docs | Timed Docs | P50 (ms) | P95 (ms) | P99 (ms) | Throughput | Peak RAM (OS) | vs. ValMatik 1.1.0 (Same Threads) |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | :--- |
+| `-Xmx96m` (heap-capped) | 1T | 5,500 | 880 | 1.997 | 8.269 | 20.807 | 333.61 docs/s | 359.8 MiB | 2.58x slower · 22.9x RAM |
+| `-Xmx128m` (heap-capped) | 1T | 5,500 | 880 | 1.777 | 6.788 | 18.430 | 370.01 docs/s | 391.4 MiB | 2.33x slower · 24.9x RAM |
+| Default heap (extended C2 warmup) | 1T | 5,500 | 880 | 1.691 | 6.168 | 13.944 | 396.46 docs/s | 611.8 MiB | 2.17x slower · 39.0x RAM |
+| `-Xmx128m` (heap-capped) | 8T | 5,500 | 3,520 | 3.531 | 11.029 | 34.926 | 1,483.67 docs/s | 395.1 MiB | 3.72x slower · 19.3x RAM |
+| `-Xmx96m` (heap-capped) | 16T | 5,500 | 3,520 | 8.774 | 28.179 | 89.983 | 1,187.54 docs/s | 355.0 MiB | 5.72x slower · 14.8x RAM |
+| `-Xmx128m` (heap-capped) | 16T | 5,500 | 3,520 | 6.004 | 25.840 | 68.642 | 1,619.82 docs/s | 402.6 MiB | 4.19x slower · 16.8x RAM |
+| Default heap (extended C2 warmup) | 16T | 5,500 | 3,520 | 4.965 | 18.043 | 58.688 | 1,900.80 docs/s | 1,022.4 MiB | 3.57x slower · 42.6x RAM |
+
+- **Effect of extended C2 warmup:** Single-thread throughput stayed flat (`396.46` vs. `394.97 docs/s`), while 16-thread default-heap throughput rose from `1,388.66` to `1,900.80 docs/s` (`P50 = 4.965 ms`, `1,022.4 MiB` OS Peak Working Set) — ValMatik 1.1.0 (`6,787.58 docs/s`, `24.0 MiB`) remains **`3.57x` faster** at **`42.6x` lower OS peak memory**.
+- **Effect of `-Xmx` heap caps:** Capping the Java heap to `-Xmx128m` or `-Xmx96m` lowers OS Peak Working Set to `355.0–402.6 MiB` (JVM native runtime, Metaspace, C2 code cache, and thread stacks remain outside `-Xmx`), while GC pressure trades throughput down to `1,619.82 docs/s` (`-Xmx128m`, `4.19x` slower and `16.8x` RAM vs. ValMatik 16T) and `1,187.54 docs/s` (`-Xmx96m`, `5.72x` slower and `14.8x` RAM vs. ValMatik 16T).
+- Archived `data/v110/` and `data/phase2/` raw files remain unmodified.
+
 ### Offline Verification & Replay (`v1.1.0`)
 
 Verify [`data/v110/summary.json`](data/v110/summary.json), [`data/v110/summary.csv`](data/v110/summary.csv), and all 15 per-run TSV parity audits offline (no Java or Node required):

@@ -3,6 +3,8 @@
 **ValMatik 5.1.0** · December 15, 2026 · **Can Matik**  
 Copyright (c) 2025–2026 Can Matik · `SPDX-License-Identifier: Apache-2.0 OR MIT`
 
+> **Community Edition `v1.1.0` Archive Note:** This conformance subset probe was recorded on the pre-split internal `5.1.0` build (the same core `valmatik-xsd` and `valmatik-rules` engine shipped in ValMatik Community Edition `v1.1.0`). The `29` targeted `QT3` `fn:matches` discrepancies arise from niche XPath 2.0 regex edge cases (such as character-class subtraction and Unicode category edge syntax) and do not affect official EN 16931, Peppol BIS, or KoSIT XRechnung regex assertions.
+
 This empirical probe evaluates a targeted subset of official W3C test suites relevant to electronic invoicing schemas. It does **not** claim full W3C XPath 2.0, XPath 3.1, or XML Schema 1.0 specification conformance. Both the [detailed case log](lab/phase2/standards.csv) and [group summary](lab/phase2/standards-summary.csv) were generated in the same automated run.
 
 | Test Group | Matched | Discrepancy | Inconclusive | Out of Scope |

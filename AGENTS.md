@@ -1,6 +1,6 @@
 # AGENTS.md — ValMatik Community Edition (Open-Core Rust 2024 & WebAssembly)
 
-Instructions for cloud and local coding agents (OpenAI Codex Cloud, Google Antigravity, Claude Code, and IDE assistants).
+Contributor and automated tooling guidelines for the ValMatik Community Edition repository.
 
 ## 1. Architecture & Zero-Dependency Contract
 
@@ -9,7 +9,7 @@ ValMatik Community Edition (`Apache-2.0 OR MIT`) is a 4-crate **zero-external-Ru
 - `crates/valmatik-xsd` — Always `#![forbid(unsafe_code)]` W3C XSD 1.0 validator + Thompson NFA regex engine.
 - `crates/valmatik-rules` — Always `#![forbid(unsafe_code)]` 16-byte XPath 2.0 / ISO Schematron bytecode VM, `prove`, `.vmpack`.
 - `crates/valmatik` — CLI (`validate`, `transcode`, `xray`, `prove`, `anonymize`, `lsp`, `qa-bench`), WASM32 build, C-ABI, Node-API.
-- `web/` — Open-source browser X-Ray WASM UI source (do **not** put private site admin panels, CRM tables, or API secrets here).
+- `web/` — Open-source browser X-Ray WASM UI source only.
 
 **Hard Rules:**
 1. **Zero external Rust crates** in `Cargo.toml` — preserve zero-dependency std-only Rust 2024 across all 4 crates.

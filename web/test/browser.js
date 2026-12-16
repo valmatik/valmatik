@@ -74,24 +74,35 @@ async function audit(selector) {
 }
 try {
   if (existsSync(resolve(dir, 'assets/intro.js'))) {
+    // Plain "/" must never block first paint with a full-screen splash takeover.
+    const landing = await browser.newPage({ reducedMotion: 'no-preference' });
+    await landing.goto(url + '/');
+    await landing.locator('#pg-drop').waitFor({ state: 'visible' });
+    await landing.locator('#pg-launch').waitFor({ state: 'visible' });
+    assert.equal(await landing.locator('html.vm-intro-pending').count(), 0);
+    assert.equal(await landing.locator('html.vm-intro-loading').count(), 0);
+    assert.equal(await landing.locator('#vm-intro').isVisible(), false);
+    await landing.close();
+
+    // Opt-in intro replay works cleanly via /?intro=1 and /#intro.
     const intro = await browser.newPage({ reducedMotion: 'no-preference' });
-    await intro.goto(url + '/');
+    await intro.goto(url + '/?intro=1');
     await intro.locator('.vm-intro-mark').waitFor();
     await intro.locator('html.vm-intro-pending').waitFor();
     await intro.getByRole('button',{name:'Skip intro'}).click();
     await intro.locator('#vm-intro').waitFor({ state: 'hidden' });
-    await intro.goto(url + '/?intro=1');
+    await intro.goto(url + '/#intro');
     await intro.locator('html.vm-intro-pending').waitFor();
     await intro.keyboard.press('Tab');
     assert.equal(await intro.locator('.vm-intro-pending').count(), 0);
     assert.equal(await intro.locator('.skip-link:focus').count(), 1);
-    await intro.reload();
+    await intro.goto(url + '/?intro=1');
     await intro.locator('html.vm-intro-pending').waitFor();
     await intro.keyboard.press('Escape');
     await intro.locator('#vm-intro').waitFor({ state: 'hidden' });
     await intro.close();
 
-    // Exercise uninterrupted first visits without waiting for wall-clock time.
+    // Exercise uninterrupted opt-in intro playback in both themes without waiting for wall-clock time.
     for (const theme of ['dark', 'light']) {
       const page = await browser.newPage({
         reducedMotion: 'no-preference',
@@ -101,7 +112,7 @@ try {
       const epoch = Date.now();
       await page.clock.install({ time: new Date(epoch) });
       await page.clock.pauseAt(new Date(epoch + 1000));
-      await page.goto(url + '/');
+      await page.goto(url + '/?intro=1');
       const mark = page.locator('.vm-intro-mark');
       await mark.waitFor({ state: 'attached', timeout: 3000 });
       for (const [delta, m, check] of [

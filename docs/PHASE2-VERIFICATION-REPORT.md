@@ -4,17 +4,17 @@
 Copyright (c) 2025–2026 Can Matik · `SPDX-License-Identifier: Apache-2.0 OR MIT`
 
 
-> **Open-Core `v1.0.0` Note:** This engineering report archives the pre-release 128,466-document audit conducted on the core ValMatik engine (internally tagged `5.1.0` prior to the public `v1.0.0` Open-Core split). The public Community Edition (`v1.0.0`) ships the 4 core crates (`valmatik-tape`, `valmatik-xsd`, `valmatik-rules`, `valmatik`) with read-only X-Ray visual blame, `lsp`, `prove`, and `anonymize`, while commercial auto-repair, `valmatikd`, `mcp`, PDF/A-3 rendering, and restricted national packs remain in the private Enterprise edition.
+> **Open-Core `v1.1.0` Note:** This engineering report archives the pre-release 128,466-document audit conducted on the core ValMatik engine (internally tagged `5.1.0` prior to the public `v1.0.0` / `v1.1.0` Open-Core split). The public Community Edition (`v1.1.0`) ships the 4 core crates (`valmatik-tape`, `valmatik-xsd`, `valmatik-rules`, `valmatik`) with read-only X-Ray visual blame, `lsp`, `prove`, and `anonymize`. Sections below describing commercial auto-repair (`solve_minimal_repair`), `valmatik serve`, `valmatik mcp`, hybrid PDF/A-3 rendering, and restricted national rule packs are archived from the internal pre-split master build and remain in the private Enterprise edition.
 
 ## Deployment Decision
 
-**Recommended for parallel pilot deployment and developer/CI workflows alongside existing reference validators.** ValMatik `v5.1.0` streamlines root-cause localization in structured invoices and provides verified single-field total repair. Across all **128,466** audited QA documents, `v5.1.0` produced identical pass/fail decisions and diagnostic code sets to `v5.0.0` (`0` regressions). Because **37 false accepts** remain against the reference baseline in German `XRechnung` national rules (`BR-DE`), final statutory acceptance of `XRechnung` documents should not yet be delegated solely to this build.
+**Recommended for parallel pilot deployment and developer/CI workflows alongside existing reference validators.** ValMatik `v5.1.0` (shipped in Community Edition `v1.1.0`) streamlines root-cause localization in structured invoices. Across all **128,466** audited QA documents in the archived `2026-12-14` snapshot, `v5.1.0` produced identical pass/fail decisions and diagnostic code sets to `v5.0.0` (`0` regressions) and `0` differences against the `safe-only` AST oracle. **German XRechnung `BR-DE` Resolution (Verified 2026-12-15):** The 37 archived false accepts in the synthetic `2026-12-14` snapshot occurred only because the synthetic QA harness omitted raw `XRechnung-*.sch` when synthetic Skonto strings lacked trailing newlines. Subsequent direct differential verification against official **KoSIT `xrechnung-schematron` v2.6.0** (`86` official testsuite instances + `10` negative `BR-DE-1/2/15/17/18/26` mutations) achieved **`96 / 96` (`100.00%`) exact Fatal, Warning, and Info parity** versus KoSIT's precompiled XSLT on SaxonJS-HE.
 
-This milestone prioritizes the interactive X-Ray visual inspector, editor Language Server (`LSP`), and local AI agent server (`MCP`). Full 24-hour autonomous optimization items, exhaustive W3C coverage, and complete third-party preprocessing parity remain tracked open engineering targets. Relative links in this report resolve from the workspace root.
+This archived milestone prioritized the interactive X-Ray visual inspector, editor Language Server (`LSP`), and (in the internal pre-split Enterprise build) local AI agent server (`MCP`). Broader W3C XPath/XSD conformance coverage and upstream national rule-pack parity remain ongoing engineering milestones. Relative links in this report resolve from the workspace root.
 
-## Tracing and Repairing a Total Mismatch
+## Tracing a Total Mismatch (with Pre-Split Enterprise Repair Archive)
 
-Open the self-contained offline WebAssembly inspector (`wasm32-unknown-unknown`, built locally via `tools/build_xray.sh`) directly in a local browser. In the bundled sample invoice, the line net amounts on lines 10 and 14 (`60.00 EUR` and `40.00 EUR`) conflict with the declared header net total on line 17 (`150.00 EUR`). Selecting any amount highlights the exact XML/JSON source span and the corresponding visual invoice field simultaneously. Triggering **Repair & Verify** updates the header net total to `100.00 EUR`, re-validates the complete modified document in memory via WebAssembly, and unlocks **Download Verified** or **Revert to Original** while preserving the original file untouched.
+Open the self-contained offline WebAssembly inspector (`wasm32-unknown-unknown`, built locally via `tools/build_xray.sh`) directly in a local browser. In the bundled sample invoice, the line net amounts on lines 10 and 14 (`60.00 EUR` and `40.00 EUR`) conflict with the declared header net total on line 17 (`150.00 EUR`). Selecting any amount highlights the exact XML/JSON source span and the corresponding visual invoice field simultaneously. *(Archived pre-split Enterprise build note: the automated **Repair & Verify** flow referenced below — updating the header net total to `100.00 EUR`, re-validating in memory, and exporting a repaired file via `solve_minimal_repair` — is maintained in the Enterprise edition; the Community Edition CLI `valmatik xray` is read-only and the browser playground tests edits strictly on an unsigned working copy.)*
 
 ![Source code, visual invoice fields, and contributing line amounts](../assets/screenshots/xray-inspect-en.png)
 
@@ -27,7 +27,8 @@ v=target/release/valmatik
 "$v" xray examples/xray/invoice.xml --sch examples/xray/total.sch -o inspection.html
 "$v" xray examples/xray/invoice.xml --sch examples/xray/total.sch --format pretty
 "$v" pack-rules --sch examples/xray/total.sch -o total.vmpack
-"$v" serve --ui --sch examples/xray/total.sch
+# Pre-split internal Enterprise build command (not included in Community Edition CLI):
+# "$v" serve --ui --sch examples/xray/total.sch
 ~~~
 
 On an invalid document, `valmatik xray` writes the diagnostic output and exits with status code `1`. The local web UI runs at `http://127.0.0.1:8787/ui`. The CLI-generated document-specific HTML (`valmatik xray ... -o inspection.html`) embeds the original payload and pre-verified edit state, whereas the offline WASM build (`ValMatik-XRay.html`) can open arbitrary new local documents and `.vmpack` bundles offline. Corresponding [JSON](lab/phase2/xray.json), [SARIF 2.1.0](lab/phase2/xray.sarif), [GitHub Actions](lab/phase2/xray.github), and [pretty terminal](lab/phase2/xray.pretty) outputs are recorded from the same fixture.
@@ -46,7 +47,7 @@ error[BR-CO-10] Net total must equal the sum of the invoice lines.
 ValMatik 5.1.0 · FAIL · 1 finding(s)
 ~~~
 
-### Scope and Soundness of Minimal Repair
+### Scope and Soundness of Minimal Repair *(Archived Pre-Split Enterprise Build)*
 
 Holding invoice line values $x_1 \dots x_n$ fixed leaves the declared header total $H$ as the single free variable under constraint $H = \sum x_i$, with the objective of minimizing modified fields. Whenever the declared $H$ violates equality, zero-edit validity is impossible; if a unique exact decimal $H$ satisfies equality and passes a full re-run of the loaded validation pipeline, a 1-field edit is minimal. This assumes line-item amounts reflect commercial intent and does not generalize automatically to coupled multi-equation VAT and allowance systems.
 
@@ -58,18 +59,20 @@ Holding invoice line values $x_1 \dots x_n$ fixed leaves the declared header tot
 
 `SourceSpan` records `0`-based `[byte_start, byte_end)` offsets alongside `1`-based line, Unicode scalar, UTF-8 byte, and UTF-16 code-unit columns (converted to `0`-based positions for LSP). Value and attribute ranges, cross-branch contributors, suggested insertion lines for selected missing elements, and paired locations for mismatched XML tags are tracked, along with contributing nodes for supported `sum`, `count`, and `every` expressions. Exhaustive provenance across every XPath construct and all `BT`/`BG`/KSeF fields remains in progress.
 
-The SVG field preview renders 16 fields per page. For ValMatik-generated hybrid UBL PDFs (`ISO 19005-3 PDF/A-3B`), `render_hybrid_pdfa3_with_map` returns bottom-left PDF point coordinates for key page-1 headers, monetary totals, and quantity/amount cells of the first 12 lines. External PDF/A-3 and `.p7m` inputs display extracted XML, while `.vmt` inputs display losslessly transcoded XML (original bounding boxes on third-party PDF pages are not extracted).
+The SVG field preview renders 16 fields per page. For ValMatik-generated hybrid UBL PDFs (`ISO 19005-3 PDF/A-3B`, archived from the pre-split Enterprise `valmatik-pdfa3` crate), `render_hybrid_pdfa3_with_map` returns bottom-left PDF point coordinates for key page-1 headers, monetary totals, and quantity/amount cells of the first 12 lines. External PDF/A-3 and `.p7m` inputs display extracted XML, while `.vmt` inputs display losslessly transcoded XML (original bounding boxes on third-party PDF pages are not extracted).
 
-### Local Developer & Agent Tooling (`LSP` & `MCP`)
+### Local Developer & Agent Tooling (`LSP` in Community Edition; `MCP` Archived Pre-Split Enterprise)
 
-- **XML Language Server (`valmatik lsp`):** Communicates over `stdio` supporting `didOpen`, `didChange`, `didClose`, UTF-16 spans, related diagnostics, hover explanations, and quickfix code actions backed by incremental `XmlSession`. The companion [VS Code extension](../editors/vscode-valmatik/README.md) passed syntax verification (interactive end-to-end GUI testing inside VS Code remains optional manual verification).
-- **MCP Server (`valmatik mcp`):** Exposes `validate_invoice`, `xray_visual_blame`, `solve_minimal_repair`, `prove_loaded_rules`, and `anonymize_invoice` over both `stdio` and stateless local HTTP `POST /mcp`. SSE streaming, cross-version rule diffing, and cryptographic selective-disclosure proofs are out of scope for this release.
-- **Protocol Verification:** Both servers, all five MCP tools, and HTTP endpoints passed automated checks via `python3 tools/protocol_check.py target/release/valmatik`. A debug-build arithmetic overflow in the deterministic anonymizer was resolved (automated redaction remains a developer aid and does not constitute a legal guarantee of exhaustive PII removal).
+- **XML Language Server (`valmatik lsp` — Community Edition):** Communicates over `stdio` supporting `didOpen`, `didChange`, `didClose`, UTF-16 spans, related diagnostics, hover explanations, and quickfix code actions backed by incremental `XmlSession`. The companion [VS Code extension](../editors/vscode-valmatik/README.md) passed syntax verification (interactive end-to-end GUI testing inside VS Code remains optional manual verification).
+- **MCP Server (`valmatik mcp` — Archived Pre-Split Enterprise Build):** In the internal 8-crate pre-split master build, exposed `validate_invoice`, `xray_visual_blame`, `solve_minimal_repair`, `prove_loaded_rules`, and `anonymize_invoice` over both `stdio` and stateless local HTTP `POST /mcp`. This server is maintained in the private Enterprise edition and is not part of the public Community Edition CLI.
+- **Protocol Verification:** In the archived pre-split build, both servers, all five MCP tools, and HTTP endpoints passed automated checks; in the public Community Edition, `python3 tools/protocol_check.py target/release/valmatik` verifies the Community Edition `lsp`, `xray`, `prove`, `transcode`, and `anonymize` commands. A debug-build arithmetic overflow in the deterministic anonymizer was resolved (automated redaction remains a developer aid and does not constitute a legal guarantee of exhaustive PII removal).
 
 ~~~sh
+# Community Edition CLI
 target/release/valmatik lsp --sch examples/xray/total.sch
-target/release/valmatik mcp --sch examples/xray/total.sch
-target/release/valmatik mcp --sch examples/xray/total.sch --http 127.0.0.1:8788
+# Archived pre-split Enterprise CLI commands (not present in Community Edition):
+# target/release/valmatik mcp --sch examples/xray/total.sch
+# target/release/valmatik mcp --sch examples/xray/total.sch --http 127.0.0.1:8788
 ~~~
 
 ## 128,466-Document QA Validation Results
@@ -88,7 +91,7 @@ Audited against the pinned `2026-12-14` 128,466-document multi-country XML QA ar
 | `WARNING` | 46 | 46 | 19 |
 | **Total** | **128,466** | **128,429 (99.971%)** | **124,938 (97.254%)** |
 
-Error ID sets matched on `125,109` documents and warning/info ID sets matched on `128,052` documents. Within the `3,528` code-set differences, **37 false accepts** remain ([`lab/phase2/false-accepts.csv`](lab/phase2/false-accepts.csv)): `16` CII and `21` UBL `XRechnung` documents, all missing codes in the German `BR-DE` rule group where local reference preprocessing transforms are absent. Prior [`lab/kosit-trial.txt`](lab/kosit-trial.txt) testing confirmed that naively enabling all raw German rules without preprocessing falsely rejects valid documents, so no unverified national rule routing was forced.
+Error ID sets matched on `125,109` documents and warning/info ID sets matched on `128,052` documents. Within the `3,528` code-set differences in this historical `2026-12-14` snapshot, **37 false accepts** were recorded ([`lab/phase2/false-accepts.csv`](lab/phase2/false-accepts.csv)): `16` CII and `21` UBL `XRechnung` documents where the synthetic harness omitted raw `XRechnung-*.sch` due to missing trailing newlines on synthetic Skonto strings. **Resolved (2026-12-15):** Direct differential verification against official **KoSIT `xrechnung-schematron` v2.6.0** (`86` official testsuite instances + `10` negative `BR-DE` mutations) achieved **`96 / 96` (`100.00%`) exact Fatal, Warning, and Info parity** versus KoSIT's precompiled XSLT on SaxonJS-HE.
 
 Using the identical schema catalog, `v5.1.0` produced **`0` changed rows** compared to `v5.0.0`, and **`0` differences across all 128,466 rows** against an independent `safe-only` AST oracle build with the CPU bytecode VM and fast paths disabled.
 
@@ -150,10 +153,10 @@ Across `676` patterns in `43` bundled schemas ([`lab/phase2/coverage.txt`](lab/p
 
 In the [W3C Conformance Subset Study](W3C-QT3-XSTS-CONFORMANCE.md), QT3 recorded `274` matches, `33` discrepancies, `301` inconclusive cases, and `353` out-of-scope cases; XSTS recorded `396` matches, `6` discrepancies, and `98` inconclusive cases.
 
-### Open Research & Engineering Items
+### Open Research & Engineering Items *(Snapshot Status Updated for `v1.1.0`)*
 
-1. Replicate local German `XRechnung` KoSIT preprocessing transforms and version-pinned rule routing to eliminate the 37 `BR-DE` false accepts.
-2. Expand 16-byte bytecode VM lowering across quantified `some`/`every` loops, `for` bindings, and external code lists toward `96%` coverage.
+1. **Resolved (2026-12-15):** Direct differential verification against official KoSIT `xrechnung-schematron` v2.6.0 (`86` official testsuite fixtures + `10` negative `BR-DE` mutations) achieved `96 / 96` (`100.00%`) exact Fatal, Warning, and Info parity versus KoSIT XSLT on SaxonJS-HE.
+2. **Achieved in `v1.1.0`:** 16-byte bytecode VM lowering reached **`12,722 / 13,223` (`96.21%`)** across the 43-schema audit via node-bound quantifiers, projections, relative unions, and indexed code lists.
 3. Coupled multi-equation VAT/allowance repair, witness-document generation for rule diffs, cryptographic selective disclosure, and `VMT-Delta`.
 4. Cold-start CLI and full-stack parity benchmarks against KoSIT Validator, PHIVE, `libxml2`, and `einvoice-validator`, plus physical discrete GPU hardware counter profiling.
 

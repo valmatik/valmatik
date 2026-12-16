@@ -4,6 +4,10 @@ All notable changes to the ValMatik Open-Core Community Edition are documented i
 
 ## [Unreleased]
 
+- Reconciled public documentation for `v1.1.0`: renamed `docs/AUTONOMOUS-FRONTIER-RND-REPORT.md` to `docs/PHASE2-VERIFICATION-REPORT.md` with updated KoSIT `BR-DE` `96/96` resolution and Community vs. archived pre-split Enterprise scope notes, aligned `README.md`, `docs/VALIDATOR_COMPARISON.md`, and `docs/W3C-QT3-XSTS-CONFORMANCE.md` to `1.1.0`, added `v1.1.0` prebuilt binary download links, clarified pure-Rust `#![forbid(unsafe_code)]` RFC 1950/1951 Zlib/DEFLATE (`flate.rs`) and targeted `QT3` `fn:matches` edge cases, and simplified `AGENTS.md` contributor guidance.
+- Added reproducible supplemental JVM tuning control runs (`-Xmx96m`, `-Xmx128m`, and default heap with `5,500`-document C2 warmup) for `Saxon-HE 13.1 + SchXslt2 1.11.4` (`22/22` parity, zero OOM) in `bench/competitors/README.md` and `README.md`.
+- Updated `web/seo.js` landing metadata title and `web/test/browser.js` to verify immediate splash-free `/` landing alongside opt-in `/?intro=1` and `/#intro` intro playback.
+
 - Add a reproducible `v1.1.0` single-core and multi-core (`1T`, `8T`, `16T`) XSLT 3.0 competitor benchmark suite (`bench/competitors/bench_v110.py`, `BenchMulti.java`, `bench_multi.mjs`, `crates/valmatik/examples/bench_v110.rs`) comparing ValMatik against `Saxon-HE 13.1 + SchXslt2 1.11.4` (XSLT 3.0), `Saxon-HE 13.1 + SchXslt 1.10.1` (XSLT 2.0), `SaxonJS 2.7.0`, and `SaxonJS-HE 3.0.0-beta2` (XSLT 3.0 SEF) with `22/22` exact fatal/warning/info parity, offline CI verification, and refreshed dark/light SVG charts.
 
 - Use high-contrast white text on primary emerald buttons, add a theme-matched cover overlay for the launch film player, fix contact form vertical stretching with uniform 46px submit buttons and scroll-driven card reveals, and align X-Ray modal toolbar, titlebar, and split pane header heights across desktop and mobile viewports.

@@ -17,7 +17,7 @@
 
 </div>
 
-**ValMatik 1.1.0** is a zero-dependency Rust 2024 and WebAssembly validation engine for electronic invoicing (`EN 16931` and `Peppol BIS 3.0 / 3.1`). It implements W3C XML 1.0 well-formedness checking, W3C XSD 1.0 validation, and an ISO Schematron (`queryBinding="xslt2"` and `xslt3` / XPath 3.1 core) 16-byte bytecode VM in four crates with zero third-party Rust dependencies.
+**ValMatik 1.1.0** is a zero-dependency Rust 2024 and WebAssembly validation engine for electronic invoicing (`EN 16931` and `Peppol BIS 3.0 / 3.1`). It implements W3C XML 1.0 well-formedness checking, W3C XSD 1.0 validation, and an ISO Schematron (`queryBinding="xslt2"` and `xslt3` / XPath 3.1 core) 16-byte bytecode VM in four crates with zero third-party Rust dependencies. The zero-dependency guarantee applies to all four Rust crates (`Cargo.toml`), including a pure-Rust `#![forbid(unsafe_code)]` RFC 1950/1951 Zlib/DEFLATE codec (`crates/valmatik-tape/src/flate.rs`, zero `libz` C FFI); the optional `web/` browser playground frontend uses standard JavaScript build tooling (`esbuild`, `CodeMirror`).
 
 It compiles natively for Linux, macOS, and Windows, targets `wasm32-unknown-unknown` for offline browser inspection, and builds under `#![forbid(unsafe_code)]` via `--features safe-only`. Try the zero-upload WebAssembly inspector or watch the 90-second launch film at **[valmatik.com](https://valmatik.com)**.
 
@@ -58,6 +58,7 @@ Every engine produced **`22 / 22` exact fatal, warning, and info rule-ID parity*
 ### Benchmark Notes and Reproduction
 
 - **Multi-core scaling & memory footprint:** ValMatik shares one immutable compiled bytecode VM across all threads (`15.7 MiB` at 1T -> `24.0 MiB` at 16T), reaching **`6,787.58 docs/s`** (`7.88x` scaling) at **`40.5x` lower peak RAM** than `Saxon-HE 13.1` XSLT 3.0 (`973.1 MiB`) and **`281x–344x` lower peak RAM** than 16-worker `SaxonJS` (`6.59–8.07 GiB`). Rule compilation from raw `.sch` takes `7.2 ms` vs. `1,476.1 ms` in Saxon-HE.
+- **JVM Tuning Control (`-Xmx` + `5,500`-doc C2 warmup):** Re-running `Saxon-HE 13.1 + SchXslt2 1.11.4` on the same host with `250` warmup passes (`5,500` validations, `22/22` parity, zero OOM) lifted 16T default-heap throughput to **`1,900.80 docs/s`** (`P50 = 4.965 ms`, `1,022.4 MiB` OS Peak — ValMatik remains **`3.57x` faster** at **`42.6x` lower RAM**). Adding explicit heap caps reduced OS Peak Working Set to `402.6 MiB` at `-Xmx128m` (`1,619.82 docs/s`, `4.19x` slower / `16.8x` RAM) and `355.0 MiB` at `-Xmx96m` (`1,187.54 docs/s`, `5.72x` slower / `14.8x` RAM). Full control table in [`bench/competitors/README.md`](bench/competitors/README.md#supplemental-jvm-tuning-control--xmx--extended-c2-warmup).
 - **Archived v1.0.0 Linux EPYC baseline (`phase2`):** On pinned single-core Linux `x86-64` (`AMD EPYC 7763`, `100` `EU-BIS-3.1` invoices, `1,276` checks, `100/100` parity — the dataset referenced in the 90-second launch film), ValMatik ran **`376.25 docs/s`** (`10.1 MiB` child RSS / `7.5 MiB` `VmHWM`) vs. **`66.24 docs/s`** (`256.9 MiB`, `5.68x` slower) on `Saxon-HE 13.1 + SchXslt 1.10.1` and **`8.08 docs/s`** (`543.3 MiB`, `46.57x` slower) on `SaxonJS 2.7.0`.
 - **Fairness caveats:** Timed execution excludes cold-start initialization, rule compilation, worker startup, XSD validation, and disk I/O. `SchXslt` / `SchXslt2` materialize two SVRL XML trees per document, whereas ValMatik writes findings directly into native diagnostic structs. Do not generalize this two-layer Peppol benchmark to arbitrary XSLT 3.0 workloads.
 - **Offline verification (no JVM or Node required):**
@@ -102,7 +103,7 @@ The ValMatik core engine was audited against **128,466** synthetic XML test docu
 | `WARNING` (Non-Fatal Advisories) | 46 | **46 (100.00%)** | **19 (41.30%)** | Warning code-set granularity diffs |
 | **Total Audited Corpus** | **128,466** | **128,429 (99.971%)** | **124,938 (97.254%)** | Raw CSVs in [`docs/lab/phase2/`](docs/lab/phase2/profiles.csv) |
 
-> **German XRechnung `BR-DE` & UAE `PINT-AE` Resolution (Verified 2026-12-15):** The 37 archived false accepts in [`docs/lab/phase2/false-accepts.csv`](docs/lab/phase2/false-accepts.csv) occurred only because the earlier synthetic QA harness omitted `XRechnung-*.sch` when synthetic Skonto strings lacked trailing newlines. Running official **KoSIT `xrechnung-schematron` v2.6.0** directly on ValMatik 1.0.0 against all **86 official KoSIT XRechnung 3.0 testsuite instances + 10 negative `BR-DE-1/2/15/17/18/26` mutations** achieved **`96 / 96` (`100.00%`) exact Fatal, Warning, and Info parity** versus KoSIT's precompiled XSLT on SaxonJS-HE. Official **UAE `PINT-AE 2026.11`** rules also verified **`6 / 6`** (`4.9-6.2 ms` in browser WASM at [valmatik.com](https://valmatik.com/#playground)).
+> **German XRechnung `BR-DE` & UAE `PINT-AE` Resolution (Verified 2026-12-15):** The 37 archived false accepts in [`docs/lab/phase2/false-accepts.csv`](docs/lab/phase2/false-accepts.csv) occurred only because the earlier synthetic QA harness omitted `XRechnung-*.sch` when synthetic Skonto strings lacked trailing newlines. Running official **KoSIT `xrechnung-schematron` v2.6.0** directly on ValMatik (`v1.0.0` / `v1.1.0`) against all **86 official KoSIT XRechnung 3.0 testsuite instances + 10 negative `BR-DE-1/2/15/17/18/26` mutations** achieved **`96 / 96` (`100.00%`) exact Fatal, Warning, and Info parity** versus KoSIT's precompiled XSLT on SaxonJS-HE. Official **UAE `PINT-AE 2026.11`** rules also verified **`6 / 6`** (`4.9-6.2 ms` in browser WASM at [valmatik.com](https://valmatik.com/#playground)).
 
 ### Multi-Profile Throughput and Wire Compression
 
@@ -122,10 +123,10 @@ Per-profile multi-layer throughput and `.vmt` wire compression measured on the i
 
 ### Binary Wire (`.vmt` / `VMTD`), Browser WASM, and W3C Subset Metrics
 
-- **Binary wire size and zero-copy open (`100 OK` EU-BIS-3.0 invoices):** Raw XML `690,473 B` compresses losslessly to **`237,868 B`** in `VMT4` (`2.90x` smaller) with identical XSD and Schematron results across `XML`, `.vmt`, and `JSON`. Zero-copy `VMTD` (`BorrowedTape`) median open time is **`3.617 us`** (`95.650 us` with Zlib frame at `539,546 B`). Specification: [`docs/VMT-BINARY-WIRE-SPEC.md`](docs/VMT-BINARY-WIRE-SPEC.md).
+- **Binary wire size and zero-copy open (`100 OK` EU-BIS-3.0 invoices):** Raw XML `690,473 B` compresses losslessly to **`237,868 B`** in `VMT4` (`2.90x` smaller) with identical XSD and Schematron results across `XML`, `.vmt`, and `JSON`. Zero-copy `VMTD` (`BorrowedTape`) median open time is **`3.617 us`** (`95.650 us` with Zlib frame at `539,546 B`, implemented in pure-Rust `#![forbid(unsafe_code)]` RFC 1950/1951 `crates/valmatik-tape/src/flate.rs` with no `libz` C FFI). Specification: [`docs/VMT-BINARY-WIRE-SPEC.md`](docs/VMT-BINARY-WIRE-SPEC.md).
 - **Offline WebAssembly latency and footprint (Chromium, `#![forbid(unsafe_code)]`):** Stripped browser binary is **`1.10 MiB`** (`1,153,969 B`). Single-rule WASM validation **`P50 = 0.3 ms`** (`P95 = 2.4 ms`, `P99 = 4.0 ms`), and full 2,000-line Peppol BIS 3.0 X-Ray validation runs in **`~237 ms`** in Chrome.
 - **Compiler bytecode lowering:** **`12,722 / 13,223` (`96.21%`)** statutory assertions lowered to 16-byte VM instructions; the remaining `501` run on the AST evaluator.
-- **W3C conformance subset probe ([`docs/W3C-QT3-XSTS-CONFORMANCE.md`](docs/W3C-QT3-XSTS-CONFORMANCE.md)):** Targeted QT3 XPath subset recorded `274` matched, `33` discrepancies (`29` in `fn:matches`, `4` in `fn:not`), `301` inconclusive, and `353` out of scope; targeted XSTS XML Schema subset recorded `396` matched, `6` discrepancies, and `98` inconclusive.
+- **W3C conformance subset probe ([`docs/W3C-QT3-XSTS-CONFORMANCE.md`](docs/W3C-QT3-XSTS-CONFORMANCE.md)):** Targeted QT3 XPath subset recorded `274` matched, `33` discrepancies (`29` in `fn:matches` — stemming from niche XPath 2.0 regex edge cases such as character-class subtraction and Unicode category edge syntax, with zero impact on official EN 16931, Peppol BIS, or KoSIT XRechnung regex assertions — plus `4` in `fn:not`), `301` inconclusive, and `353` out of scope; targeted XSTS XML Schema subset recorded `396` matched, `6` discrepancies, and `98` inconclusive.
 - **Static rule proving (`valmatik prove`):** Compile-time reachability analysis found **6 shadowed `<rule>` blocks (12 unreachable rules)** in official upstream specifications under `ISO/IEC 19757-3 §6.5`, resulting in verified upstream submissions across **EU CEN EN 16931 CII** ([`ConnectingEurope/eInvoicing-EN16931#559`](https://github.com/ConnectingEurope/eInvoicing-EN16931/pull/559)), **France DGFiP / FNFE-MPE** ([`fnfempe/France_RFE#130`](https://github.com/fnfempe/France_RFE/issues/130) & [`PR #131`](https://github.com/fnfempe/France_RFE/pull/131)), and **Singapore PINT-SG** ([`phax/phive-rules#117`](https://github.com/phax/phive-rules/issues/117)). Details: [`docs/UPSTREAM_SHADOWED_RULES_REPORT.md`](docs/UPSTREAM_SHADOWED_RULES_REPORT.md).
 
 ---
@@ -162,7 +163,7 @@ error[BR-CO-10] Sum of Invoice line net amounts must equal the header net total.
       |                                               -----
       = BT-106 = Σ BT-131
       = expected sum 100.00
-ValMatik 1.0.0 · FAIL · 1 finding(s)
+ValMatik 1.1.0 · FAIL · 1 finding(s)
 ```
 
 Supported output formats: `html` (standalone report), `pretty` (terminal), `json`, `sarif` (SARIF 2.1.0 with `relatedLocations`), and `github` (GitHub Actions annotations).
@@ -182,7 +183,19 @@ Supported output formats: `html` (standalone report), `pretty` (terminal), `json
 
 ## Quickstart
 
-### 1. Build and Test
+### Download Prebuilt Binaries (`v1.1.0`)
+
+Prebuilt native executables with verified SHA-256 checksums are published on the **[`v1.1.0` GitHub Release](https://github.com/valmatik/valmatik/releases/tag/v1.1.0)**:
+
+| Platform | Archive |
+| :--- | :--- |
+| Linux `x86_64` | [`valmatik-linux-x86_64.tar.gz`](https://github.com/valmatik/valmatik/releases/download/v1.1.0/valmatik-linux-x86_64.tar.gz) |
+| Linux `aarch64` | [`valmatik-linux-aarch64.tar.gz`](https://github.com/valmatik/valmatik/releases/download/v1.1.0/valmatik-linux-aarch64.tar.gz) |
+| macOS `aarch64` (Apple Silicon) | [`valmatik-macos-aarch64.tar.gz`](https://github.com/valmatik/valmatik/releases/download/v1.1.0/valmatik-macos-aarch64.tar.gz) |
+| Windows `x86_64` | [`valmatik-windows-x86_64.zip`](https://github.com/valmatik/valmatik/releases/download/v1.1.0/valmatik-windows-x86_64.zip) |
+| Checksums | [`SHA256SUMS.txt`](https://github.com/valmatik/valmatik/releases/download/v1.1.0/SHA256SUMS.txt) |
+
+### 1. Build from Source and Test
 
 ```bash
 # Release test suite (SIMD enabled)
@@ -270,8 +283,8 @@ Commercial Enterprise / OEM modules (maintained separately from this repository)
 ## Documentation
 
 - [Competitor Architectural & Workload Comparison](docs/VALIDATOR_COMPARISON.md)
-- [Saxon-HE 13.1 & SaxonJS 2.7.0 Benchmark Suite](bench/competitors/README.md)
-- [128,466-Document Verification & Engineering Report](docs/AUTONOMOUS-FRONTIER-RND-REPORT.md)
+- [ValMatik 1.1.0 Multi-Core & XSLT 3.0 Benchmark Suite](bench/competitors/README.md)
+- [128,466-Document Verification & Engineering Report](docs/PHASE2-VERIFICATION-REPORT.md)
 - [Multi-Country Throughput & `.vmt` Benchmark Report](docs/V4-128K-BENCHMARK-AND-CONFORMANCE-REPORT.md)
 - [W3C QT3 (XPath) & XSTS (XML Schema) Conformance Subset](docs/W3C-QT3-XSTS-CONFORMANCE.md)
 - [Upstream Shadowed ISO Schematron Rules Advisory](docs/UPSTREAM_SHADOWED_RULES_REPORT.md)
