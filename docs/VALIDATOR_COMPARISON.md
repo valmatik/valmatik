@@ -1,24 +1,31 @@
-# ValMatik 1.0.0: Architectural and Benchmark Comparison vs. Competing Validators
+# ValMatik 1.1.0: Architectural and Benchmark Comparison vs. Competing Validators
 
-**Verified:** 2026-12-15 | **Author:** Can Matik | **License:** `Apache-2.0 OR MIT`
+**Verified:** 2026-12-16 | **Author:** Can Matik | **License:** `Apache-2.0 OR MIT`
 
-Workload discipline matters in XML benchmarking. XSD-only parsers (`Apache Xerces`, `libxml2`), XSLT/XPath runtimes (`Saxon-HE`, `SaxonJS`), and full multi-layer e-invoicing validators (`ValMatik`, `PHIVE`, `KoSIT Validator`) cover different parts of the compliance stack. This document separates those layers and pairs measured single-core benchmark numbers with architectural trade-offs.
+Workload discipline matters in XML benchmarking. XSD-only parsers (`Apache Xerces`, `libxml2`), XSLT/XPath runtimes (`Saxon-HE`, `SaxonJS`, `SaxonJS-HE`), and full multi-layer e-invoicing validators (`ValMatik`, `PHIVE`, `KoSIT Validator`) cover different parts of the compliance stack. This document separates those layers and pairs measured single-core and multi-core XSLT 3.0 benchmark numbers with architectural trade-offs.
 
 ---
 
-## 1. Live Measured Single-Core Benchmark (EU Peppol BIS 3.1, 1,276 Checks)
+## 1. Live Measured Multi-Core & Single-Core XSLT 3.0 Benchmark (`v1.1.0`, 1,141 Checks)
 
-Measured on Linux `x86-64` (`AMD EPYC 7763`, pinned to logical CPU 1 via `taskset`), `100` warmup runs + `1,000` timed validations across `100` interleaved `EU-BIS-3.1` invoices (`50 OK + 50 MULTI`, `674,676 bytes`, `982` CEN EN 16931 + `294` Peppol UBL Schematron assertions). All engines achieved **100 / 100 exact decision and error-ID set parity** (`147` unique per-document error IDs, `0` warnings).
+Measured on `AMD Ryzen 7 9700X` (8 physical cores / 16 threads, Windows 11 `x86-64`, `rustc 1.100.1`, `OpenJDK 17.0.21.1`, `Node.js 24.23.0`) across the 22 public in-repo UBL fixtures (`229,684 bytes`) against `CEN-EN16931-UBL.sch` + `PEPPOL-EN16931-UBL-2026-05.sch` (`1,141` checks) using current XSLT 3.0 transpilers (`SchXslt2 1.11.4`, plus `SchXslt 1.10.1` XSLT 2.0 for reference). All 15 runs achieved **`22 / 22` exact fatal, warning, and info rule-ID parity**.
 
-| Validation Pipeline | Runtime | P50 (ms) | P95 (ms) | P99 (ms) | Throughput | Bandwidth | Peak RSS (`wait4`) |
+| Validation Pipeline | XSLT | Threads | Compile (ms) | P50 (ms) | P99 (ms) | Throughput | Peak RAM |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
-| **ValMatik 1.0.0** | Native Rust 2024 (0 deps) | **2.253** | **4.560** | **9.465** | **376.25 docs/s** | **2.421 MiB/s** | **10,368 KiB (~10.1 MiB)** |
-| **Saxon-HE 13.1 + SchXslt 1.10.1** | OpenJDK 21 | 10.178 | 33.898 | 51.678 | 66.24 docs/s | 0.426 MiB/s | 263,084 KiB (~256.9 MiB) |
-| **SaxonJS 2.7.0 + SchXslt 1.10.1** | Node.js 24.24 (SEF) | 119.774 | 166.766 | 228.118 | 8.08 docs/s | 0.052 MiB/s | 556,316 KiB (~543.3 MiB) |
+| **ValMatik 1.1.0** (Pure Rust 2024, 96.21% VM) | Native | **1T** | **7.2** | **0.744** | **6.556** | **861.74 docs/s** | **15.7 MiB** |
+| **ValMatik 1.1.0** (Pure Rust 2024, 96.21% VM) | Native | **8T** | **7.3** | **1.002** | **8.229** | **5,516.72 docs/s** | **20.5 MiB** |
+| **ValMatik 1.1.0** (Pure Rust 2024, 96.21% VM) | Native | **16T** | **7.1** | **1.608** | **13.060** | **6,787.58 docs/s** | **24.0 MiB** |
+| **Saxon-HE 13.1 + SchXslt2 1.11.4** (OpenJDK 17) | XSLT 3.0 | 1T | 1,476.1 | 1.668 | 13.642 | 394.97 docs/s | 621.6 MiB |
+| **Saxon-HE 13.1 + SchXslt2 1.11.4** (OpenJDK 17) | XSLT 3.0 | 8T | 1,551.9 | 3.527 | 39.626 | 1,403.76 docs/s | 701.7 MiB |
+| **Saxon-HE 13.1 + SchXslt2 1.11.4** (OpenJDK 17) | XSLT 3.0 | 16T | 1,523.3 | 6.172 | 76.544 | 1,388.66 docs/s | 973.1 MiB |
+| **Saxon-HE 13.1 + SchXslt 1.10.1** (OpenJDK 17) | XSLT 2.0 | 16T | 1,111.5 | 5.981 | 88.785 | 1,316.04 docs/s | 753.9 MiB |
+| **SaxonJS 2.7.0 + SchXslt2 1.11.4** (Node.js 24) | XSLT 3.0 SEF | 16T | 152.9 | 267.157 | 1,369.087 | 48.66 docs/s | 6,747.8 MiB |
+| **SaxonJS-HE 3.0.0-beta2 + SchXslt2 1.11.4** (Node.js 24) | XSLT 3.0 SEF | 16T | 123.2 | 955.181 | 2,700.301 | 15.19 docs/s | 8,267.6 MiB |
 
-- **Speed ratio:** ValMatik 1.0.0 runs at **5.68x** the throughput of Saxon-HE 13.1 and **46.57x** the throughput of SaxonJS 2.7.0 on this workload.
-- **Memory ratio:** Child peak RSS is **25.4x lower** than Saxon-HE 13.1 and **53.7x lower** than SaxonJS 2.7.0 (native Rust `VmHWM` is `7,704 KiB`).
-- **Scope note:** Cold start, XSD, and disk I/O are excluded from timed loops. `SchXslt 1.10.1` outputs two SVRL XML trees per document, whereas ValMatik populates native violation structs. Verify offline with `python3 bench/competitors/phase2.py --verify --out bench/competitors/data/phase2`.
+- **Speed & scaling ratio:** ValMatik 1.1.0 scales **`7.88x`** across 16 threads (`6,787.58 docs/s`), running **`4.89x`** faster than `Saxon-HE 13.1 + SchXslt2 1.11.4` (XSLT 3.0), **`139.5x`** faster than `SaxonJS 2.7.0` (XSLT 3.0 SEF), and **`446.8x`** faster than `SaxonJS-HE 3.0.0-beta2` (XSLT 3.0 SEF).
+- **Memory ratio:** Sharing one immutable compiled rule graph keeps ValMatik at **`24.0 MiB`** across 16 threads — **`40.5x` lower** than `Saxon-HE 13.1` (`973.1 MiB`) and **`281x–344x` lower** than 16-worker `SaxonJS` (`6.59–8.07 GiB`).
+- **Archived Linux EPYC single-core baseline (`phase2`):** On pinned single-core `AMD EPYC 7763` across `100` `EU-BIS-3.1` invoices (`1,276` checks, `100/100` parity), ValMatik ran `376.25 docs/s` (`10.1 MiB` child RSS) vs. `66.24 docs/s` (`256.9 MiB`, `5.68x` slower) on `Saxon-HE 13.1 + SchXslt 1.10.1` and `8.08 docs/s` (`543.3 MiB`, `46.57x` slower) on `SaxonJS 2.7.0`.
+- **Offline verification:** `python3 bench/competitors/bench_v110.py --verify --out bench/competitors/data/v110` and `python3 bench/competitors/phase2.py --verify --out bench/competitors/data/phase2`.
 
 ---
 

@@ -40,7 +40,10 @@ function initThemeController(onThemeChange) {
     const logo = document.querySelector('img#brand-logo');
     if (logo) logo.src = isDark ? '/assets/logo-dark.svg' : '/assets/logo-light.svg';
     if (benchChart) {
-      benchChart.src = isDark ? '/assets/saxon-benchmark-dark.svg' : '/assets/saxon-benchmark-light.svg';
+      const target = isDark
+        ? benchChart.getAttribute('data-dark-src') || '/assets/saxon-benchmark-dark.svg?v=1.1.0'
+        : benchChart.getAttribute('data-light-src') || '/assets/saxon-benchmark-light.svg?v=1.1.0';
+      benchChart.src = target;
     }
     if (toggleBtn) {
       toggleBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');

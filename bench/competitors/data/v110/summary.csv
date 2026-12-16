@@ -1,0 +1,16 @@
+key,engine,xslt_version,threads,p50_ms,p95_ms,p99_ms,docs_s,mib_s,peak_mib,compile_ms,exact_parity
+valmatik_1t,ValMatik 1.1.0,Native,1,0.744,2.003,6.556,861.74,8.58,15.7,7.16,22
+valmatik_8t,ValMatik 1.1.0,Native,8,1.002,2.983,8.229,5516.72,54.927,20.5,7.32,22
+valmatik_16t,ValMatik 1.1.0,Native,16,1.608,4.946,13.06,6787.58,67.581,24.0,7.05,22
+saxon_he_sx2_1t,Saxon-HE 13.1 + SchXslt2 1.11.4,XSLT 3.0,1,1.668,8.159,13.642,394.97,3.933,621.6,1476.08,22
+saxon_he_sx2_8t,Saxon-HE 13.1 + SchXslt2 1.11.4,XSLT 3.0,8,3.527,17.784,39.626,1403.76,13.977,701.7,1551.94,22
+saxon_he_sx2_16t,Saxon-HE 13.1 + SchXslt2 1.11.4,XSLT 3.0,16,6.172,49.773,76.544,1388.66,13.826,973.1,1523.3,22
+saxon_he_sx1_1t,Saxon-HE 13.1 + SchXslt 1.10.1,XSLT 2.0,1,1.648,6.408,14.284,400.65,3.989,491.3,1096.5,22
+saxon_he_sx1_8t,Saxon-HE 13.1 + SchXslt 1.10.1,XSLT 2.0,8,3.678,15.027,38.027,1384.16,13.781,780.1,1053.71,22
+saxon_he_sx1_16t,Saxon-HE 13.1 + SchXslt 1.10.1,XSLT 2.0,16,5.981,44.209,88.785,1316.04,13.103,753.9,1111.5,22
+saxonjs_he3_sx2_1t,SaxonJS-HE 3.0.0-beta2 + SchXslt2 1.11.4,XSLT 3.0,1,193.344,381.727,458.288,4.68,0.047,918.6,197.58,22
+saxonjs_he3_sx2_8t,SaxonJS-HE 3.0.0-beta2 + SchXslt2 1.11.4,XSLT 3.0,8,466.555,659.54,1070.156,16,0.159,4864.0,111.46,22
+saxonjs_he3_sx2_16t,SaxonJS-HE 3.0.0-beta2 + SchXslt2 1.11.4,XSLT 3.0,16,955.181,1783.196,2700.301,15.19,0.151,8267.6,123.15,22
+saxonjs_27_sx2_1t,SaxonJS 2.7.0 + SchXslt2 1.11.4,XSLT 3.0,1,64.348,137.02,383.112,11.89,0.118,594.8,229.39,22
+saxonjs_27_sx2_8t,SaxonJS 2.7.0 + SchXslt2 1.11.4,XSLT 3.0,8,151.142,298.464,742.402,42.93,0.427,3560.6,143.62,22
+saxonjs_27_sx2_16t,SaxonJS 2.7.0 + SchXslt2 1.11.4,XSLT 3.0,16,267.157,553.731,1369.087,48.66,0.485,6747.8,152.91,22

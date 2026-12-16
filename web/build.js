@@ -29,6 +29,9 @@ for (const chart of ["kani", "lean"]) {
 for (const file of ["proofs.js", "proofs.css"]) {
   copyFileSync(file, path("assets/" + file));
 }
+for (const svg of ["saxon-benchmark-dark.svg", "saxon-benchmark-light.svg"]) {
+  copyFileSync("../assets/charts/" + svg, path("assets/" + svg));
+}
 const catalog = JSON.parse(read("../crates/valmatik/src/ui_manifest.json"));
 for (const { packId } of catalog.packs) {
   if (!existsSync(path("packs/" + packId + ".vmpack")))

@@ -4,7 +4,11 @@ All notable changes to the ValMatik Open-Core Community Edition are documented i
 
 ## [Unreleased]
 
-- Use high-contrast white text on the primary emerald hero button, add a theme-matched cover overlay for the launch film player, and align X-Ray modal toolbar, titlebar, and split pane header heights across desktop and mobile viewports.
+- Add a reproducible `v1.1.0` single-core and multi-core (`1T`, `8T`, `16T`) XSLT 3.0 competitor benchmark suite (`bench/competitors/bench_v110.py`, `BenchMulti.java`, `bench_multi.mjs`, `crates/valmatik/examples/bench_v110.rs`) comparing ValMatik against `Saxon-HE 13.1 + SchXslt2 1.11.4` (XSLT 3.0), `Saxon-HE 13.1 + SchXslt 1.10.1` (XSLT 2.0), `SaxonJS 2.7.0`, and `SaxonJS-HE 3.0.0-beta2` (XSLT 3.0 SEF) with `22/22` exact fatal/warning/info parity, offline CI verification, and refreshed dark/light SVG charts.
+
+- Use high-contrast white text on primary emerald buttons, add a theme-matched cover overlay for the launch film player, fix contact form vertical stretching with uniform 46px submit buttons and scroll-driven card reveals, and align X-Ray modal toolbar, titlebar, and split pane header heights across desktop and mobile viewports.
+
+- Align X-Ray modal toolbar controls, titlebar actions, and split pane headers to uniform pixel heights across desktop and mobile viewports.
 
 - Color the landing validation network with valid emerald and invalid crimson document clusters, pause it during the opening animation, and verify the two-color intro split in both themes.
 
