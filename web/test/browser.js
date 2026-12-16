@@ -74,15 +74,40 @@ async function audit(selector) {
 }
 try {
   if (existsSync(resolve(dir, 'assets/intro.js'))) {
-    // Plain "/" must never block first paint with a full-screen splash takeover.
-    const landing = await browser.newPage({ reducedMotion: 'no-preference' });
-    await landing.goto(url + '/');
-    await landing.locator('#pg-drop').waitFor({ state: 'visible' });
-    await landing.locator('#pg-launch').waitFor({ state: 'visible' });
-    assert.equal(await landing.locator('html.vm-intro-pending').count(), 0);
-    assert.equal(await landing.locator('html.vm-intro-loading').count(), 0);
-    assert.equal(await landing.locator('#vm-intro').isVisible(), false);
-    await landing.close();
+    // First visit to "/" plays the intro once, persists localStorage, and never replays on new tabs or reloads.
+    const firstCtx = await browser.newContext({ reducedMotion: 'no-preference' });
+    const firstVisit = await firstCtx.newPage();
+    await firstVisit.goto(url + '/');
+    await firstVisit.locator('.vm-intro-mark').waitFor();
+    await firstVisit.locator('html.vm-intro-pending').waitFor();
+    assert.equal(await firstVisit.evaluate(() => localStorage.getItem('valmatik-intro-seen')), '1');
+    await firstVisit.getByRole('button', { name: 'Skip intro' }).click();
+    await firstVisit.locator('#vm-intro').waitFor({ state: 'hidden' });
+    await firstVisit.locator('#pg-drop').waitFor({ state: 'visible' });
+
+    const secondTab = await firstCtx.newPage();
+    await secondTab.goto(url + '/');
+    await secondTab.locator('#pg-drop').waitFor({ state: 'visible' });
+    await secondTab.locator('#pg-launch').waitFor({ state: 'visible' });
+    assert.equal(await secondTab.locator('html.vm-intro-pending').count(), 0);
+    assert.equal(await secondTab.locator('html.vm-intro-loading').count(), 0);
+    assert.equal(await secondTab.locator('#vm-intro').isVisible(), false);
+    await firstCtx.close();
+
+    // Deep links and reduced-motion visitors never trigger the automatic first-visit splash.
+    const deep = await browser.newPage({ reducedMotion: 'no-preference' });
+    await deep.goto(url + '/#benchmarks');
+    await deep.locator('#pg-drop').waitFor({ state: 'visible' });
+    assert.equal(await deep.locator('html.vm-intro-pending').count(), 0);
+    assert.equal(await deep.locator('#vm-intro').isVisible(), false);
+    await deep.close();
+
+    const reduced = await browser.newPage({ reducedMotion: 'reduce' });
+    await reduced.goto(url + '/');
+    await reduced.locator('#pg-drop').waitFor({ state: 'visible' });
+    assert.equal(await reduced.locator('html.vm-intro-pending').count(), 0);
+    assert.equal(await reduced.locator('#vm-intro').isVisible(), false);
+    await reduced.close();
 
     // Opt-in intro replay works cleanly via /?intro=1 and /#intro, and strips the trigger URL on dismiss.
     const intro = await browser.newPage({ reducedMotion: 'no-preference' });
@@ -262,6 +287,7 @@ try {
   assert.equal(await bulk.locator('#pg-files button').count(),25);
   await bulk.close();
   const retry = await browser.newPage();
+  await retry.addInitScript(() => localStorage.setItem('valmatik-intro-seen', '1'));
   retry.setDefaultTimeout(7000);
   let attempts = 0;
   await retry.route('**/wasm/valmatik.wasm*', (route) => {
