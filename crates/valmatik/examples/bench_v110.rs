@@ -19,8 +19,18 @@ fn usage() -> ! {
     std::process::exit(2);
 }
 
+fn ranks(n: usize) -> [usize; 3] {
+    [50, 95, 99].map(|pct| (n * pct).div_ceil(100).saturating_sub(1))
+}
+
 fn main() -> Result<(), String> {
     let args: Vec<String> = std::env::args().skip(1).collect();
+    if args.first().is_some_and(|arg| arg == "--ranks") {
+        for n in &args[1..] {
+            println!("{:?}", ranks(n.parse().map_err(|_| "invalid count")?));
+        }
+        return Ok(());
+    }
     if args.len() < 6 {
         usage();
     }
@@ -177,9 +187,7 @@ fn main() -> Result<(), String> {
     let total_bytes = (timed_total / n_docs) * corpus_bytes;
     let wall_sec = wall_begin.elapsed().as_secs_f64();
     nanos.sort_unstable();
-    let p50 = nanos[(nanos.len() / 2).saturating_sub(1)] as f64 / 1e6;
-    let p95 = nanos[(nanos.len() * 95 / 100).saturating_sub(1)] as f64 / 1e6;
-    let p99 = nanos[(nanos.len() * 99 / 100).saturating_sub(1)] as f64 / 1e6;
+    let [p50, p95, p99] = ranks(nanos.len()).map(|i| nanos[i] as f64 / 1e6);
     let docs_s = timed_total as f64 / wall_sec;
     let mib_s = (total_bytes as f64 / 1048576.0) / wall_sec;
 

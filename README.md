@@ -29,7 +29,7 @@ It compiles natively for Linux, macOS, and Windows, targets `wasm32-unknown-unkn
 
 ## Benchmarks: ValMatik 1.1.0 vs. XSLT 3.0 (Multi-Core and Single-Core)
 
-Measured on **`AMD Ryzen 7 9700X` (8 cores / 16 threads, Windows 11 x86-64)** after the `v1.1.0` `96.21%` bytecode lowering and XPath 3.1 / ISO Schematron 2020 revisions. All 15 runs validated the **22 public in-repo UBL fixtures** (`229,684 bytes`) against `CEN-EN16931-UBL.sch` + `PEPPOL-EN16931-UBL-2026-05.sch` (`1,141` checks) using current XSLT 3.0 toolchains (**`SchXslt2 1.11.4`**, **`Saxon-HE 13.1`**, **`SaxonJS 2.7.0`**, **`SaxonJS-HE 3.0.0-beta2`**, plus `SchXslt 1.10.1` XSLT 2.0 for reference) with persistent warm thread/worker pools.
+Measured on **`AMD Ryzen 7 9700X` (8 cores / 16 threads, Windows 11 x86-64)** after the `v1.1.0` `96.21%` bytecode lowering and XPath 3.1 / ISO Schematron 2020 revisions. All 15 runs validated the **22 public in-repo UBL fixtures** (`229,684 bytes`) against `CEN-EN16931-UBL.sch` + `PEPPOL-EN16931-UBL-2026-05.sch` (`1,141` checks) using current XSLT 3.0 toolchains (**`SchXslt2 1.11.4`**, **`Saxon-HE 13.1`**, **`SaxonJS 2.7.0`**, **`SaxonJS-HE 3.0.0-beta2`**, plus `SchXslt 1.10.1` XSLT 2.0 for reference). Rust worker startup was timed. Node startup measured engine and SEF loading.
 
 Every engine produced **`22 / 22` exact fatal, warning, and info rule-ID parity** against the reference baseline.
 

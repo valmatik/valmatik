@@ -40,7 +40,17 @@ public class BenchMulti {
     return results;
   }
 
+  static int[] ranks(int n) {
+    return Arrays.stream(new int[]{50, 95, 99})
+        .map(p -> (int) ((n * (long) p + 99) / 100) - 1).toArray();
+  }
+
   public static void main(String[] args) throws Exception {
+    if (args.length > 0 && args[0].equals("--ranks")) {
+      for (int i = 1; i < args.length; i++)
+        System.out.println(Arrays.toString(ranks(Integer.parseInt(args[i]))));
+      return;
+    }
     if (args.length < 7) {
       System.err.println("Usage: BenchMulti <manifest_txt> <threads> <warmup_passes> <timed_passes> <xslt30|xslt20> <tsv_out> <xsl1> [xsl2 ...]");
       System.exit(2);
@@ -124,9 +134,10 @@ public class BenchMulti {
       long[] times = batches.stream().flatMapToLong(Arrays::stream).toArray();
       int timedTotal = times.length;
       Arrays.sort(times);
-      double p50 = times[Math.max(0, times.length / 2 - 1)] / 1e6;
-      double p95 = times[Math.max(0, times.length * 95 / 100 - 1)] / 1e6;
-      double p99 = times[Math.max(0, times.length * 99 / 100 - 1)] / 1e6;
+      int[] indexes = ranks(times.length);
+      double p50 = times[indexes[0]] / 1e6;
+      double p95 = times[indexes[1]] / 1e6;
+      double p99 = times[indexes[2]] / 1e6;
       double docsS = timedTotal / wallSec;
       double mibS = ((double) (timedTotal / nDocs) * corpusBytes / 1048576.0) / wallSec;
 

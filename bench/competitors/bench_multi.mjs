@@ -6,6 +6,10 @@ import { Worker, isMainThread, parentPort, workerData } from "node:worker_thread
 
 const require = createRequire(import.meta.url);
 
+function ranks(n) {
+  return [50, 95, 99].map(p => Math.ceil(n * p / 100) - 1);
+}
+
 function loadEngine(pkgPath) {
   const S = require(pkgPath);
   const platform = typeof S.getPlatform === "function" ? S.getPlatform() : S.internals.getPlatform();
@@ -52,6 +56,10 @@ if (!isMainThread) {
   });
 } else {
   const args = process.argv.slice(2);
+  if (args[0] === "--ranks") {
+    for (const n of args.slice(1)) console.log(JSON.stringify(ranks(Number(n))));
+    process.exit(0);
+  }
   if (args.length < 7) {
     console.error(
       "Usage: node bench_multi.mjs <pkg_path> <manifest_txt> <workers> <warmup_passes> <timed_passes> <tsv_out> <sef1> [sef2 ...]",
@@ -172,9 +180,7 @@ if (!isMainThread) {
   }
   const timedTotal = times.length;
   times.sort((a, b) => a - b);
-  const p50 = times[Math.max(0, Math.floor(times.length / 2) - 1)] / 1e6;
-  const p95 = times[Math.max(0, Math.floor((times.length * 95) / 100) - 1)] / 1e6;
-  const p99 = times[Math.max(0, Math.floor((times.length * 99) / 100) - 1)] / 1e6;
+  const [p50, p95, p99] = ranks(times.length).map(i => times[i] / 1e6);
   const docsS = timedTotal / wallSec;
   const mibS = ((timedTotal / nDocs) * corpusBytes) / 1048576 / wallSec;
   console.log(

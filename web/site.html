@@ -347,7 +347,7 @@
           <div class="vm-callout">
             <h4>Methodology &amp; offline replay</h4>
             <p>
-              Every engine parses each XML document once per validation on persistent warm thread/worker pools, excluding rule compilation, worker startup, XSD, and disk I/O from steady-state wall time. <code>SchXslt</code> / <code>SchXslt2</code> materialize two SVRL XML trees per document, whereas ValMatik emits native diagnostic structs. Verify archived TSV logs offline without Java or Node via <code>python3 bench/competitors/bench_v110.py --verify --out bench/competitors/data/v110</code> and <code>phase2.py --verify</code>.
+              Each Windows row records one run. Each engine parsed the XML once per validation. Timing included Rust worker startup and excluded rule compilation, XSD validation and disk I/O. The Node.js compile column measures engine and SEF loading. <code>SchXslt</code> / <code>SchXslt2</code> materialize two SVRL XML trees per document, whereas ValMatik emits native diagnostic structs. Verify archived TSV logs offline without Java or Node via <code>python3 bench/competitors/bench_v110.py --verify --out bench/competitors/data/v110</code> and <code>phase2.py --verify</code>.
             </p>
           </div>
         </div>

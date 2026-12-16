@@ -34,6 +34,7 @@ import statistics
 import subprocess
 import sys
 import tempfile
+import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -82,15 +83,22 @@ def prepare(cache: Path, work: Path) -> None:
     if not npm:
         raise SystemExit("npm is required for --prepare")
     subprocess.run([npm, "ci", "--ignore-scripts", "--no-fund", "--no-audit"], cwd=work, check=True)
-    for tag, rule in zip(("CEN", "PEPPOL"), RULES):
-        run_saxon(cache, ROOT / rule, cache / "sx/schxslt-1.10.1/2.0/compile-for-svrl.xsl",
-                  work / f"{tag}.sx1.xsl")
-        xsl = work / f"{tag}.sx2.xsl"
-        run_saxon(cache, ROOT / rule, cache / "sx2/content/transpile.xsl", xsl)
-        for suffix, (_, compiler) in JS.items():
-            sef = work / f"{tag}.sx2.{suffix}.sef.json"
-            subprocess.run(["node", str(work / "node_modules" / compiler / "xslt3.js"),
-                            f"-xsl:{xsl}", f"-export:{sef}", "-nogo"], cwd=work, check=True)
+    # Re-extract from the checked archives. Ignore pre-existing extracted cache entries.
+    with tempfile.TemporaryDirectory(dir=work) as tmp:
+        sheets = Path(tmp)
+        with zipfile.ZipFile(cache / "schxslt.zip") as zf:
+            zf.extractall(sheets)
+        with zipfile.ZipFile(cache / "schxslt2.jar") as zf:
+            zf.extract("content/transpile.xsl", sheets)
+        for tag, rule in zip(("CEN", "PEPPOL"), RULES):
+            run_saxon(cache, ROOT / rule, sheets / "schxslt-1.10.1/2.0/compile-for-svrl.xsl",
+                      work / f"{tag}.sx1.xsl")
+            xsl = work / f"{tag}.sx2.xsl"
+            run_saxon(cache, ROOT / rule, sheets / "content/transpile.xsl", xsl)
+            for suffix, (_, compiler) in JS.items():
+                sef = work / f"{tag}.sx2.{suffix}.sef.json"
+                subprocess.run(["node", str(work / "node_modules" / compiler / "xslt3.js"),
+                                f"-xsl:{xsl}", f"-export:{sef}", "-nogo"], cwd=work, check=True)
     (work / "prepared.json").write_text(json.dumps(prepared_digests(cache, work), indent=2) + "\n",
                                         encoding="utf8")
     print("Prepared benchmark tools in", work)
@@ -179,6 +187,11 @@ def engines(work, cache, host):
     subprocess.run(["cargo", "build", "--locked", "--release", "--example", "bench_v110"], cwd=ROOT, check=True)
     subprocess.run(["javac", "-cp", cp, "-d", str(work), str(BENCH_DIR / "BenchMulti.java")], check=True)
     java = ["java", "-Duser.language=en", "-Duser.country=US", "-cp", str(work) + os.pathsep + cp, "BenchMulti"]
+    for cmd in ([str(rust)], java, ["node", str(BENCH_DIR / "bench_multi.mjs")]):
+        raw = subprocess.check_output([*cmd, "--ranks", "1", "22", "44"], text=True)
+        require([json.loads(line) for line in raw.splitlines()] ==
+                [[0, 0, 0], [10, 20, 21], [21, 41, 43]], f"Nearest-rank mismatch for {cmd[0]}")
+    print("Nearest-rank vectors passed for Rust, Java and Node")
     for n in THREADS:
         yield ("valmatik", n, "ValMatik 1.1.0", host["rust"], "Native",
                [str(rust), manifest, str(n), "10", "50", "{tsv}", *RULES])
@@ -213,6 +226,16 @@ def aggregate(samples):
     return result
 
 
+def verify_provenance(out, meta):
+    commit = (out / "commit.txt").read_text().strip()
+    require(len(commit) == 40 and all(c in "0123456789abcdef" for c in commit)
+            and meta["commit"] == commit, "Commit mismatch")
+    tools = (out / "prepared.json").read_bytes()
+    require(hashlib.sha256(tools).hexdigest() == meta["prepared_sha256"], "Tool manifest mismatch")
+    for rule in RULES:
+        require(json.loads(tools)[Path(rule).name] == meta["sha256"][rule], "Rule digest mismatch")
+
+
 def measure(work, cache, out, trials):
     require(trials >= 3 and trials % 2 == 1, "Use an odd number of trials >= 3")
     manifest = work / "prepared.json"
@@ -231,7 +254,11 @@ def measure(work, cache, out, trials):
     host = host_info()
     cases = list(engines(work, cache, host))
     rows = {}
-    meta = dict(format_version=2, date=datetime.now(timezone.utc).date().isoformat(), host=host,
+    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    (out / "commit.txt").write_text(commit + "\n", encoding="ascii")
+    shutil.copyfile(manifest, out / "prepared.json")
+    meta = dict(format_version=3, commit=commit, prepared_sha256=hashlib.sha256(manifest.read_bytes()).hexdigest(),
+                percentile_method="nearest-rank", date=datetime.now(timezone.utc).date().isoformat(), host=host,
                 rulesets=RULES, checks=1141, corpus_docs=len(files), corpus_files=files,
                 corpus_bytes=sum(p.stat().st_size for p in paths), trials=trials,
                 sha256={f: hashlib.sha256((ROOT / f).read_bytes()).hexdigest() for f in files + RULES})
@@ -284,6 +311,9 @@ def check_metrics(sample, key, docs, size, legacy=False):
         is_js = key.startswith("saxonjs_")
         require(("engine_sef_load_ms" in sample) == is_js and ("compile_ms" in sample) != is_js,
                 f"{key}: unexpected startup metric")
+        if key.startswith("saxon_he_"):
+            require(sample.get("mode") == ("xslt30" if "_sx2_" in key else "xslt20"),
+                    f"{key}: Java transform mode mismatch")
         if key.startswith("valmatik_"):
             require(sample["checks"] == 1141, f"{key}: unexpected rule count")
     startup = sample.get("engine_sef_load_ms", sample.get("compile_ms"))
@@ -293,7 +323,7 @@ def check_metrics(sample, key, docs, size, legacy=False):
 def verify_saved(out):
     meta = json.loads((out / "summary.json").read_text("utf8"))
     legacy = "format_version" not in meta
-    require(legacy or meta["format_version"] == 2, "Unknown evidence format")
+    require(legacy or meta["format_version"] in (2, 3), "Unknown evidence format")
     docs, size = meta["corpus_docs"], meta["corpus_bytes"]
     require(docs == 22 and meta["rulesets"] == RULES and meta["checks"] == 1141, "Workload mismatch")
     files = meta["corpus_files"]
@@ -309,6 +339,9 @@ def verify_saved(out):
         require(meta["sha256"] == {f: hashlib.sha256((ROOT / f).read_bytes()).hexdigest()
                                    for f in files + RULES}, "Input digest mismatch")
         require(meta["trials"] >= 3 and meta["trials"] % 2 == 1, "Invalid number of trials")
+        if meta["format_version"] == 3:
+            require(meta["percentile_method"] == "nearest-rank", "Unexpected percentile method")
+            verify_provenance(out, meta)
     recorded = (out / "expected.tsv").read_text(encoding="utf8")
     require(hashlib.sha256(recorded.encode()).hexdigest() ==
             "2123f2c8848d4e7070ad3229357c0c514395109ec141af61d5114d7b938b82d4",
@@ -331,6 +364,15 @@ def verify_saved(out):
             require(load_tsv(out / f"{key}.tsv") == baseline, f"{key}: parity")
             check_metrics(row, key, docs, size, legacy=True)
             continue
+        name = key.rsplit("_", 1)[0]
+        expected = {
+            "valmatik": ("ValMatik 1.1.0", "Native"),
+            "saxon_he_sx1": ("Saxon-HE 13.1 + SchXslt 1.10.1", "XSLT 2.0"),
+            "saxon_he_sx2": ("Saxon-HE 13.1 + SchXslt2 1.11.4", "XSLT 3.0"),
+            "saxonjs_he3_sx2": ("SaxonJS-HE 3.0.0-beta2 + SchXslt2 1.11.4", "XSLT 3.0"),
+            "saxonjs_27_sx2": ("SaxonJS 2.7.0 + SchXslt2 1.11.4", "XSLT 3.0")
+        }
+        require((row["engine"], row["xslt_version"]) == expected[name], f"{key}: wrong engine label")
         samples = row["samples"]
         require(len(samples) == meta["trials"], f"{key}: trial count")
         for i, sample in enumerate(samples, 1):

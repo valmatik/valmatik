@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 """Offline regression tests for both benchmark evidence formats."""
 
+import hashlib
 import json
 import shutil
 import tempfile
@@ -64,6 +65,21 @@ class EvidenceTests(unittest.TestCase):
         result = bench.aggregate(samples)
         self.assertEqual((result["docs_s"], result["docs_s_iqr"]), (99, 2))
         self.assertIsNone(result["engine_sef_load_ms"])
+
+    def test_provenance(self):
+        meta = dict(commit="a" * 40, sha256={r: "1" * 64 for r in bench.RULES})
+        with self.assertRaises(FileNotFoundError):
+            bench.verify_provenance(self.out, meta)
+        (self.out / "commit.txt").write_text(meta["commit"])
+        tools = self.out / "prepared.json"
+        tools.write_text(json.dumps({Path(r).name: d for r, d in meta["sha256"].items()}))
+        meta["prepared_sha256"] = hashlib.sha256(tools.read_bytes()).hexdigest()
+        bench.verify_provenance(self.out, meta)
+        with self.assertRaisesRegex(ValueError, "Commit"):
+            bench.verify_provenance(self.out, meta | {"commit": "b" * 40})
+        tools.write_text("{}")
+        with self.assertRaisesRegex(ValueError, "Tool manifest"):
+            bench.verify_provenance(self.out, meta)
 
     def test_archives_are_read_only(self):
         with self.assertRaisesRegex(ValueError, "read-only"):
