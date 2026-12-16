@@ -204,13 +204,13 @@ Or validate invoices offline in GitHub Actions with **[`valmatik/validate-action
 
 Prebuilt native executables with verified SHA-256 checksums (and GitHub build provenance attestations starting with `v1.1.1`, verifiable via `gh attestation verify`) are published on **[GitHub Releases](https://github.com/valmatik/valmatik/releases)**:
 
-| Platform | Archive |
+| Platform | Archive (`v1.1.1`) |
 | :--- | :--- |
-| Linux `x86_64` | [`valmatik-linux-x86_64.tar.gz`](https://github.com/valmatik/valmatik/releases/download/v1.1.0/valmatik-linux-x86_64.tar.gz) |
-| Linux `aarch64` | [`valmatik-linux-aarch64.tar.gz`](https://github.com/valmatik/valmatik/releases/download/v1.1.0/valmatik-linux-aarch64.tar.gz) |
-| macOS `aarch64` (Apple Silicon) | [`valmatik-macos-aarch64.tar.gz`](https://github.com/valmatik/valmatik/releases/download/v1.1.0/valmatik-macos-aarch64.tar.gz) |
-| Windows `x86_64` | [`valmatik-windows-x86_64.zip`](https://github.com/valmatik/valmatik/releases/download/v1.1.0/valmatik-windows-x86_64.zip) |
-| Checksums | [`SHA256SUMS.txt`](https://github.com/valmatik/valmatik/releases/download/v1.1.0/SHA256SUMS.txt) |
+| Linux `x86_64` | [`valmatik-linux-x86_64.tar.gz`](https://github.com/valmatik/valmatik/releases/download/v1.1.1/valmatik-linux-x86_64.tar.gz) |
+| Linux `aarch64` | [`valmatik-linux-aarch64.tar.gz`](https://github.com/valmatik/valmatik/releases/download/v1.1.1/valmatik-linux-aarch64.tar.gz) |
+| macOS `aarch64` (Apple Silicon) | [`valmatik-macos-aarch64.tar.gz`](https://github.com/valmatik/valmatik/releases/download/v1.1.1/valmatik-macos-aarch64.tar.gz) |
+| Windows `x86_64` | [`valmatik-windows-x86_64.zip`](https://github.com/valmatik/valmatik/releases/download/v1.1.1/valmatik-windows-x86_64.zip) |
+| Checksums | [`SHA256SUMS.txt`](https://github.com/valmatik/valmatik/releases/download/v1.1.1/SHA256SUMS.txt) |
 
 ### 1. Build from Source and Test
 

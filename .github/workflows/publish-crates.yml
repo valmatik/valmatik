@@ -4,22 +4,36 @@ on:
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "Run cargo publish --dry-run instead of publishing"
+        description: "Run cargo package --locked checks instead of publishing"
         type: boolean
         required: true
         default: true
 
 permissions:
   contents: read
-  id-token: write
+
+concurrency:
+  group: publish-crates
+  cancel-in-progress: false
 
 jobs:
   publish:
     name: Publish workspace crates in dependency order
     runs-on: ubuntu-latest
     environment: crates-io
+    permissions:
+      contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@v7
+
+      - name: Enforce release ref guard
+        shell: bash
+        run: |
+          if [ "${{ inputs.dry_run }}" != "true" ] && [[ "$GITHUB_REF" != "refs/heads/main" && "$GITHUB_REF" != refs/tags/v* ]]; then
+            echo "::error::Live crates.io publish is only permitted from main or a v* tag (got ${GITHUB_REF})."
+            exit 1
+          fi
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
@@ -27,36 +41,38 @@ jobs:
       - name: Run Open-Core boundary audit
         run: python3 tools/audit_public_boundary.py .
 
+      # Note: crates.io Trusted Publishing (OIDC) can be enabled once each crate's initial version
+      # has been published with a standard CARGO_REGISTRY_TOKEN secret.
       - name: Authenticate via crates.io Trusted Publishing (when configured)
         id: crates_auth
         if: ${{ !inputs.dry_run && vars.CRATES_IO_TRUSTED_PUBLISHING == 'true' }}
         uses: rust-lang/crates-io-auth-action@v1
 
-      - name: Configure registry token
-        if: ${{ !inputs.dry_run }}
-        shell: bash
-        run: |
-          if [ -n "${{ steps.crates_auth.outputs.token }}" ]; then
-            echo "::add-mask::${{ steps.crates_auth.outputs.token }}"
-            echo "CARGO_REGISTRY_TOKEN=${{ steps.crates_auth.outputs.token }}" >> "$GITHUB_ENV"
-          elif [ -n "${{ secrets.CARGO_REGISTRY_TOKEN }}" ]; then
-            echo "CARGO_REGISTRY_TOKEN=${{ secrets.CARGO_REGISTRY_TOKEN }}" >> "$GITHUB_ENV"
-          else
-            echo "::error::Neither CRATES_IO_TRUSTED_PUBLISHING=true nor secrets.CARGO_REGISTRY_TOKEN is configured."
-            exit 1
-          fi
-
       - name: Publish or dry-run workspace crates
         shell: bash
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          CARGO_REGISTRY_TOKEN: ${{ steps.crates_auth.outputs.token || secrets.CARGO_REGISTRY_TOKEN }}
         run: |
-          if [ "${{ inputs.dry_run }}" = "true" ]; then
+          set -euo pipefail
+          if [ "$DRY_RUN" = "true" ]; then
             echo "=== Dry-run packaging check (cargo package --locked) ==="
             cargo package --locked -p valmatik-tape
             cargo package --workspace --locked --no-verify
             exit 0
           fi
+          if [ -z "${CARGO_REGISTRY_TOKEN:-}" ]; then
+            echo "::error::Neither CRATES_IO_TRUSTED_PUBLISHING=true nor secrets.CARGO_REGISTRY_TOKEN is configured."
+            exit 1
+          fi
+          ver=$(python3 -c 'import tomllib; print(tomllib.load(open("Cargo.toml","rb"))["workspace"]["package"]["version"])')
           for crate in valmatik-tape valmatik-xsd valmatik-rules valmatik; do
-            echo "=== Publishing $crate ==="
+            status=$(curl -s -o /dev/null -w "%{http_code}" -H "User-Agent: valmatik-release-ci" "https://crates.io/api/v1/crates/${crate}/${ver}")
+            if [ "$status" = "200" ]; then
+              echo "=== Skipping ${crate}@${ver} (already published on crates.io) ==="
+              continue
+            fi
+            echo "=== Publishing ${crate}@${ver} ==="
             cargo publish --locked -p "$crate"
             if [ "$crate" != "valmatik" ]; then
               echo "Waiting 30s for crates.io index propagation..."
