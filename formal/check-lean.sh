@@ -12,5 +12,8 @@ lake unpack cache.tar.gz
 cp "$root/Kernels.lean" .
 lake env lean -o .lake/build/lib/lean/Kernels.olean Kernels.lean
 cp "$root/Proofs.lean" .
-lake env lean -DwarningAsError=true Proofs.lean
+lake env lean -DwarningAsError=true -o .lake/build/lib/lean/Proofs.olean Proofs.lean
+cp "$root/Graph.lean" .
+lake env lean Graph.lean
+cp graph.json "$root/"
 echo "Verified rounding_error and add_units_exact from extracted Rust"

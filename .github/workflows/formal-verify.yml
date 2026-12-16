@@ -54,3 +54,8 @@ jobs:
           path: formal/*.lean
       - name: Check extracted proofs
         run: bash formal/check-lean.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: proof-graph
+          path: formal/graph.json
+          if-no-files-found: error
