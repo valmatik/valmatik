@@ -160,6 +160,17 @@ Supported output formats: `html` (standalone report), `pretty` (terminal), `json
 
 ---
 
+## Formal verification
+
+<p align="center">
+  <a href="https://valmatik.com/proofs/?graph=lean"><img src="assets/charts/lean-preview.webp" width="48%" alt="Explore Lean dependencies"></a>
+  <a href="https://valmatik.com/proofs/?graph=kani"><img src="assets/charts/kani-preview.webp" width="48%" alt="Explore Kani properties"></a>
+</p>
+
+[Lean 4](https://valmatik.com/proofs/?graph=lean) follows 63,490 references across 4,827 declarations, including library definitions, up to ten levels from two proofs. They cover a rounding error bound under explicit preconditions and exact aligned signed 128-bit addition or overflow. [Kani](https://valmatik.com/proofs/?graph=kani) links five bounded checks to 591 properties. 576 passed and 15 were unreachable.
+
+[Experimental run at 45e6758](https://github.com/valmatik/valmatik/actions/runs/49804974090) · [Scope and assumptions](https://github.com/valmatik/valmatik/tree/45e6758/formal) · [Graph generation](tools/proof_charts.py). These results do not establish correctness of the entire validator or certify invoices.
+
 ## Quickstart
 
 ### 1. Build and Test

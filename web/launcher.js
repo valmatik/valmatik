@@ -1,5 +1,6 @@
 // Keep the landing controls available without loading the inspector or its worker.
 import './contact.js';
+import './filaments.js';
 
 const $ = (id) => document.getElementById('pg-' + id);
 
@@ -102,6 +103,42 @@ async function openInspector(fromHash = false) {
 }
 
 $('launch').onclick = () => openInspector();
+const zone = $('drop');
+const picker = $('landing-files');
+async function inspectLocal(files, entries = []) {
+  if (!files.length) return;
+  await openInspector();
+  if ($('root').open) inspector?.requestOpen(files, [], entries);
+}
+zone.onclick = () => picker.click();
+picker.onchange = () => {
+  const files = [...picker.files];
+  picker.value = '';
+  inspectLocal(files);
+};
+for (const host of [zone, $('root')]) {
+  host.addEventListener('dragover', (e) => {
+    if (!e.dataTransfer.types.includes('Files')) return;
+    e.preventDefault();
+    host.classList.add('vm-dragging');
+  }, true);
+  host.addEventListener('dragleave', e => {
+    if (!host.contains(e.relatedTarget)) host.classList.remove('vm-dragging');
+  });
+  host.addEventListener('drop', e => {
+    host.classList.remove('vm-dragging');
+    if (host !== zone || !e.dataTransfer.files.length) return;
+    e.preventDefault();
+    const entries = [...e.dataTransfer.items].map(i=>i.webkitGetAsEntry?.()).filter(Boolean);
+    inspectLocal([...e.dataTransfer.files], entries);
+  }, true);
+}
+function revealSection() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.matches('details.vm-fold')) target.open = true;
+}
+window.addEventListener('hashchange',revealSection);
+revealSection();
 for (const link of document.querySelectorAll('a[href="#playground"]')) {
   link.addEventListener('click', (event) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

@@ -9,10 +9,10 @@ export function previewServer(dir) {
   )[1];
   const server = createServer((req, res) => {
     try {
-      const path = new URL(req.url, 'http://localhost').pathname;
+      const path = new URL(req.url, 'http://localhost').pathname.replace(/^\/proofs\/$/, '/proofs/index.html');
       if (
         !['GET', 'HEAD'].includes(req.method) ||
-        !/^\/(?:index\.html|favicon\.ico|apple-touch-icon\.png|(?:assets|samples|packs|wasm)\/[\w.\/-]+)?$/.test(path)
+        !/^\/(?:proofs\/index\.html|index\.html|favicon\.ico|apple-touch-icon\.png|(?:assets|samples|packs|wasm)\/[\w.\/-]+)?$/.test(path)
       )
         throw Error();
       const file = resolve(dir, '.' + path);

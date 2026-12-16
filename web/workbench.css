@@ -1297,3 +1297,123 @@ details[open] > summary::before {
     border: 1px solid CanvasText;
   }
 }
+
+/* Give files a visible destination without loading the editor up front. */
+.vm-intro-grid { margin-bottom:36px;display:grid; grid-template-columns:1.38fr 1fr; gap:clamp(24px,4vw,72px); align-items:center }
+.hero .vm-intro-grid h1 {font-size:clamp(34px,4.55vw,60px);text-wrap:balance}
+.hero .vm-intro-grid .lead {max-width:52ch;font-size:17px}
+.hero .vm-intro-grid .cta-row {margin-bottom:0}
+.vm-drop {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;padding:40px 20px;min-height:286px;border:0;border-radius:18px;background:color-mix(in srgb,var(--surface) 96%,var(--accent));color:var(--text);cursor:pointer;font:inherit}
+.vm-drop svg {color:var(--accent);margin-bottom:8px}
+.vm-drop strong {font-size:23px;letter-spacing:-.03em}
+.vm-drop span {color:var(--text-2);font-size:14px}
+.vm-drop .vm-choose {margin-top:10px;padding:9px 22px;border-radius:8px;color:var(--accent);font-weight:650;border:1px solid var(--accent)}
+.vm-drop:focus-visible {outline:2px solid var(--accent);outline-offset:5px}
+section#playground {padding:0;border:0}
+#pg-root #pg-open-file {background:var(--accent-soft);color:var(--accent);border:0;padding:6px 14px;min-height:52px}
+#pg-root #pg-open-file:hover,#pg-root.vm-dragging #pg-open-file {background:var(--accent);color:var(--accent-on)}
+#pg-root.vm-dragging {box-shadow:inset 0 0 45px var(--accent-soft)}
+.batch-pick {display:grid;text-align:start;font-weight:650;line-height:1.4;white-space:normal}
+.batch-pick small {font-size:12px;font-weight:500;color:var(--text-2)}
+#pg-open-file:hover small {color:inherit}
+#pg-batch {flex-basis:clamp(178px,17vw,236px);padding:12px;scrollbar-width:thin}
+.pg-batch-head {display:grid;gap:7px;margin-bottom:10px}
+#pg-progress {width:100%;accent-color:var(--accent);height:8px}
+#pg-files {margin-top:10px}
+#playground #pg-files button {gap:3px;padding:9px;white-space:normal;overflow-wrap:anywhere;justify-items:start;grid-template-columns:minmax(0,1fr)}
+#pg-files button span {width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pg-files button[aria-pressed=true] {border-color:var(--accent);background:var(--accent-soft)}
+#pg-files button[data-phase=valid] small {color:var(--accent)}
+#pg-files button:is([data-phase=invalid],[data-phase=parse_error],[data-phase=load_error]) small {color:var(--danger,var(--amber))}
+.vm-evidence a {color:var(--accent)}
+.vm-proofs {display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:26px 0 32px}
+.vm-proofs img {display:block;width:100%;height:auto;border-radius:14px}
+.vm-fold {border-top:1px solid var(--border);scroll-margin-top:78px}
+.vm-fold:last-child {border-bottom:1px solid var(--border)}
+.vm-fold>summary {cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;font-size:18px;font-weight:600;padding:21px 0;gap:16px}
+.vm-fold>summary::after {content:'+';color:var(--accent);font:24px var(--mono)}
+.vm-fold[open]>summary::after {content:'−'}
+.vm-fold[open] {padding-bottom:28px}
+@media(max-width:850px) {
+ .vm-intro-grid,.vm-proofs {grid-template-columns:1fr}
+ .vm-drop {min-height:200px;padding:22px 14px;gap:7px}
+ .vm-drop svg {width:38px;height:38px}
+ .vm-drop span {font-size:13px}
+ #pg-root #pg-open-file {min-height:42px;padding:4px 6px;font-size:12px;flex:1 1 128px}
+ #pg-open-file svg {display:none}
+ #pg-batch {flex:0 0 auto;padding:8px 12px;border-bottom:1px solid var(--border)}
+ .pg-batch-head {display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 4px}
+ #pg-progress {max-width:65px}
+ #pg-files {display:flex;gap:8px;overflow:auto;margin-top:5px}
+ #playground #pg-files button {min-width:148px;max-width:180px;margin:0;padding:6px}
+}
+
+/* The focal point of the field is the local file picker. */
+#main .hero {
+  --accent:#71f7d7;--text:#f6f6ff;--text-2:#d3d2e6;--muted:#b5b3cd;
+  --surface:#121022;--surface-2:#201d37;--border-strong:#43415c;--border:#37344b;
+  background:radial-gradient(ellipse 43% 74% at 74% 43%,#243253 0%,#23153e 43%,transparent 90%),#080812;
+  color:var(--text);padding:clamp(50px,6vw,104px) 0 32px;isolation:isolate;
+}
+#filaments {position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1;mask-image:linear-gradient(to right,transparent 20%,#0002 38%,black 64%)}
+.hero .vm-intro-grid {grid-template-columns:1.1fr 1fr;margin-bottom:68px}
+.hero .vm-intro-grid h1 {font-size:clamp(45px,5.35vw,80px);font-weight:610;letter-spacing:-.065em;line-height:1.01;margin:19px 0 24px}
+.hero .vm-intro-grid .lead {max-width:46ch;font-size:clamp(16px,1.25vw,19px)}
+.hero a.hero-eyebrow {color:#c9adff;display:inline-flex;gap:11px;align-items:center;margin:0;text-decoration:none}
+.hero-eyebrow::before {content:'';width:7px;height:7px;background:#a3fdeb;box-shadow:0 0 12px #73ffe3;border-radius:50%}
+.hero .btn {border-radius:28px;color:var(--text);background:#141324db;border:1px solid #58536f}
+.hero .btn-primary,.hero .btn:hover {color:#05191e;background:var(--accent);border-color:var(--accent)}
+.hero .vm-drop {border-radius:50%;width:min(100%,370px);min-height:0;aspect-ratio:1.18;margin:auto;gap:10px;background:radial-gradient(ellipse closest-side,#090c1b 32%,#0d1126f5 78%,#1e213de0);position:relative;isolation:isolate;border:0;box-shadow:0 0 44px 14px #9d84f834,inset 0 0 42px #83b8ff22}
+.hero .vm-drop::before,.hero .vm-drop::after {content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:-1;opacity:0;transition:opacity .9s ease-in-out}
+.hero .vm-drop::before {box-shadow:0 -10px 54px 18px #62f6df62,0 12px 58px 14px #c681ff55,inset 0 0 52px #7af8e038}
+.hero .vm-drop::after {box-shadow:0 0 68px 20px #80ffe55c,inset 0 0 48px #6de0ef35}
+.hero .vm-drop:is(:hover,.vm-dragging)::before {opacity:.78}
+.hero .vm-drop.vm-dragging::after {opacity:.94}
+.hero .vm-drop .vm-choose {transition:background .6s ease, color .6s ease}
+.hero .vm-drop:is(:hover,.vm-dragging) .vm-choose {background:#71f7d71e;color:#acffea}
+@media(prefers-reduced-motion:no-preference){
+ .hero:has(#vm-motion[data-playing]) .vm-drop::after{animation:vm-soft-pulse 4.6s ease-in-out infinite;animation-play-state:paused;visibility:hidden;transition:visibility 1s,transform 1s ease;transform:scale(.89)}
+ .hero:has(#vm-motion[data-playing]) .vm-drop:hover:not(.vm-dragging)::after{animation-play-state:running;visibility:visible;transform:scale(1.03)}
+ .hero:has(#vm-motion[data-playing]) .vm-drop.vm-dragging::after{animation:none;visibility:visible;transform:scale(1.04)}
+ @keyframes vm-soft-pulse{0%,100%{opacity:0}50%{opacity:.8}}
+}
+.hero .vm-drop span {font-size:13px;max-width:25ch}
+.hero .vm-drop .vm-choose {border-radius:50px;border:1px solid #62d9bf86}
+.hero .metrics {background:#0e0d1eda;border:1px solid #b6adf32e;backdrop-filter:blur(18px);border-radius:18px}
+.hero .metric {border-color:#b6adf32e}
+#vm-motion {position:absolute;right:2vw;top:12px;font:12px var(--mono);background:#0c0d1bcc;border:1px solid #ffffff30;color:#d2d2e3;border-radius:18px;padding:6px 12px;cursor:pointer}
+#proofs {scroll-margin-top:86px}
+.vm-proofs a {display:flex;flex-direction:column;gap:13px;align-items:center;font-weight:600}
+.vm-proofs a img {transition:box-shadow .7s ease}
+.vm-proofs a:hover img {box-shadow:0 0 42px #8b81ed46}
+.vm-evidence h2,.film-head h2 {letter-spacing:-.045em;font-weight:630;font-size:clamp(28px,3vw,43px)}
+:root[data-theme=dark] body:has(#filaments) {--bg:#080812;--bg-alt:#0e0d1a;--accent:#71f7d7;--surface:#131324;--header-bg:#090912ed}
+@media(max-width:850px){
+ .hero .vm-intro-grid{grid-template-columns:1fr;gap:42px;margin-bottom:48px}
+ #filaments{mask-image:linear-gradient(transparent 23%,black 50%,black 75%,transparent)}
+ .hero .vm-drop{max-width:306px;gap:6px;padding:20px 10px}
+ .hero .vm-drop strong{font-size:20px}
+ .hero .vm-intro-grid h1{font-size:clamp(38px,10vw,64px)}
+ .hero .btn {font-size:14px;padding:10px 14px}
+ .hero .metric{padding:15px}
+ .hero .metric .val{font-size:clamp(16px,4vw,22px)}
+}
+
+/* Opaque selection colors keep contrast across artwork, buttons and code. */
+:root[data-theme=dark] ::selection {background:#a7f3df;color:#08162b}
+:root[data-theme=light] ::selection {background:#153e6c;color:#fff}
+:root[data-theme=light] #main .hero {
+ --accent:#006957;--text:#102d43;--text-2:#2e4d60;--muted:#40596a;--surface:#fff;--surface-2:#f0fbfc;
+ background:radial-gradient(ellipse 38% 57% at 75% 38%,#c6f5eb,transparent),linear-gradient(128deg,#fffdf7 4%,#f5fbff 52%,#fdf4e9);
+}
+[data-theme=light] .hero a.hero-eyebrow{color:#205b70}
+[data-theme=light] .hero-eyebrow::before{background:#00866f;box-shadow:0 0 11px #2bbd9d}
+[data-theme=light] .hero .btn,[data-theme=light] #vm-motion {background:#ffffffed;color:#193c52;border-color:#bdd4da}
+[data-theme=light] .hero .btn-primary,[data-theme=light] .hero .btn:hover{background:#006957;color:#fff;border-color:#006957}
+[data-theme=light] .hero .vm-drop {background:radial-gradient(ellipse closest-side,#fff 54%,#fcfffd 80%,#e5f8f7);box-shadow:0 8px 50px 16px #207d9b21,inset 0 0 28px #aed5ef50}
+[data-theme=light] .hero .vm-drop::before {box-shadow:0 -12px 56px 18px #009e9942,0 12px 56px 16px #ea884e42,inset 0 0 48px #42afcf2b}
+[data-theme=light] .hero .vm-drop::after {box-shadow:0 0 66px 28px #198d9963,inset 0 0 42px #70dcca36}
+[data-theme=light] .hero .vm-drop .vm-choose {background:#e0f5f2;color:#00574d;border:0}
+[data-theme=light] .hero .vm-drop:is(:hover,.vm-dragging) .vm-choose {background:#bcece4;color:#063b3d}
+[data-theme=light] .hero .metrics {background:#fffc;border-color:#2653742e;box-shadow:0 12px 38px #1b55700c}
+[data-theme=light] .hero .metric {border-color:#26537422}

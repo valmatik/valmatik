@@ -20,7 +20,7 @@
     <nav class="nav-links" aria-label="Primary">
       <a href="#overview">Film</a>
       <a class="nav-pg" href="#playground">Playground</a>
-      <a href="#benchmarks">Benchmarks</a>
+      <a href="#benchmarks">Verification</a>
       <a href="/docs/">Docs</a>
       <a href="#contact">Contact</a>
       <a href="#quickstart">Quickstart</a>
@@ -41,18 +41,29 @@
 
 <main id="main">
   <div class="hero">
+    <canvas id="filaments" aria-hidden="true"></canvas>
     <div class="wrap">
-      <h1>A new era in <br><span class="accent-word">e-invoice validation.</span></h1>
-      <p class="lead">
-        ValMatik is an open-source validation engine written in Rust and compiled to WebAssembly. Check UBL and CII invoices against EN 16931 and Peppol rules locally. Use X-Ray to trace errors to the exact XML fields.
-      </p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="#playground">Open Browser Playground</a>
-        <a class="btn" href="#overview">Watch 90s Launch Film</a>
-        <a class="btn" href="https://github.com/valmatik/valmatik">GitHub Repository</a>
-        <a class="btn" href="/docs/">Validation Guide</a>
+      <div class="vm-intro-grid">
+        <div>
+          <a class="hero-eyebrow" href="#proofs">Explore the proof networks ↗</a>
+          <h1>See inside your<br>e-invoices.</h1>
+          <p class="lead">Validate UBL and CII against Peppol and EN 16931. Trace errors to the XML line and try a fix in your browser. Your files stay on your device.</p>
+          <div class="cta-row">
+            <button id="pg-launch" type="button" class="btn btn-primary" aria-haspopup="dialog">Try an example <span aria-hidden="true">→</span></button>
+            <a class="btn" href="#overview">Watch 90s Launch Film</a>
+          </div>
+        </div>
+        <div>
+          <button class="vm-drop" id="pg-drop" type="button" aria-haspopup="dialog">
+            <svg width="54" height="54" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 10V6h15l9 9v22h-4M29 6v10h9"/><rect x="6" y="13" width="25" height="29" rx="4"/><path d="m14 23-4 4 4 4m9-8 4 4-4 4m-3-10-3 12"/></svg>
+            <strong>Drop XML files here</strong>
+            <span>Up to 50 files at once · Processed on your device</span>
+            <span class="vm-choose">Choose files</span>
+          </button>
+          <input type="file" id="pg-landing-files" multiple hidden accept=".xml,.json,.pdf,.p7m,.vmt" />
+        </div>
       </div>
-
+      <button type="button" id="vm-motion" hidden>Pause motion</button>
       <div class="metrics" role="region" aria-label="Key verified metrics">
         <div class="metric">
           <div class="val accent">376.25 docs/s</div>
@@ -158,21 +169,15 @@
   <!-- LIVE CLIENT-SIDE WEBASSEMBLY PLAYGROUND -->
   <!-- workbench -->
 
-  <section>
+  <section id="benchmarks" class="vm-evidence">
     <div class="wrap">
-      <h2>Four-stage pipeline</h2>
-      <p class="sub">
-        One tape model indexes XML, JSON, <code>.vmt</code> binary wire packets, and embedded Factur-X PDF/A-3 XML streams, feeding both W3C XSD 1.0 and the 16-byte Schematron VM with exact 128-bit base-10 decimal arithmetic.
-      </p>
-      <div class="figure-frame">
-        <img src="/assets/architecture-pipeline.png" alt="ValMatik four-stage validation pipeline: Input Formats, valmatik-tape, valmatik-xsd + rules, Outputs" width="1344" height="438">
+      <h2 id="proofs">Explore the proofs</h2>
+      <p class="sub">Trace the dependencies of two Lean theorems or inspect five bounded Rust checks in Kani. These <a href="https://github.com/valmatik/valmatik/actions/runs/49804974090">experimental checks</a> cover selected operations. Full engine and Schematron coverage remains open.</p>
+      <div class="vm-proofs">
+        <a href="/proofs/?graph=lean"><img src="/assets/lean-preview.webp?v=45e6758" width="1080" height="1180" alt="Lean proofs of a rounding error bound and aligned addition or overflow" loading="lazy">Explore Lean 4 ↗</a>
+        <a href="/proofs/?graph=kani"><img src="/assets/kani-preview.webp?v=45e6758" width="1080" height="1180" alt="Kani verified five bounded harnesses. 576 properties passed and 15 were unreachable." loading="lazy">Explore Kani ↗</a>
       </div>
-    </div>
-  </section>
-
-  <section id="benchmarks">
-    <div class="wrap">
-      <h2>Benchmarks: ValMatik vs. Saxon-HE 13.1 and SaxonJS 2.7.0</h2>
+      <details class="vm-fold" id="performance"><summary>Performance benchmarks</summary>
       <p class="sub">
         Single-core Linux x86-64 (AMD EPYC 7763, pinned to logical CPU 1), 100 warmup runs followed by 1,000 timed validations over 100 interleaved <code>EU-BIS-3.1</code> invoices (50 OK + 50 MULTI, 674,676 bytes, 1,276 checks). All engines reached <strong>100 / 100 exact decision and error-ID parity</strong>.
       </p>
@@ -233,12 +238,42 @@
       <div class="note-box">
         <strong>Methodology note:</strong> Timed runs exclude cold-start initialization, XSD validation, and disk I/O. Native Rust <code>VmHWM</code> is 7,704 KiB (~7.5 MiB); 10.1 MiB is child process RSS via Linux <code>wait4</code>. <code>SchXslt 1.10.1</code> materializes two SVRL XML trees per document, whereas ValMatik emits native diagnostic structs. Verify all archived TSV outputs offline without Java or Node using <code>python3 bench/competitors/phase2.py --verify --out bench/competitors/data/phase2</code>.
       </div>
-    </div>
-  </section>
+          </details>
+      <details class="vm-fold" id="conformance"><summary>Invoice conformance and rule analysis</summary>
+      <p class="sub">
+        Audited across 53 profiles and 20 jurisdictions (923.37 MiB synthetic XML, zero customer data) with <strong>0 differences</strong> against an independent <code>--features safe-only</code> AST oracle build.
+      </p>
 
-  <section id="compare">
-    <div class="wrap">
-      <h2>Comparison with competing validators</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>QA Decision Parity (128,466 docs)</h3>
+          <ul>
+            <li><strong>OK (53,000):</strong> 100.00% exact decision and ID parity.</li>
+            <li><strong>SINGLE (4,730) and CASCADE (1,223):</strong> 100.00% exact parity.</li>
+            <li><strong>XSD (9,520) and MALFORMED (7,950):</strong> 100.00% rejected, 0 panics.</li>
+            <li><strong>Total decision match:</strong> 128,429 / 128,466 (99.971%).</li>
+            <li><strong>Bytecode VM lowering:</strong> 12,722 / 13,223 (96.21%) checks lowered to 16-byte instructions.</li>
+            <li><strong>KoSIT XRechnung v2.6.0 differential check:</strong> 96 / 96 (100.00%) exact fatal, warning, and info parity against KoSIT precompiled XSLT on SaxonJS (86 official testsuite fixtures + 10 negative <code>BR-DE</code> mutations).</li>
+          </ul>
+          <div class="note-box" style="margin-bottom:0;">
+            <strong>Note on 128K QA snapshot:</strong> The 37 archived false accepts in the synthetic QA snapshot occurred because the German <code>XRechnung-*.sch</code> layer was omitted there due to missing trailing newlines on synthetic Skonto strings (<code>BR-DE-18</code>). With official KoSIT v2.6.0 rules loaded directly, ValMatik achieves 100.00% parity on all 86 official KoSIT XRechnung 3.0 fixtures.
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Upstream bugs found by <code>valmatik prove</code></h3>
+          <p>
+            Compile-time ISO/IEC 19757-3 §6.5 reachability analysis identified shadowed <code>&lt;rule&gt;</code> blocks across three official specifications, with upstream issues and fix PRs submitted:
+          </p>
+          <ul>
+            <li><strong>EU CEN EN 16931 CII:</strong> <code>CII-SR-039</code> to <code>CII-SR-044</code> and <code>CII-DT-010</code> to <code>CII-DT-012</code> shadowed in <code>EN16931-CII-Syntax</code> (<a href="https://github.com/ConnectingEurope/eInvoicing-EN16931/pull/559">PR #559</a>).</li>
+            <li><strong>France FNFE-MPE RFE:</strong> Fatal shadowed rules across CDAR (<code>BR-FR-CDV-07_MDT-38_no</code> + <code>DFH</code> tautology), Flux2 CII, and Flux2 UBL (<code>BR-FR-16_BT-103</code>, <code>BR-FR-DEC-01_BT-111</code>) (<a href="https://github.com/fnfempe/France_RFE/issues/130">Issue #130</a>, <a href="https://github.com/fnfempe/France_RFE/pull/131">PR #131</a>).</li>
+            <li><strong>Singapore PINT-SG (1.2.0-1.5.0):</strong> Fatal GST decimal checks <code>BR-DEC-19-SG</code> and <code>BR-DEC-20-SG</code> shadowed by an earlier <code>cac:TaxSubtotal</code> rule (<a href="https://github.com/phax/phive-rules/issues/117">phive-rules#117</a>). In the <a href="https://github.com/phax/phive-rules/blob/a1753dc2cb90c52c82bc114b4dfd6d96edf5ac37/phive-rules-peppol-pint/src/main/resources/external/schematron/pint-sg/1.5.0/xslt/PINT-jurisdiction-aligned-rules.xslt#L1839-L1860">distributed 1.5.0 XSLT</a>, the general rule has higher priority. Separating the rules in a local test made both checks flag the four-decimal amounts.</li>
+          </ul>
+        </div>
+      </div>
+          </details>
+      <details class="vm-fold" id="compare"><summary>Compare validators</summary>
       <p class="sub">
         Different tools cover different layers of the XML stack. Use ValMatik for low-memory native, FFI, and WebAssembly validation; keep Saxon-HE, PHIVE, or KoSIT when you require full XPath 3.1, XSD 1.1, or official KoSIT preprocessing today.
       </p>
@@ -321,44 +356,15 @@
           </tbody>
         </table>
       </div>
-    </div>
-  </section>
-
-  <section id="conformance">
-    <div class="wrap">
-      <h2>128,466-document conformance and static rule proving</h2>
+          </details>
+      <details class="vm-fold" id="pipeline"><summary>How the engine works</summary>
       <p class="sub">
-        Audited across 53 profiles and 20 jurisdictions (923.37 MiB synthetic XML, zero customer data) with <strong>0 differences</strong> against an independent <code>--features safe-only</code> AST oracle build.
+        One tape model indexes XML, JSON, <code>.vmt</code> binary wire packets, and embedded Factur-X PDF/A-3 XML streams, feeding both W3C XSD 1.0 and the 16-byte Schematron VM with exact 128-bit base-10 decimal arithmetic.
       </p>
-
-      <div class="grid-2">
-        <div class="card">
-          <h3>QA Decision Parity (128,466 docs)</h3>
-          <ul>
-            <li><strong>OK (53,000):</strong> 100.00% exact decision and ID parity.</li>
-            <li><strong>SINGLE (4,730) and CASCADE (1,223):</strong> 100.00% exact parity.</li>
-            <li><strong>XSD (9,520) and MALFORMED (7,950):</strong> 100.00% rejected, 0 panics.</li>
-            <li><strong>Total decision match:</strong> 128,429 / 128,466 (99.971%).</li>
-            <li><strong>Bytecode VM lowering:</strong> 12,722 / 13,223 (96.21%) checks lowered to 16-byte instructions.</li>
-            <li><strong>KoSIT XRechnung v2.6.0 differential check:</strong> 96 / 96 (100.00%) exact fatal, warning, and info parity against KoSIT precompiled XSLT on SaxonJS (86 official testsuite fixtures + 10 negative <code>BR-DE</code> mutations).</li>
-          </ul>
-          <div class="note-box" style="margin-bottom:0;">
-            <strong>Note on 128K QA snapshot:</strong> The 37 archived false accepts in the synthetic QA snapshot occurred because the German <code>XRechnung-*.sch</code> layer was omitted there due to missing trailing newlines on synthetic Skonto strings (<code>BR-DE-18</code>). With official KoSIT v2.6.0 rules loaded directly, ValMatik achieves 100.00% parity on all 86 official KoSIT XRechnung 3.0 fixtures.
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>Upstream bugs found by <code>valmatik prove</code></h3>
-          <p>
-            Compile-time ISO/IEC 19757-3 §6.5 reachability analysis identified shadowed <code>&lt;rule&gt;</code> blocks across three official specifications, with upstream issues and fix PRs submitted:
-          </p>
-          <ul>
-            <li><strong>EU CEN EN 16931 CII:</strong> <code>CII-SR-039</code> to <code>CII-SR-044</code> and <code>CII-DT-010</code> to <code>CII-DT-012</code> shadowed in <code>EN16931-CII-Syntax</code> (<a href="https://github.com/ConnectingEurope/eInvoicing-EN16931/pull/559">PR #559</a>).</li>
-            <li><strong>France FNFE-MPE RFE:</strong> Fatal shadowed rules across CDAR (<code>BR-FR-CDV-07_MDT-38_no</code> + <code>DFH</code> tautology), Flux2 CII, and Flux2 UBL (<code>BR-FR-16_BT-103</code>, <code>BR-FR-DEC-01_BT-111</code>) (<a href="https://github.com/fnfempe/France_RFE/issues/130">Issue #130</a>, <a href="https://github.com/fnfempe/France_RFE/pull/131">PR #131</a>).</li>
-            <li><strong>Singapore PINT-SG (1.2.0-1.5.0):</strong> Fatal GST decimal checks <code>BR-DEC-19-SG</code> and <code>BR-DEC-20-SG</code> shadowed by an earlier <code>cac:TaxSubtotal</code> rule (<a href="https://github.com/phax/phive-rules/issues/117">phive-rules#117</a>). In the <a href="https://github.com/phax/phive-rules/blob/a1753dc2cb90c52c82bc114b4dfd6d96edf5ac37/phive-rules-peppol-pint/src/main/resources/external/schematron/pint-sg/1.5.0/xslt/PINT-jurisdiction-aligned-rules.xslt#L1839-L1860">distributed 1.5.0 XSLT</a>, the general rule has higher priority. Separating the rules in a local test made both checks flag the four-decimal amounts.</li>
-          </ul>
-        </div>
+      <div class="figure-frame">
+        <img src="/assets/architecture-pipeline.png" alt="ValMatik four-stage validation pipeline: Input Formats, valmatik-tape, valmatik-xsd + rules, Outputs" width="1344" height="438">
       </div>
+          </details>
     </div>
   </section>
 

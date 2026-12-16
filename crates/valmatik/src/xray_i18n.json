@@ -1550,5 +1550,45 @@
     "fr": "Aller à la ligne d’insertion",
     "pl": "Przejdź do wiersza wstawienia",
     "ar": "الانتقال إلى سطر الإدراج"
+  },
+  "dropFiles": {
+    "en": "Drop files or browse",
+    "tr": "Dosyaları bırak veya seç",
+    "de": "Dateien ablegen oder wählen",
+    "fr": "Déposer ou choisir",
+    "pl": "Upuść lub wybierz",
+    "ar": "أفلت الملفات أو اخترها"
+  },
+  "dropMore": {
+    "en": "Up to 50 files",
+    "tr": "En fazla 50 dosya",
+    "de": "Bis zu 50 Dateien",
+    "fr": "50 fichiers maximum",
+    "pl": "Do 50 plików",
+    "ar": "حتى 50 ملفًا"
+  },
+  "checkedFiles": {
+    "en": "Checked",
+    "tr": "Kontrol edilen",
+    "de": "Geprüft",
+    "fr": "Vérifiés",
+    "pl": "Sprawdzono",
+    "ar": "تم الفحص"
+  },
+  "attention": {
+    "en": "Needs review",
+    "tr": "İncelenecek",
+    "de": "Prüfen",
+    "fr": "À vérifier",
+    "pl": "Do sprawdzenia",
+    "ar": "تحتاج إلى مراجعة"
+  },
+  "noFailures": {
+    "en": "No errors found",
+    "tr": "Hata bulunmadı",
+    "de": "Keine Fehler",
+    "fr": "Aucune erreur",
+    "pl": "Bez błędów",
+    "ar": "لا توجد أخطاء"
   }
 }

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <script src="/assets/theme-init.js"></script>
+    <title>Proof explorer · ValMatik</title>
+    <link rel="stylesheet" href="/assets/proofs.css" />
+    <script type="module" src="/assets/proofs.js"></script>
+  </head>
+  <body>
+    <header>
+      <a href="/#proofs" class="brand">← ValMatik</a>
+      <nav aria-label="Verification tool">
+        <a
+          id="lean"
+          data-image="/assets/lean-verification.webp"
+          data-graph="/assets/lean-graph.json"
+          href="?graph=lean"
+          >Lean 4</a
+        ><a
+          id="kani"
+          data-image="/assets/kani-verification.webp"
+          data-graph="/assets/kani-graph.json"
+          href="?graph=kani"
+          >Kani</a
+        >
+      </nav>
+      <a href="https://github.com/valmatik/valmatik/actions/runs/49804974090"
+        >CI run ↗</a
+      >
+    </header>
+    <main>
+      <section class="stage" aria-label="Interactive graph">
+        <canvas
+          aria-label="Dependency graph. Use the search and lists to select any node."
+          tabindex="0"
+        ></canvas>
+        <div class="controls">
+          <button id="minus" aria-label="Zoom out">−</button
+          ><button id="fit">Fit</button
+          ><button id="plus" aria-label="Zoom in">+</button>
+        </div>
+        <output id="hint"></output>
+      </section>
+      <aside>
+        <a
+          class="tag"
+          href="https://github.com/valmatik/valmatik/tree/45e6758/formal"
+          >EXPERIMENTAL · 45e6758 ↗</a
+        >
+        <h1>Proof explorer</h1>
+        <p id="scope">Loading graph…</p>
+        <p>
+          These checks cover selected operations. They do not verify every
+          Schematron rule or the full validator.
+        </p>
+        <div id="roots"></div>
+        <label for="lookup">Find a node</label>
+        <input
+          id="lookup"
+          type="search"
+          placeholder="Search names…"
+          autocomplete="off"
+          disabled
+        />
+        <div id="results"></div>
+        <section id="details">
+          <h2 id="selected" tabindex="-1" aria-live="polite"></h2>
+          <div id="neighbors"></div>
+        </section>
+        <p>
+          Drag to pan. Scroll or pinch to zoom. Select a point or follow a link
+          in the list. Use the arrow keys on the graph to move.
+        </p>
+      </aside>
+    </main>
+  </body>
+</html>

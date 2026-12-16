@@ -1,3 +1,4 @@
+// The source schema defines u:TinVerification as an XSL function. Its eight weighted digits and check digit are inlined here.
 // ValMatik VM-QL v2.0 — Designed & Engineered by Can Matik (2025-2026)
 // Auto-transpiled to ValMatik VM-QL v2.0 from: PEPPOL-EN16931-UBL-2026-05.sch
 // Layer key: transpiled
@@ -517,7 +518,7 @@ rule GR-R-001-2 [fatal] on /ubl-invoice:Invoice/cbc:ID[$isGreekSender] | /ubl-cr
   let $IdSegments = tokenize(.,'\|');
   let $tokenizedIdDate = tokenize($IdSegments[2],'/');
   assert string-length(normalize-space($IdSegments[1])) = 9 
-			                              and u:TinVerification($IdSegments[1])
+			                              and (let $vmTin := string($IdSegments[1]) return ((number(substring($vmTin,1,1))*256 + number(substring($vmTin,2,1))*128 + number(substring($vmTin,3,1))*64 + number(substring($vmTin,4,1))*32 + number(substring($vmTin,5,1))*16 + number(substring($vmTin,6,1))*8 + number(substring($vmTin,7,1))*4 + number(substring($vmTin,8,1))*2) mod 11) mod 10 = number(substring($vmTin,9,1)))
 			                              and ($IdSegments[1] = /*/cac:AccountingSupplierParty/cac:Party/cac:PartyTaxScheme[cac:TaxScheme/cbc:ID = 'VAT']/substring(cbc:CompanyID, 3, 9)
 			                              or $IdSegments[1] = /*/cac:TaxRepresentativeParty/cac:PartyTaxScheme[cac:TaxScheme/cbc:ID = 'VAT']/substring(cbc:CompanyID, 3, 9) )
     -> "When the Supplier is Greek, the Invoice Id first segment must be a valid TIN Number and match either the Supplier's or the Tax Representative's Tin Number";
@@ -591,7 +592,7 @@ rule GR-S-011 [warning] on cac:AccountingSupplierParty[$isGreekSender]/cac:Party
   let $tokenizedUblIssueDate = tokenize(/*/cbc:IssueDate,'-');
   assert count(cac:PartyTaxScheme[normalize-space(cac:TaxScheme/cbc:ID) = 'VAT']/cbc:CompanyID)=1 and
 				                        substring(cac:PartyTaxScheme[normalize-space(cac:TaxScheme/cbc:ID) = 'VAT']/cbc:CompanyID,1,2) = 'EL' and
-				                        u:TinVerification(substring(cac:PartyTaxScheme[normalize-space(cac:TaxScheme/cbc:ID) = 'VAT']/cbc:CompanyID,3))
+				                        (let $vmTin := string(substring(cac:PartyTaxScheme[normalize-space(cac:TaxScheme/cbc:ID) = 'VAT']/cbc:CompanyID,3)) return ((number(substring($vmTin,1,1))*256 + number(substring($vmTin,2,1))*128 + number(substring($vmTin,3,1))*64 + number(substring($vmTin,4,1))*32 + number(substring($vmTin,5,1))*16 + number(substring($vmTin,6,1))*8 + number(substring($vmTin,7,1))*4 + number(substring($vmTin,8,1))*2) mod 11) mod 10 = number(substring($vmTin,9,1)))
     -> "Greek suppliers must provide their Seller Tax Registration Number, prefixed by the country code";
 }
 
@@ -599,7 +600,7 @@ rule GR-R-003 [fatal] on cac:AccountingSupplierParty[$isGreekSender]/cac:Party/c
   let $dateRegExp = '^(0?[1-9]|[12][0-9]|3[01])[-\\/ ]?(0?[1-9]|1[0-2])[-\\/ ]?(19|20)[0-9]{2}';
   let $greekDocumentType = tokenize('1.1 1.6 2.1 2.4 5.1 5.2 ','\s');
   let $tokenizedUblIssueDate = tokenize(/*/cbc:IssueDate,'-');
-  assert substring(.,1,2) = 'EL' and u:TinVerification(substring(.,3))
+  assert substring(.,1,2) = 'EL' and (let $vmTin := string(substring(.,3)) return ((number(substring($vmTin,1,1))*256 + number(substring($vmTin,2,1))*128 + number(substring($vmTin,3,1))*64 + number(substring($vmTin,4,1))*32 + number(substring($vmTin,5,1))*16 + number(substring($vmTin,6,1))*8 + number(substring($vmTin,7,1))*4 + number(substring($vmTin,8,1))*2) mod 11) mod 10 = number(substring($vmTin,9,1)))
     -> "For the Greek Suppliers, the VAT must start with 'EL' and must be a valid TIN number";
 }
 
@@ -655,7 +656,7 @@ rule GR-R-009 [fatal] on cac:AccountingSupplierParty/cac:Party[$accountingSuppli
   let $dateRegExp = '^(0?[1-9]|[12][0-9]|3[01])[-\\/ ]?(0?[1-9]|1[0-2])[-\\/ ]?(19|20)[0-9]{2}';
   let $greekDocumentType = tokenize('1.1 1.6 2.1 2.4 5.1 5.2 ','\s');
   let $tokenizedUblIssueDate = tokenize(/*/cbc:IssueDate,'-');
-  assert ./@schemeID='9933' and u:TinVerification(.)
+  assert ./@schemeID='9933' and (let $vmTin := string(.) return ((number(substring($vmTin,1,1))*256 + number(substring($vmTin,2,1))*128 + number(substring($vmTin,3,1))*64 + number(substring($vmTin,4,1))*32 + number(substring($vmTin,5,1))*16 + number(substring($vmTin,6,1))*8 + number(substring($vmTin,7,1))*4 + number(substring($vmTin,8,1))*2) mod 11) mod 10 = number(substring($vmTin,9,1)))
     -> "Greek suppliers that send an invoice through the PEPPOL network must use a correct TIN number as an electronic address according to PEPPOL Electronic Address Identifier scheme (schemeID 9933).";
 }
 
@@ -663,12 +664,12 @@ rule GR-R-009 [fatal] on cac:AccountingSupplierParty/cac:Party[$accountingSuppli
 rule GR-R-006 [fatal] on cac:AccountingCustomerParty[$isGreekSenderandReceiver]/cac:Party {
   assert count(cac:PartyTaxScheme[normalize-space(cac:TaxScheme/cbc:ID) = 'VAT']/cbc:CompanyID)=1 and
 				                        substring(cac:PartyTaxScheme[normalize-space(cac:TaxScheme/cbc:ID) = 'VAT']/cbc:CompanyID,1,2) = 'EL' and
-				                        u:TinVerification(substring(cac:PartyTaxScheme[normalize-space(cac:TaxScheme/cbc:ID) = 'VAT']/cbc:CompanyID,3))
+				                        (let $vmTin := string(substring(cac:PartyTaxScheme[normalize-space(cac:TaxScheme/cbc:ID) = 'VAT']/cbc:CompanyID,3)) return ((number(substring($vmTin,1,1))*256 + number(substring($vmTin,2,1))*128 + number(substring($vmTin,3,1))*64 + number(substring($vmTin,4,1))*32 + number(substring($vmTin,5,1))*16 + number(substring($vmTin,6,1))*8 + number(substring($vmTin,7,1))*4 + number(substring($vmTin,8,1))*2) mod 11) mod 10 = number(substring($vmTin,9,1)))
     -> "Greek Suppliers must provide the VAT number of the buyer, if the buyer is Greek";
 }
 
 rule GR-R-010 [fatal] on cac:AccountingCustomerParty[$isGreekSenderandReceiver]/cac:Party/cbc:EndpointID {
-  assert ./@schemeID='9933' and u:TinVerification(.)
+  assert ./@schemeID='9933' and (let $vmTin := string(.) return ((number(substring($vmTin,1,1))*256 + number(substring($vmTin,2,1))*128 + number(substring($vmTin,3,1))*64 + number(substring($vmTin,4,1))*32 + number(substring($vmTin,5,1))*16 + number(substring($vmTin,6,1))*8 + number(substring($vmTin,7,1))*4 + number(substring($vmTin,8,1))*2) mod 11) mod 10 = number(substring($vmTin,9,1)))
     -> "Greek Suppliers that send an invoice through the PEPPOL network to a greek buyer must use a correct TIN number as an electronic address according to PEPPOL Electronic Address Identifier scheme (SchemeID 9933)";
 }
 

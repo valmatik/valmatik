@@ -15,6 +15,20 @@ const read = (name) => readFileSync(name, "utf8");
 const page = read(path("index.html"));
 if (!page.includes('id="playground"') || !page.includes("ValMatik"))
   throw Error("Expected the ValMatik static site directory");
+mkdirSync(path("proofs"), { recursive: true });
+const proofRevisions = {};
+for (const chart of ["kani", "lean"]) {
+  for (const suffix of ["-preview.webp", "-verification.webp", "-graph.json"]) {
+    const name = chart + suffix;
+    const src = "../assets/charts/" + name;
+    const bytes = name.endsWith(".json") ? read(src).replace(/\r\n/g, "\n") : readFileSync(src);
+    proofRevisions[name] = createHash("sha256").update(bytes).digest("hex").slice(0,16);
+    writeFileSync(path("assets/" + name), bytes);
+  }
+}
+for (const file of ["proofs.js", "proofs.css"]) {
+  copyFileSync(file, path("assets/" + file));
+}
 const catalog = JSON.parse(read("../crates/valmatik/src/ui_manifest.json"));
 for (const { packId } of catalog.packs) {
   if (!existsSync(path("packs/" + packId + ".vmpack")))
@@ -109,6 +123,11 @@ const { metafile } = await build({
 // Report compatibility chunks outside the publish directory. Cached launchers still need them.
 const assetFiles = readdirSync(path("assets")).filter((file) => /\.(?:css|js)$/.test(file) && !/^xray-.+\.js$/.test(file)).sort();
 const assetRevisions = Object.fromEntries(assetFiles.map((file) => [file, hash16(path("assets/" + file))]));
+function proofUrls(html) {
+  return html.replace(/\/assets\/((?:lean|kani)-(?:preview\.webp|verification\.webp|graph\.json))(?:\?v=[\w-]+)?/g,
+    (_,file)=>"/assets/"+file+"?v="+proofRevisions[file]);
+}
+writeFileSync(path("proofs/index.html"), proofUrls(versionAssets(read("proofs.html"), assetRevisions)));
 const launcherRevision = assetRevisions["playground.js"];
 const outputs = [
   ...Object.keys(workerBuild.metafile.outputs),
@@ -147,9 +166,9 @@ for (const loc of ["en", "tr", "de", "fr", "pl", "ar"]) {
 copyFileSync("chapters.vtt", path("assets/chapters.vtt"));
 mkdirSync(path("docs"), { recursive: true });
 if (process.env.SKIP_SEO_PUBLISH !== "1") {
-  publish(read, (file, content) => writeFileSync(path(file), content), catalog, assetRevisions);
+  publish(read, (file, content) => writeFileSync(path(file), proofUrls(content)), catalog, assetRevisions);
 } else {
-  writeFileSync(path("index.html"), versionAssets(versionLauncher(page, launcherRevision), assetRevisions));
+  writeFileSync(path("index.html"), versionAssets(versionLauncher(proofUrls(page), launcherRevision), assetRevisions));
   for (const extra of ["docs/index.html", "404.html"]) {
     if (existsSync(path(extra))) {
       writeFileSync(path(extra), versionAssets(read(path(extra)), assetRevisions));

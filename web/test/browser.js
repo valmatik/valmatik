@@ -86,6 +86,60 @@ try {
     await intro.locator('#vm-intro').waitFor({ state: 'hidden' });
     await intro.close();
   }
+  for (const [name, count, query] of [['lean', 2, 'kernels.rounding_error'], ['kani', 5, 'cpu::decimal_compare_matches_evaluator']]) {
+    await p.goto(url + '/proofs/?graph=' + name);
+    await loc('#roots button').first().waitFor({timeout:12000});
+    assert.equal(await loc('#roots button').count(), count);
+    await loc('#lookup').fill(query);
+    await loc('#lookup').press('Enter');
+    assert.equal(await txt('#selected'), query);
+    assert.equal(await p.evaluate(() => document.activeElement.id), 'selected');
+    const more = loc('#neighbors button').filter({hasText:'Show more'}).first();
+    await more.press('Enter');
+    assert.ok(await p.evaluate(() => document.activeElement.closest('.links') !== null));
+    await loc('#plus').click();
+    await loc('#fit').click();
+    assert.equal(await txt('#selected'), '');
+    await audit('body');
+  }
+  const bulk = await browser.newPage({locale: 'en-US', reducedMotion: 'reduce'});
+  bulk.setDefaultTimeout(12000);
+  await bulk.goto(url);
+  for (const theme of ['dark','light']) {
+    if ((await bulk.locator('html').getAttribute('data-theme')) !== theme) await bulk.click('#theme-toggle');
+    await bulk.keyboard.press('Control+a');
+    const selection = await bulk.locator('.hero h1').evaluate(el => {
+      const s = getComputedStyle(el, '::selection');
+      return [s.color, s.backgroundColor];
+    });
+    assert.deepEqual(selection, theme === 'light' ? ['rgb(255, 255, 255)', 'rgb(21, 62, 108)'] : ['rgb(8, 22, 43)', 'rgb(167, 243, 223)']);
+    await bulk.evaluate(() => getSelection().removeAllRanges());
+  }
+  await bulk.getByRole('button', {name:'Play motion'}).click();
+  await bulk.getByRole('button', {name:'Pause motion'}).waitFor();
+  const good=readFileSync(resolve(dir,'samples/peppol-valid.xml'),'utf8');
+  const bad=readFileSync(resolve(dir,'samples/peppol-math-mismatch.xml'),'utf8');
+  await bulk.locator('#pg-drop').evaluate((zone,[good,bad])=>{
+    const dt=new DataTransfer();
+    for(let i=0;i<50;i++) dt.items.add(new File([i%2 ? good : bad], 'batch-'+i+'.xml', {type:'application/xml'}));
+    zone.dispatchEvent(new DragEvent('drop',{bubbles:true,cancelable:true,dataTransfer:dt}));
+  },[good,bad]);
+  await bulk.locator('#pg-count').filter({hasText:'50 / 50'}).waitFor();
+  assert.match(await bulk.innerText('#pg-breakdown'),/25$/);
+  const still = await bulk.locator('#filaments').evaluate(async (canvas) => {
+    const first = canvas.toDataURL();
+    await new Promise(r => setTimeout(r,100));
+    return canvas.toDataURL() === first;
+  });
+  assert.ok(still);
+  await bulk.check('#pg-filter');
+  assert.equal(await bulk.locator('#pg-files button').count(),25);
+  await bulk.locator('#pg-files button').last().click();
+  await bulk.locator('#pg-file-badge').filter({hasText:'batch-48.xml'}).waitFor();
+  await bulk.locator('#pg-file-input').setInputFiles(Array.from({length:51},(_,i)=>({name:i+'.xml',mimeType:'text/xml',buffer:Buffer.from(good)})));
+  await bulk.locator('#pg-alert').filter({hasText:'50'}).waitFor();
+  assert.equal(await bulk.locator('#pg-files button').count(),25);
+  await bulk.close();
   const retry = await browser.newPage();
   retry.setDefaultTimeout(7000);
   let attempts = 0;

@@ -837,7 +837,10 @@ async function loadFile(f, rev) {
   f.packId = $('pack').value;
   state.file = f;
   editor.setState(createState(f.current ?? f.original));
-  if (!text().trim()) return invalidate('empty');
+  if (!text().trim()) {
+    if (f.item) { f.item.phase = 'empty'; renderBatch(); }
+    return invalidate('empty');
+  }
   if (text() !== f.original || initialPack !== $('pack').value) return validate(rev, text(), true);
   receive(result, rev, true);
 }
@@ -2436,19 +2439,34 @@ function clearBatch() {
 }
 function renderBatch() {
   $('batch').hidden = state.files.length < 2;
+  if (state.files.length < 2) return;
+  const count = state.files.length;
+  const done = state.files.filter(item => item.phase !== 'validating').length;
+  const errors = state.files.filter(item => ['invalid','load_error','parse_error','mismatch','empty'].includes(item.phase)).length;
+  $('count').textContent = tLabel('checkedFiles') + ' · ' + done + ' / ' + count;
+  $('progress').max = count;
+  $('progress').value = done;
+  $('breakdown').textContent = tLabel('attention') + ' · ' + errors;
+  const active = $('files').contains(document.activeElement) ? document.activeElement.dataset.index : null;
   const buttons = [];
-  for (const item of state.files) {
+  for (const [index,item] of state.files.entries()) {
     if (
       $('filter').checked &&
       !['invalid', 'load_error', 'parse_error', 'mismatch', 'empty'].includes(item.phase)
     )
       continue;
-    const b = button('pg-btn', item.file.name, () => openItem(item));
+    const b = button('pg-btn', '', () => openItem(item));
+    b.append(el('span', '', item.file.name));
+    b.title = item.file.name;
+    b.dataset.index = String(index);
+    b.dataset.phase = item.phase;
     b.append(el('small', '', tLabel(item.phase)));
     b.setAttribute('aria-pressed', String(state.file?.item === item));
     buttons.push(b);
   }
+  if (!buttons.length && done === count) buttons.push(el('p','',tLabel('noFailures')));
   $('files').replaceChildren(...buttons);
+  if (active !== null) buttons.find(b=>b.dataset.index===active)?.focus({preventScroll:true});
 }
 async function openItem(item) {
   showDocumentName(item.file.name);
@@ -2482,7 +2500,7 @@ async function processBatch(id) {
           ? await run({ packId, docText: item.current })
           : await inspectFile(f, packId);
       const model = canonicalDocumentView(r.data, item.current ?? f.original, catalog, pack(), policy, btRegistry);
-      phase = !r.data.profile
+      phase = !(item.current ?? f.original ?? '').trim() ? 'empty' : !r.data.profile
         ? 'parse_error'
         : !model.report.isValid
           ? 'invalid'
@@ -2501,8 +2519,9 @@ async function processBatch(id) {
 }
 async function openFiles(files) {
   if (!files.length) return;
+  if (files.length > 50) return alertUser(tLabel('dropMore'));
   clearBatch();
-  if (files.length > 50) return loadError(startLoad(), Error('Max. 50'));
+  $('filter').checked = false;
   state.files = files.map((file) => ({ file, phase: 'validating' }));
   renderBatch();
   const id = state.batchId;
@@ -2510,9 +2529,9 @@ async function openFiles(files) {
   if (id === state.batchId && files.length > 1) processBatch(id);
 }
 let queuedOpen;
-function requestOpen(files, items = []) {
+export function requestOpen(files, items = [], captured = null) {
   // DataTransfer is only readable during the drop event.
-  const entries = items.map((i) => i.webkitGetAsEntry?.()).filter(Boolean);
+  const entries = captured ?? items.map((i) => i.webkitGetAsEntry?.()).filter(Boolean);
   if (!$('pack').value) {
     queuedOpen = () => dropped(entries, files);
     return;
@@ -2521,8 +2540,7 @@ function requestOpen(files, items = []) {
 }
 async function dropped(entries, files) {
   if (!entries.some((e) => e.isDirectory)) return openFiles(files);
-  const rev = startLoad();
-  clearBatch();
+  const rev = state.revision;
   const out = [];
   async function visit(entry) {
     if (rev !== state.revision || out.length > 50) return;

@@ -1,20 +1,4 @@
 <section id="playground" class="pg-section">
-  <div class="wrap">
-    <div class="pg-launch">
-      <div>
-        <div class="pg-local"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v9H3V6a2 2 0 0 1 2-2Zm-3 15h20M9 10l2 2 4-4"/></svg> Local processing</div>
-        <h2><span class="brand-name">ValMatik</span> X-Ray</h2>
-        <p>Trace a failed check to its invoice line. Explore 2,231 rule explanations in six languages, all on your device.</p>
-        <button id="pg-launch" type="button" class="btn btn-primary" aria-haspopup="dialog">Open X-Ray <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
-      </div>
-      <div class="pg-example" aria-label="Example calculation">
-        <div><strong>BR-CO-10</strong> <span>Line net amounts</span></div>
-        <div><span>60.00 + 40.00</span><strong>100.00 EUR</strong></div>
-        <div><span>Invoice subtotal</span><s>150.00 EUR</s></div>
-      </div>
-    </div>
-  </div>
-
   <dialog id="pg-root" class="pg-workbench" aria-labelledby="pg-title" closedby="any">
     <div class="pg-titlebar">
       <h1 id="pg-title" dir="ltr"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M3 12h18"/></svg> X-Ray</h1>
@@ -43,7 +27,7 @@
           </div>
         </div>
         <div class="pg-actions" role="group" aria-label="File and options">
-          <button type="button" id="pg-open-file" class="pg-btn pg-btn-accent"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a1 1 0 0 1 1-1h6l2 3h8a1 1 0 0 1 1 1v2M3 7v12h16l3-9H6l-3 9"/></svg><span data-i="open"></span></button>
+          <button type="button" id="pg-open-file" class="pg-btn pg-btn-accent"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a1 1 0 0 1 1-1h6l2 3h8a1 1 0 0 1 1 1v2M3 7v12h16l3-9H6l-3 9"/></svg><span class="batch-pick"><span data-i="dropFiles"></span><small data-i="dropMore"></small></span></button>
           <input type="file" multiple id="pg-file-input" accept=".xml,.pdf,.vmt,.json,.p7m" hidden />
           <button type="button" id="pg-export-btn" class="pg-btn" popovertarget="pg-export-pop" data-i="export"></button>
           <button type="button" id="pg-options-btn" class="pg-btn" popovertarget="pg-options-pop" data-i="options"></button>
@@ -99,6 +83,11 @@
 
       <div id="pg-workspace">
         <aside id="pg-batch" hidden>
+          <div class="pg-batch-head">
+            <strong id="pg-count" role="status"></strong>
+            <progress id="pg-progress" max="1" value="0" aria-labelledby="pg-count"></progress>
+            <div id="pg-breakdown"></div>
+          </div>
           <label><input type="checkbox" id="pg-filter" /><span data-i="onlyErrors"></span></label>
           <div id="pg-files"></div>
         </aside>

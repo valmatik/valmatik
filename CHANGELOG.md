@@ -4,6 +4,10 @@ All notable changes to the ValMatik Open-Core Community Edition are documented i
 
 ## [Unreleased]
 
+- Restore the bundled Peppol VM-QL example by inlining the Greek tax ID checksum from the source schema.
+
+- Add visible local drop targets and progress for up to 50 invoices, plus interactive Kani and Lean networks, a motion toggle and collapsible technical details.
+
 - Use native PowerShell archive extraction on Windows release runners.
 
 ## [1.1.0] - 2026-12-16
