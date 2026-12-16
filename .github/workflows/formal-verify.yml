@@ -1,0 +1,42 @@
+name: Formal checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [prove-next]
+    paths: ['formal/**', 'crates/**', '.github/workflows/formal-verify.yml']
+permissions:
+  contents: read
+jobs:
+  kani:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: model-checking/kani-github-action@daca1b75a96ce3884435ebaeeb73073ffa7edfbd
+        with:
+          args: '--no-default-features --features safe-only -p valmatik-tape -p valmatik-xsd -p valmatik-rules'
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Extract production kernels
+        run: |
+          mkdir -p "$RUNNER_TEMP/aeneas"
+          cd "$RUNNER_TEMP/aeneas"
+          url=https://github.com/AeneasVerif/aeneas/releases/download/nightly-2026.12.16-ab0f217
+          curl -fLsS --retry 3 "$url/aeneas-linux-x86_64.tar.gz" -o tool.tar.gz
+          echo 'dd4ca1e43f2a84225f413acf977bae5f101f0d7e5f250b62d6edf582a035b862  tool.tar.gz' | sha256sum -c -
+          tar xzf tool.tar.gz
+          export PATH="$PWD:$PATH"
+          ls
+          cd "$GITHUB_WORKSPACE/formal"
+          charon cargo --preset=aeneas
+          aeneas -backend lean kernels.llbc
+          cat Kernels.lean
+      - uses: actions/upload-artifact@v7
+        with:
+          name: extraction
+          path: formal/*.lean
+      - name: Check extracted proofs
+        run: bash formal/check-lean.sh

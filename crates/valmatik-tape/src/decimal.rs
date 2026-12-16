@@ -188,7 +188,7 @@ impl VmDecimal {
     pub fn checked_add(self, rhs: Self) -> Option<Self> {
         let (am, bm, sc) = Self::align(self, rhs)?;
         Some(Self {
-            mantissa: am.checked_add(bm)?,
+            mantissa: crate::kernels::add_units(am, bm)?,
             scale: sc,
         }.normalize())
     }
@@ -297,13 +297,7 @@ impl VmDecimal {
         let half = div / 2;
         let q = self.mantissa / div;
         let r = self.mantissa % div;
-        let res = if self.mantissa >= 0 {
-            if r >= half { q + 1 } else { q }
-        } else {
-            // For negative numbers, `-100.5` has `q = -100, r = -half` -> rounds toward +inf (`-100`)!
-            // `-100.51` has `r < -half` -> rounds to `-101`!
-            if (-r) > half { q - 1 } else { q }
-        };
+        let res = crate::kernels::round_parts(q, r, half);
         Self { mantissa: res, scale: 0 }
     }
 
@@ -413,4 +407,13 @@ impl fmt::Display for VmDecimal {
         let formatted_frac = format!("{:0width$}", frac_p, width = width);
         write!(f, "{}{}.{}", sign, int_p, formatted_frac.trim_end_matches('0'))
     }
+}
+
+#[cfg(kani)]
+#[kani::proof]
+fn xpath_round_signed_tenths() {
+    let n = kani::any::<i16>() as i128;
+    let rounded = VmDecimal { mantissa: n, scale: 1 }.xpath_round();
+    let error = rounded.mantissa * 10 - n;
+    assert!(rounded.scale == 0 && error > -5 && error <= 5);
 }

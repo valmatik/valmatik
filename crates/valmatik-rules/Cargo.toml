@@ -14,3 +14,6 @@ description = "ValMatik v1.1.0 (by Can Matik): 100% safe Rust (#![forbid(unsafe_
 [dependencies]
 valmatik-tape = { version = "1.1.0", path = "../valmatik-tape" }
 valmatik-xsd = { version = "1.1.0", path = "../valmatik-xsd" }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }

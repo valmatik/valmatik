@@ -3017,3 +3017,12 @@ fn contains_padded_norm_zero_alloc(haystack: &str, raw_val: &str) -> bool {
     buf.push(' ');
     haystack.contains(&buf)
 }
+
+#[cfg(kani)]
+#[kani::proof]
+fn decimal_compare_matches_evaluator() {
+    let a = VmDecimal::from_i64(kani::any::<i8>() as i64);
+    let b = VmDecimal::from_i64(kani::any::<i8>() as i64);
+    let op = decode_cmp(kani::any::<u8>() % 12);
+    assert_eq!(cmp_ord(op, a.cmp(&b)), crate::vm_expr::compare_decimals(op, a, b));
+}

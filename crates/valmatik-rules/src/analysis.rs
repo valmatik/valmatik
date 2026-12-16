@@ -665,3 +665,20 @@ fn scoped_dependencies_and_promotion() {
         );
     }
 }
+
+/// Decide count(X) >= k or count(X) < k from a guaranteed nonnegative lower bound.
+fn count_bound(min: i128, k: i128, ge: bool) -> Option<bool> {
+    if min >= k { Some(ge) } else { None }
+}
+
+#[cfg(kani)]
+#[kani::proof]
+fn count_bound_sound() {
+    let min = kani::any::<u8>() as i128;
+    let n = min + kani::any::<u8>() as i128;
+    let k = kani::any::<i16>() as i128;
+    let ge = kani::any::<bool>();
+    if let Some(v) = count_bound(min, k, ge) {
+        assert_eq!(v, if ge { n >= k } else { n < k });
+    }
+}

@@ -5,6 +5,7 @@
 
 #![cfg_attr(feature = "safe-only", forbid(unsafe_code))]
 
+mod kernels;
 pub mod decimal;
 pub mod flate;
 pub mod hash;

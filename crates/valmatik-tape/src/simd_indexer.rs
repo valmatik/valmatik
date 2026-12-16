@@ -1274,3 +1274,10 @@ fn parse_tag_attributes(
     }
     Ok(())
 }
+
+#[cfg(kani)]
+#[kani::proof]
+fn xml_name_boundary() {
+    let b = kani::any::<u8>();
+    assert_eq!(is_name_delim(b), matches!(b, 0..=32 | 47 | 62));
+}

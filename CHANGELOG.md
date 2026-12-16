@@ -4,6 +4,8 @@ All notable changes to the ValMatik Open-Core Community Edition are documented i
 
 ## [Unreleased]
 
+- Add opt-in bounded checks for rounding, indexing, comparisons and count bounds. Extract the shared integer kernels with Charon and Aeneas.
+
 - Use native PowerShell archive extraction on Windows release runners.
 
 ## [1.1.0] - 2026-12-16

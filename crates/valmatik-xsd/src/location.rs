@@ -393,3 +393,16 @@ impl Locations {
         )
     }
 }
+
+#[cfg(kani)]
+#[kani::proof]
+#[kani::unwind(7)]
+fn index_all_four_byte_lines() {
+    let b = kani::any::<[u8; 4]>();
+    let end = (kani::any::<u8>() % 5) as usize;
+    let mut expected = 1;
+    for i in 0..end {
+        if b[i] == 10 || (b[i] == 13 && (i == 3 || b[i+1] != 10)) { expected += 1; }
+    }
+    assert_eq!(LineIndex::build(&b).line_at(end), expected);
+}

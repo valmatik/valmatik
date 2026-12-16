@@ -14,3 +14,6 @@ description = "ValMatik v1.1.0 (by Can Matik): 4-tier SIMD (AVX-512BW/AVX2/NEON/
 [features]
 default = []
 safe-only = []
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }

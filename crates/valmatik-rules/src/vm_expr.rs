@@ -1419,14 +1419,7 @@ impl<'a> EvalEnv<'a> {
             && (matches!(a, XItem::Dec(_, _)) || matches!(b, XItem::Dec(_, _)))
         {
             if let (Some(da), Some(db)) = (self.item_to_dec(a), self.item_to_dec(b)) {
-                return match op {
-                    CmpOp::GenEq | CmpOp::ValEq => da == db,
-                    CmpOp::GenNe | CmpOp::ValNe => da != db,
-                    CmpOp::GenLt | CmpOp::ValLt => da < db,
-                    CmpOp::GenLe | CmpOp::ValLe => da <= db,
-                    CmpOp::GenGt | CmpOp::ValGt => da > db,
-                    CmpOp::GenGe | CmpOp::ValGe => da >= db,
-                };
+                return compare_decimals(op, da, db);
             }
             if matches!(a, XItem::Dec(_, _)) || matches!(b, XItem::Dec(_, _)) {
                 return matches!(op, CmpOp::GenNe | CmpOp::ValNe);
@@ -3904,4 +3897,15 @@ fn form_feed_is_not_xml_space() {
     assert!(!xml_space('\u{c}'));
     assert!(!xml_space('\u{a0}'));
     assert!(" \t\r\n".chars().all(xml_space));
+}
+
+pub(crate) fn compare_decimals(op: CmpOp, da: VmDecimal, db: VmDecimal) -> bool {
+    match op {
+        CmpOp::GenEq | CmpOp::ValEq => da == db,
+        CmpOp::GenNe | CmpOp::ValNe => da != db,
+        CmpOp::GenLt | CmpOp::ValLt => da < db,
+        CmpOp::GenLe | CmpOp::ValLe => da <= db,
+        CmpOp::GenGt | CmpOp::ValGt => da > db,
+        CmpOp::GenGe | CmpOp::ValGe => da >= db,
+    }
 }
