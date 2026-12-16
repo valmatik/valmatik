@@ -4,6 +4,15 @@ All notable changes to the ValMatik Open-Core Community Edition are documented i
 
 ## [Unreleased]
 
+### Added
+- Documented `crates.io` (`cargo install valmatik`, `cargo binstall valmatik`), `docs.rs`, Homebrew tap (`brew install valmatik/tap/valmatik`), GitHub Action (`valmatik/validate-action@v1`), and `gh attestation verify` workflows in `README.md`.
+
+### Changed
+- Updated `web/test/browser.js` to verify first-visit-only opening intro playback via `localStorage`, skipping repeat visits, new tabs, deep links (`/#...`, `/?...`), and `prefers-reduced-motion: reduce`, while keeping explicit `/?intro=1` and `/#intro` replay.
+
+### Fixed
+- Hardened `publish-crates.yml` and `release.yml` permissions, token environment scoping, concurrency, branch/tag ref guards, and idempotent already-published crate skipping.
+
 ## [1.1.1] - 2026-12-16
 
 - Added GitHub build provenance attestations (`actions/attest-build-provenance`, verifiable via `gh attestation verify`) to `release.yml` for all four prebuilt CLI archives and `SHA256SUMS.txt`.
