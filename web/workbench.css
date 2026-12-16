@@ -75,8 +75,8 @@
 .pg-titlebar {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px 18px;
+  gap: 8px;
+  padding: 10px 20px;
   border-bottom: 1px solid var(--border);
 }
 #pg-title {
@@ -90,9 +90,9 @@
 #pg-title svg { color: var(--accent); width: 24px; height: 24px; }
 .pg-titlebar .pg-local { font-size: 13px; color: var(--text-2); border-inline-start: 1px solid var(--border-strong); padding-inline-start: 18px; margin-inline-start: 8px; }
 .pg-titlebar .pg-local svg { color: var(--accent); }
-.pg-icon { display: grid; place-items: center; border: 0; border-radius: 9px; background: transparent; color: var(--text-2); width: 38px; height: 38px; }
+.pg-icon { display: grid; place-items: center; border: 1px solid transparent; border-radius: 8px; background: transparent; color: var(--text-2); width: 36px; height: 36px; }
 .pg-icon:hover { background: var(--surface-2); color: var(--text); }
-#pg-language { margin-inline-start: auto; gap: 9px; }
+#pg-language { margin-inline-start: auto; gap: 8px; height: 36px; min-height: 36px; padding: 0 12px; border-radius: 8px; font-size: 13px; }
 #pg-language::after { content: ""; height: 6px; width: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); margin: -3px 2px 0 3px; }
 .pg-flag { display: block; width: 21px; height: 14px; border-radius: 2px; background: white; outline: 1px solid var(--border); }
 #pg-languages button { display: flex; align-items: center; gap: 12px; min-height: 42px; }
@@ -101,19 +101,20 @@
 #pg-open-file, #pg-root .pg-quick-fix { background: var(--accent); color: var(--accent-on); border-color: transparent; justify-content: center; }
 #pg-open-file:hover, #pg-root .pg-quick-fix:hover { background: var(--accent-hover); }
 #pg-root .pg-quick-fix { min-height: 40px; font-size: 14px; margin-top: 4px; }
-#pg-root .pg-toolbar { padding: 10px 20px 12px; gap: 12px; }
-#pg-root .pg-field label { text-transform: none; letter-spacing: 0; font-size: 13px; color: var(--text-2); font-weight: 550; }
-#playground #pg-root .pg-select { font-size: 14px; min-height: 40px; }
-#pg-root .pg-actions .pg-btn { min-height: 40px; font-size: 14px; }
-#pg-root .pg-bar2 { padding: 9px 20px; }
-#pg-root .pg-verdict { font: 650 13px/1.5 var(--sans); }
+#pg-root .pg-toolbar { padding: 10px 20px 12px; gap: 10px 12px; align-items: flex-end; }
+#pg-root .pg-field label { text-transform: none; letter-spacing: 0; font-size: 12.5px; line-height: 1.25; color: var(--text-2); font-weight: 550; }
+#playground #pg-root .pg-select { font-size: 13.5px; height: 42px; min-height: 42px; padding: 0 12px; border-radius: 8px; box-sizing: border-box; }
+#pg-root .pg-actions { align-items: flex-end; gap: 8px; }
+#pg-root .pg-actions .pg-btn { height: 42px; min-height: 42px; padding: 0 14px; border-radius: 8px; font-size: 13.5px; line-height: 1; box-sizing: border-box; }
+#pg-root .pg-bar2 { min-height: 46px; padding: 7px 20px; }
+#pg-root .pg-verdict { height: 28px; padding: 0 10px; font: 650 12.5px/1 var(--sans); }
 #pg-root .pg-type-chip { display: none; }
 #pg-root .pg-file-chip { font-family: var(--sans); font-size: 13px; }
 #pg-root .pg-inspector { min-height: 0; max-height: none; min-width: 0; }
-#pg-root .pg-pane-head { background: var(--surface-sub); min-height: 46px; }
+#pg-root .pg-pane-head { background: var(--surface-sub); height: 44px; min-height: 44px; padding: 0 16px; box-sizing: border-box; }
 #pg-root .pg-pane-head label { display: flex; align-items: center; gap: 6px; }
-#pg-root .pg-tab { font-size: 14px; height: 45px; }
-#pg-root .pg-tablist { scrollbar-width: thin; }
+#pg-root .pg-tab { font-size: 13.5px; height: 43px; }
+#pg-root .pg-tablist { height: 44px; min-height: 44px; box-sizing: border-box; scrollbar-width: thin; }
 #pg-root .pg-panel { overscroll-behavior: contain; }
 #pg-root .pg-panel:focus-visible { outline-offset: -3px; }
 #pg-root .pg-diag-head { flex-wrap: wrap; margin: 0; }
@@ -381,7 +382,7 @@ button.pg-eq-card:hover, button.pg-eq-card.is-focused:not(.is-actual) { box-shad
 #playground .pg-actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-end;
   gap: 8px;
 }
 #playground .pg-btn {
@@ -531,7 +532,10 @@ button.pg-eq-card:hover, button.pg-eq-card.is-focused:not(.is-actual) { box-shad
   display: none;
 }
 :is(.pg-modes, #pg-mobile) button {
-  padding: 5px 12px;
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
   border: 0;
   border-radius: 6px;
   background: transparent;
@@ -608,7 +612,6 @@ button.pg-eq-card:hover, button.pg-eq-card.is-focused:not(.is-actual) { box-shad
   padding: 14px;
 }
 #pg-root .pg-tablist {
-  height: auto;
   display: flex;
   overflow-x: auto;
   scrollbar-width: none;
@@ -1299,11 +1302,11 @@ details[open] > summary::before {
 }
 
 section#playground {padding:0;border:0}
-#pg-root #pg-open-file {background:var(--accent-soft);color:var(--accent);border:0;padding:6px 14px;min-height:52px}
-#pg-root #pg-open-file:hover,#pg-root.vm-dragging #pg-open-file {background:var(--accent);color:var(--accent-on)}
+#pg-root #pg-open-file {background:var(--accent-soft);color:var(--accent);border:1px solid var(--accent-border);padding:0 14px;height:42px;min-height:42px;gap:9px}
+#pg-root #pg-open-file:hover,#pg-root.vm-dragging #pg-open-file {background:var(--accent);color:var(--accent-on);border-color:var(--accent)}
 #pg-root.vm-dragging {box-shadow:inset 0 0 45px var(--accent-soft)}
-.batch-pick {display:grid;text-align:start;font-weight:650;line-height:1.4;white-space:normal}
-.batch-pick small {font-size:12px;font-weight:500;color:var(--text-2)}
+.batch-pick {display:grid;gap:1px;text-align:start;font-weight:600;font-size:13px;line-height:1.15;white-space:nowrap}
+.batch-pick small {font-size:11px;font-weight:500;line-height:1.1;color:var(--text-2)}
 #pg-open-file:hover small {color:inherit}
 #pg-batch {flex-basis:clamp(178px,17vw,236px);padding:12px;scrollbar-width:thin}
 .pg-batch-head {display:grid;gap:7px;margin-bottom:10px}
@@ -1325,7 +1328,8 @@ section#playground {padding:0;border:0}
 .vm-fold[open] {padding-bottom:28px}
 @media(max-width:850px) {
  .vm-proofs {grid-template-columns:1fr}
- #pg-root #pg-open-file {min-height:42px;padding:4px 6px;font-size:12px;flex:1 1 128px}
+ #playground #pg-root .pg-select,#pg-root .pg-actions .pg-btn {height:40px;min-height:40px}
+ #pg-root #pg-open-file {height:40px;min-height:40px;padding:0 10px;font-size:12.5px;flex:1 1 128px}
  #pg-open-file svg {display:none}
  #pg-batch {flex:0 0 auto;padding:8px 12px;border-bottom:1px solid var(--border)}
  .pg-batch-head {display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 4px}

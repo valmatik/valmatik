@@ -4,6 +4,8 @@ All notable changes to the ValMatik Open-Core Community Edition are documented i
 
 ## [Unreleased]
 
+- Align X-Ray modal toolbar controls, titlebar actions, and split pane headers to uniform pixel heights across desktop and mobile viewports.
+
 - Color the landing validation network with valid emerald and invalid crimson document clusters, pause it during the opening animation, and verify the two-color intro split in both themes.
 
 - Connect the landing sections with a pointer-responsive network, support dropping files anywhere in the introduction, and improve selection contrast in both themes.
