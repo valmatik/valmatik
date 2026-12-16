@@ -6,13 +6,13 @@
 
 ## 1. ValMatik 1.1.0 Multi-Core & XSLT 3.0 Suite (`data/v110/`)
 
-Measured on December 16, 2026 after the `v1.1.0` `96.21%` bytecode lowering and XPath 3.1 / ISO Schematron 2020 revisions on **`AMD Ryzen 7 9700X` (8 physical cores / 16 threads, Windows 11 x86-64)** using **`rustc 1.100.1`**, **`OpenJDK 17.0.21.1`**, and **`Node.js 24.23.0`**.
+**Archived single-run measurements.** See [repeated measurements](#repeated-measurements-on-github-actions) for the current protocol. Measured on December 16, 2026 after the `v1.1.0` `96.21%` bytecode lowering and XPath 3.1 / ISO Schematron 2020 revisions on **`AMD Ryzen 7 9700X` (8 physical cores / 16 threads, Windows 11 x86-64)** using **`rustc 1.100.1`**, **`OpenJDK 17.0.21.1`**, and **`Node.js 24.23.0`**.
 
 All **15 runs** validated the exact same **22 public in-repo UBL fixtures** (`fixtures/official/*.xml`, `fixtures/torture/*.xml`, and `corpus/synthetic/syn_peppol_*.xml`; `229,684 bytes` total) against **`rules/CEN-EN16931-UBL.sch` + `rules/PEPPOL-EN16931-UBL-2026-05.sch`** (`1,141` checks) and achieved **`22 / 22` exact fatal, warning, and info rule-ID parity** against `data/v110/expected.tsv`.
 
 - **XSLT 3.0 compilation:** `SchXslt2 1.11.4` (latest Maven Central release, Nov 2026) transpiles both `.sch` files to XSLT 3.0 (`Saxon-HE 13.1` via `Xslt30Transformer.load30()` + `setGlobalContextItem(doc)`). For JavaScript engines, `xslt3-he 3.0.0-beta2` and `xslt3 2.7.0` compile the `SchXslt2 1.11.4` XSLT 3.0 stylesheets into SEF packages executed by `saxonjs-he 3.0.0-beta2` and `saxon-js 2.7.0`.
 - **XSLT 2.0 comparison:** `SchXslt 1.10.1` on `Saxon-HE 13.1` is included side-by-side to quantify XSLT 3.0 vs. XSLT 2.0 overhead on the same host and corpus.
-- **Fair multi-thread pooling:** Every engine parses each XML document once per validation, runs warmup passes on a persistent warm thread/worker pool (`std::thread::scope` in Rust, reused `ExecutorService` in Java, persistent `worker_threads` waited on `"ready"` in Node.js), and excludes rule compilation, worker startup, XSD, and disk I/O from the steady-state timed window. Peak memory is measured by the OS kernel (`GetProcessMemoryInfo` `PeakWorkingSetSize` on Windows; `wait4` `ru_maxrss` on Linux/macOS).
+- **Historical timing boundaries.** Warmup lengths differed. Rust thread creation was timed. Node loaded a separate coordinator in multi-worker runs, and its Compile column measures loading precompiled SEFs. Peak RAM covers the whole process. These archived rows are single observations.
 
 | Engine & Transpiler Pipeline | XSLT | Threads | Compile (ms) | P50 (ms) | P95 (ms) | P99 (ms) | Throughput | Bandwidth | Peak RAM | Scaling vs 1T | Relative |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -34,8 +34,8 @@ All **15 runs** validated the exact same **22 public in-repo UBL fixtures** (`fi
 
 ### Key Architectural Takeaways
 
-- **Linear multi-core scaling with shared immutable bytecode:** ValMatik shares one immutable compiled rule graph across all threads (`+8.3 MiB` total RAM from `1T` to `16T`: `15.7 MiB -> 24.0 MiB`), scaling **`6.40x`** on 8 physical cores (`5,516.72 docs/s`) and **`7.88x`** across 16 SMT threads (`6,787.58 docs/s`).
-- **JVM GC & TinyTree ceiling under multi-core load:** `Saxon-HE 13.1 + SchXslt2 1.11.4` (XSLT 3.0) scales `3.55x` at 8 threads (`1,403.76 docs/s`) and plateaus at `1,388.66 docs/s` (`973.1 MiB` RAM) at 16 threads — **`4.89x` slower** and **`40.5x` higher peak memory** than ValMatik 1.1.0 at 16 threads.
+- **Multi-core scaling with shared immutable bytecode:** ValMatik shares one immutable compiled rule graph across all threads (`+8.3 MiB` total RAM from `1T` to `16T`: `15.7 MiB -> 24.0 MiB`), scaling **`6.40x`** on 8 physical cores (`5,516.72 docs/s`) and **`7.88x`** across 16 SMT threads (`6,787.58 docs/s`).
+- **Warmup sensitivity.** Saxon-HE with SchXslt2 measured 1,388.66 docs/s at 16 threads in this run and 1,900.80 docs/s with extended warmup below. The measurements do not establish a GC ceiling.
 - **Per-worker isolate duplication in Node.js:** Because each `worker_threads` isolate loads its own V8 heap and parsed SEF package, 16-worker peak memory reaches **`6.59 GiB`** (`6,747.8 MiB`) on `SaxonJS 2.7.0` (`48.66 docs/s`, `139.5x` slower, `281x` more RAM) and **`8.07 GiB`** (`8,267.6 MiB`) on `SaxonJS-HE 3.0.0-beta2` (`15.19 docs/s`, `446.8x` slower, `344x` more RAM).
 - **Rule compilation latency:** Compiling both raw `.sch` files directly to 16-byte VM instructions takes **`7.2 ms`** in ValMatik versus **`1,476.1 ms`** (`~206x` slower) to compile pre-transpiled `SchXslt2` XSLT 3.0 stylesheets in `Saxon-HE 13.1`.
 - **Fairness caveat:** `SchXslt` and `SchXslt2` materialize two SVRL XML trees per document, whereas ValMatik emits native diagnostic structs. Timed runs exclude XSD validation and disk I/O. Do not generalize this two-layer Peppol benchmark to arbitrary general-purpose XSLT 3.0 stylesheets.
@@ -55,7 +55,7 @@ To address two common JVM benchmarking variables — HotSpot C2 JIT compilation 
 | Default heap (extended C2 warmup) | 16T | 5,500 | 3,520 | 4.965 | 18.043 | 58.688 | 1,900.80 docs/s | 1,022.4 MiB | 3.57x slower · 42.6x RAM |
 
 - **Effect of extended C2 warmup:** Single-thread throughput stayed flat (`396.46` vs. `394.97 docs/s`), while 16-thread default-heap throughput rose from `1,388.66` to `1,900.80 docs/s` (`P50 = 4.965 ms`, `1,022.4 MiB` OS Peak Working Set) — ValMatik 1.1.0 (`6,787.58 docs/s`, `24.0 MiB`) remains **`3.57x` faster** at **`42.6x` lower OS peak memory**.
-- **Effect of `-Xmx` heap caps:** Capping the Java heap to `-Xmx128m` or `-Xmx96m` lowers OS Peak Working Set to `355.0–402.6 MiB` (JVM native runtime, Metaspace, C2 code cache, and thread stacks remain outside `-Xmx`), while GC pressure trades throughput down to `1,619.82 docs/s` (`-Xmx128m`, `4.19x` slower and `16.8x` RAM vs. ValMatik 16T) and `1,187.54 docs/s` (`-Xmx96m`, `5.72x` slower and `14.8x` RAM vs. ValMatik 16T).
+- **Effect of `-Xmx` heap caps:** Capping the Java heap to `-Xmx128m` or `-Xmx96m` lowers OS Peak Working Set to `355.0–402.6 MiB` (JVM native runtime, Metaspace, C2 code cache, and thread stacks remain outside `-Xmx`), while measured throughput fell to `1,619.82 docs/s` (`-Xmx128m`, `4.19x` slower and `16.8x` RAM vs. ValMatik 16T) and `1,187.54 docs/s` (`-Xmx96m`, `5.72x` slower and `14.8x` RAM vs. ValMatik 16T).
 - Archived `data/v110/` and `data/phase2/` raw files remain unmodified.
 
 ### Offline Verification & Replay (`v1.1.0`)
@@ -66,11 +66,14 @@ Verify [`data/v110/summary.json`](data/v110/summary.json), [`data/v110/summary.c
 python3 bench/competitors/bench_v110.py --verify --out bench/competitors/data/v110
 ~~~
 
-To re-run the full multi-core suite locally, populate the transpiler cache (`python3 tools/transpiler_parity.py --xslt3-only`), pre-compile the `.xsl` and `.sef.json` bundles with `SchXslt2 1.11.4`, `SchXslt 1.10.1`, `xslt3 2.7.0`, and `xslt3-he 3.0.0-beta2` inside a working directory, and execute:
+### Repeated measurements on GitHub Actions
 
-~~~sh
-python3 bench/competitors/bench_v110.py --js-work /path/to/compiled-work-dir
-~~~
+Use [Repeated rule benchmarks](../../.github/workflows/benchmark.yml) from the Actions tab once the workflow is on the default branch. Changes to the harness on a `benchmark/**` branch also trigger a run. The hosted Ubuntu job checks the archive, prepares the pinned Java and npm tools with `--prepare`, then measures all 15 configurations in three rounds on the same runner. The starting configuration rotates each round. Each trial starts a new process and completes whole corpus passes with at least 3 seconds of warmup and 5 seconds of measurement.
+
+- Each trial checks all 22 fixtures against the frozen rule IDs by severity before accepting its timing. The throughput median and interquartile range describe three observations. Other columns are independent medians. Three trials give a first indication of variability.
+- Java keeps one CEN XSLT 3.0 transformer per worker and loads a fresh Peppol transformer per document because its globals depend on the [global context item](https://www.saxonica.com/html/documentation13/javadoc/net/sf/saxon/s9api/Xslt30Transformer.html). Node counts the main isolate as a worker and reports engine and SEF loading separately from compilation. Rust includes scoped thread creation. Peak RSS covers the entire child process.
+- These are software thread counts. Read the host metadata before interpreting 8T or 16T on a shared runner. Compare engines within a run. The Windows archive above used different hardware and timing rules. The measurement covers parsing and two validation layers, including SVRL construction for XSLT and native diagnostics for Rust. XSD and disk I/O are excluded.
+- Download the `v110-evidence` artifact for the commit, prepared input hashes, host details, summary CSV and JSON, per-trial metrics and TSVs. The job checks the saved evidence again with Python optimizations enabled. The archive under `data/v110` stays read-only.
 
 Harnesses: [`crates/valmatik/examples/bench_v110.rs`](../../crates/valmatik/examples/bench_v110.rs), [`BenchMulti.java`](BenchMulti.java), [`bench_multi.mjs`](bench_multi.mjs), and [`bench_v110.py`](bench_v110.py).
 

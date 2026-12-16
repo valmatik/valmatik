@@ -14,14 +14,20 @@ public class BenchMulti {
   static XsltExecutable[] styles;
   static boolean useXslt30;
 
-  static XdmNode[] validate(DocumentBuilder db, byte[] xml) throws Exception {
+  // Only the CEN SchXslt2 sheet is independent of a global document.
+  // Peppol globals depend on each invoice and cannot survive a context change.
+  static final ThreadLocal<Xslt30Transformer> cen = ThreadLocal.withInitial(() -> styles[0].load30());
+  static final ThreadLocal<DocumentBuilder> builders = ThreadLocal.withInitial(proc::newDocumentBuilder);
+
+  static XdmNode[] validate(byte[] xml) throws Exception {
+    DocumentBuilder db = builders.get();
     XdmNode doc = db.build(new StreamSource(new ByteArrayInputStream(xml)));
     XdmNode[] results = new XdmNode[styles.length];
     for (int i = 0; i < styles.length; i++) {
       XdmDestination dest = new XdmDestination();
       if (useXslt30) {
-        Xslt30Transformer tr = styles[i].load30();
-        tr.setGlobalContextItem(doc);
+        Xslt30Transformer tr = i == 0 ? cen.get() : styles[i].load30();
+        if (i != 0) tr.setGlobalContextItem(doc);
         tr.applyTemplates(doc, dest);
       } else {
         XsltTransformer tr = styles[i].load();
@@ -65,15 +71,18 @@ public class BenchMulti {
       corpusBytes += b.length;
     }
     int nDocs = dataList.size();
+    if (nDocs == 0 || threads < 1 || warmupPasses < 1 || timedPasses < 1)
+      throw new IllegalArgumentException("Empty manifest or non-positive counts");
+    if (useXslt30 && (!Path.of(args[6]).getFileName().toString().equals("CEN.sx2.xsl")))
+      throw new IllegalArgumentException("Expected the context-independent CEN stylesheet first");
     byte[][] data = dataList.toArray(new byte[0][]);
 
     // 1. Parity audit across all documents
     XPathExecutable query = proc.newXPathCompiler().compile("//*[local-name()='failed-assert' or local-name()='successful-report']");
-    DocumentBuilder auditDb = proc.newDocumentBuilder();
     try (PrintWriter out = new PrintWriter(Files.newBufferedWriter(tsvOut, StandardCharsets.UTF_8))) {
       for (int i = 0; i < nDocs; i++) {
         Set<String> fatals = new TreeSet<>(), warns = new TreeSet<>(), infos = new TreeSet<>();
-        for (XdmNode node : validate(auditDb, data[i])) {
+        for (XdmNode node : validate(data[i])) {
           XPathSelector q = query.load();
           q.setContextItem(node);
           for (XdmItem it : q) {
@@ -96,28 +105,35 @@ public class BenchMulti {
     // 2. Persistent warm pool across warmup and timed passes
     ExecutorService pool = threads > 1 ? Executors.newFixedThreadPool(threads) : null;
     try {
-      final int warmupTotal = warmupPasses * nDocs;
-      if (warmupTotal > 0) {
+      long start = System.nanoTime();
+      int warmupTotal = Math.multiplyExact(warmupPasses, nDocs);
+      int warmed = 0;
+      do {
         runPool(pool, threads, warmupTotal, nDocs, data, false);
-      }
+        warmed += warmupTotal;
+      } while (System.nanoTime() - start < 3_000_000_000L);
+      double warmSec = (System.nanoTime() - start) / 1e9;
 
-      // 3. Timed passes
-      final int timedTotal = timedPasses * nDocs;
+      int batch = Math.multiplyExact(timedPasses, nDocs);
+      List<long[]> batches = new ArrayList<>();
       long wallStart = System.nanoTime();
-      long[] times = runPool(pool, threads, timedTotal, nDocs, data, true);
+      do {
+        batches.add(runPool(pool, threads, batch, nDocs, data, true));
+      } while (System.nanoTime() - wallStart < 5_000_000_000L);
       double wallSec = (System.nanoTime() - wallStart) / 1e9;
-
+      long[] times = batches.stream().flatMapToLong(Arrays::stream).toArray();
+      int timedTotal = times.length;
       Arrays.sort(times);
-      double p50 = times[times.length / 2 - 1] / 1e6;
+      double p50 = times[Math.max(0, times.length / 2 - 1)] / 1e6;
       double p95 = times[Math.max(0, times.length * 95 / 100 - 1)] / 1e6;
       double p99 = times[Math.max(0, times.length * 99 / 100 - 1)] / 1e6;
       double docsS = timedTotal / wallSec;
-      double mibS = ((double) timedPasses * corpusBytes / 1048576.0) / wallSec;
+      double mibS = ((double) (timedTotal / nDocs) * corpusBytes / 1048576.0) / wallSec;
 
       System.out.printf(
           Locale.ROOT,
-          "{\"docs\":%d,\"timed_runs\":%d,\"threads\":%d,\"mode\":\"%s\",\"compile_ms\":%.2f,\"p50_ms\":%.3f,\"p95_ms\":%.3f,\"p99_ms\":%.3f,\"docs_s\":%.2f,\"mib_s\":%.3f,\"wall_s\":%.4f}%n",
-          nDocs, timedTotal, threads, useXslt30 ? "xslt30" : "xslt20", compileMs, p50, p95, p99, docsS, mibS, wallSec);
+          "{\"docs\":%d,\"timed_runs\":%d,\"threads\":%d,\"mode\":\"%s\",\"compile_ms\":%.2f,\"p50_ms\":%.3f,\"p95_ms\":%.3f,\"p99_ms\":%.3f,\"docs_s\":%.2f,\"mib_s\":%.3f,\"wall_s\":%.9f,\"warmup_s\":%.9f,\"warmup_runs\":%d}%n",
+          nDocs, timedTotal, threads, useXslt30 ? "xslt30" : "xslt20", compileMs, p50, p95, p99, docsS, mibS, wallSec, warmSec, warmed);
     } finally {
       if (pool != null) pool.shutdown();
     }
@@ -125,12 +141,11 @@ public class BenchMulti {
 
   static long[] runPool(ExecutorService pool, int threads, int total, int nDocs, byte[][] data, boolean record) throws Exception {
     if (threads <= 1) {
-      DocumentBuilder db = proc.newDocumentBuilder();
       long[] out = record ? new long[total] : null;
       int sink = 0;
       for (int i = 0; i < total; i++) {
         long t0 = record ? System.nanoTime() : 0;
-        sink += validate(db, data[i % nDocs]).length;
+        sink += validate(data[i % nDocs]).length;
         if (record) out[i] = System.nanoTime() - t0;
       }
       if (sink < 0) System.err.println(sink);
@@ -142,13 +157,12 @@ public class BenchMulti {
     List<Future<Integer>> futures = new ArrayList<>(threads);
     for (int w = 0; w < threads; w++) {
       futures.add(pool.submit(() -> {
-        DocumentBuilder db = proc.newDocumentBuilder();
         int sink = 0;
         while (true) {
           int idx = next.getAndIncrement();
           if (idx >= total) break;
           long t0 = record ? System.nanoTime() : 0;
-          sink += validate(db, data[idx % nDocs]).length;
+          sink += validate(data[idx % nDocs]).length;
           if (record) out[idx] = System.nanoTime() - t0;
         }
         return sink;

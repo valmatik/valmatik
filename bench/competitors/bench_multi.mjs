@@ -21,26 +21,33 @@ function validateOne(S, platform, styles, xmlStr) {
   );
 }
 
+function runBatch(S, platform, styles, docs, counterBuf, minimum, deadline, record) {
+  const counter = new Int32Array(counterBuf);
+  const times = [];
+  let sink = 0;
+  while (true) {
+    // Close the queue only at a corpus boundary. Workers can start the next
+    // pass without waiting for the slowest invoice in the previous one.
+    const idx = Atomics.load(counter, 0);
+    if (idx >= minimum && idx % docs.length === 0 && process.hrtime.bigint() >= deadline) break;
+    if (Atomics.compareExchange(counter, 0, idx, idx + 1) !== idx) continue;
+    const t0 = record ? process.hrtime.bigint() : 0n;
+    sink += validateOne(S, platform, styles, docs[idx % docs.length]).length;
+    if (record) times.push(Number(process.hrtime.bigint() - t0));
+  }
+  return { times, sink };
+}
+
 if (!isMainThread) {
   const { pkgPath, sefPaths, docs } = workerData;
   const { S, platform } = loadEngine(pkgPath);
   const styles = sefPaths.map((p) => JSON.parse(fs.readFileSync(p, "utf8")));
-  const nDocs = docs.length;
   parentPort.postMessage({ type: "ready" });
-  parentPort.on("message", ({ type, counterBuf, total, record }) => {
+  parentPort.on("message", ({ type, counterBuf, minimum, deadline, record }) => {
     if (type === "stop") {
       process.exit(0);
     }
-    const counter = new Int32Array(counterBuf);
-    const times = [];
-    let sink = 0;
-    while (true) {
-      const idx = Atomics.add(counter, 0, 1);
-      if (idx >= total) break;
-      const t0 = record ? process.hrtime.bigint() : 0n;
-      sink += validateOne(S, platform, styles, docs[idx % nDocs]).length;
-      if (record) times.push(Number(process.hrtime.bigint() - t0));
-    }
+    const { times, sink } = runBatch(S, platform, styles, docs, counterBuf, minimum, deadline, record);
     parentPort.postMessage({ type: "done", times, sink });
   });
 } else {
@@ -56,10 +63,12 @@ if (!isMainThread) {
   const warmupPasses = Number(warmupStr);
   const timedPasses = Number(timedStr);
 
-  const compileStart = process.hrtime.bigint();
+  if (![workers, warmupPasses, timedPasses].every(n => Number.isSafeInteger(n) && n > 0))
+    throw new Error("Expected positive counts");
+  const loadStart = process.hrtime.bigint();
   const { S, platform } = loadEngine(pkgPath);
   const styles = sefPaths.map((p) => JSON.parse(fs.readFileSync(p, "utf8")));
-  const compileMs = Number(process.hrtime.bigint() - compileStart) / 1e6;
+  const loadMs = Number(process.hrtime.bigint() - loadStart) / 1e6;
 
   const docPaths = fs
     .readFileSync(manifestPath, "utf8")
@@ -69,6 +78,8 @@ if (!isMainThread) {
   const docs = docPaths.map((p) => fs.readFileSync(p, "utf8"));
   const corpusBytes = docPaths.reduce((acc, p) => acc + fs.statSync(p).size, 0);
   const nDocs = docs.length;
+
+  if (!nDocs) throw new Error("Empty manifest");
 
   // 1. Parity audit across all documents
   const tsvRows = [];
@@ -111,7 +122,7 @@ if (!isMainThread) {
   const pool = [];
   if (workers > 1) {
     await Promise.all(
-      Array.from({ length: workers }, () =>
+      Array.from({ length: workers - 1 }, () =>
         new Promise((resolve, reject) => {
           const w = new Worker(new URL(import.meta.url), {
             workerData: { pkgPath, sefPaths, docs },
@@ -126,64 +137,60 @@ if (!isMainThread) {
     );
   }
 
-  async function runWorkers(total, record) {
-    if (workers <= 1) {
-      const times = [];
-      let sink = 0;
-      for (let i = 0; i < total; i++) {
-        const t0 = record ? process.hrtime.bigint() : 0n;
-        sink += validateOne(S, platform, styles, docs[i % nDocs]).length;
-        if (record) times.push(Number(process.hrtime.bigint() - t0));
-      }
-      return { times, sink };
-    }
+  // Main is worker zero: it performs parity and takes jobs from the same queue.
+  // N workers therefore load exactly N copies of SaxonJS and the SEFs.
+  async function runWorkers(minimum, deadline, record) {
     const counterBuf = new SharedArrayBuffer(4);
-    const jobs = pool.map(
-      (w) =>
-        new Promise((resolve, reject) => {
-          w.once("message", resolve);
-          w.once("error", reject);
-          w.postMessage({ type: "run", counterBuf, total, record });
-        }),
-    );
-    const results = await Promise.all(jobs);
-    const times = [];
-    let sink = 0;
-    for (const r of results) {
-      sink += r.sink;
-      for (const t of r.times) times.push(t);
-    }
-    return { times, sink };
+    const jobs = pool.map(w => new Promise((resolve, reject) => {
+      const onError = err => { w.off("message", onMessage); reject(err); };
+      const onMessage = msg => { w.off("error", onError); resolve(msg); };
+      w.once("message", onMessage);
+      w.once("error", onError);
+      w.postMessage({ type: "run", counterBuf, minimum, deadline, record });
+    }));
+    const local = runBatch(S, platform, styles, docs, counterBuf, minimum, deadline, record);
+    const results = [local, ...(await Promise.all(jobs))];
+    const total = Atomics.load(new Int32Array(counterBuf), 0);
+    if (total < minimum || total % nDocs || results.reduce((sum, r) => sum + r.sink, 0) !== total * styles.length)
+      throw new Error("Incomplete transform batch");
+    return {total, times: results.flatMap(r => r.times)};
   }
 
-  if (warmupPasses > 0) {
-    await runWorkers(warmupPasses * nDocs, false);
+  let times, warmupRuns, warmupSec, wallSec;
+  try {
+    const warmStart = process.hrtime.bigint();
+    const warm = await runWorkers(warmupPasses * nDocs, warmStart + 3_000_000_000n, false);
+    warmupRuns = warm.total;
+    warmupSec = Number(process.hrtime.bigint() - warmStart) / 1e9;
+    const wallStart = process.hrtime.bigint();
+    const timed = await runWorkers(timedPasses * nDocs, wallStart + 5_000_000_000n, true);
+    wallSec = Number(process.hrtime.bigint() - wallStart) / 1e9;
+    times = timed.times;
+    if (times.length !== timed.total) throw new Error("Incomplete latency samples");
+  } finally {
+    await Promise.all(pool.map(w => w.terminate()));
   }
-  const timedTotal = timedPasses * nDocs;
-  const wallStart = process.hrtime.bigint();
-  const { times } = await runWorkers(timedTotal, true);
-  const wallSec = Number(process.hrtime.bigint() - wallStart) / 1e9;
-  for (const w of pool) {
-    w.terminate();
-  }
+  const timedTotal = times.length;
   times.sort((a, b) => a - b);
-  const p50 = times[Math.floor(times.length / 2) - 1] / 1e6;
+  const p50 = times[Math.max(0, Math.floor(times.length / 2) - 1)] / 1e6;
   const p95 = times[Math.max(0, Math.floor((times.length * 95) / 100) - 1)] / 1e6;
   const p99 = times[Math.max(0, Math.floor((times.length * 99) / 100) - 1)] / 1e6;
   const docsS = timedTotal / wallSec;
-  const mibS = (timedPasses * corpusBytes) / 1048576 / wallSec;
+  const mibS = ((timedTotal / nDocs) * corpusBytes) / 1048576 / wallSec;
   console.log(
     JSON.stringify({
       docs: nDocs,
       timed_runs: timedTotal,
       threads: workers,
-      compile_ms: Number(compileMs.toFixed(2)),
+      engine_sef_load_ms: Number(loadMs.toFixed(2)),
+      warmup_s: warmupSec,
+      warmup_runs: warmupRuns,
       p50_ms: Number(p50.toFixed(3)),
       p95_ms: Number(p95.toFixed(3)),
       p99_ms: Number(p99.toFixed(3)),
       docs_s: Number(docsS.toFixed(2)),
       mib_s: Number(mibS.toFixed(3)),
-      wall_s: Number(wallSec.toFixed(4)),
+      wall_s: wallSec,
     }),
   );
 }

@@ -1,0 +1,52 @@
+name: Repeated rule benchmarks
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['benchmark/**']
+    paths:
+      - 'bench/competitors/**'
+      - 'crates/valmatik/examples/bench_v110.rs'
+      - '.github/workflows/benchmark.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Verify archive and regression tests
+        run: |
+          python3 tools/audit_public_boundary.py .
+          python3 bench/competitors/test_bench_v110.py
+          python3 -O bench/competitors/bench_v110.py --verify
+      - name: Prepare pinned tools and stylesheets
+        run: python3 bench/competitors/bench_v110.py --prepare
+      - name: Measure three rounds on one host
+        run: |
+          python3 -u bench/competitors/bench_v110.py --trials 3 --out target/measured
+          python3 -O bench/competitors/bench_v110.py --verify --out target/measured
+          cp target/v110-work/prepared.json target/measured/
+          echo "$GITHUB_SHA" > target/measured/commit.txt
+          echo '### Median throughput and interquartile range (docs/s)' >> "$GITHUB_STEP_SUMMARY"
+          echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+          python3 -c 'import json; d=json.load(open("target/measured/summary.json")); print(d["host"]); [print(r["key"],r["docs_s"],r["docs_s_iqr"]) for r in d["results"]]' >> "$GITHUB_STEP_SUMMARY"
+          echo '~~~' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: v110-evidence
+          path: target/measured/
+          if-no-files-found: error

@@ -41,6 +41,8 @@ Every engine produced **`22 / 22` exact fatal, warning, and info rule-ID parity*
 </picture>
 </div>
 
+**Archived single runs.** The extended JVM warmup control below reached 1,900.80 docs/s at 16T. See the [repeated benchmark protocol](bench/competitors/README.md#repeated-measurements-on-github-actions) for new measurements.
+
 | Engine and Pipeline | XSLT | Threads | Compile | P50 Latency | P99 Latency | Throughput | Bandwidth | Peak RAM (OS) | Scaling | Relative |
 | :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | **ValMatik 1.1.0** (Pure Rust 2024, 96.21% VM) | Native | **1T** | **7.2 ms** | **0.744 ms** | **6.556 ms** | **861.74 docs/s** | **8.58 MiB/s** | **15.7 MiB** | 1.00x | **1.00x (1T)** |
@@ -60,7 +62,7 @@ Every engine produced **`22 / 22` exact fatal, warning, and info rule-ID parity*
 - **Multi-core scaling & memory footprint:** ValMatik shares one immutable compiled bytecode VM across all threads (`15.7 MiB` at 1T -> `24.0 MiB` at 16T), reaching **`6,787.58 docs/s`** (`7.88x` scaling) at **`40.5x` lower peak RAM** than `Saxon-HE 13.1` XSLT 3.0 (`973.1 MiB`) and **`281x–344x` lower peak RAM** than 16-worker `SaxonJS` (`6.59–8.07 GiB`). Rule compilation from raw `.sch` takes `7.2 ms` vs. `1,476.1 ms` in Saxon-HE.
 - **JVM Tuning Control (`-Xmx` + `5,500`-doc C2 warmup):** Re-running `Saxon-HE 13.1 + SchXslt2 1.11.4` on the same host with `250` warmup passes (`5,500` validations, `22/22` parity, zero OOM) lifted 16T default-heap throughput to **`1,900.80 docs/s`** (`P50 = 4.965 ms`, `1,022.4 MiB` OS Peak — ValMatik remains **`3.57x` faster** at **`42.6x` lower RAM**). Adding explicit heap caps reduced OS Peak Working Set to `402.6 MiB` at `-Xmx128m` (`1,619.82 docs/s`, `4.19x` slower / `16.8x` RAM) and `355.0 MiB` at `-Xmx96m` (`1,187.54 docs/s`, `5.72x` slower / `14.8x` RAM). Full control table in [`bench/competitors/README.md`](bench/competitors/README.md#supplemental-jvm-tuning-control--xmx--extended-c2-warmup).
 - **Archived v1.0.0 Linux EPYC baseline (`phase2`):** On pinned single-core Linux `x86-64` (`AMD EPYC 7763`, `100` `EU-BIS-3.1` invoices, `1,276` checks, `100/100` parity), ValMatik ran **`376.25 docs/s`** (`10.1 MiB` child RSS / `7.5 MiB` `VmHWM`) vs. **`66.24 docs/s`** (`256.9 MiB`, `5.68x` slower) on `Saxon-HE 13.1 + SchXslt 1.10.1` and **`8.08 docs/s`** (`543.3 MiB`, `46.57x` slower) on `SaxonJS 2.7.0`.
-- **Fairness caveats:** Timed execution excludes cold-start initialization, rule compilation, worker startup, XSD validation, and disk I/O. `SchXslt` / `SchXslt2` materialize two SVRL XML trees per document, whereas ValMatik writes findings directly into native diagnostic structs. Do not generalize this two-layer Peppol benchmark to arbitrary XSLT 3.0 workloads.
+- **Fairness caveats:** Timed execution excludes rule compilation, XSD validation and disk I/O. Rust thread startup was timed. The Node compile column measures engine and SEF loading. `SchXslt` / `SchXslt2` materialize two SVRL XML trees per document, whereas ValMatik writes findings directly into native diagnostic structs. Do not generalize this two-layer Peppol benchmark to arbitrary XSLT 3.0 workloads.
 - **Offline verification (no JVM or Node required):**
   ```bash
   python3 bench/competitors/bench_v110.py --verify --out bench/competitors/data/v110

@@ -4,6 +4,8 @@ All notable changes to the ValMatik Open-Core Community Edition are documented i
 
 ## [Unreleased]
 
+- Added a repeatable 1/8/16-thread benchmark workflow with pinned preparation, independent trials, median throughput, IQR and offline evidence checks. Historical measurements remain separate.
+
 - Fixed a form routing conflict that could send newsletter subscriptions to the contact endpoint.
 
 - Changed the benchmark section to show multi-core results and JVM controls directly, with accessible comparison tables and higher-contrast charts.

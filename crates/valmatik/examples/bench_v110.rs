@@ -56,6 +56,9 @@ fn main() -> Result<(), String> {
         let bytes = fs::read(trimmed).map_err(|e| format!("{trimmed}: {e}"))?;
         docs.push((trimmed.to_string(), bytes));
     }
+    if threads == 0 || timed_passes == 0 || warmup_passes == 0 {
+        return Err("expected positive counts".into());
+    }
     if docs.is_empty() {
         return Err("empty document manifest".into());
     }
@@ -97,7 +100,10 @@ fn main() -> Result<(), String> {
 
     // 2. Warmup passes
     let warmup_total = warmup_passes * n_docs;
-    if warmup_total > 0 {
+    let warm_begin = Instant::now();
+    let mut warmed = 0usize;
+    while warm_begin.elapsed().as_secs() < 3 {
+        warmed += warmup_total;
         if threads <= 1 {
             for i in 0..warmup_total {
                 std::hint::black_box(pipe.validate_xml_bytes(&docs[i % n_docs].1)?);
@@ -106,12 +112,17 @@ fn main() -> Result<(), String> {
             let next = AtomicUsize::new(0);
             thread::scope(|s| {
                 for _ in 0..threads {
-                    s.spawn(|| loop {
-                        let i = next.fetch_add(1, Ordering::Relaxed);
-                        if i >= warmup_total {
-                            break;
+                    s.spawn(|| {
+                        loop {
+                            let i = next.fetch_add(1, Ordering::Relaxed);
+                            if i >= warmup_total {
+                                break;
+                            }
+                            std::hint::black_box(
+                                pipe.validate_xml_bytes(&docs[i % n_docs].1)
+                                    .expect("warmup validation failed"),
+                            );
                         }
-                        let _ = std::hint::black_box(pipe.validate_xml_bytes(&docs[i % n_docs].1));
                     });
                 }
             });
@@ -120,56 +131,60 @@ fn main() -> Result<(), String> {
 
     // 3. Timed passes (work-stealing atomic queue across threads)
     let timed_total = timed_passes * n_docs;
-    let total_bytes = timed_passes * corpus_bytes;
+    let warm_sec = warm_begin.elapsed().as_secs_f64();
     let mut nanos: Vec<u128> = Vec::with_capacity(timed_total);
 
     let wall_begin = Instant::now();
-    if threads <= 1 {
-        for i in 0..timed_total {
-            let t0 = Instant::now();
-            std::hint::black_box(pipe.validate_xml_bytes(&docs[i % n_docs].1)?);
-            nanos.push(t0.elapsed().as_nanos());
-        }
-    } else {
-        let next = AtomicUsize::new(0);
-        let parts: Vec<Vec<u128>> = thread::scope(|s| {
-            let mut handles = Vec::with_capacity(threads);
-            for _ in 0..threads {
-                handles.push(s.spawn(|| {
-                    let mut local = Vec::with_capacity(timed_total / threads + 32);
-                    loop {
-                        let i = next.fetch_add(1, Ordering::Relaxed);
-                        if i >= timed_total {
-                            break;
-                        }
-                        let t0 = Instant::now();
-                        let res = pipe.validate_xml_bytes(&docs[i % n_docs].1);
-                        let dt = t0.elapsed().as_nanos();
-                        std::hint::black_box(res.expect("validation failed"));
-                        local.push(dt);
-                    }
-                    local
-                }));
+    while wall_begin.elapsed().as_secs() < 5 {
+        if threads <= 1 {
+            for i in 0..timed_total {
+                let t0 = Instant::now();
+                std::hint::black_box(pipe.validate_xml_bytes(&docs[i % n_docs].1)?);
+                nanos.push(t0.elapsed().as_nanos());
             }
-            handles
-                .into_iter()
-                .map(|h| h.join().expect("worker panic"))
-                .collect()
-        });
-        for part in parts {
-            nanos.extend(part);
+        } else {
+            let next = AtomicUsize::new(0);
+            let parts: Vec<Vec<u128>> = thread::scope(|s| {
+                let mut handles = Vec::with_capacity(threads);
+                for _ in 0..threads {
+                    handles.push(s.spawn(|| {
+                        let mut local = Vec::with_capacity(timed_total / threads + 32);
+                        loop {
+                            let i = next.fetch_add(1, Ordering::Relaxed);
+                            if i >= timed_total {
+                                break;
+                            }
+                            let t0 = Instant::now();
+                            let res = pipe.validate_xml_bytes(&docs[i % n_docs].1);
+                            let dt = t0.elapsed().as_nanos();
+                            std::hint::black_box(res.expect("validation failed"));
+                            local.push(dt);
+                        }
+                        local
+                    }));
+                }
+                handles
+                    .into_iter()
+                    .map(|h| h.join().expect("worker panic"))
+                    .collect()
+            });
+            for part in parts {
+                nanos.extend(part);
+            }
         }
     }
+    let timed_total = nanos.len();
+    let total_bytes = (timed_total / n_docs) * corpus_bytes;
     let wall_sec = wall_begin.elapsed().as_secs_f64();
     nanos.sort_unstable();
-    let p50 = nanos[nanos.len() / 2 - 1] as f64 / 1e6;
+    let p50 = nanos[(nanos.len() / 2).saturating_sub(1)] as f64 / 1e6;
     let p95 = nanos[(nanos.len() * 95 / 100).saturating_sub(1)] as f64 / 1e6;
     let p99 = nanos[(nanos.len() * 99 / 100).saturating_sub(1)] as f64 / 1e6;
     let docs_s = timed_total as f64 / wall_sec;
     let mib_s = (total_bytes as f64 / 1048576.0) / wall_sec;
 
     println!(
-        "{{\"checks\":{checks},\"docs\":{n_docs},\"timed_runs\":{timed_total},\"threads\":{threads},\"compile_ms\":{compile_ms:.2},\"p50_ms\":{p50:.3},\"p95_ms\":{p95:.3},\"p99_ms\":{p99:.3},\"docs_s\":{docs_s:.2},\"mib_s\":{mib_s:.3},\"wall_s\":{wall_sec:.4}}}"
+        "{{\"checks\":{checks},\"docs\":{n_docs},\"timed_runs\":{timed_total},\"threads\":{threads},\"compile_ms\":{compile_ms:.2},\"p50_ms\":{p50:.3},\"p95_ms\":{p95:.3},\"p99_ms\":{p99:.3},\"docs_s\":{docs_s:.2},\"mib_s\":{mib_s:.3},\"wall_s\":{wall_sec:.9},\"warmup_s\":{warm_sec:.9},\"warmup_runs\":{warmed}}}"
     );
     Ok(())
 }

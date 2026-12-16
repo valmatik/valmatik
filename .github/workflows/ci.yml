@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, 'benchmark/**']
   pull_request:
 
 env:
@@ -53,6 +53,7 @@ jobs:
           ./target/release/valmatik prove rules/CEN-EN16931-UBL.sch
           python3 tools/verify_public_artifacts.py
           python3 bench/competitors/phase2.py --verify --out bench/competitors/data/phase2
+          python3 bench/competitors/test_bench_v110.py
           python3 bench/competitors/bench_v110.py --verify --out bench/competitors/data/v110
 
       - name: Cache SchXslt2 parity tools
