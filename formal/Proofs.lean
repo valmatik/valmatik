@@ -26,5 +26,5 @@ theorem rounding_error (q r half : I128)
       -half.val < (z.val - q.val) * (2 * half.val) - r.val ∧
       (z.val - q.val) * (2 * half.val) - r.val ≤ half.val ⦄ := by
   unfold round_parts
-  step* <;> scalar_tac
+  step* <;> first | scalar_tac | (simp_all <;> scalar_tac)
 end kernels

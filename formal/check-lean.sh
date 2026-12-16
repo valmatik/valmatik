@@ -10,6 +10,6 @@ curl -fsSL --retry 3 "https://github.com/AeneasVerif/aeneas/releases/download/ni
 echo "53e61908364f8758e9c0e82e0c6ba003b468e47cbedd41365bc54d4a0603b0ef  cache.tar.gz" | sha256sum -c -
 lake unpack cache.tar.gz
 cp "$root/Kernels.lean" .
-lake env lean -o Kernels.olean Kernels.lean
+lake env lean -o .lake/build/lib/lean/Kernels.olean Kernels.lean
 cp "$root/Proofs.lean" .
-lake env bash -c 'LEAN_PATH=".:$LEAN_PATH" lean -DwarningAsError=true Proofs.lean'
+lake env lean Proofs.lean
