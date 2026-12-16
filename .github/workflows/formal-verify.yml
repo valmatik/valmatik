@@ -12,9 +12,11 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
-      - uses: model-checking/kani-github-action@daca1b75a96ce3884435ebaeeb73073ffa7edfbd
-        with:
-          args: '--no-default-features --features safe-only -p valmatik-tape -p valmatik-xsd -p valmatik-rules'
+      - name: Verify bounded harnesses on the Rust 2024 toolchain
+        run: |
+          cargo install --locked --version 0.68.0 kani-verifier
+          cargo kani setup
+          cargo kani --workspace --no-default-features --features valmatik/safe-only
   lean:
     runs-on: ubuntu-latest
     timeout-minutes: 20
