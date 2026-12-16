@@ -4,6 +4,8 @@ All notable changes to the ValMatik Open-Core Community Edition are documented i
 
 ## [Unreleased]
 
+- Use native PowerShell archive extraction on Windows release runners.
+
 ## [1.1.0] - 2026-12-16
 
 - Respect CII qualified date prefixes and existing date alternatives in the XML field guide. Verify packaged executables on their native runners.

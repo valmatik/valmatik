@@ -76,7 +76,7 @@ jobs:
         run: |
           mkdir unpacked
           if [[ "${{ matrix.archive }}" == zip ]]; then
-            unzip -q "${{ matrix.asset }}.zip" -d unpacked
+            pwsh -NoProfile -Command 'Expand-Archive -LiteralPath "${{ matrix.asset }}.zip" -DestinationPath unpacked'
           else
             tar -xzf "${{ matrix.asset }}.tar.gz" -C unpacked
           fi
