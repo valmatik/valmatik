@@ -51,13 +51,14 @@ export function detectDocPrefixes(source, syntax) {
   if (syntax === 'cii') {
     let rsm = 'rsm';
     let ram = 'ram';
-    let udt = 'udt';
+    let udt = 'udt', qdt = 'qdt';
     for (const [uri, p] of nsMap.entries()) {
       if (uri.includes('CrossIndustryInvoice')) rsm = p;
       else if (uri.includes('ReusableAggregateBusinessInformationEntity')) ram = p;
       else if (uri.includes('UnqualifiedDataType')) udt = p;
+      else if (uri.includes('QualifiedDataType')) qdt = p;
     }
-    return { syntax: 'cii', rsm, ram, udt };
+    return { syntax: 'cii', rsm, ram, udt, qdt };
   }
   let cbc = 'cbc';
   let cac = 'cac';
@@ -70,12 +71,12 @@ export function detectDocPrefixes(source, syntax) {
   return { syntax: 'ubl', cbc, cac, root };
 }
 
-export function qualifyTag(localName, prefixes) {
+export function qualifyTag(localName, prefixes, parent) {
   if (prefixes.syntax === 'cii') {
     const p = CII_RSM_TAGS.has(localName)
       ? prefixes.rsm
       : CII_UDT_TAGS.has(localName)
-        ? prefixes.udt
+        ? (parent === 'FormattedIssueDateTime' ? prefixes.qdt : prefixes.udt)
         : prefixes.ram;
     return p ? `${p}:${localName}` : localName;
   }
@@ -90,7 +91,7 @@ export function formatQualifiedPath(slashPath, prefixes) {
   return slashPath
     .split('/')
     .filter(Boolean)
-    .map((seg) => qualifyTag(seg, prefixes))
+    .map((seg,i,parts) => qualifyTag(seg, prefixes, parts[i-1]))
     .join(' / ');
 }
 
@@ -411,6 +412,10 @@ export function resolveInsertionAnchor(code, view, source, btRegistry, lang = 'e
 
   return {
     status: 'missing',
+    occupiedChoice: syntax === 'cii' && (
+      (insertTopTag === 'DateTimeString' && foundParent?.children.some(c=>c.name==='DateTime')) ||
+      (insertTopTag === 'DateString' && foundParent?.children.some(c=>c.name==='Date'))
+    ),
     kind: isBg ? 'bg' : 'bt',
     code,
     entry,
@@ -455,7 +460,7 @@ function formatExampleValue(term, syntax) {
  * wrapped ONLY in the missing segments relative to the user's loaded XML.
  */
 export function synthesizeXmlSnippet(anchor, view, btRegistry) {
-  if (!anchor || anchor.status !== 'missing') return '';
+  if (!anchor || anchor.occupiedChoice || anchor.status !== 'missing') return '';
   const { syntax, prefixes, entry, missingSegments, indent } = anchor;
   const currency = view?.currency || 'EUR';
   const step = '  ';
@@ -495,7 +500,7 @@ export function synthesizeXmlSnippet(anchor, view, btRegistry) {
         for (let k = 0; k < relSegs.length - 1; k++) {
           lines.push(`${innerPad}${step.repeat(k)}<${qualifyTag(relSegs[k], prefixes)}>`);
         }
-        const leafQt = qualifyTag(relSegs.at(-1), prefixes);
+        const leafQt = qualifyTag(relSegs.at(-1), prefixes, relSegs.at(-2) || missingSegments.at(-1));
         lines.push(`${innerPad}${step.repeat(relSegs.length - 1)}<${leafQt}${attrs}>${val}</${leafQt}>`);
         for (let k = relSegs.length - 2; k >= 0; k--) {
           lines.push(`${innerPad}${step.repeat(k)}</${qualifyTag(relSegs[k], prefixes)}>`);
@@ -535,7 +540,7 @@ export function synthesizeXmlSnippet(anchor, view, btRegistry) {
       lines.push(`${indent}${step.repeat(i + 1)}<${ci}>${entry.chargeIndicator ? 'true' : 'false'}</${ci}>`);
     }
   }
-  const leafQt = qualifyTag(segs.at(-1), prefixes);
+  const leafQt = qualifyTag(segs.at(-1), prefixes, anchor.fullPath.split("/").at(-2));
   const leafPad = indent + step.repeat(segs.length - 1);
   lines.push(`${leafPad}<${leafQt}${attrs}>${val}</${leafQt}>`);
 

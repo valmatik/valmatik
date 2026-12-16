@@ -71,6 +71,22 @@ jobs:
           Copy-Item LICENSE, README.md dist/
           Compress-Archive -Path dist\* -DestinationPath "${{ matrix.asset }}.zip"
 
+      - name: Check the packaged CLI on its native runner
+        shell: bash
+        run: |
+          mkdir unpacked
+          if [[ "${{ matrix.archive }}" == zip ]]; then
+            unzip -q "${{ matrix.asset }}.zip" -d unpacked
+          else
+            tar -xzf "${{ matrix.asset }}.tar.gz" -C unpacked
+          fi
+          cli="unpacked/valmatik${{ matrix.ext }}"
+          version=$("$cli" --version | cut -d' ' -f2)
+          test -n "$version"
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then test "v$version" = "$GITHUB_REF_NAME"; fi
+          "$cli" xray examples/xray/invoice.xml --sch examples/xray/total.sch --format json > report.json
+          grep -q 'BR-CO-10' report.json
+
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.asset }}
