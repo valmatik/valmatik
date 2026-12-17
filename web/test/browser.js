@@ -77,11 +77,17 @@ try {
     // First visit to "/" plays the intro once, persists localStorage, and never replays on new tabs or reloads.
     const firstCtx = await browser.newContext({ reducedMotion: 'no-preference' });
     const firstVisit = await firstCtx.newPage();
+    // Keep the fast path inside its start budget even on a busy hosted runner.
+    // Use a fresh, unmodified context for the real paint measurement below.
+    const startTime = Date.now();
+    await firstVisit.clock.install({ time: new Date(startTime) });
+    await firstVisit.clock.pauseAt(new Date(startTime + 300));
     await firstVisit.goto(url + '/', { waitUntil: 'domcontentloaded' });
     await firstVisit.locator('.vm-intro-mark').waitFor();
     await firstVisit.locator('html.vm-intro-pending').waitFor();
     assert.equal(await firstVisit.evaluate(() => localStorage.getItem('valmatik-intro-seen')), '1');
-    await firstVisit.getByRole('button', { name: 'Skip intro' }).click();
+    assert.equal(await firstVisit.locator('#vm-intro').evaluate((el) => el.hidden), false);
+    await firstVisit.keyboard.press('Escape');
     await firstVisit.locator('#vm-intro').waitFor({ state: 'hidden' });
     await firstVisit.locator('#pg-drop').waitFor({ state: 'visible' });
 
@@ -93,6 +99,23 @@ try {
     assert.equal(await secondTab.locator('html.vm-intro-loading').count(), 0);
     assert.equal(await secondTab.locator('#vm-intro').isVisible(), false);
     await firstCtx.close();
+
+    // A late module must leave the page usable without consuming the first play.
+    const late = await browser.newPage({ reducedMotion: 'no-preference' });
+    const lateStart = Date.now();
+    await late.clock.install({ time: new Date(lateStart) });
+    await late.clock.pauseAt(new Date(lateStart + 300));
+    await late.route('**/assets/intro.js*', async (route) => {
+      await late.clock.runFor(900);
+      await route.continue();
+    });
+    const loaded = late.waitForResponse(response => response.url().includes('/assets/intro.js'));
+    await late.goto(url + '/');
+    await loaded;
+    await late.locator('html.vm-intro-loading').waitFor({ state: 'detached' });
+    assert.equal(await late.locator('#vm-intro').isVisible(), false);
+    assert.equal(await late.evaluate(() => localStorage.getItem('valmatik-intro-seen')), null);
+    await late.close();
 
     // Observe the uninterrupted cold load. Input would end LCP observation early.
     const cold = await browser.newPage({ reducedMotion: 'no-preference', viewport: { width: 390, height: 844 } });

@@ -9,6 +9,7 @@ All notable changes to the ValMatik Open-Core Community Edition are documented i
 - Documented `crates.io` (`cargo install valmatik`, `cargo binstall valmatik`), `docs.rs`, Homebrew tap (`brew install valmatik/tap/valmatik`), GitHub Action (`valmatik/validate-action@v1`), and `gh attestation verify` workflows in `README.md`.
 
 ### Changed
+- Exercise fast and delayed intro loading with a controlled browser clock while measuring mobile paint in a separate real-time context.
 - Added browser coverage for blocked storage, replay followed by reload, cold mobile LCP and keyboard installation choices.
 - Updated `web/test/browser.js` to verify first-visit-only opening intro playback via `localStorage`, skipping repeat visits, new tabs, deep links (`/#...`, `/?...`), and `prefers-reduced-motion: reduce`, while keeping explicit `/?intro=1` and `/#intro` replay.
 
