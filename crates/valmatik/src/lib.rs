@@ -1,5 +1,5 @@
 //! ============================================================================
-//! ValMatik v1.0.0 Community Edition - Created, Architected & Engineered by Can Matik
+//! ValMatik Community Edition - Created, Architected & Engineered by Can Matik
 //! Copyright (c) 2025-2026 Can Matik. Dual-licensed under Apache-2.0 OR MIT.
 //! ============================================================================
 //! 4-Crate Open-Core Community Edition facade:
@@ -10,6 +10,23 @@
 //!                        `ExactDecimal` & `StrictXPath20` modes, `valmatik prove`, `.vmpack` bundles
 //!   - `valmatik`       : CLI, Read-Only X-Ray visual blame inspector, `lsp`, offline `anonymize`,
 //!                        multi-core CPU `qa_runner`, C-ABI FFI, Node-API addon, and `wasm32` target
+//!
+//! ## Validate XML against an in-memory Schematron rule
+//!
+//! ```rust
+//! use valmatik::{CompiledLayer, ValMatikPipeline};
+//!
+//! let rules = br#"<schema xmlns="http://purl.oclc.org/dsdl/schematron" queryBinding="xslt2">
+//!   <pattern id="ids"><rule context="Invoice">
+//!     <assert id="ID-1" flag="fatal" test="ID">An invoice needs an ID.</assert>
+//!   </rule></pattern>
+//! </schema>"#;
+//! let mut pipeline = ValMatikPipeline::new("Invoices");
+//! pipeline.layers.push(CompiledLayer::compile_sch_bytes(rules, None, "ids.sch", "ids")?);
+//! assert!(pipeline.validate_xml_bytes(b"<Invoice><ID>42</ID></Invoice>")?.is_valid);
+//! assert!(!pipeline.validate_xml_bytes(b"<Invoice/>")?.is_valid);
+//! # Ok::<(), String>(())
+//! ```
 
 #![cfg_attr(feature = "safe-only", forbid(unsafe_code))]
 

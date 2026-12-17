@@ -23,8 +23,22 @@ fn ranks(n: usize) -> [usize; 3] {
     [50, 95, 99].map(|pct| (n * pct).div_ceil(100).saturating_sub(1))
 }
 
+#[cfg(target_os = "linux")]
+fn report_peak() -> Result<(), String> {
+    let status = fs::read_to_string("/proc/self/status").map_err(|e| e.to_string())?;
+    let peak = status.lines().find_map(|s| s.strip_prefix("VmHWM:"))
+        .and_then(|s| s.split_whitespace().next())
+        .and_then(|s| s.parse::<u64>().ok()).ok_or("missing VmHWM")?;
+    println!("{{\"vmhwm_kib\":{peak}}}");
+    Ok(())
+}
+
 fn main() -> Result<(), String> {
     let args: Vec<String> = std::env::args().skip(1).collect();
+    #[cfg(target_os = "linux")]
+    if args.first().is_some_and(|arg| arg == "--memory-control") {
+        return report_peak();
+    }
     if args.first().is_some_and(|arg| arg == "--ranks") {
         for n in &args[1..] {
             println!("{:?}", ranks(n.parse().map_err(|_| "invalid count")?));
@@ -189,6 +203,10 @@ fn main() -> Result<(), String> {
     nanos.sort_unstable();
     let [p50, p95, p99] = ranks(nanos.len()).map(|i| nanos[i] as f64 / 1e6);
     let docs_s = timed_total as f64 / wall_sec;
+    #[cfg(target_os = "linux")]
+    if std::env::var_os("BENCH_MEMORY_PROBE").is_some() {
+        return report_peak();
+    }
     let mib_s = (total_bytes as f64 / 1048576.0) / wall_sec;
 
     println!(

@@ -21,16 +21,20 @@ jobs:
     name: Publish workspace crates in dependency order
     runs-on: ubuntu-latest
     environment: crates-io
+    env:
+      DRY_RUN: ${{ inputs.dry_run }}
     permissions:
       contents: read
       id-token: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
 
       - name: Enforce release ref guard
         shell: bash
         run: |
-          if [ "${{ inputs.dry_run }}" != "true" ] && [[ "$GITHUB_REF" != "refs/heads/main" && "$GITHUB_REF" != refs/tags/v* ]]; then
+          if [ "$DRY_RUN" != "true" ] && [[ "$GITHUB_REF" != "refs/heads/main" && "$GITHUB_REF" != refs/tags/v* ]]; then
             echo "::error::Live crates.io publish is only permitted from main or a v* tag (got ${GITHUB_REF})."
             exit 1
           fi
@@ -41,37 +45,36 @@ jobs:
       - name: Run Open-Core boundary audit
         run: python3 tools/audit_public_boundary.py .
 
-      # Note: crates.io Trusted Publishing (OIDC) can be enabled once each crate's initial version
-      # has been published with a standard CARGO_REGISTRY_TOKEN secret.
-      - name: Authenticate via crates.io Trusted Publishing (when configured)
+      # Each crate trusts this workflow in the crates-io environment.
+      - name: Authenticate via crates.io Trusted Publishing
         id: crates_auth
-        if: ${{ !inputs.dry_run && vars.CRATES_IO_TRUSTED_PUBLISHING == 'true' }}
-        uses: rust-lang/crates-io-auth-action@v1
+        if: ${{ !inputs.dry_run }}
+        uses: rust-lang/crates-io-auth-action@3268eb413133e2960fa4ae0e963ca76380c54cd9 # v1
 
-      - name: Publish or dry-run workspace crates
+      - name: Check registry and publish missing crates
         shell: bash
         env:
-          DRY_RUN: ${{ inputs.dry_run }}
-          CARGO_REGISTRY_TOKEN: ${{ steps.crates_auth.outputs.token || secrets.CARGO_REGISTRY_TOKEN }}
+          CARGO_REGISTRY_TOKEN: ${{ steps.crates_auth.outputs.token }}
         run: |
           set -euo pipefail
-          if [ "$DRY_RUN" = "true" ]; then
-            echo "=== Dry-run packaging check (cargo package --locked) ==="
+          if [[ "$DRY_RUN" == true ]]; then
             cargo package --locked -p valmatik-tape
             cargo package --workspace --locked --no-verify
-            exit 0
-          fi
-          if [ -z "${CARGO_REGISTRY_TOKEN:-}" ]; then
-            echo "::error::Neither CRATES_IO_TRUSTED_PUBLISHING=true nor secrets.CARGO_REGISTRY_TOKEN is configured."
+          elif [[ "$DRY_RUN" != false || -z "$CARGO_REGISTRY_TOKEN" ]]; then
+            echo "::error::Live publication requires a Trusted Publishing token."
             exit 1
           fi
           ver=$(python3 -c 'import tomllib; print(tomllib.load(open("Cargo.toml","rb"))["workspace"]["package"]["version"])')
           for crate in valmatik-tape valmatik-xsd valmatik-rules valmatik; do
-            status=$(curl -s -o /dev/null -w "%{http_code}" -H "User-Agent: valmatik-release-ci" "https://crates.io/api/v1/crates/${crate}/${ver}")
-            if [ "$status" = "200" ]; then
-              echo "=== Skipping ${crate}@${ver} (already published on crates.io) ==="
-              continue
-            fi
+            status=$(curl -sS --max-time 30 -o /dev/null -w "%{http_code}" \
+              --user-agent "valmatik-release-ci/$ver (https://github.com/valmatik/valmatik)" \
+              "https://crates.io/api/v1/crates/$crate/$ver")
+            echo "$crate@$ver registry HTTP $status"
+            case "$status" in
+              200) continue ;;
+              404) if [[ "$DRY_RUN" == true ]]; then continue; fi ;;
+              *) echo "::error::Unexpected crates.io response for $crate ($status)"; exit 1 ;;
+            esac
             echo "=== Publishing ${crate}@${ver} ==="
             cargo publish --locked -p "$crate"
             if [ "$crate" != "valmatik" ]; then

@@ -1,5 +1,5 @@
 //! ============================================================================
-//! ValMatik v4.0.0 — Created & Architected by Can Matik
+//! ValMatik — Created & Architected by Can Matik
 //! Copyright (c) 2025-2026 Can Matik. All rights reserved (MIT / Apache-2.0).
 //! ============================================================================
 //! `valmatik-xsd` — 100% Memory-Safe (`#![forbid(unsafe_code)]`) Multi-File W3C XSD 1.0

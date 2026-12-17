@@ -1,0 +1,16 @@
+name: Linux peak memory diagnostic
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo build --release --locked --example bench_v110
+      - run: python3 -u bench/competitors/memory_probe.py | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash

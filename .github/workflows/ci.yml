@@ -26,6 +26,11 @@ jobs:
       - name: Run zero-unsafe (#![forbid(unsafe_code)]) test suite
         run: cargo test --locked --release --no-default-features --features safe-only
 
+      - name: Verify documented examples and release WASM
+        run: |
+          cargo test --locked --release --doc -p valmatik
+          cargo build --locked --release --lib --target wasm32-unknown-unknown --no-default-features --features safe-only
+
       - name: Verify wasm32-unknown-unknown browser profile compilation
         run: cargo build --locked --profile browser --lib --target wasm32-unknown-unknown --no-default-features --features safe-only
 

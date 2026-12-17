@@ -60,7 +60,7 @@ jobs:
           mkdir -p dist
           cp "target/${{ matrix.target }}/release/valmatik${{ matrix.ext }}" dist/
           cp LICENSE README.md dist/
-          tar -czf "${{ matrix.asset }}.tar.gz" -C dist .
+          tar -czf "${{ matrix.asset }}.tar.gz" -C dist valmatik LICENSE README.md
 
       - name: Package archive (Windows)
         if: matrix.archive == 'zip'
@@ -115,7 +115,7 @@ jobs:
           cat SHA256SUMS.txt
 
       - name: Attest build provenance for release archives
-        uses: actions/attest-build-provenance@v4
+        uses: actions/attest@v4
         with:
           subject-path: |
             artifacts/*.tar.gz

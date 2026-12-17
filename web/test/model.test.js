@@ -241,7 +241,7 @@ test('film metadata matches the download, player, poster and captions', async ()
   assert.ok(head.includes(video) && head.includes(poster));
 });
 
-test('seo escapes HTML metadata, sets softwareVersion 1.1.0, and includes /proofs/ in sitemap.xml', async () => {
+test('seo escapes HTML metadata, sets softwareVersion 1.1.1, and includes /proofs/ in sitemap.xml', async () => {
   const { seo, publish } = await import('../seo.js');
   const head = seo();
   const escapedTitle =
@@ -254,7 +254,7 @@ test('seo escapes HTML metadata, sets softwareVersion 1.1.0, and includes /proof
   assert.ok(ldMatch);
   const graph = JSON.parse(ldMatch[1])['@graph'];
   const software = graph.find((item) => item['@type'] === 'SoftwareSourceCode');
-  assert.equal(software?.softwareVersion, '1.1.0');
+  assert.equal(software?.softwareVersion, '1.1.1');
 
   const written = new Map();
   const fakeRead = (name) => {

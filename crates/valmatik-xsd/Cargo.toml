@@ -9,7 +9,7 @@ readme.workspace = true
 license.workspace = true
 keywords.workspace = true
 categories.workspace = true
-description = "ValMatik v1.1.0 (by Can Matik): 100% safe Rust (#![forbid(unsafe_code)]) zero-ReDoS Thompson NFA & multi-file W3C XSD 1.0 validator"
+description = "ValMatik (by Can Matik): 100% safe Rust (#![forbid(unsafe_code)]) zero-ReDoS Thompson NFA & multi-file W3C XSD 1.0 validator"
 
 [dependencies]
 valmatik-tape = { version = "1.1.1", path = "../valmatik-tape" }

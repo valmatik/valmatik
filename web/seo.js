@@ -46,7 +46,7 @@ export function seo(docs = false) {
         {
           "@type": "SoftwareSourceCode",
           name: "ValMatik",
-          softwareVersion: "1.1.0",
+          softwareVersion: "1.1.1",
           url: base,
           codeRepository: git,
           programmingLanguage: "Rust",

@@ -5,12 +5,14 @@ All notable changes to the ValMatik Open-Core Community Edition are documented i
 ## [Unreleased]
 
 ### Added
+- Added a runnable Schematron example to the Rust API documentation and a Linux peak memory diagnostic for hosted benchmarks.
 - Documented `crates.io` (`cargo install valmatik`, `cargo binstall valmatik`), `docs.rs`, Homebrew tap (`brew install valmatik/tap/valmatik`), GitHub Action (`valmatik/validate-action@v1`), and `gh attestation verify` workflows in `README.md`.
 
 ### Changed
 - Updated `web/test/browser.js` to verify first-visit-only opening intro playback via `localStorage`, skipping repeat visits, new tabs, deep links (`/#...`, `/?...`), and `prefers-reduced-motion: reduce`, while keeping explicit `/?intro=1` and `/#intro` replay.
 
 ### Fixed
+- Require crates.io Trusted Publishing for live releases, reject ambiguous registry responses, and use `actions/attest@v4`. Corrected release metadata, archive paths and docs.
 - Hardened `publish-crates.yml` and `release.yml` permissions, token environment scoping, concurrency, branch/tag ref guards, and idempotent already-published crate skipping.
 
 ## [1.1.1] - 2026-12-16

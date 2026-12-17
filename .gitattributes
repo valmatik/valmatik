@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.wasm binary
+*.woff2 binary
+*.vmpack binary
+*.vmt binary
+*.png binary
+*.webp binary
+*.jpg binary
+*.ico binary
+*.pdf binary
+*.mp4 binary
+*.zip binary
+*.gz binary
