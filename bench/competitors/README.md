@@ -139,3 +139,24 @@ All three engines matched `100 / 100` decisions and `147` total unique per-docum
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | `4.1.0` | 2.233 | 4.078 | 5.217 | 413.16 | 7,128 |
 | `5.0.0` | 2.142 | 3.861 | 5.045 | 431.02 | 7,688 |
+
+## Linux launch overhead and peak memory
+
+[Hosted probe 49961780552](https://github.com/valmatik/valmatik/actions/runs/49961780552)
+used the same Python launcher, Rust executable and 22 fixtures as the repeated
+benchmark. The control exits after reading its own /proc/self/status. The
+workloads sample VmHWM after the timed loop and sorting, before process exit.
+Each pair below is wait4 ru_maxrss / process VmHWM in KiB.
+
+| Extra memory held by launcher | Control | 1 thread | 8 threads | 16 threads |
+| --- | ---: | ---: | ---: | ---: |
+| 0 MiB | 19956 / 2440 | 19956 / 8212 | 19956 / 13636 | 19956 / 18864 |
+| 64 MiB | 85492 / 2448 | 85492 / 8200 | 85492 / 13680 | 85492 / 18768 |
+
+Adding 65536 KiB to the launcher raised every wait4 result by exactly that
+amount. This launch path includes a pre-exec memory floor. VmHWM samples the
+current executable and excludes any later shutdown peak. Treat the identical
+34684 KiB 1-thread values in [run 49855856745](https://github.com/valmatik/valmatik/actions/runs/49855856745)
+as launcher-sensitive. Keep those observations and the Windows PeakWorkingSetSize
+archive separate. This single-host diagnostic cannot establish cross-engine
+memory ratios. Reproduce with the manual Linux peak memory diagnostic workflow.

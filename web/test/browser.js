@@ -77,7 +77,7 @@ try {
     // First visit to "/" plays the intro once, persists localStorage, and never replays on new tabs or reloads.
     const firstCtx = await browser.newContext({ reducedMotion: 'no-preference' });
     const firstVisit = await firstCtx.newPage();
-    await firstVisit.goto(url + '/');
+    await firstVisit.goto(url + '/', { waitUntil: 'domcontentloaded' });
     await firstVisit.locator('.vm-intro-mark').waitFor();
     await firstVisit.locator('html.vm-intro-pending').waitFor();
     assert.equal(await firstVisit.evaluate(() => localStorage.getItem('valmatik-intro-seen')), '1');
@@ -94,12 +94,54 @@ try {
     assert.equal(await secondTab.locator('#vm-intro').isVisible(), false);
     await firstCtx.close();
 
+    // Observe the uninterrupted cold load. Input would end LCP observation early.
+    const cold = await browser.newPage({ reducedMotion: 'no-preference', viewport: { width: 390, height: 844 } });
+    await cold.addInitScript(() => {
+      new PerformanceObserver((list) => {
+        window.lastPaint = list.getEntries().at(-1).startTime;
+      }).observe({ type: 'largest-contentful-paint', buffered: true });
+    });
+    await cold.goto(url + '/');
+    await cold.waitForFunction(() => !document.querySelector('.vm-intro-pending, .vm-intro-loading'));
+    await cold.locator('.vm-intro-grid h1').waitFor({ state: 'visible' });
+    const visibleAt = await cold.evaluate(() => performance.now());
+    await cold.waitForFunction(() => performance.now() >= 2600 && window.lastPaint > 0);
+    const paint = await cold.evaluate(() => window.lastPaint);
+    console.log('Cold mobile LCP (ms)', paint, 'uncovered by (ms)', visibleAt);
+    assert.ok(paint < 2500 && visibleAt < 2500);
+    await cold.close();
+
+    const restricted = await browser.newPage({ reducedMotion: 'no-preference' });
+    restricted.on('pageerror', (e) => errors.push(e.message));
+    await restricted.addInitScript(() => {
+      Object.defineProperty(window, 'localStorage', { get() { throw new DOMException('Blocked', 'SecurityError'); } });
+    });
+    await restricted.goto(url + '/');
+    assert.equal(await restricted.locator('#vm-intro').isVisible(), false);
+    await restricted.goto(url + '/?intro=1');
+    await restricted.getByRole('button', { name: 'Skip intro' }).click();
+    await restricted.reload();
+    assert.equal(await restricted.url(), url + '/');
+    assert.equal(await restricted.locator('#vm-intro').isVisible(), false);
+    await restricted.close();
+
     // Deep links and reduced-motion visitors never trigger the automatic first-visit splash.
     const deep = await browser.newPage({ reducedMotion: 'no-preference' });
     await deep.goto(url + '/#benchmarks');
     await deep.locator('#pg-drop').waitFor({ state: 'visible' });
     assert.equal(await deep.locator('html.vm-intro-pending').count(), 0);
     assert.equal(await deep.locator('#vm-intro').isVisible(), false);
+    await deep.goto(url + '/#quickstart');
+    const cargo = deep.getByRole('tab', { name: 'Cargo', exact: true });
+    await cargo.focus();
+    for (const [key, command] of [['ArrowRight', 'cargo binstall'], ['ArrowRight', 'brew install'],
+      ['End', 'valmatik/validate-action@v1'], ['Home', 'cargo install']]) {
+      await deep.keyboard.press(key);
+      const panel = deep.locator('#quickstart [role=tabpanel]:visible');
+      assert.equal(await panel.count(), 1);
+      assert.ok((await panel.innerText()).includes(command));
+      assert.equal(await panel.locator('button').getAttribute('data-copy'), await panel.locator('code').textContent());
+    }
     await deep.close();
 
     const reduced = await browser.newPage({ reducedMotion: 'reduce' });
@@ -117,6 +159,10 @@ try {
     await intro.getByRole('button',{name:'Skip intro'}).click();
     await intro.locator('#vm-intro').waitFor({ state: 'hidden' });
     assert.equal(await intro.evaluate(() => location.href), url + '/');
+    assert.equal(await intro.evaluate(() => localStorage.getItem('valmatik-intro-seen')), '1');
+    await intro.reload();
+    assert.equal(await intro.locator('.vm-intro-pending, .vm-intro-loading').count(), 0);
+    assert.equal(await intro.locator('#vm-intro').evaluate((el) => el.hidden), true);
     await intro.goto('about:blank');
     await intro.goto(url + '/#intro');
     await intro.locator('html.vm-intro-pending').waitFor();
