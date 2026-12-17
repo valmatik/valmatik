@@ -13,6 +13,7 @@ All notable changes to the ValMatik Open-Core Community Edition are documented i
 - Updated `web/test/browser.js` to verify first-visit-only opening intro playback via `localStorage`, skipping repeat visits, new tabs, deep links (`/#...`, `/?...`), and `prefers-reduced-motion: reduce`, while keeping explicit `/?intro=1` and `/#intro` replay.
 
 ### Fixed
+- Isolated read-only package checks from OIDC jobs and added an explicit, non-publishing authentication check. Browser checks now wait for diagnostic scrolling to finish.
 - Require crates.io Trusted Publishing for live releases, reject ambiguous registry responses, and use `actions/attest@v4`. Corrected release metadata, archive paths and docs.
 - Hardened `publish-crates.yml` and `release.yml` permissions, token environment scoping, concurrency, branch/tag ref guards, and idempotent already-published crate skipping.
 

@@ -506,15 +506,22 @@ try {
   const pill = loc('.pg-main').filter({ hasText: 'BR-CO-16' });
   await pill.click();
   assert.match(await note(), /BR-CO-16.*82/);
-  await p.waitForTimeout(500);
-  assert.match(await txt('.pg-diag-card.is-active'), /BR-CO-16/);
-  assert(
-    await loc('.pg-diag-card.is-active').evaluate((e) => {
-      const p = e.closest('.pg-panel').getBoundingClientRect(),
-        r = e.getBoundingClientRect();
-      return r.top >= p.top - 1 && r.top < p.bottom;
-    }),
-  );
+  const selected = loc('.pg-diag-card.is-active');
+  assert.match(await selected.textContent(), /BR-CO-16/);
+  await p.waitForFunction(() => {
+    const card = document.querySelector('.pg-diag-card.is-active');
+    if (!card?.textContent.includes('BR-CO-16')) return false;
+    const panel = card.closest('.pg-panel').getBoundingClientRect();
+    const { top } = card.getBoundingClientRect();
+    return top >= panel.top - 1 && top < panel.bottom;
+  }, null, { timeout: 3000 }).catch(async (error) => {
+    console.error(await selected.evaluate((card) => {
+      const panel = card.closest('.pg-panel');
+      return { scrollTop: panel.scrollTop, panel: panel.getBoundingClientRect().toJSON(),
+        card: card.getBoundingClientRect().toJSON() };
+    }));
+    throw error;
+  });
   await edit('<Invoice>');
   await phase('parse_error');
   assert.doesNotMatch(await note(), /BR-CO-16|82/);
