@@ -17,39 +17,60 @@ theorem add_units_exact (a b : I128) :
   · exact h
   · exact h.2.2.1
 
+private def pow10Check (k : ℕ) : Bool :=
+  match pow10 (UScalar.mk (BitVec.ofNat 8 k)) with
+  | ok d =>
+    decide (d.val = (10 : ℤ) ^ (min k 18) ∧
+      (k ≠ 0 → 10 ≤ d.val ∧ d.val ≤ 10 ^ 18 ∧ d.val % 2 = 0))
+  | _ => false
+
+private theorem pow10Check_all :
+    (List.range 256).all pow10Check = true := by
+  decide
+
 /-- `pow10` returns the exact power of ten for `min(scale, 18)`. -/
 theorem pow10_spec (scale : U8) :
     pow10 scale ⦃ d =>
       d.val = (10 : ℤ) ^ (min scale.val 18) ∧
       (scale.val ≠ 0 → 10 ≤ d.val ∧ d.val ≤ 10 ^ 18 ∧ d.val % 2 = 0) ⦄ := by
-  unfold pow10
-  repeat split
-  all_goals
-    simp_all only [spec_ok]
-    first
-    | (have h18 : 18 ≤ scale.val := by scalar_tac
-       rw [Nat.min_eq_right h18]
-       exact ⟨by decide, fun _ => by decide⟩)
-    | exact ⟨by decide, fun _ => by decide⟩
+  have hchk : pow10Check scale.val = true :=
+    List.all_eq_true.mp pow10Check_all scale.val (List.mem_range.mpr scale.bv.isLt)
+  unfold pow10Check at hchk
+  have hscale : scale = UScalar.mk (BitVec.ofNat 8 scale.val) := by
+    cases scale with
+    | mk bv =>
+      congr 1
+      apply BitVec.eq_of_toNat_eq
+      rw [BitVec.toNat_ofNat]
+      exact (Nat.mod_eq_of_lt bv.isLt).symm
+  cases he : pow10 (UScalar.mk (BitVec.ofNat 8 scale.val)) with
+  | ok d =>
+    rw [he] at hchk
+    rw [hscale.symm ▸ he, WP.spec_ok]
+    exact of_decide_eq_true hchk
+  | _ =>
+    rw [he] at hchk
+    cases hchk
 
 /-- Unconditional rounding error bound for `round_scaled` (scales above 18 are
     clamped to 18). All internal division, remainder, negation, addition, and
     subtraction safety obligations are discharged directly in Lean. -/
 theorem round_scaled_error (mantissa : I128) (scale : U8) :
     round_scaled mantissa scale ⦃ z =>
-      let d : ℤ := (10 : ℤ) ^ (min scale.val 18)
-      -d < 2 * (z.val * d - mantissa.val) ∧
-      2 * (z.val * d - mantissa.val) ≤ d ⦄ := by
+      -((10 : ℤ) ^ (min scale.val 18)) <
+        2 * (z.val * (10 : ℤ) ^ (min scale.val 18) - mantissa.val) ∧
+      2 * (z.val * (10 : ℤ) ^ (min scale.val 18) - mantissa.val) ≤
+        (10 : ℤ) ^ (min scale.val 18) ⦄ := by
   unfold round_scaled
   split
   · have hsv : scale.val = 0 := by scalar_tac
-    simp only [spec_ok, hsv, Nat.zero_min, pow_zero]
+    simp only [WP.spec_ok, hsv, Nat.zero_min, Int.pow_zero]
     omega
   · have hne : scale.val ≠ 0 := by scalar_tac
     apply WP.spec_bind (pow10_spec scale)
     intro div hdiv
     rcases hdiv with ⟨hdiv_eq, hdiv_props⟩
-    rcases hdiv_props hne with ⟨hdiv_lo, _, _⟩
+    rcases hdiv_props hne with ⟨hdiv_lo, _, hdiv_even⟩
     apply WP.spec_bind
       (I128.div_spec (x := div) (y := 2#i128) (by scalar_tac) (by scalar_tac))
     intro half hhalf
@@ -98,7 +119,6 @@ theorem round_scaled_error (mantissa : I128) (scale : U8) :
       have hadd : div.val * (q.val + 1) = div.val * q.val + div.val := by
         rw [Int.mul_add, Int.mul_one]
       omega
-    dsimp only
     rw [← hdiv_eq]
     split
     · have hge : half.val ≤ r.val := by scalar_tac
@@ -122,7 +142,7 @@ theorem round_scaled_error (mantissa : I128) (scale : U8) :
           omega
         omega
       · have hge2 : -half.val ≤ r.val := by scalar_tac
-        simp only [spec_ok]
+        simp only [WP.spec_ok]
         have hdiff : q.val * div.val - mantissa.val = -r.val := by
           rw [Int.mul_comm q.val div.val, ← hqr]
           omega
@@ -132,9 +152,8 @@ theorem round_scaled_error (mantissa : I128) (scale : U8) :
     for every decimal scale up to 18. -/
 theorem rounding_error (mantissa : I128) (scale : U8) (hs : scale.val ≤ 18) :
     round_scaled mantissa scale ⦃ z =>
-      let d : ℤ := (10 : ℤ) ^ scale.val
-      -d < 2 * (z.val * d - mantissa.val) ∧
-      2 * (z.val * d - mantissa.val) ≤ d ⦄ := by
+      -((10 : ℤ) ^ scale.val) < 2 * (z.val * (10 : ℤ) ^ scale.val - mantissa.val) ∧
+      2 * (z.val * (10 : ℤ) ^ scale.val - mantissa.val) ≤ (10 : ℤ) ^ scale.val ⦄ := by
   simpa only [Nat.min_eq_left hs] using round_scaled_error mantissa scale
 
 end kernels
