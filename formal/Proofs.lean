@@ -17,40 +17,91 @@ theorem add_units_exact (a b : I128) :
   · exact h
   · exact h.2.2.1
 
-private def pow10Check (k : ℕ) : Bool :=
-  match pow10 (UScalar.mk (BitVec.ofNat 8 k)) with
-  | ok d =>
-    decide (d.val = (10 : ℤ) ^ (min k 18) ∧
-      (k ≠ 0 → 10 ≤ d.val ∧ d.val ≤ 10 ^ 18 ∧ d.val % 2 = 0))
-  | _ => false
+private lemma u8_eq_of_val {s : U8} {k : ℕ} (hk : k < 256) (h : s.val = k) :
+    s = UScalar.mk (ty := .U8) (BitVec.ofNat 8 k) := by
+  cases s with
+  | mk bv =>
+    congr 1
+    apply BitVec.eq_of_toNat_eq
+    change bv.toNat = (BitVec.ofNat 8 k).toNat
+    rw [BitVec.toNat_ofNat]
+    change bv.toNat = k at h
+    rw [h, Nat.mod_eq_of_lt hk]
 
-private theorem pow10Check_all :
-    (List.range 256).all pow10Check = true := by
-  decide
+private lemma pow10_case (s : U8) (k : ℕ) (d : I128)
+    (hs : s.val = k) (hk : k ≤ 18) (hd : d.val = (10 : ℤ) ^ k)
+    (hpow : pow10 s = ok d) :
+    pow10 s ⦃ r =>
+      r.val = (10 : ℤ) ^ (min s.val 18) ∧
+      (s.val ≠ 0 → 10 ≤ r.val ∧ r.val ≤ 10 ^ 18 ∧ r.val % 2 = 0) ⦄ := by
+  rw [hpow, WP.spec_ok, hs, hd, Nat.min_eq_left hk]
+  refine ⟨rfl, fun hne => ?_⟩
+  have hcases :
+      k = 1 ∨ k = 2 ∨ k = 3 ∨ k = 4 ∨ k = 5 ∨ k = 6 ∨ k = 7 ∨ k = 8 ∨ k = 9 ∨
+      k = 10 ∨ k = 11 ∨ k = 12 ∨ k = 13 ∨ k = 14 ∨ k = 15 ∨ k = 16 ∨ k = 17 ∨ k = 18 := by
+    omega
+  rcases hcases with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;>
+    decide
 
 /-- `pow10` returns the exact power of ten for `min(scale, 18)`. -/
 theorem pow10_spec (scale : U8) :
     pow10 scale ⦃ d =>
       d.val = (10 : ℤ) ^ (min scale.val 18) ∧
       (scale.val ≠ 0 → 10 ≤ d.val ∧ d.val ≤ 10 ^ 18 ∧ d.val % 2 = 0) ⦄ := by
-  have hchk : pow10Check scale.val = true :=
-    List.all_eq_true.mp pow10Check_all scale.val (List.mem_range.mpr scale.bv.isLt)
-  unfold pow10Check at hchk
-  have hscale : scale = UScalar.mk (BitVec.ofNat 8 scale.val) := by
-    cases scale with
-    | mk bv =>
-      congr 1
-      apply BitVec.eq_of_toNat_eq
-      rw [BitVec.toNat_ofNat]
-      exact (Nat.mod_eq_of_lt bv.isLt).symm
-  cases he : pow10 (UScalar.mk (BitVec.ofNat 8 scale.val)) with
-  | ok d =>
-    rw [he] at hchk
-    rw [hscale.symm ▸ he, WP.spec_ok]
-    exact of_decide_eq_true hchk
-  | _ =>
-    rw [he] at hchk
-    cases hchk
+  by_cases hlt : scale.val < 18
+  · have hcases :
+        scale.val = 0 ∨ scale.val = 1 ∨ scale.val = 2 ∨ scale.val = 3 ∨
+        scale.val = 4 ∨ scale.val = 5 ∨ scale.val = 6 ∨ scale.val = 7 ∨
+        scale.val = 8 ∨ scale.val = 9 ∨ scale.val = 10 ∨ scale.val = 11 ∨
+        scale.val = 12 ∨ scale.val = 13 ∨ scale.val = 14 ∨ scale.val = 15 ∨
+        scale.val = 16 ∨ scale.val = 17 := by omega
+    rcases hcases with h|h|h|h|h|h|h|h|h|h|h|h|h|h|h|h|h|h
+    · exact pow10_case scale 0 1#i128 h (by omega) (by rw [I128.ofInt_val_eq]; decide)
+        (by rw [congrArg pow10 (u8_eq_of_val (by decide) h)]; rfl)
+    · exact pow10_case scale 1 10#i128 h (by omega) (by rw [I128.ofInt_val_eq]; decide)
+        (by rw [congrArg pow10 (u8_eq_of_val (by decide) h)]; rfl)
+    · exact pow10_case scale 2 100#i128 h (by omega) (by rw [I128.ofInt_val_eq]; decide)
+        (by rw [congrArg pow10 (u8_eq_of_val (by decide) h)]; rfl)
+    · exact pow10_case scale 3 1000#i128 h (by omega) (by rw [I128.ofInt_val_eq]; decide)
+        (by rw [congrArg pow10 (u8_eq_of_val (by decide) h)]; rfl)
+    · exact pow10_case scale 4 10000#i128 h (by omega) (by rw [I128.ofInt_val_eq]; decide)
+        (by rw [congrArg pow10 (u8_eq_of_val (by decide) h)]; rfl)
+    · exact pow10_case scale 5 100000#i128 h (by omega) (by rw [I128.ofInt_val_eq]; decide)
+        (by rw [congrArg pow10 (u8_eq_of_val (by decide) h)]; rfl)
+    · exact pow10_case scale 6 1000000#i128 h (by omega) (by rw [I128.ofInt_val_eq]; decide)
+        (by rw [congrArg pow10 (u8_eq_of_val (by decide) h)]; rfl)
+    · exact pow10_case scale 7 10000000#i128 h (by omega) (by rw [I128.ofInt_val_eq]; decide)
+        (by rw [congrArg pow10 (u8_eq_of_val (by decide) h)]; rfl)
+    · exact pow10_case scale 8 100000000#i128 h (by omega) (by rw [I128.ofInt_val_eq]; decide)
+        (by rw [congrArg pow10 (u8_eq_of_val (by decide) h)]; rfl)
+    · exact pow10_case scale 9 1000000000#i128 h (by omega) (by rw [I128.ofInt_val_eq]; decide)
+        (by rw [congrArg pow10 (u8_eq_of_val (by decide) h)]; rfl)
+    · exact pow10_case scale 10 10000000000#i128 h (by omega) (by rw [I128.ofInt_val_eq]; decide)
+        (by rw [congrArg pow10 (u8_eq_of_val (by decide) h)]; rfl)
+    · exact pow10_case scale 11 100000000000#i128 h (by omega) (by rw [I128.ofInt_val_eq]; decide)
+        (by rw [congrArg pow10 (u8_eq_of_val (by decide) h)]; rfl)
+    · exact pow10_case scale 12 1000000000000#i128 h (by omega) (by rw [I128.ofInt_val_eq]; decide)
+        (by rw [congrArg pow10 (u8_eq_of_val (by decide) h)]; rfl)
+    · exact pow10_case scale 13 10000000000000#i128 h (by omega) (by rw [I128.ofInt_val_eq]; decide)
+        (by rw [congrArg pow10 (u8_eq_of_val (by decide) h)]; rfl)
+    · exact pow10_case scale 14 100000000000000#i128 h (by omega) (by rw [I128.ofInt_val_eq]; decide)
+        (by rw [congrArg pow10 (u8_eq_of_val (by decide) h)]; rfl)
+    · exact pow10_case scale 15 1000000000000000#i128 h (by omega) (by rw [I128.ofInt_val_eq]; decide)
+        (by rw [congrArg pow10 (u8_eq_of_val (by decide) h)]; rfl)
+    · exact pow10_case scale 16 10000000000000000#i128 h (by omega) (by rw [I128.ofInt_val_eq]; decide)
+        (by rw [congrArg pow10 (u8_eq_of_val (by decide) h)]; rfl)
+    · exact pow10_case scale 17 100000000000000000#i128 h (by omega) (by rw [I128.ofInt_val_eq]; decide)
+        (by rw [congrArg pow10 (u8_eq_of_val (by decide) h)]; rfl)
+  · have h18 : 18 ≤ scale.val := by omega
+    unfold pow10
+    split
+    all_goals
+      first
+      | (simp_all only; exact absurd h18 (by decide))
+      | (rw [WP.spec_ok, Nat.min_eq_right h18]
+         have hv : (1000000000000000000#i128).val = 1000000000000000000 := I128.ofInt_val_eq _
+         simp only [hv]
+         exact ⟨by decide, fun _ => by decide⟩)
 
 /-- Unconditional rounding error bound for `round_scaled` (scales above 18 are
     clamped to 18). All internal division, remainder, negation, addition, and
@@ -63,18 +114,26 @@ theorem round_scaled_error (mantissa : I128) (scale : U8) :
         (10 : ℤ) ^ (min scale.val 18) ⦄ := by
   unfold round_scaled
   split
-  · have hsv : scale.val = 0 := by scalar_tac
+  · rename_i hs
+    have hsv : scale.val = 0 := by
+      rw [hs]
+      exact U8.ofNatCore_val_eq _
     simp only [WP.spec_ok, hsv, Nat.zero_min, Int.pow_zero]
     omega
-  · have hne : scale.val ≠ 0 := by scalar_tac
+  · rename_i hs
+    have hne : scale.val ≠ 0 := by
+      intro h0
+      apply hs
+      exact u8_eq_of_val (by decide) h0
+    have h2 : (2#i128).val = 2 := I128.ofInt_val_eq _
+    have h1v : (1#i128).val = 1 := I128.ofInt_val_eq _
     apply WP.spec_bind (pow10_spec scale)
     intro div hdiv
     rcases hdiv with ⟨hdiv_eq, hdiv_props⟩
     rcases hdiv_props hne with ⟨hdiv_lo, _, hdiv_even⟩
     apply WP.spec_bind
-      (I128.div_spec (x := div) (y := 2#i128) (by scalar_tac) (by scalar_tac))
+      (I128.div_spec (x := div) (y := 2#i128) (by rw [h2]; omega) (by rw [h2]; rintro ⟨_, h⟩; omega))
     intro half hhalf
-    have h2 : (2#i128).val = 2 := by scalar_tac
     have hhalf_eq : div.val = 2 * half.val := by
       rw [h2, Int.tdiv_eq_ediv_of_nonneg (by omega)] at hhalf
       omega
@@ -93,8 +152,14 @@ theorem round_scaled_error (mantissa : I128) (scale : U8) :
     have hr_lo : -div.val < r.val := by
       rw [hr]
       exact Int.lt_tmod_of_pos mantissa.val (by omega)
-    have hm_min : -170141183460469231731687303715884105728 ≤ mantissa.val := by scalar_tac
-    have hm_max : mantissa.val ≤ 170141183460469231731687303715884105727 := by scalar_tac
+    have hm_min : -170141183460469231731687303715884105728 ≤ mantissa.val := by
+      have h := mantissa.hBounds.1
+      change -(2 ^ (128 - 1) : ℤ) ≤ mantissa.val at h
+      omega
+    have hm_max : mantissa.val ≤ 170141183460469231731687303715884105727 := by
+      have h := mantissa.hBounds.2
+      change mantissa.val < (2 ^ (128 - 1) : ℤ) at h
+      omega
     have hq_hi : q.val < I128.max := by
       rw [I128.max_eq]
       by_contra h
@@ -121,27 +186,47 @@ theorem round_scaled_error (mantissa : I128) (scale : U8) :
       omega
     rw [← hdiv_eq]
     split
-    · have hge : half.val ≤ r.val := by scalar_tac
-      apply WP.spec_mono (I128.add_spec (x := q) (y := 1#i128) (by scalar_tac) (by scalar_tac))
+    · rename_i hge_raw
+      have hge : half.val ≤ r.val := (IScalar.le_equiv half r).1 hge_raw
+      have hqadd_min : I128.min ≤ q.val + (1#i128).val := by
+        rw [h1v, I128.min_eq]; rw [I128.min_eq] at hq_lo; omega
+      have hqadd_max : q.val + (1#i128).val ≤ I128.max := by
+        rw [h1v, I128.max_eq]; rw [I128.max_eq] at hq_hi; omega
+      apply WP.spec_mono (I128.add_spec (x := q) (y := 1#i128) hqadd_min hqadd_max)
       intro z hz
-      have h1v : (1#i128).val = 1 := by scalar_tac
       have hdiff : z.val * div.val - mantissa.val = div.val - r.val := by
         rw [hz, h1v, Int.add_mul, Int.one_mul, Int.mul_comm q.val div.val, ← hqr]
         omega
       omega
-    · have hlt : r.val < half.val := by scalar_tac
-      apply WP.spec_bind (HNeg.hNeg.step half (by scalar_tac))
+    · rename_i hlt_raw
+      have hlt : r.val < half.val := by
+        have hnot : ¬ (half.val ≤ r.val) := fun h => hlt_raw ((IScalar.le_equiv half r).2 h)
+        omega
+      have hhalf_ne_min : (half.val : ℤ) ≠ IScalar.min .I128 := by
+        rw [IScalar.min_IScalarTy_I128_eq, I128.min_eq]
+        omega
+      apply WP.spec_bind (HNeg.hNeg.step half hhalf_ne_min)
       intro nh hnh
+      have hnh' : nh.val = -half.val := hnh
       split
-      · have hlt2 : r.val < -half.val := by scalar_tac
-        apply WP.spec_mono (I128.sub_spec (x := q) (y := 1#i128) (by scalar_tac) (by scalar_tac))
+      · rename_i hlt2_raw
+        have hlt2 : r.val < -half.val := by
+          have := (IScalar.lt_equiv r nh).1 hlt2_raw
+          omega
+        have hqsub_min : I128.min ≤ q.val - (1#i128).val := by
+          rw [h1v, I128.min_eq]; rw [I128.min_eq] at hq_lo; omega
+        have hqsub_max : q.val - (1#i128).val ≤ I128.max := by
+          rw [h1v, I128.max_eq]; rw [I128.max_eq] at hq_hi; omega
+        apply WP.spec_mono (I128.sub_spec (x := q) (y := 1#i128) hqsub_min hqsub_max)
         intro z hz
-        have h1v : (1#i128).val = 1 := by scalar_tac
         have hdiff : z.val * div.val - mantissa.val = -div.val - r.val := by
           rw [hz, h1v, Int.sub_mul, Int.one_mul, Int.mul_comm q.val div.val, ← hqr]
           omega
         omega
-      · have hge2 : -half.val ≤ r.val := by scalar_tac
+      · rename_i hge2_raw
+        have hge2 : -half.val ≤ r.val := by
+          have hnot : ¬ (r.val < nh.val) := fun h => hge2_raw ((IScalar.lt_equiv r nh).2 h)
+          omega
         simp only [WP.spec_ok]
         have hdiff : q.val * div.val - mantissa.val = -r.val := by
           rw [Int.mul_comm q.val div.val, ← hqr]
