@@ -56,52 +56,74 @@ theorem pow10_spec (scale : U8) :
         scale.val = 12 ∨ scale.val = 13 ∨ scale.val = 14 ∨ scale.val = 15 ∨
         scale.val = 16 ∨ scale.val = 17 := by omega
     rcases hcases with h|h|h|h|h|h|h|h|h|h|h|h|h|h|h|h|h|h
-    · exact pow10_case scale 0 1#i128 h (by omega) (by rw [I128.ofInt_val_eq]; decide)
+    · exact pow10_case scale 0 1#i128 h (by omega)
+        (by have hv : (1#i128).val = 1 := I128.ofInt_val_eq _; rw [hv]; decide)
         (by rw [congrArg pow10 (u8_eq_of_val (by decide) h)]; rfl)
-    · exact pow10_case scale 1 10#i128 h (by omega) (by rw [I128.ofInt_val_eq]; decide)
+    · exact pow10_case scale 1 10#i128 h (by omega)
+        (by have hv : (10#i128).val = 10 := I128.ofInt_val_eq _; rw [hv]; decide)
         (by rw [congrArg pow10 (u8_eq_of_val (by decide) h)]; rfl)
-    · exact pow10_case scale 2 100#i128 h (by omega) (by rw [I128.ofInt_val_eq]; decide)
+    · exact pow10_case scale 2 100#i128 h (by omega)
+        (by have hv : (100#i128).val = 100 := I128.ofInt_val_eq _; rw [hv]; decide)
         (by rw [congrArg pow10 (u8_eq_of_val (by decide) h)]; rfl)
-    · exact pow10_case scale 3 1000#i128 h (by omega) (by rw [I128.ofInt_val_eq]; decide)
+    · exact pow10_case scale 3 1000#i128 h (by omega)
+        (by have hv : (1000#i128).val = 1000 := I128.ofInt_val_eq _; rw [hv]; decide)
         (by rw [congrArg pow10 (u8_eq_of_val (by decide) h)]; rfl)
-    · exact pow10_case scale 4 10000#i128 h (by omega) (by rw [I128.ofInt_val_eq]; decide)
+    · exact pow10_case scale 4 10000#i128 h (by omega)
+        (by have hv : (10000#i128).val = 10000 := I128.ofInt_val_eq _; rw [hv]; decide)
         (by rw [congrArg pow10 (u8_eq_of_val (by decide) h)]; rfl)
-    · exact pow10_case scale 5 100000#i128 h (by omega) (by rw [I128.ofInt_val_eq]; decide)
+    · exact pow10_case scale 5 100000#i128 h (by omega)
+        (by have hv : (100000#i128).val = 100000 := I128.ofInt_val_eq _; rw [hv]; decide)
         (by rw [congrArg pow10 (u8_eq_of_val (by decide) h)]; rfl)
-    · exact pow10_case scale 6 1000000#i128 h (by omega) (by rw [I128.ofInt_val_eq]; decide)
+    · exact pow10_case scale 6 1000000#i128 h (by omega)
+        (by have hv : (1000000#i128).val = 1000000 := I128.ofInt_val_eq _; rw [hv]; decide)
         (by rw [congrArg pow10 (u8_eq_of_val (by decide) h)]; rfl)
-    · exact pow10_case scale 7 10000000#i128 h (by omega) (by rw [I128.ofInt_val_eq]; decide)
+    · exact pow10_case scale 7 10000000#i128 h (by omega)
+        (by have hv : (10000000#i128).val = 10000000 := I128.ofInt_val_eq _; rw [hv]; decide)
         (by rw [congrArg pow10 (u8_eq_of_val (by decide) h)]; rfl)
-    · exact pow10_case scale 8 100000000#i128 h (by omega) (by rw [I128.ofInt_val_eq]; decide)
+    · exact pow10_case scale 8 100000000#i128 h (by omega)
+        (by have hv : (100000000#i128).val = 100000000 := I128.ofInt_val_eq _; rw [hv]; decide)
         (by rw [congrArg pow10 (u8_eq_of_val (by decide) h)]; rfl)
-    · exact pow10_case scale 9 1000000000#i128 h (by omega) (by rw [I128.ofInt_val_eq]; decide)
+    · exact pow10_case scale 9 1000000000#i128 h (by omega)
+        (by have hv : (1000000000#i128).val = 1000000000 := I128.ofInt_val_eq _; rw [hv]; decide)
         (by rw [congrArg pow10 (u8_eq_of_val (by decide) h)]; rfl)
-    · exact pow10_case scale 10 10000000000#i128 h (by omega) (by rw [I128.ofInt_val_eq]; decide)
+    · exact pow10_case scale 10 10000000000#i128 h (by omega)
+        (by have hv : (10000000000#i128).val = 10000000000 := I128.ofInt_val_eq _; rw [hv]; decide)
         (by rw [congrArg pow10 (u8_eq_of_val (by decide) h)]; rfl)
-    · exact pow10_case scale 11 100000000000#i128 h (by omega) (by rw [I128.ofInt_val_eq]; decide)
+    · exact pow10_case scale 11 100000000000#i128 h (by omega)
+        (by have hv : (100000000000#i128).val = 100000000000 := I128.ofInt_val_eq _; rw [hv]; decide)
         (by rw [congrArg pow10 (u8_eq_of_val (by decide) h)]; rfl)
-    · exact pow10_case scale 12 1000000000000#i128 h (by omega) (by rw [I128.ofInt_val_eq]; decide)
+    · exact pow10_case scale 12 1000000000000#i128 h (by omega)
+        (by have hv : (1000000000000#i128).val = 1000000000000 := I128.ofInt_val_eq _; rw [hv]; decide)
         (by rw [congrArg pow10 (u8_eq_of_val (by decide) h)]; rfl)
-    · exact pow10_case scale 13 10000000000000#i128 h (by omega) (by rw [I128.ofInt_val_eq]; decide)
+    · exact pow10_case scale 13 10000000000000#i128 h (by omega)
+        (by have hv : (10000000000000#i128).val = 10000000000000 := I128.ofInt_val_eq _; rw [hv]; decide)
         (by rw [congrArg pow10 (u8_eq_of_val (by decide) h)]; rfl)
-    · exact pow10_case scale 14 100000000000000#i128 h (by omega) (by rw [I128.ofInt_val_eq]; decide)
+    · exact pow10_case scale 14 100000000000000#i128 h (by omega)
+        (by have hv : (100000000000000#i128).val = 100000000000000 := I128.ofInt_val_eq _; rw [hv]; decide)
         (by rw [congrArg pow10 (u8_eq_of_val (by decide) h)]; rfl)
-    · exact pow10_case scale 15 1000000000000000#i128 h (by omega) (by rw [I128.ofInt_val_eq]; decide)
+    · exact pow10_case scale 15 1000000000000000#i128 h (by omega)
+        (by have hv : (1000000000000000#i128).val = 1000000000000000 := I128.ofInt_val_eq _; rw [hv]; decide)
         (by rw [congrArg pow10 (u8_eq_of_val (by decide) h)]; rfl)
-    · exact pow10_case scale 16 10000000000000000#i128 h (by omega) (by rw [I128.ofInt_val_eq]; decide)
+    · exact pow10_case scale 16 10000000000000000#i128 h (by omega)
+        (by have hv : (10000000000000000#i128).val = 10000000000000000 := I128.ofInt_val_eq _; rw [hv]; decide)
         (by rw [congrArg pow10 (u8_eq_of_val (by decide) h)]; rfl)
-    · exact pow10_case scale 17 100000000000000000#i128 h (by omega) (by rw [I128.ofInt_val_eq]; decide)
+    · exact pow10_case scale 17 100000000000000000#i128 h (by omega)
+        (by have hv : (100000000000000000#i128).val = 100000000000000000 := I128.ofInt_val_eq _; rw [hv]; decide)
         (by rw [congrArg pow10 (u8_eq_of_val (by decide) h)]; rfl)
   · have h18 : 18 ≤ scale.val := by omega
-    unfold pow10
-    split
-    all_goals
-      first
-      | (simp_all only; exact absurd h18 (by decide))
-      | (rw [WP.spec_ok, Nat.min_eq_right h18]
-         have hv : (1000000000000000000#i128).val = 1000000000000000000 := I128.ofInt_val_eq _
-         simp only [hv]
-         exact ⟨by decide, fun _ => by decide⟩)
+    cases scale with
+    | mk bv =>
+      change 18 ≤ bv.toNat at h18
+      unfold pow10
+      split
+      all_goals
+        first
+        | (exfalso; try subst_vars; revert h18; decide)
+        | (exfalso; simp_all; omega)
+        | (rw [WP.spec_ok]; dsimp only [UScalar.val]; rw [Nat.min_eq_right h18]
+           have hv : (1000000000000000000#i128).val = 1000000000000000000 := I128.ofInt_val_eq _
+           simp only [hv]
+           exact ⟨by decide, fun _ => by decide⟩)
 
 /-- Unconditional rounding error bound for `round_scaled` (scales above 18 are
     clamped to 18). All internal division, remainder, negation, addition, and
