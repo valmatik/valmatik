@@ -116,14 +116,22 @@ theorem pow10_spec (scale : U8) :
       change 18 ≤ bv.toNat at h18
       unfold pow10
       split
+      case h_19 =>
+        rw [WP.spec_ok]
+        change (1000000000000000000#i128).val = (10 : ℤ) ^ (min bv.toNat 18) ∧
+          (bv.toNat ≠ 0 → 10 ≤ (1000000000000000000#i128).val ∧
+            (1000000000000000000#i128).val ≤ 10 ^ 18 ∧
+            (1000000000000000000#i128).val % 2 = 0)
+        rw [Nat.min_eq_right h18]
+        have hv : (1000000000000000000#i128).val = 1000000000000000000 := I128.ofInt_val_eq _
+        rw [hv]
+        exact ⟨by decide, fun _ => by decide⟩
       all_goals
-        first
-        | (exfalso; try subst_vars; revert h18; decide)
-        | (exfalso; simp_all; omega)
-        | (rw [WP.spec_ok]; dsimp only [UScalar.val]; rw [Nat.min_eq_right h18]
-           have hv : (1000000000000000000#i128).val = 1000000000000000000 := I128.ofInt_val_eq _
-           simp only [hv]
-           exact ⟨by decide, fun _ => by decide⟩)
+        rename_i heq
+        have hval := congrArg (fun x : U8 => x.bv.toNat) heq
+        dsimp only at hval
+        rw [hval] at h18
+        exact absurd h18 (by decide)
 
 /-- Unconditional rounding error bound for `round_scaled` (scales above 18 are
     clamped to 18). All internal division, remainder, negation, addition, and
