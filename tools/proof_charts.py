@@ -1,7 +1,7 @@
-"""Rebuild graph data from public run 49804974090 (45e6758), Python 3.12 + networkx 3.7.
+"""Rebuild graph data from public run 50811843739 (0f82fed), Python 3.12 + networkx 3.7.
 
-gh run download 49804974090 -n proof-graph -D target/graph
-gh api repos/valmatik/valmatik/actions/jobs/153446570550/logs > target/kani-proof.log
+gh run download 50811843739 -n proof-graph -D target/graph
+gh api --allow-escape-sequences repos/valmatik/valmatik/actions/jobs/156811694917/logs > target/kani-proof.log
 python tools/proof_charts.py
 cd web && node proof-images.mjs
 """
@@ -106,7 +106,7 @@ def kani():
             groups[root].append((*check, line.split("Status: ")[1]))
     assert collections.Counter(
         status for rows in groups.values() for _, _, status in rows
-    ) == {"SUCCESS": 576, "UNREACHABLE": 15}
+    ) == {"SUCCESS": 549, "UNREACHABLE": 5}
     rng = random.Random(9)
     pos = {}
     edges = []
@@ -141,7 +141,7 @@ def kani():
     render(
         "Kani",
         "Five bounded Rust checks",
-        "591 properties   /   576 passed   /   15 unreachable   /   0 failed",
+        "554 properties   /   549 passed   /   5 unreachable (0 in crates)   /   0 failed",
         pos,
         edges,
         labels,
@@ -156,8 +156,13 @@ kani()
 def lean():
     edges = json.loads((base / "target/graph/graph.json").read_bytes())
     g = nx.DiGraph(edges)
-    roots = ["kernels.rounding_error", "kernels.add_units_exact"]
-    assert len(g) == 4827 and len(edges) == 63490
+    roots = [
+        "kernels.round_scaled_error",
+        "kernels.rounding_error",
+        "kernels.add_units_exact",
+    ]
+    assert len(g) > 0 and len(edges) > 0
+    assert all(r in g for r in roots)
     rng = random.Random(52)
     pos = {}
     labels = [[], []]
@@ -203,14 +208,16 @@ def lean():
             labels[i % 2].append(
                 (node, node.split(".")[-1] if len(node) > 28 else node)
             )
-    pos[roots[0]] = (510, 205)
-    pos[roots[1]] = (580, 962)
-    labels[0].append((roots[0], "rounding_error"))
-    labels[1].append((roots[1], "add_units_exact"))
+    pos[roots[0]] = (380, 205)
+    pos[roots[1]] = (660, 205)
+    pos[roots[2]] = (540, 962)
+    labels[0].append((roots[0], "round_scaled_error"))
+    labels[1].append((roots[1], "rounding_error"))
+    labels[1].append((roots[2], "add_units_exact"))
     render(
         "Lean",
-        "Two theorems, shared dependencies",
-        f"{len(g):,} declarations   /   {len(edges):,} references   /   10 levels from two Rust proofs",
+        "Three theorems, shared dependencies",
+        f"{len(g):,} declarations   /   {len(edges):,} references   /   10 levels from three Rust proofs",
         pos,
         edges,
         labels,

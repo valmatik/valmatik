@@ -184,7 +184,7 @@ pub(crate) struct Program {
     decimals: Vec<VmDecimal>,
     vars: Vec<String>,
     regexes: Vec<Arc<CompiledRegex>>,
-    uses_decimal: bool,
+    requires_strict_interpreter: bool,
 }
 
 #[derive(Clone, Copy)]
@@ -513,7 +513,7 @@ impl Program {
             self.decimals.len(),
             self.vars.len(),
             self.regexes.len(),
-            self.uses_decimal,
+            self.requires_strict_interpreter,
         )
     }
 
@@ -524,7 +524,7 @@ impl Program {
         self.decimals.truncate(cp.3);
         self.vars.truncate(cp.4);
         self.regexes.truncate(cp.5);
-        self.uses_decimal = cp.6;
+        self.requires_strict_interpreter = cp.6;
     }
 
     /// Compiles a node-producing XPath expression assuming `scratch.current` holds
@@ -834,6 +834,8 @@ impl Program {
                         Some(())
                     }
                     "string" | "data" if args.len() <= 1 => {
+                        // fn:data preserves empty sequences and atomic types in strict mode.
+                        self.requires_strict_interpreter |= local == "data";
                         if args.is_empty() {
                             self.str_first(&E::ContextItem)
                         } else {
@@ -998,7 +1000,7 @@ impl Program {
 
     /// Compiles an expression pushing one `Option<VmDecimal>` onto `scratch.dec_stack`.
     fn dec(&mut self, e: &E) -> Option<()> {
-        self.uses_decimal = true;
+        self.requires_strict_interpreter = true;
         match e {
             E::LiteralDec(d) => {
                 let idx = self.intern_dec(*d);
@@ -1774,7 +1776,7 @@ impl Program {
         ext_docs: &HashMap<String, (u16, Arc<crate::vm_expr::ExternalDoc>)>,
         scratch: &mut Scratch,
     ) -> Option<bool> {
-        if self.uses_decimal && numeric_mode == NumericMode::StrictXPath20 {
+        if self.requires_strict_interpreter && numeric_mode == NumericMode::StrictXPath20 {
             return None;
         }
         scratch.current.clear();
@@ -2146,6 +2148,14 @@ impl Program {
                     }
                 }
                 Op::Exists => reg = !scratch.current.is_empty(),
+                // A first-item shortcut loses cardinality. Let the interpreter handle
+                // strict conversion, including the function name in any diagnostic.
+                Op::TextNonEmpty | Op::NormCmpLit | Op::ContainsPaddedNorm
+                | Op::StrFromPathFirst | Op::CastablePath
+                    if numeric_mode == NumericMode::StrictXPath20 && scratch.current.len() > 1 =>
+                {
+                    return None;
+                }
                 Op::TextNonEmpty => {
                     reg = scratch
                         .current
@@ -2334,6 +2344,9 @@ impl Program {
                 }
                 Op::StrFromVarFirst => {
                     let seq = lookup_var(operand, &scratch.bindings, &self.vars[operand as usize], locals, global_lets);
+                    if numeric_mode == NumericMode::StrictXPath20 && seq.len() > 1 {
+                        return None;
+                    }
                     let s = match seq.first() {
                         None => String::new(),
                         Some(it) => item_str_main_doc(raw, tape, it)?,

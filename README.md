@@ -181,9 +181,9 @@ Supported output formats: `html` (standalone report), `pretty` (terminal), `json
   <a href="https://valmatik.com/proofs/?graph=kani"><img src="assets/charts/kani-preview.webp" width="48%" alt="Explore Kani properties"></a>
 </p>
 
-[Lean 4](https://valmatik.com/proofs/?graph=lean) follows 63,490 references across 4,827 declarations, including library definitions, up to ten levels from two proofs. They cover a rounding error bound under explicit preconditions and exact aligned signed 128-bit addition or overflow. [Kani](https://valmatik.com/proofs/?graph=kani) links five bounded checks to 591 properties. 576 passed and 15 were unreachable.
+[Lean 4](https://valmatik.com/proofs/?graph=lean) follows 86,367 references across 5,714 declarations, including library definitions, up to ten levels from three proofs (`round_scaled_error`, `rounding_error`, and `add_units_exact`) over extracted Rust kernels. The rounding proofs discharge all caller-checked `(q, r, half)` preconditions unconditionally (`round_scaled_error` clamps at `min(scale, 18)`; `rounding_error` covers `scale <= 18`). [Kani](https://valmatik.com/proofs/?graph=kani) links five bounded checks to 554 properties: 549 passed, 5 were unreachable (0 in ValMatik crates; all 5 are inside Rust `core`/`alloc` internals), and 0 failed.
 
-[Experimental run at 45e6758](https://github.com/valmatik/valmatik/actions/runs/49804974090) · [Scope and assumptions](https://github.com/valmatik/valmatik/tree/45e6758/formal) · [Graph generation](tools/proof_charts.py). These results do not establish correctness of the entire validator or certify invoices.
+[Experimental run at 0f82fed](https://github.com/valmatik/valmatik/actions/runs/50811843739) · [Scope and assumptions](https://github.com/valmatik/valmatik/tree/0f82fed/formal) · [Graph generation](tools/proof_charts.py). These results cover bounded and extracted kernels only; they do not establish correctness of the entire validator or certify invoices.
 
 ## Quickstart
 

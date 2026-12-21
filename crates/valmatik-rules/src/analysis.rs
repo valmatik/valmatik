@@ -251,8 +251,45 @@ impl CompiledLayer {
         Ok(())
     }
 }
-#[derive(Debug)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Certainty {
+    Proven,
+    Warning,
+}
+
+impl Certainty {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Certainty::Proven => "proven",
+            Certainty::Warning => "warning",
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum TriageTrack {
+    /// Runtime crash (`FORX0002`, `XPTY0004`) or live validation bypass — coordinated disclosure first.
+    SecurityRuntime,
+    /// Specification defect (ISO/IEC 19757-3 shadowing, vacuous truth, leaf predicate) — upstream issue/PR.
+    SpecDefect,
+    /// Non-blocking cardinality, performance or type-coercion advisory.
+    AdvisoryRisk,
+}
+
+impl TriageTrack {
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            TriageTrack::SecurityRuntime => "coordinated-disclosure",
+            TriageTrack::SpecDefect => "spec-defect",
+            TriageTrack::AdvisoryRisk => "advisory-risk",
+        }
+    }
+}
+
+#[derive(Debug, Clone)]
 pub struct Finding {
+    pub certainty: Certainty,
+    pub triage: TriageTrack,
     pub pattern: usize,
     pub rule: usize,
     pub id: String,
@@ -260,27 +297,547 @@ pub struct Finding {
     pub context: String,
     pub evidence: String,
 }
+
+#[derive(Debug, Clone)]
+pub struct ProofObligation {
+    pub name: &'static str,
+    pub triage: TriageTrack,
+    pub proved_clean: bool,
+    pub proven_violations: usize,
+    pub warning_violations: usize,
+}
+
+#[derive(Debug, Clone)]
+pub struct LeanRuleEntry {
+    pub pattern: usize,
+    pub rule: usize,
+    pub branches: Vec<String>,
+}
+
+#[derive(Debug, Clone)]
+pub struct ProofCertificate {
+    pub schema: String,
+    pub patterns: usize,
+    pub rules: usize,
+    pub checks: usize,
+    pub obligations: Vec<ProofObligation>,
+    pub findings: Vec<Finding>,
+    pub lean_rules: Vec<LeanRuleEntry>,
+}
+
+fn lean_escape_str(input: &str) -> String {
+    let mut out = String::with_capacity(input.len() + 2);
+    out.push('"');
+    for ch in input.chars() {
+        match ch {
+            '\\' => out.push_str("\\\\"),
+            '"' => out.push_str("\\\""),
+            '\n' => out.push_str("\\n"),
+            '\r' => out.push_str("\\r"),
+            '\t' => out.push_str("\\t"),
+            c if c.is_control() => out.push(' '),
+            c => out.push(c),
+        }
+    }
+    out.push('"');
+    out
+}
+
+impl ProofCertificate {
+    pub fn has_proven_violations(&self) -> bool {
+        self.obligations.iter().any(|o| o.proven_violations > 0)
+    }
+
+    pub fn all_proven_obligations_clean(&self) -> bool {
+        self.obligations.iter().all(|o| o.proved_clean)
+    }
+
+    pub fn overall_verdict(&self) -> &'static str {
+        if self.has_proven_violations() {
+            "DEFECTS_PROVEN"
+        } else if self.all_proven_obligations_clean() {
+            "PROVED_CLEAN"
+        } else {
+            "REVIEW_REQUIRED"
+        }
+    }
+
+    pub fn to_json(&self) -> String {
+        use crate::schematron::json_escape as esc;
+        let obs: Vec<String> = self
+            .obligations
+            .iter()
+            .map(|o| {
+                format!(
+                    r#"{{"obligation":"{}","triage":"{}","verdict":"{}","provenViolations":{},"warningViolations":{}}}"#,
+                    o.name,
+                    o.triage.as_str(),
+                    if o.proven_violations > 0 {
+                        "COUNTEREXAMPLE_FOUND"
+                    } else if o.proved_clean {
+                        "PROVED_CLEAN"
+                    } else {
+                        "REVIEW_REQUIRED"
+                    },
+                    o.proven_violations,
+                    o.warning_violations
+                )
+            })
+            .collect();
+        let fnds: Vec<String> = self
+            .findings
+            .iter()
+            .map(|f| {
+                format!(
+                    r#"{{"certainty":"{}","triage":"{}","pattern":{},"rule":{},"kind":"{}","id":"{}","context":"{}","evidence":"{}"}}"#,
+                    f.certainty.as_str(),
+                    f.triage.as_str(),
+                    f.pattern,
+                    f.rule,
+                    f.kind,
+                    esc(&f.id),
+                    esc(&f.context),
+                    esc(&f.evidence)
+                )
+            })
+            .collect();
+        format!(
+            r#"{{"schemaVersion":"1.0","schema":"{}","patterns":{},"rules":{},"checks":{},"overallVerdict":"{}","obligations":[{}],"findings":[{}]}}"#,
+            esc(&self.schema),
+            self.patterns,
+            self.rules,
+            self.checks,
+            self.overall_verdict(),
+            obs.join(","),
+            fnds.join(",")
+        )
+    }
+
+    /// Emit a self-contained Lean 4 certificate whose kernel independently checks
+    /// ISO/IEC 19757-3 §6.5 exact/duplicate rule shadowing over the extracted rule table
+    /// (`by decide`), paired with the engine's static soundness attestation summary.
+    pub fn to_lean4(&self) -> String {
+        let mut s = String::new();
+        s.push_str("-- Auto-generated by ValMatik Formal Schematron Soundness Prover\n");
+        s.push_str("-- Verify independently with: lean <this-file>.lean\n\n");
+        s.push_str("namespace ValMatik.SchematronCert\n\n");
+        s.push_str("structure RuleContext where\n");
+        s.push_str("  pattern : Nat\n");
+        s.push_str("  rule : Nat\n");
+        s.push_str("  branches : List String\n");
+        s.push_str("  deriving DecidableEq, Repr\n\n");
+        s.push_str("structure Obligation where\n");
+        s.push_str("  name : String\n");
+        s.push_str("  triage : String\n");
+        s.push_str("  provenViolations : Nat\n");
+        s.push_str("  warningViolations : Nat\n");
+        s.push_str("  deriving DecidableEq, Repr\n\n");
+        s.push_str("def Obligation.isClean (o : Obligation) : Bool :=\n");
+        s.push_str("  o.provenViolations == 0 && o.warningViolations == 0\n\n");
+        s.push_str("def branchCoveredBy (prev curr : String) : Bool :=\n");
+        s.push_str("  prev == curr\n\n");
+        s.push_str("def ruleShadowedInPattern (earlier : List RuleContext) (r : RuleContext) : Bool :=\n");
+        s.push_str("  !r.branches.isEmpty &&\n");
+        s.push_str("    r.branches.all fun b =>\n");
+        s.push_str("      earlier.any fun p =>\n");
+        s.push_str("        p.pattern == r.pattern && p.branches.any (fun a => branchCoveredBy a b)\n\n");
+        s.push_str("def countKernelShadowed : List RuleContext -> List RuleContext -> Nat\n");
+        s.push_str("  | _, [] => 0\n");
+        s.push_str("  | seen, r :: rest =>\n");
+        s.push_str("      (if ruleShadowedInPattern seen r then 1 else 0) + countKernelShadowed (r :: seen) rest\n\n");
+        s.push_str(&format!(
+            "def schemaName : String := {}\n",
+            lean_escape_str(&self.schema)
+        ));
+        s.push_str(&format!("def patternCount : Nat := {}\n", self.patterns));
+        s.push_str(&format!("def ruleCount : Nat := {}\n", self.rules));
+        s.push_str(&format!("def checkCount : Nat := {}\n\n", self.checks));
+        s.push_str("def ruleTable : List RuleContext := [\n");
+        for r in &self.lean_rules {
+            let brs: Vec<String> = r.branches.iter().map(|b| lean_escape_str(b)).collect();
+            s.push_str(&format!(
+                "  {{ pattern := {}, rule := {}, branches := [{}] }},\n",
+                r.pattern,
+                r.rule,
+                brs.join(", ")
+            ));
+        }
+        s.push_str("]\n\n");
+        s.push_str("def obligations : List Obligation := [\n");
+        for o in &self.obligations {
+            s.push_str(&format!(
+                "  {{ name := {}, triage := {}, provenViolations := {}, warningViolations := {} }},\n",
+                lean_escape_str(o.name),
+                lean_escape_str(o.triage.as_str()),
+                o.proven_violations,
+                o.warning_violations
+            ));
+        }
+        s.push_str("]\n\n");
+        s.push_str("def allProvenObligationsClean : Bool :=\n");
+        s.push_str("  obligations.all Obligation.isClean\n\n");
+        if self.all_proven_obligations_clean() {
+            s.push_str("theorem kernel_zero_duplicate_context_shadowing :\n");
+            s.push_str("    countKernelShadowed [] ruleTable = 0 := by\n");
+            s.push_str("  decide\n\n");
+            s.push_str("theorem schematron_soundness_attestation_clean :\n");
+            s.push_str("    allProvenObligationsClean = true := by\n");
+            s.push_str("  decide\n");
+        } else if self.has_proven_violations() {
+            let total_proven: usize = self.obligations.iter().map(|o| o.proven_violations).sum();
+            s.push_str("theorem schematron_defects_proven :\n");
+            s.push_str(&format!(
+                "    (obligations.foldl (fun acc o => acc + o.provenViolations) 0) = {} :=\n",
+                total_proven
+            ));
+            s.push_str("  by decide\n");
+        } else {
+            s.push_str("theorem schematron_review_required :\n");
+            s.push_str("    (obligations.any fun o => o.warningViolations != 0) = true := by\n");
+            s.push_str("  decide\n");
+        }
+        s.push_str("\nend ValMatik.SchematronCert\n");
+        s
+    }
+}
+
 fn raw(b: &ContextBranch) -> &str {
     match b {
         ContextBranch::DocRootOnly => "/",
         ContextBranch::Expr { raw, .. } => raw,
     }
 }
+
+fn strip_predicates(s: &str) -> String {
+    let mut out = String::with_capacity(s.len());
+    let mut depth = 0usize;
+    let mut in_sq = false;
+    let mut in_dq = false;
+    for ch in s.chars() {
+        if ch == '\'' && !in_dq {
+            in_sq = !in_sq;
+            if depth == 0 {
+                out.push(ch);
+            }
+        } else if ch == '"' && !in_sq {
+            in_dq = !in_dq;
+            if depth == 0 {
+                out.push(ch);
+            }
+        } else if !in_sq && !in_dq {
+            if ch == '[' {
+                depth += 1;
+            } else if ch == ']' {
+                depth = depth.saturating_sub(1);
+            } else if depth == 0 && !ch.is_whitespace() {
+                out.push(ch);
+            }
+        } else if depth == 0 {
+            out.push(ch);
+        }
+    }
+    out
+}
+
+/// Strip whitespace only OUTSIDE string literals so `'a b'` never collides with `'ab'`.
+fn compact_outside_quotes(s: &str) -> String {
+    let mut out = String::with_capacity(s.len());
+    let mut in_sq = false;
+    let mut in_dq = false;
+    for ch in s.chars() {
+        if ch == '\'' && !in_dq {
+            in_sq = !in_sq;
+            out.push(ch);
+        } else if ch == '"' && !in_sq {
+            in_dq = !in_dq;
+            out.push(ch);
+        } else if in_sq || in_dq || !ch.is_whitespace() {
+            out.push(ch);
+        }
+    }
+    out
+}
+
 fn covers(a: &str, b: &str) -> bool {
-    if a == b {
+    let a_compact = compact_outside_quotes(a);
+    let b_compact = compact_outside_quotes(b);
+    if a_compact.is_empty() || b_compact.is_empty() {
+        return false;
+    }
+    if a_compact == b_compact {
         return true;
     }
-    // Only prove suffix containment for uncomplicated element paths.
+    // Relative path `ubl:Invoice` covers root-anchored `/ubl:Invoice`.
+    if !a_compact.starts_with('/') && b_compact.starts_with('/') && a_compact == &b_compact[1..] {
+        return true;
+    }
+    // Prove unpredicated plain path covers predicated or suffix-matching path.
     let plain = |s: &str| {
-        !s.is_empty()
-            && s.split('/').all(|t| {
+        let trimmed = s.strip_prefix('/').unwrap_or(s);
+        !trimmed.is_empty()
+            && trimmed.split('/').all(|t| {
                 !t.is_empty()
                     && t.bytes()
                         .all(|c| c.is_ascii_alphanumeric() || b"_.:-".contains(&c))
             })
     };
-    let tail = b.strip_prefix('/').unwrap_or(b);
-    plain(a) && plain(tail) && (tail == a || tail.strip_suffix(a).is_some_and(|s| s.ends_with('/')))
+    if !plain(&a_compact) {
+        return false;
+    }
+    let b_base = strip_predicates(&b_compact);
+    if !plain(&b_base) {
+        return false;
+    }
+    if a_compact == b_base {
+        return true;
+    }
+    if !a_compact.starts_with('/') {
+        let tail = b_base.strip_prefix('/').unwrap_or(&b_base);
+        return tail == a_compact
+            || tail
+                .strip_suffix(a_compact.as_str())
+                .is_some_and(|s| s.ends_with('/'));
+    }
+    false
+}
+
+/// Returns `Some(true)` if an XPath expression is algebraically always true,
+/// `Some(false)` if always false (e.g., `count(A = B) = 1`, `count(X) >= 0`, `true()`).
+fn constant_truth(e: &E) -> Option<(bool, &'static str)> {
+    use crate::vm_expr::CmpOp::*;
+    match e {
+        E::FuncCall { name, args } if args.is_empty() && name == "true" => {
+            Some((true, "constant-true"))
+        }
+        E::Or(a, b) => match (constant_truth(a), constant_truth(b)) {
+            (Some((true, k)), _) | (_, Some((true, k))) => Some((true, k)),
+            (Some((false, _)), x) => x,
+            _ => None,
+        },
+        E::And(a, b) => match (constant_truth(a), constant_truth(b)) {
+            (Some((false, k)), _) | (_, Some((false, k))) => Some((false, k)),
+            (Some((true, _)), x) => x,
+            _ => None,
+        },
+        E::Cmp { left, right, op } => {
+            let E::FuncCall { name, args } = left.as_ref() else {
+                return None;
+            };
+            if name.strip_prefix("fn:").unwrap_or(name) != "count" || args.len() != 1 {
+                return None;
+            }
+            let E::LiteralDec(k) = right.as_ref() else {
+                return None;
+            };
+            if k.scale != 0 {
+                return None;
+            }
+            let arg_is_bool_cmp = matches!(
+                args[0],
+                E::Cmp {
+                    op: GenEq | GenNe | GenLt | GenLe | GenGt | GenGe,
+                    ..
+                }
+            );
+            let n = k.mantissa;
+            if arg_is_bool_cmp {
+                // In XPath 2.0, a general comparison always returns a single xs:boolean -> count(...) == 1.
+                let val = match op {
+                    GenEq | ValEq => 1 == n,
+                    GenNe | ValNe => 1 != n,
+                    GenGe | ValGe => 1 >= n,
+                    GenGt | ValGt => 1 > n,
+                    GenLe | ValLe => 1 <= n,
+                    GenLt | ValLt => 1 < n,
+                };
+                return Some((val, "count-boolean-tautology"));
+            }
+            match op {
+                GenGe | ValGe if n <= 0 => Some((true, "constant-true")),
+                GenLt | ValLt if n <= 0 => Some((false, "constant-false")),
+                GenEq | ValEq if n < 0 => Some((false, "constant-false")),
+                _ => None,
+            }
+        }
+        _ => None,
+    }
+}
+
+/// Checks if an expression reads untrusted XML document data (for `FORX0002` taint analysis).
+fn expr_reads_xml(e: &E, tainted_vars: &HashMap<&str, bool>) -> bool {
+    let mut reads = false;
+    walk(e, |node| match node {
+        E::AxisStep { .. } | E::ContextItem => reads = true,
+        E::Var(v) if tainted_vars.get(v.as_str()).copied().unwrap_or(false) => reads = true,
+        _ => {}
+    });
+    reads
+}
+
+/// Returns `Some(qname)` if the expression evaluates to an OASIS UBL leaf element (`cbc:*`).
+fn leaf_basic_qname(e: &E) -> Option<&str> {
+    use crate::vm_expr::NameTest;
+    match e {
+        E::AxisStep {
+            axis: Axis::Child | Axis::Descendant,
+            test: NameTest::QName(_, _, qname) | NameTest::LocalOnly(_, qname),
+        } if qname.starts_with("cbc:") => Some(qname.as_str()),
+        E::MapSlash { right, .. } | E::SimpleMap { right, .. } => leaf_basic_qname(right),
+        _ => None,
+    }
+}
+
+/// Returns `Some(child_qname)` if `pred` contains a relative child step (`Axis::Child`)
+/// evaluated directly against the predicate focus (not anchored at `/` or `$var/...` or `../`).
+fn predicate_relative_child_step(pred: &E) -> Option<String> {
+    use crate::vm_expr::NameTest;
+    match pred {
+        E::AxisStep {
+            axis: Axis::Child,
+            test: NameTest::QName(_, _, q) | NameTest::LocalOnly(_, q),
+        } => Some(q.clone()),
+        E::MapSlash { left, .. } | E::SimpleMap { left, .. } => {
+            // Only the left-most step of a path is evaluated against the predicate's focus.
+            predicate_relative_child_step(left)
+        }
+        E::And(a, b)
+        | E::Or(a, b)
+        | E::Cmp {
+            left: a, right: b, ..
+        }
+        | E::Arith {
+            left: a, right: b, ..
+        }
+        | E::Union(a, b) => {
+            predicate_relative_child_step(a).or_else(|| predicate_relative_child_step(b))
+        }
+        E::FuncCall { args, .. } | E::Seq(args) => {
+            args.iter().find_map(predicate_relative_child_step)
+        }
+        E::Filter { base, .. } => predicate_relative_child_step(base),
+        E::UnaryNeg(a) | E::Cast { expr: a, .. } | E::Castable { expr: a, .. } => {
+            predicate_relative_child_step(a)
+        }
+        E::IfThenElse {
+            cond,
+            then_br,
+            else_br,
+        } => predicate_relative_child_step(cond)
+            .or_else(|| predicate_relative_child_step(then_br))
+            .or_else(|| predicate_relative_child_step(else_br)),
+        _ => None,
+    }
+}
+
+fn is_singleton_xpath_fn(name: &str) -> bool {
+    let local = name.strip_prefix("fn:").unwrap_or(name);
+    matches!(
+        local,
+        "normalize-space"
+            | "string-length"
+            | "substring"
+            | "substring-after"
+            | "substring-before"
+            | "upper-case"
+            | "lower-case"
+            | "translate"
+            | "matches"
+            | "replace"
+            | "tokenize"
+            | "starts-with"
+            | "ends-with"
+            | "contains"
+            | "number"
+            | "xs:decimal"
+            | "xsd:decimal"
+            | "xs:integer"
+            | "xsd:integer"
+            | "xs:date"
+            | "xsd:date"
+    )
+}
+
+/// A repeatable UBL step is a hint. Profiles and predicates may narrow the result.
+fn is_known_unbounded_ubl_step(qname: &str) -> bool {
+    matches!(
+        qname,
+        "cac:PartyName"
+            | "cac:PartyTaxScheme"
+            | "cac:PartyIdentification"
+            | "cac:TaxTotal"
+            | "cac:TaxSubtotal"
+            | "cac:AllowanceCharge"
+            | "cac:AdditionalDocumentReference"
+            | "cac:PaymentMeans"
+            | "cbc:PaymentID"
+            | "cbc:Note"
+            | "cbc:AllowanceChargeReason"
+            | "cac:InvoiceLine"
+            | "cac:CreditNoteLine"
+    )
+}
+
+/// Returns `Some(step_qname)` if a singleton function argument traverses a known unbounded UBL path
+/// without a positional `[1]` filter.
+fn unbounded_path_in_arg(e: &E) -> Option<String> {
+    use crate::vm_expr::NameTest;
+    match e {
+        E::AxisStep {
+            axis: Axis::Child | Axis::Descendant,
+            test: NameTest::QName(_, _, q) | NameTest::LocalOnly(_, q),
+        } if is_known_unbounded_ubl_step(q) => Some(q.clone()),
+        E::MapSlash { left, right } => {
+            unbounded_path_in_arg(left).or_else(|| unbounded_path_in_arg(right))
+        }
+        E::Filter { base, predicates } => {
+            // A numeric positional predicate like `[1]` narrows cardinality to 0..1.
+            let has_pos_narrow = predicates
+                .iter()
+                .any(|p| matches!(p, E::LiteralDec(d) if d.scale == 0 && d.mantissa >= 1));
+            if has_pos_narrow {
+                None
+            } else {
+                unbounded_path_in_arg(base)
+            }
+        }
+        _ => None,
+    }
+}
+
+/// Checks if an expression contains a valid singleton guard (`count(X) = 0|1`, `<= 1`, `< 2`).
+fn has_valid_cardinality_guard(e: &E, step_qname: &str) -> bool {
+    use crate::vm_expr::{CmpOp::*, NameTest};
+    let mut guarded = false;
+    walk(e, |node| {
+        if let E::Cmp { left, right, op } = node
+            && let E::FuncCall { name, args } = left.as_ref()
+            && name.strip_prefix("fn:").unwrap_or(name) == "count"
+            && args.len() == 1
+            && !matches!(args[0], E::Cmp { .. })
+            && let E::LiteralDec(d) = right.as_ref()
+            && d.scale == 0
+        {
+            let enforces_singleton = match op {
+                GenEq | ValEq => d.mantissa == 0 || d.mantissa == 1,
+                GenLe | ValLe => d.mantissa <= 1,
+                GenLt | ValLt => d.mantissa <= 2,
+                _ => false,
+            };
+            if enforces_singleton {
+                walk(&args[0], |inner| {
+                    if let E::AxisStep {
+                        test: NameTest::QName(_, _, q) | NameTest::LocalOnly(_, q),
+                        ..
+                    } = inner
+                        && q == step_qname
+                    {
+                        guarded = true;
+                    }
+                });
+            }
+        }
+    });
+    guarded
 }
 #[derive(Clone, Copy, PartialEq)]
 enum Kind {
@@ -380,13 +937,36 @@ fn analyze<'a>(
         }
     }
 }
-/// Evidence refers to the compiled layer. Risk signals are not proof of a wrong invoice decision.
+/// Separate static Schematron findings from advisory warnings that need review.
 pub fn prove(layer: &CompiledLayer) -> Vec<Finding> {
     let mut out = vec![];
+    // Collect global `<let>` taint map (true if bound expression reads XML document nodes).
+    let mut global_taint: HashMap<&str, bool> = HashMap::new();
+    for (name, _, expr) in &layer.global_lets {
+        let t = expr_reads_xml(expr, &global_taint);
+        global_taint.insert(name.as_str(), t);
+    }
+
     for (pi, p) in layer.patterns.iter().enumerate() {
+        let mut pat_taint = global_taint.clone();
+        for (name, _, expr) in &p.lets {
+            let t = expr_reads_xml(expr, &pat_taint);
+            pat_taint.insert(name.as_str(), t);
+        }
         for (ri, r) in p.rules.iter().enumerate() {
-            let mut emit = |kind, id: String, evidence: String| {
+            let mut rule_taint = pat_taint.clone();
+            for (name, _, expr) in &r.lets {
+                let t = expr_reads_xml(expr, &rule_taint);
+                rule_taint.insert(name.as_str(), t);
+            }
+            let mut emit = |certainty: Certainty,
+                            triage: TriageTrack,
+                            kind: &'static str,
+                            id: String,
+                            evidence: String| {
                 out.push(Finding {
+                    certainty,
+                    triage,
                     pattern: pi + 1,
                     rule: ri + 1,
                     kind,
@@ -395,7 +975,9 @@ pub fn prove(layer: &CompiledLayer) -> Vec<Finding> {
                     evidence,
                 })
             };
-            if !r.branches.is_empty() {
+
+            // 1. ISO/IEC 19757-3 §6.5 rule shadowing (SpecDefect, Proven)
+            if !r.branches.is_empty() && !r.checks.is_empty() {
                 let witnesses: Option<Vec<_>> = r
                     .branches
                     .iter()
@@ -408,6 +990,12 @@ pub fn prove(layer: &CompiledLayer) -> Vec<Finding> {
                     .collect();
                 if let Some(w) = witnesses {
                     emit(
+                        if p.id == "xslt-compiled" {
+                            Certainty::Warning
+                        } else {
+                            Certainty::Proven
+                        },
+                        TriageTrack::SpecDefect,
                         "covered-context",
                         r.checks
                             .iter()
@@ -418,6 +1006,120 @@ pub fn prove(layer: &CompiledLayer) -> Vec<Finding> {
                     )
                 }
             }
+
+            // Per-assertion formal soundness passes
+            for c in &r.checks {
+                // 2. Sub-expression formal checks (FORX0002 dynamic regex, count(A=B) guard bug, vacuous leaf predicate)
+                let mut has_count_bool_bug = false;
+                let mut emitted_leaf_pred = false;
+                walk(&c.test_expr, |node| {
+                    if let E::FuncCall { name, args } = node {
+                        let local = name.strip_prefix("fn:").unwrap_or(name);
+                        if local == "count"
+                            && args.len() == 1
+                            && matches!(
+                                args[0],
+                                E::Cmp {
+                                    op: crate::vm_expr::CmpOp::GenEq
+                                        | crate::vm_expr::CmpOp::GenNe
+                                        | crate::vm_expr::CmpOp::GenLt
+                                        | crate::vm_expr::CmpOp::GenLe
+                                        | crate::vm_expr::CmpOp::GenGt
+                                        | crate::vm_expr::CmpOp::GenGe,
+                                    ..
+                                }
+                            )
+                        {
+                            has_count_bool_bug = true;
+                        }
+                        // 3. FORX0002 dynamic regex injection (SecurityRuntime, Proven)
+                        if matches!(local, "matches" | "replace" | "tokenize")
+                            && let Some(pat_arg) = args.get(1)
+                            && expr_reads_xml(pat_arg, &rule_taint)
+                        {
+                            emit(
+                                Certainty::Proven,
+                                TriageTrack::SecurityRuntime,
+                                "forx0002-dynamic-regex",
+                                c.id.clone(),
+                                format!(
+                                    "Untrusted XML expression passed as regex pattern to {name}(): {}",
+                                    c.test_raw
+                                ),
+                            );
+                        }
+                    }
+                    // 4. Vacuous leaf-predicate scope bug (`cbc:TaxAmount[@currencyID = cbc:DocumentCurrencyCode]`)
+                    if !emitted_leaf_pred
+                        && let E::Filter { base, predicates } = node
+                        && let Some(leaf_q) = leaf_basic_qname(base)
+                    {
+                        for pred in predicates {
+                            if let Some(child_q) = predicate_relative_child_step(pred) {
+                                emitted_leaf_pred = true;
+                                emit(
+                                    Certainty::Proven,
+                                    TriageTrack::SpecDefect,
+                                    "vacuous-leaf-predicate",
+                                    c.id.clone(),
+                                    format!(
+                                        "Relative child {child_q} inside predicate on leaf element {leaf_q} always evaluates to ()"
+                                    ),
+                                );
+                                break;
+                            }
+                        }
+                    }
+                });
+
+                if has_count_bool_bug {
+                    emit(
+                        Certainty::Proven,
+                        TriageTrack::SpecDefect,
+                        "count-boolean-tautology",
+                        c.id.clone(),
+                        format!(
+                            "count(<comparison>) always yields 1 (single xs:boolean): {}",
+                            c.test_raw
+                        ),
+                    );
+                } else if let Some((val, kind)) = constant_truth(&c.test_expr) {
+                    emit(
+                        Certainty::Proven,
+                        TriageTrack::SpecDefect,
+                        kind,
+                        c.id.clone(),
+                        format!("Always evaluates to {val}: {}", c.test_raw),
+                    );
+                }
+
+                // 5. A separate count() finding cannot establish the argument cardinality.
+                let mut emitted_xpty = false;
+                walk(&c.test_expr, |node| {
+                    if emitted_xpty {
+                        return;
+                    }
+                    if let E::FuncCall { name, args } = node
+                        && is_singleton_xpath_fn(name)
+                        && let Some(arg0) = args.first()
+                        && let Some(ub_step) = unbounded_path_in_arg(arg0)
+                        && !has_valid_cardinality_guard(&c.test_expr, &ub_step)
+                    {
+                        emitted_xpty = true;
+                        emit(
+                            Certainty::Warning,
+                            TriageTrack::AdvisoryRisk,
+                            "xpty0004-cardinality-hazard",
+                            c.id.clone(),
+                            format!(
+                                "The path through {ub_step} may pass multiple items to {name}(). Check the profile, filters and cardinality guards."
+                            ),
+                        );
+                    }
+                });
+            }
+
+            // 6. Advisory type promotion & repeated scan risk signals
             for (id, src, e) in r
                 .checks
                 .iter()
@@ -449,15 +1151,115 @@ pub fn prove(layer: &CompiledLayer) -> Vec<Finding> {
                     },
                 );
                 if numeric {
-                    emit("promotion-risk", id.clone(), src.clone())
+                    emit(
+                        Certainty::Warning,
+                        TriageTrack::AdvisoryRisk,
+                        "promotion-risk",
+                        id.clone(),
+                        src.clone(),
+                    )
                 }
                 if scan && r.context_raw.to_ascii_lowercase().contains("line") {
-                    emit("repeated-scan-risk", id.clone(), src.clone())
+                    emit(
+                        Certainty::Warning,
+                        TriageTrack::AdvisoryRisk,
+                        "repeated-scan-risk",
+                        id.clone(),
+                        src.clone(),
+                    )
                 }
             }
         }
     }
     out
+}
+
+/// Produce a formal soundness certificate over all five Schematron proof obligations.
+pub fn prove_certificate(layer: &CompiledLayer, schema_name: &str) -> ProofCertificate {
+    let findings = prove(layer);
+    let rules: usize = layer.patterns.iter().map(|p| p.rules.len()).sum();
+    let checks: usize = layer
+        .patterns
+        .iter()
+        .flat_map(|p| &p.rules)
+        .map(|r| r.checks.len())
+        .sum();
+
+    let obligation_specs: &[(&'static str, TriageTrack, &[&'static str])] = &[
+        (
+            "NoDynamicRegexFORX0002",
+            TriageTrack::SecurityRuntime,
+            &["forx0002-dynamic-regex"],
+        ),
+        (
+            "NoCardinalityCrashXPTY0004",
+            TriageTrack::AdvisoryRisk,
+            &["xpty0004-cardinality-hazard"],
+        ),
+        (
+            "ISO_19757_3_NoRuleShadowing",
+            TriageTrack::SpecDefect,
+            &["covered-context"],
+        ),
+        (
+            "NoAlgebraicOrCountBooleanTautology",
+            TriageTrack::SpecDefect,
+            &["count-boolean-tautology", "constant-true", "constant-false"],
+        ),
+        (
+            "NoVacuousLeafPredicate",
+            TriageTrack::SpecDefect,
+            &["vacuous-leaf-predicate"],
+        ),
+    ];
+
+    let obligations = obligation_specs
+        .iter()
+        .map(|(name, triage, kinds)| {
+            let proven = findings
+                .iter()
+                .filter(|f| kinds.contains(&f.kind) && f.certainty == Certainty::Proven)
+                .count();
+            let warning = findings
+                .iter()
+                .filter(|f| kinds.contains(&f.kind) && f.certainty == Certainty::Warning)
+                .count();
+            ProofObligation {
+                name,
+                triage: *triage,
+                proved_clean: proven == 0 && warning == 0,
+                proven_violations: proven,
+                warning_violations: warning,
+            }
+        })
+        .collect();
+
+    let lean_rules: Vec<LeanRuleEntry> = layer
+        .patterns
+        .iter()
+        .enumerate()
+        .flat_map(|(pi, p)| {
+            p.rules.iter().enumerate().map(move |(ri, r)| LeanRuleEntry {
+                pattern: pi + 1,
+                rule: ri + 1,
+                branches: r
+                    .branches
+                    .iter()
+                    .map(|b| compact_outside_quotes(raw(b)))
+                    .collect(),
+            })
+        })
+        .collect();
+
+    ProofCertificate {
+        schema: schema_name.to_owned(),
+        patterns: layer.patterns.len(),
+        rules,
+        checks,
+        obligations,
+        findings,
+        lean_rules,
+    }
 }
 
 /// None means the pattern may read arbitrary text. Names are over-approximated
@@ -664,4 +1466,132 @@ fn scoped_dependencies_and_promotion() {
             "{test}"
         );
     }
+}
+
+#[test]
+fn proves_security_and_spec_defect_classes_and_lean_cert() {
+    let compile = |body: &str| {
+        let schema = format!(
+            r#"<schema xmlns="http://purl.oclc.org/dsdl/schematron">
+          <ns prefix="xs" uri="http://www.w3.org/2001/XMLSchema"/>
+          <ns prefix="cac" uri="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"/>
+          <ns prefix="cbc" uri="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2"/>
+          {body}
+        </schema>"#
+        );
+        CompiledLayer::compile_sch_bytes(schema.as_bytes(), None, "test", "test").unwrap()
+    };
+
+    // 1. Dynamic regex pattern from untrusted XML attribute -> Proven + SecurityRuntime (FORX0002)
+    let rx_layer = compile(
+        r#"<pattern><rule context="cbc:Amount">
+            <assert id="SYNTH-RX-01" test="matches(normalize-space(//cbc:CurrencyCode), @code)">bad</assert>
+        </rule></pattern>"#,
+    );
+    let rx_findings = prove(&rx_layer);
+    assert!(rx_findings.iter().any(|f| {
+        f.kind == "forx0002-dynamic-regex"
+            && f.certainty == Certainty::Proven
+            && f.triage == TriageTrack::SecurityRuntime
+    }));
+
+    // 2. A proven boolean count and a possible singleton mismatch remain independent.
+    let count_bool = compile(
+        r#"<pattern><rule context="Invoice">
+            <assert id="SYNTH-CB-01" test="count(cac:AdditionalDocumentReference/cbc:DocumentTypeCode = 'ref') = 1 and normalize-space(cac:AdditionalDocumentReference/cbc:DocumentDescription) != ''">bad</assert>
+        </rule></pattern>"#,
+    );
+    let mixed = prove_certificate(&count_bool, "mixed.sch");
+    assert!(mixed.has_proven_violations());
+    assert_eq!(mixed.overall_verdict(), "DEFECTS_PROVEN");
+    assert!(mixed.findings.iter().any(|f| {
+        f.kind == "count-boolean-tautology"
+            && f.certainty == Certainty::Proven
+            && f.triage == TriageTrack::SpecDefect
+    }));
+    assert!(mixed.findings.iter().any(|f| {
+        f.kind == "xpty0004-cardinality-hazard"
+            && f.certainty == Certainty::Warning
+            && f.triage == TriageTrack::AdvisoryRisk
+    }));
+    assert!(mixed.to_lean4().contains("theorem schematron_defects_proven"));
+
+    // 2b. Verify count(X) = 2 is NOT accepted as a valid singleton guard (AUD-096)
+    let bad_guard = compile(
+        r#"<pattern><rule context="Invoice">
+            <assert id="SYNTH-CG-02" test="count(cac:PartyName) = 2 and normalize-space(cac:PartyName/cbc:Name) != ''">bad</assert>
+        </rule></pattern>"#,
+    );
+    let review = prove_certificate(&bad_guard, "review.sch");
+    assert!(review.findings.iter().any(|f| {
+        f.kind == "xpty0004-cardinality-hazard"
+            && f.certainty == Certainty::Warning
+            && f.triage == TriageTrack::AdvisoryRisk
+    }));
+    assert!(!review.has_proven_violations());
+    assert!(!review.all_proven_obligations_clean());
+    assert_eq!(review.overall_verdict(), "REVIEW_REQUIRED");
+    let cardinality = review
+        .obligations
+        .iter()
+        .find(|o| o.name == "NoCardinalityCrashXPTY0004")
+        .unwrap();
+    assert_eq!(cardinality.triage, TriageTrack::AdvisoryRisk);
+    assert_eq!(cardinality.proven_violations, 0);
+    assert_eq!(cardinality.warning_violations, 1);
+    assert!(!cardinality.proved_clean);
+    let json = review.to_json();
+    assert!(json.contains(r#""overallVerdict":"REVIEW_REQUIRED""#));
+    assert!(json.contains(r#""verdict":"REVIEW_REQUIRED""#));
+    assert!(!json.contains("COUNTEREXAMPLE_FOUND"));
+    let lean = review.to_lean4();
+    assert!(lean.contains("theorem schematron_review_required"));
+    assert!(!lean.contains("theorem schematron_soundness_attestation_clean"));
+    assert!(!lean.contains("theorem schematron_defects_proven"));
+
+    // 3. Vacuous leaf-predicate scope bug (relative child inside predicate on leaf element)
+    let leaf_pred = compile(
+        r#"<pattern><rule context="Invoice">
+            <assert id="SYNTH-LP-01" test="exists(cac:TaxTotal/cbc:TaxAmount[@currencyID = cbc:DocumentCurrencyCode])">bad</assert>
+        </rule></pattern>"#,
+    );
+    let lp_findings = prove(&leaf_pred);
+    assert!(lp_findings.iter().any(|f| {
+        f.kind == "vacuous-leaf-predicate"
+            && f.certainty == Certainty::Proven
+            && f.triage == TriageTrack::SpecDefect
+    }));
+
+    // 4. Predicated rule shadowing within the same <pattern> (ISO/IEC 19757-3 §6.5)
+    let shadow = compile(
+        r#"<pattern>
+            <rule context="cac:Delivery"><assert id="R1" test="exists(cbc:ActualDeliveryDate)">ok</assert></rule>
+            <rule context="cac:Delivery[cbc:ActualDeliveryDate = '2026-01-01']"><assert id="R2" test="exists(cac:DeliveryLocation)">dead</assert></rule>
+        </pattern>"#,
+    );
+    let sh_findings = prove(&shadow);
+    assert!(sh_findings.iter().any(|f| {
+        f.kind == "covered-context"
+            && f.id == "R2"
+            && f.certainty == Certainty::Proven
+            && f.triage == TriageTrack::SpecDefect
+    }));
+
+    // 4b. Verify whitespace inside quoted predicates does not cause false shadowing (AUD-096)
+    assert!(!covers("cac:Item[cbc:Name = 'a b']", "cac:Item[cbc:Name = 'ab']"));
+
+    // 5. Clean schema produces kernel-checked Lean 4 rule-table certificate
+    let clean = compile(
+        r#"<pattern><rule context="Invoice">
+            <assert id="OK-1" test="normalize-space(cbc:ID) != '' and matches(cbc:DocumentCurrencyCode, '^[A-Z]{3}$')">ok</assert>
+        </rule></pattern>"#,
+    );
+    let cert = prove_certificate(&clean, "clean.sch");
+    assert!(cert.all_proven_obligations_clean());
+    assert!(!cert.has_proven_violations());
+    assert_eq!(cert.overall_verdict(), "PROVED_CLEAN");
+    let lean = cert.to_lean4();
+    assert!(lean.contains("theorem kernel_zero_duplicate_context_shadowing"));
+    assert!(lean.contains("theorem schematron_soundness_attestation_clean"));
+    assert!(lean.contains("by\n  decide"));
 }

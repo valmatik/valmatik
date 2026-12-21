@@ -616,6 +616,37 @@ impl CompiledLayer {
         #[cfg(target_arch = "wasm32")]
         let epoch = None;
         let mut diagnostic = None;
+        let mut line_index: Option<valmatik_xsd::location::LineIndex> = None;
+        // Consume errors at their own evaluation boundary. A failed test has no
+        // boolean result, and a failed binding is not an empty sequence.
+        let evaluation_failure = |message: String, at: ItemNode, detail: String,
+                                  index: &mut Option<valmatik_xsd::location::LineIndex>| {
+            let elem = at.elem_idx();
+            let (location, pretty_xpath) = tape.build_svrl_and_pretty_xpath(raw, elem);
+            let li = index.get_or_insert_with(|| valmatik_xsd::location::LineIndex::build(raw));
+            let (line, end_line, column, xml_snippet) = li.locate_details(raw, tape, elem);
+            RichViolation {
+                spans: valmatik_xsd::Locations::capture_with_index(raw, tape, elem, None, &[], false, li),
+                source: self.source_label.clone(),
+                layer_key: self.layer_key.clone(),
+                id: message.split(':').next().unwrap_or("XPATH").into(),
+                flag: "fatal".into(),
+                location,
+                focal_xpath: pretty_xpath.clone(),
+                pretty_xpath,
+                test: "XPath evaluation".into(),
+                message: format!("{message} ({detail})"),
+                line,
+                end_line,
+                column,
+                matched_tag: String::from_utf8_lossy(tape.qname_slice(raw, elem)).into_owned(),
+                xml_snippet,
+                actual_value: None,
+                expected_value: None,
+                missing_elements: vec![],
+                formula_hint: None,
+            }
+        };
         // 1. Evaluate global `<let>` variables sequentially against `DocRoot`
         let mut global_lets_map: HashMap<String, Vec<XItem>> =
             HashMap::with_capacity(self.global_lets.len());
@@ -646,6 +677,12 @@ impl CompiledLayer {
                 };
                 env.eval(gexpr, root_focus, &mut empty_locals, None)
             };
+            if let Some(error) = diagnostic.take() {
+                out_violations.push(evaluation_failure(
+                    error, ItemNode::DocRoot, format!("global let ${gname}"), &mut line_index,
+                ));
+                return;
+            }
             global_lets_map.insert(gname.clone(), val);
         }
 
@@ -654,9 +691,7 @@ impl CompiledLayer {
         let path_hits = self.path_vm.run(tape);
         let mut matched_elems = vec![false; tape.len() + 1]; // `0..tape.len()` = Elem, `tape.len()` = DocRoot
         let mut matched_attrs: HashSet<(u32, u32)> = HashSet::new();
-        let mut line_index: Option<valmatik_xsd::location::LineIndex> = None;
-
-        for (index, pat) in self.patterns.iter().enumerate() {
+        'patterns: for (index, pat) in self.patterns.iter().enumerate() {
             if enabled.is_some_and(|mask| mask.get(index) == Some(&false)) {
                 continue;
             }
@@ -681,6 +716,12 @@ impl CompiledLayer {
                     numeric_mode,
                 };
                 let v = env.eval(pexpr, root_focus, &mut pat_locals, None);
+                if let Some(error) = diagnostic.take() {
+                    out_violations.push(evaluation_failure(
+                        error, ItemNode::DocRoot, format!("pattern let ${pname}"), &mut line_index,
+                    ));
+                    continue 'patterns;
+                }
                 pat_locals.push((pname.clone(), v));
             }
             let pat_locals_base_len = pat_locals.len();
@@ -723,6 +764,14 @@ impl CompiledLayer {
                             };
                             pat_locals.truncate(pat_locals_base_len);
                             let seq = env.eval(expr, root_focus, &mut pat_locals, None);
+                            if let Some(error) = diagnostic.take() {
+                                out_violations.push(evaluation_failure(
+                                    error, ItemNode::DocRoot, format!("context {}", rule.context_raw),
+                                    &mut line_index,
+                                ));
+                                // First-match semantics depend on this candidate set.
+                                continue 'patterns;
+                            }
                             for it in seq {
                                 if let XItem::Node { doc_id: 0, node } = it {
                                     candidate_nodes.push(node);
@@ -741,7 +790,7 @@ impl CompiledLayer {
                 }
 
                 let total_candidates = candidate_nodes.len();
-                for (c_pos, ctx_node) in candidate_nodes.into_iter().enumerate() {
+                'contexts: for (c_pos, ctx_node) in candidate_nodes.into_iter().enumerate() {
                     // Enforce ISO Schematron first-matching-rule-per-pattern!
                     let already_claimed = match ctx_node {
                         ItemNode::Elem(e) => {
@@ -789,6 +838,12 @@ impl CompiledLayer {
                             numeric_mode,
                         };
                         let v = env.eval(rexpr, ctx_focus, &mut pat_locals, None);
+                        if let Some(error) = diagnostic.take() {
+                            out_violations.push(evaluation_failure(
+                                error, ctx_node, format!("rule let ${rname}"), &mut line_index,
+                            ));
+                            continue 'contexts;
+                        }
                         pat_locals.push((rname.clone(), v));
                     }
 
@@ -828,6 +883,12 @@ impl CompiledLayer {
                             env.ebv(&res)
                         };
 
+                        if let Some(error) = diagnostic.take() {
+                            out_violations.push(evaluation_failure(
+                                error, ctx_node, format!("rule {}", chk.id), &mut line_index,
+                            ));
+                            continue;
+                        }
                         let triggered = if chk.is_report {
                             passed_ebv
                         } else {
@@ -869,6 +930,11 @@ impl CompiledLayer {
                             )
                         };
 
+                        if let Some(error) = diagnostic.take() {
+                            out_violations.push(evaluation_failure(
+                                error, ctx_node, format!("diagnostic for {}", chk.id), &mut line_index,
+                            ));
+                        }
                         let ctx_elem_idx = ctx_node.elem_idx();
                         let (svrl_loc, pretty_loc) =
                             tape.build_svrl_and_pretty_xpath(raw, ctx_elem_idx);
@@ -926,29 +992,6 @@ impl CompiledLayer {
                     }
                 }
             }
-        }
-        if let Some(message) = diagnostic {
-            out_violations.push(RichViolation {
-                spans:Default::default(),
-                source: self.source_label.clone(),
-                layer_key: self.layer_key.clone(),
-                id: message.split(':').next().unwrap_or("XPATH").into(),
-                flag: "fatal".into(),
-                location: "/".into(),
-                pretty_xpath: "/".into(),
-                focal_xpath: "/".into(),
-                test: "XPath evaluation".into(),
-                message,
-                line: 1,
-                end_line: 1,
-                column: 1,
-                matched_tag: String::new(),
-                xml_snippet: String::new(),
-                actual_value: None,
-                expected_value: None,
-                missing_elements: vec![],
-                formula_hint: None,
-            });
         }
     }
 }

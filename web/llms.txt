@@ -9,5 +9,5 @@
 - [Rule pack metadata](https://valmatik.com/packs/ui_manifest.json): Deployed versions, syntax mappings and policy data.
 - [EN 16931 Business Term Registry v2.0](https://valmatik.com/packs/bt_registry.json): 164 business terms, 33 business groups in six languages, trigger code decoders and W3C XSD element ordering for UBL 2.1 and CII D16B.
 - [Community Edition](https://github.com/valmatik/valmatik): Source, license, CLI examples and reproducible tests.
-- [Formal verification proof explorer](https://valmatik.com/proofs/): Interactive Lean 4 (4,827 declarations, 63,490 references) and Kani (5 bounded checks, 591 properties) dependency graphs.
+- [Formal verification proof explorer](https://valmatik.com/proofs/): Interactive Lean 4 (5,714 declarations, 86,367 references) and Kani (5 bounded checks, 554 properties: 549 passed, 5 stdlib-only unreachable) dependency graphs.
 - [Benchmarks](https://valmatik.com/#benchmarks): Workloads, measured results and comparison conditions.

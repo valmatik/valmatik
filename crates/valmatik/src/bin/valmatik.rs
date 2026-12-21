@@ -29,7 +29,7 @@ fn print_usage() {
          \x20 valmatik validate [--xpath20-strict] [--label NAME] [--xsd LBL=FILE] [--sch K=LBL=FILE] [--vmql K=LBL=FILE] [--vmpack FILE] <doc.xml|.json|.vmt|.pdf>\n\
          \x20 valmatik xray <file> [--sch FILE] [--xsd FILE] [--format html|pretty|json|sarif|github] [-o FILE]\n\
          \x20 valmatik transcode <input.xml|.json|.vmt> -o <output.vmt|.json|.xml> [--raw-vmt]\n\
-         \x20 valmatik prove <file.sch> ...\n\
+         \x20 valmatik prove <file.sch> ... [--cert] [--emit-lean FILE] [--proven-only] [--fail-on-proven] [--track security|spec|all]\n\
          \x20 valmatik anonymize <invoice.xml> [-o <clean_synthetic.xml>] [--seed N]\n\
          \x20 valmatik lsp [--sch FILE] [--xsd FILE]\n\
          \x20 valmatik pack-rules [--sch K=LBL=FILE ...] -o <bundle.vmpack>\n\
@@ -225,38 +225,109 @@ fn main() {
         }
         "prove" => {
             if args.len() < 2 {
-                eprintln!("Usage: valmatik prove <file.sch> ...");
+                eprintln!(
+                    "Usage: valmatik prove <file.sch> ... [--cert] [--emit-lean FILE] [--proven-only] [--track security|spec|all]"
+                );
                 std::process::exit(2)
             }
-            use valmatik_rules::{analysis::prove, schematron::json_escape as esc};
+            use valmatik_rules::{
+                analysis::{Certainty, TriageTrack, prove_certificate},
+                schematron::json_escape as esc,
+            };
+            let mut cert_mode = false;
+            let mut proven_only = false;
+            let mut fail_on_proven = false;
+            let mut emit_lean: Option<String> = None;
+            let mut track_filter = "all".to_string();
+            let mut files: Vec<String> = Vec::new();
+            let mut idx = 1;
+            while idx < args.len() {
+                match args[idx].as_str() {
+                    "--cert" => cert_mode = true,
+                    "--proven-only" => proven_only = true,
+                    "--fail-on-proven" => fail_on_proven = true,
+                    "--emit-lean" => {
+                        idx += 1;
+                        if idx >= args.len() {
+                            eprintln!("--emit-lean requires an output path");
+                            std::process::exit(2);
+                        }
+                        emit_lean = Some(args[idx].clone());
+                    }
+                    "--track" => {
+                        idx += 1;
+                        if idx >= args.len() {
+                            eprintln!("--track requires security|spec|all");
+                            std::process::exit(2);
+                        }
+                        match args[idx].as_str() {
+                            "security" | "spec" | "all" => track_filter = args[idx].clone(),
+                            bad => {
+                                eprintln!("Invalid --track value '{bad}': expected security|spec|all");
+                                std::process::exit(2);
+                            }
+                        }
+                    }
+                    other => files.push(other.to_string()),
+                }
+                idx += 1;
+            }
+            if emit_lean.is_some() && files.len() != 1 {
+                eprintln!("--emit-lean requires exactly one input Schematron file");
+                std::process::exit(2);
+            }
             let mut failed = false;
-            for file in &args[1..] {
+            for file in &files {
                 match CompiledLayer::compile_sch_file(Path::new(file), file, "analysis") {
                     Ok(layer) => {
-                        let findings = prove(&layer);
-                        for f in &findings {
-                            println!(
-                                r#"{{"file":"{}","pattern":{},"rule":{},"kind":"{}","id":"{}","context":"{}","evidence":"{}"}}"#,
-                                esc(file),
-                                f.pattern,
-                                f.rule,
-                                f.kind,
-                                esc(&f.id),
-                                esc(&f.context),
-                                esc(&f.evidence)
-                            );
+                        let cert = prove_certificate(&layer, file);
+                        if fail_on_proven && cert.has_proven_violations() {
+                            failed = true;
                         }
-                        let checks: usize = layer
-                            .patterns
-                            .iter()
-                            .flat_map(|p| &p.rules)
-                            .map(|r| r.checks.len())
-                            .sum();
+                        if let Some(ref lean_out) = emit_lean {
+                            if let Err(e) = std::fs::write(lean_out, cert.to_lean4()) {
+                                failed = true;
+                                eprintln!("Failed to write Lean 4 certificate {lean_out}: {e}");
+                            } else {
+                                eprintln!("Wrote Lean 4 soundness certificate -> {lean_out}");
+                            }
+                        }
+                        if cert_mode {
+                            println!("{}", cert.to_json());
+                        } else {
+                            for f in &cert.findings {
+                                if proven_only && f.certainty != Certainty::Proven {
+                                    continue;
+                                }
+                                if track_filter == "security"
+                                    && f.triage != TriageTrack::SecurityRuntime
+                                {
+                                    continue;
+                                }
+                                if track_filter == "spec" && f.triage != TriageTrack::SpecDefect {
+                                    continue;
+                                }
+                                println!(
+                                    r#"{{"file":"{}","certainty":"{}","triage":"{}","pattern":{},"rule":{},"kind":"{}","id":"{}","context":"{}","evidence":"{}"}}"#,
+                                    esc(file),
+                                    f.certainty.as_str(),
+                                    f.triage.as_str(),
+                                    f.pattern,
+                                    f.rule,
+                                    f.kind,
+                                    esc(&f.id),
+                                    esc(&f.context),
+                                    esc(&f.evidence)
+                                );
+                            }
+                        }
                         eprintln!(
-                            "{file}: {} patterns, {checks} checks, {} CPU programs, {} findings",
-                            layer.patterns.len(),
+                            "{file}: {} patterns, {} checks, {} CPU programs, {} findings (verdict: {})",
+                            cert.patterns,
+                            cert.checks,
                             layer.compiled_test_count(),
-                            findings.len()
+                            cert.findings.len(),
+                            cert.overall_verdict()
                         );
                     }
                     Err(e) => {

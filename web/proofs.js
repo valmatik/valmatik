@@ -22,8 +22,8 @@ async function start() {
     incoming[b].push(a);
   }
   $("scope").textContent = kani
-    ? "Five bounded Rust harnesses connect to 591 properties and their categories. 576 passed, 15 were unreachable and none failed."
-    : "Two Lean 4 proofs cover rounding error under stated preconditions and aligned integer addition or overflow. Follow 63,490 references across 4,827 declarations, including libraries, to depth ten.";
+    ? "Five bounded Rust harnesses connect to 554 properties and their categories. 549 passed, 5 were unreachable (0 in ValMatik crates; all 5 are inside Rust core/alloc internals), and none failed."
+    : "Three Lean 4 proofs cover unconditional round_scaled_error (clamped at min(scale, 18)), rounding_error (scale <= 18), and add_units_exact directly on extracted Rust kernels with no caller-checked (q, r, half) preconditions. Follow 86,367 references across 5,714 declarations, including libraries, to depth ten.";
   const color = kani ? "#68f5e0" : "#efa6ff";
   let w,
     h,

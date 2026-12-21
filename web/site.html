@@ -542,9 +542,9 @@
               Compile-time ISO/IEC 19757-3 §6.5 reachability analysis detected shadowed <code>&lt;rule&gt;</code> blocks across three official specifications. Issues and proposed fixes have been submitted upstream (pending maintainer review):
             </p>
             <ul>
-              <li><strong>EU CEN EN 16931 CII:</strong> <code>CII-SR-039</code> to <code>CII-SR-044</code> and <code>CII-DT-010</code> to <code>CII-DT-012</code> shadowed in <code>EN16931-CII-Syntax</code> — fix proposed in <a href="https://github.com/ConnectingEurope/eInvoicing-EN16931/pull/559">PR #559</a>.</li>
-              <li><strong>France FNFE-MPE RFE:</strong> Fatal shadowed rules across CDAR (<code>BR-FR-CDV-07_MDT-38_no</code> + <code>DFH</code> tautology), Flux2 CII, and Flux2 UBL (<code>BR-FR-16_BT-103</code>, <code>BR-FR-DEC-01_BT-111</code>) — reported in <a href="https://github.com/fnfempe/France_RFE/issues/130">Issue #130</a> with a fix proposed in <a href="https://github.com/fnfempe/France_RFE/pull/131">PR #131</a>.</li>
-              <li><strong>Singapore PINT-SG (1.2.0–1.5.0):</strong> Fatal GST decimal checks <code>BR-DEC-19-SG</code> and <code>BR-DEC-20-SG</code> shadowed by an earlier <code>cac:TaxSubtotal</code> rule — reported in <a href="https://github.com/phax/phive-rules/issues/117">phive-rules#117</a>. In the <a href="https://github.com/phax/phive-rules/blob/a1753dc2cb90c52c82bc114b4dfd6d96edf5ac37/phive-rules-peppol-pint/src/main/resources/external/schematron/pint-sg/1.5.0/xslt/PINT-jurisdiction-aligned-rules.xslt#L1839-L1860">distributed 1.5.0 XSLT</a>, the general rule has higher priority. Separating the rules in a local test made both checks flag four-decimal amounts.</li>
+              <li><strong>EU CEN EN 16931 CII:</strong> <code>CII-SR-039</code> to <code>CII-SR-044</code> and <code>CII-DT-010</code> to <code>CII-DT-012</code> shadowed in <code>EN16931-CII-Syntax</code>. Fix proposed in <a href="https://github.com/ConnectingEurope/eInvoicing-EN16931/pull/559">PR #559</a> (pending maintainer review).</li>
+              <li><strong>France FNFE-MPE RFE:</strong> Fatal shadowed rules across CDAR (<code>BR-FR-CDV-07_MDT-38_no</code> + <code>DFH</code> tautology), Flux2 CII, and Flux2 UBL (<code>BR-FR-16_BT-103</code>, <code>BR-FR-DEC-01_BT-111</code>). Reported in <a href="https://github.com/fnfempe/France_RFE/issues/130">Issue #130</a> with a fix proposed in <a href="https://github.com/fnfempe/France_RFE/pull/131">PR #131</a>; confirmed and fixed upstream in <strong>V1.5.0 BETA</strong> (applicable January 2027), where FNFE-MPE also audited all other patterns across variants and merged other duplicate-context rules (including <code>BR-FR-CDV-01-02</code>, <code>05-06</code>, <code>09-18</code>, <code>BR-FR-20-31</code>, and <code>BR-FR-MV-09-10</code>).</li>
+              <li><strong>Singapore PINT-SG (1.2.0–1.5.0):</strong> Fatal GST decimal checks <code>BR-DEC-19-SG</code> and <code>BR-DEC-20-SG</code> shadowed by an earlier <code>cac:TaxSubtotal</code> rule. Reported in <a href="https://github.com/phax/phive-rules/issues/117">phive-rules#117</a> (confirmed upstream and tracked in <code>PEPPOL-27445</code>). In the <a href="https://github.com/phax/phive-rules/blob/a1753dc2cb90c52c82bc114b4dfd6d96edf5ac37/phive-rules-peppol-pint/src/main/resources/external/schematron/pint-sg/1.5.0/xslt/PINT-jurisdiction-aligned-rules.xslt#L1839-L1860">distributed 1.5.0 XSLT</a>, the general rule has higher priority. Separating the rules in a local test made both checks flag four-decimal amounts.</li>
             </ul>
           </article>
         </div>
@@ -555,21 +555,21 @@
         <div class="vm-block-head">
           <h3>Experimental formal proofs</h3>
           <p class="sub">
-            Trace the dependencies of two Lean theorems or inspect five bounded Rust checks in Kani. These <a href="https://github.com/valmatik/valmatik/actions/runs/49804974090">experimental checks</a> cover selected operations. Full engine and Schematron coverage remains open.
+            Trace the dependencies of three Lean theorems over extracted Rust kernels or inspect five bounded Rust checks in Kani. These <a href="https://github.com/valmatik/valmatik/actions/runs/50811843739">experimental checks</a> cover selected operations. Full engine and Schematron coverage remains open.
           </p>
         </div>
         <div class="vm-proofs">
           <a class="vm-proof-card" href="/proofs/?graph=lean">
-            <img src="/assets/lean-preview.webp?v=45e6758" width="1080" height="1180" alt="Lean proofs of a rounding error bound and aligned addition or overflow" loading="lazy">
+            <img src="/assets/lean-preview.webp?v=0f82fed" width="1080" height="1180" alt="Lean proofs for round_scaled_error, rounding_error, and add_units_exact across 5,714 declarations and 86,367 references" loading="lazy">
             <span class="vm-proof-foot">
-              <span class="vm-proof-meta">Lean 4 · 2 decimal theorems · 4,827 declarations</span>
+              <span class="vm-proof-meta">Lean 4 · 3 decimal theorems · 5,714 declarations</span>
               <span class="vm-proof-cta">Explore Lean 4 <span aria-hidden="true">↗</span></span>
             </span>
           </a>
           <a class="vm-proof-card" href="/proofs/?graph=kani">
-            <img src="/assets/kani-preview.webp?v=45e6758" width="1080" height="1180" alt="Kani verified five bounded harnesses. 576 properties passed and 15 were unreachable." loading="lazy">
+            <img src="/assets/kani-preview.webp?v=0f82fed" width="1080" height="1180" alt="Kani verified five bounded harnesses. 549 properties passed and 5 were unreachable (all in Rust core/alloc internals)." loading="lazy">
             <span class="vm-proof-foot">
-              <span class="vm-proof-meta">Kani · 5 bounded harnesses · 576 properties passed</span>
+              <span class="vm-proof-meta">Kani · 5 bounded harnesses · 549 passed · 0 crate unreachable</span>
               <span class="vm-proof-cta">Explore Kani <span aria-hidden="true">↗</span></span>
             </span>
           </a>

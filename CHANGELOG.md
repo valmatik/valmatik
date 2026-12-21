@@ -5,6 +5,7 @@ All notable changes to the ValMatik Open-Core Community Edition are documented i
 ## [Unreleased]
 
 ### Added
+- Upgraded `valmatik prove` (`valmatik-rules::analysis`) with engine-native Schematron soundness verification and impact-based triage (`coordinated-disclosure` vs. `spec-defect`), detecting `FORX0002` dynamic regular expressions, `count(A = B)` boolean-cardinality tautologies, vacuous leaf predicates, `XPTY0004` singleton cardinality hazards, and predicated ISO/IEC 19757-3 §6.5 rule shadowing, alongside `--cert`, `--emit-lean`, `--proven-only`, and `--track` flags for emitting formal JSON and Lean 4 soundness certificates.
 - Added a runnable Schematron example to the Rust API documentation and a Linux peak memory diagnostic for hosted benchmarks.
 - Documented `crates.io` (`cargo install valmatik`, `cargo binstall valmatik`), `docs.rs`, Homebrew tap (`brew install valmatik/tap/valmatik`), GitHub Action (`valmatik/validate-action@v1`), and `gh attestation verify` workflows in `README.md`.
 
@@ -14,6 +15,7 @@ All notable changes to the ValMatik Open-Core Community Edition are documented i
 - Updated `web/test/browser.js` to verify first-visit-only opening intro playback via `localStorage`, skipping repeat visits, new tabs, deep links (`/#...`, `/?...`), and `prefers-reduced-motion: reduce`, while keeping explicit `/?intro=1` and `/#intro` replay.
 
 ### Fixed
+- In strict XPath mode, report `XPTY0004` at the affected check when a string operation expects a single value. Keep static cardinality warnings separate from proven findings and mark unresolved obligations `REVIEW_REQUIRED`.
 - Isolated read-only package checks from OIDC jobs and added an explicit, non-publishing authentication check. Browser checks now wait for diagnostic scrolling to finish.
 - Require crates.io Trusted Publishing for live releases, reject ambiguous registry responses, and use `actions/attest@v4`. Corrected release metadata, archive paths and docs.
 - Hardened `publish-crates.yml` and `release.yml` permissions, token environment scoping, concurrency, branch/tag ref guards, and idempotent already-published crate skipping.

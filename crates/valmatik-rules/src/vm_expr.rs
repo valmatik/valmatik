@@ -266,6 +266,7 @@ pub enum NumericMode {
     #[default]
     ExactDecimal,
     /// Strict W3C XPath 2.0 `xs:untypedAtomic -> xs:double` promotion (CEN EN 16931 Issue #526 Saxon-HE bit parity).
+    /// Also checks optional singleton arguments in string operations and casts.
     StrictXPath20,
 }
 
@@ -417,6 +418,18 @@ impl<'a> EvalEnv<'a> {
 
     fn evaluation_error(&mut self, e: String) {
         self.diagnostic.get_or_insert(e);
+    }
+
+    /// A type error is distinct from a missing optional argument. Never include input values.
+    fn oversized_argument(&mut self, operation: &str, items: &[XItem]) -> bool {
+        if self.numeric_mode != NumericMode::StrictXPath20 || items.len() <= 1 {
+            return false;
+        }
+        self.evaluation_error(format!(
+            "XPTY0004: {operation} expected at most one item, got {}",
+            items.len()
+        ));
+        true
     }
 
     pub fn eval(
@@ -1085,7 +1098,7 @@ impl<'a> EvalEnv<'a> {
                 target,
             } => {
                 let seq = self.eval(inner, focus, locals, None);
-                if seq.is_empty() {
+                if seq.is_empty() || (self.numeric_mode == NumericMode::StrictXPath20 && seq.len() > 1) {
                     return vec![XItem::Bool(false, None)];
                 }
                 let s = self.item_to_string(&seq[0]);
@@ -1106,7 +1119,7 @@ impl<'a> EvalEnv<'a> {
                 target,
             } => {
                 let seq = self.eval(inner, focus, locals, trace);
-                if seq.is_empty() {
+                if seq.is_empty() || self.oversized_argument("cast", &seq) {
                     return Vec::new();
                 }
                 let o = seq[0].origin_elem();
@@ -2133,6 +2146,16 @@ impl<'a> EvalEnv<'a> {
                 } else {
                     self.eval(&args[0], focus, locals, trace)
                 };
+                if local_fn == "data" && self.numeric_mode == NumericMode::StrictXPath20 {
+                    // Atomization preserves cardinality and leaves atomic values unchanged.
+                    return a.into_iter().map(|item| match item {
+                        XItem::Node { .. } => XItem::Str(self.item_to_string(&item), item.origin_elem()),
+                        atomic => atomic,
+                    }).collect();
+                }
+                if self.oversized_argument("fn:string", &a) {
+                    return Vec::new();
+                }
                 let o = a.first().and_then(|x| x.origin_elem());
                 let s = a
                     .first()
@@ -2146,6 +2169,9 @@ impl<'a> EvalEnv<'a> {
                 } else {
                     self.eval(&args[0], focus, locals, trace)
                 };
+                if self.oversized_argument("fn:normalize-space", &a) {
+                    return Vec::new();
+                }
                 let o = a.first().and_then(|x| x.origin_elem());
                 let raw = a
                     .first()
@@ -2160,6 +2186,9 @@ impl<'a> EvalEnv<'a> {
                 } else {
                     self.eval(&args[0], focus, locals, trace)
                 };
+                if self.oversized_argument("fn:string-length", &a) {
+                    return Vec::new();
+                }
                 let s = a
                     .first()
                     .map(|x| self.item_to_string(x))
@@ -2171,6 +2200,9 @@ impl<'a> EvalEnv<'a> {
             }
             "upper-case" => {
                 let a = self.eval(&args[0], focus, locals, trace);
+                if self.oversized_argument("fn:upper-case", &a) {
+                    return Vec::new();
+                }
                 let s = a
                     .first()
                     .map(|x| self.item_to_string(x))
@@ -2182,6 +2214,9 @@ impl<'a> EvalEnv<'a> {
             }
             "lower-case" => {
                 let a = self.eval(&args[0], focus, locals, trace);
+                if self.oversized_argument("fn:lower-case", &a) {
+                    return Vec::new();
+                }
                 let s = a
                     .first()
                     .map(|x| self.item_to_string(x))
@@ -2278,6 +2313,11 @@ impl<'a> EvalEnv<'a> {
             "substring-before" if args.len() >= 2 => {
                 let a = self.eval(&args[0], focus, locals, None);
                 let b = self.eval(&args[1], focus, locals, None);
+                if self.oversized_argument("fn:substring-before", &a)
+                    || self.oversized_argument("fn:substring-before", &b)
+                {
+                    return Vec::new();
+                }
                 let sa = a
                     .first()
                     .map(|x| self.item_to_string(x))
@@ -2298,6 +2338,11 @@ impl<'a> EvalEnv<'a> {
             "substring-after" if args.len() >= 2 => {
                 let a = self.eval(&args[0], focus, locals, None);
                 let b = self.eval(&args[1], focus, locals, None);
+                if self.oversized_argument("fn:substring-after", &a)
+                    || self.oversized_argument("fn:substring-after", &b)
+                {
+                    return Vec::new();
+                }
                 let sa = a
                     .first()
                     .map(|x| self.item_to_string(x))
