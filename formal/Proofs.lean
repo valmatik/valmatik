@@ -129,7 +129,6 @@ theorem pow10_spec (scale : U8) :
       all_goals
         rename_i heq
         have hval := congrArg (fun x : U8 => x.bv.toNat) heq
-        dsimp only at hval
         rw [hval] at h18
         exact absurd h18 (by decide)
 
