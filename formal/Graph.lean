@@ -8,7 +8,7 @@ open Lean Elab Command
 set_option maxHeartbeats 0 in
 run_cmd do
   let env ← getEnv
-  let mut todo : Array Name := #[``kernels.rounding_error, ``kernels.add_units_exact]
+  let mut todo : Array Name := #[``kernels.round_scaled_error, ``kernels.rounding_error, ``kernels.add_units_exact]
   let mut seen : NameSet := {}
   let mut edges : Array (String × String) := #[]
   for _ in [:10] do

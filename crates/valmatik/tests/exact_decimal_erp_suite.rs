@@ -8,6 +8,7 @@
 
 #![forbid(unsafe_code)]
 
+use std::cmp::Ordering;
 use std::path::PathBuf;
 use valmatik::{ValMatikPipeline, VmDecimal};
 
@@ -160,5 +161,120 @@ fn test_schematron_exact_decimal_on_high_precision_erp_invoice() {
     assert!(
         rep_bad.violations.iter().any(|v| v.id == "BR-CO-16"),
         "Expected BR-CO-16 on 1-cent discrepancy at 16-digit scale"
+    );
+}
+
+#[test]
+fn test_vm_decimal_ord_exact_on_i128_extremes_and_overflow() {
+    let max_s0 = VmDecimal { mantissa: i128::MAX, scale: 0 };
+    let max_m1_s0 = VmDecimal { mantissa: i128::MAX - 1, scale: 0 };
+    let max_s1 = VmDecimal { mantissa: i128::MAX, scale: 1 };
+    let min_s0 = VmDecimal { mantissa: i128::MIN, scale: 0 };
+    let min_p1_s0 = VmDecimal { mantissa: i128::MIN + 1, scale: 0 };
+    let min_s1 = VmDecimal { mantissa: i128::MIN, scale: 1 };
+    let zero_s0 = VmDecimal::ZERO;
+    let zero_s1 = VmDecimal { mantissa: 0, scale: 1 };
+    let neg_one_s2 = VmDecimal { mantissa: -1, scale: 2 };
+    let pos_one_s2 = VmDecimal { mantissa: 1, scale: 2 };
+    let ten_s1 = VmDecimal { mantissa: 10, scale: 1 };
+    let one_s0 = VmDecimal::ONE;
+
+    // Previously collapsed to Ordering::Equal via lossy to_f64() fallback.
+    assert_eq!(max_s0.cmp(&max_m1_s0), Ordering::Greater);
+    assert_ne!(max_s0, max_m1_s0);
+    assert_eq!(min_s0.cmp(&min_p1_s0), Ordering::Less);
+    assert_ne!(min_s0, min_p1_s0);
+
+    // Cross-scale overflow branches in both directions (positive & negative).
+    assert_eq!(max_s0.cmp(&max_s1), Ordering::Greater);
+    assert_eq!(max_s1.cmp(&max_s0), Ordering::Less);
+    assert_eq!(min_s0.cmp(&min_s1), Ordering::Less);
+    assert_eq!(min_s1.cmp(&min_s0), Ordering::Greater);
+
+    // Extreme values against zero and opposite signs across overflowing scales.
+    assert_eq!(max_s0.cmp(&zero_s1), Ordering::Greater);
+    assert_eq!(zero_s1.cmp(&max_s0), Ordering::Less);
+    assert_eq!(min_s0.cmp(&zero_s1), Ordering::Less);
+    assert_eq!(zero_s1.cmp(&min_s0), Ordering::Greater);
+    assert_eq!(min_s0.cmp(&pos_one_s2), Ordering::Less);
+    assert_eq!(pos_one_s2.cmp(&min_s0), Ordering::Greater);
+    assert_eq!(max_s0.cmp(&neg_one_s2), Ordering::Greater);
+    assert_eq!(neg_one_s2.cmp(&max_s0), Ordering::Less);
+
+    // Full pairwise consistency between Ord::cmp and PartialEq::eq, plus antisymmetry.
+    let samples = [
+        min_s0, min_p1_s0, min_s1, neg_one_s2, zero_s0, zero_s1,
+        pos_one_s2, one_s0, ten_s1, max_s1, max_m1_s0, max_s0,
+    ];
+    for &a in &samples {
+        for &b in &samples {
+            let ord = a.cmp(&b);
+            assert_eq!(ord == Ordering::Equal, a == b, "Ord/Eq mismatch for {a:?} vs {b:?}");
+            assert_eq!(ord, b.cmp(&a).reverse(), "Antisymmetry mismatch for {a:?} vs {b:?}");
+        }
+    }
+}
+
+#[test]
+fn test_vm_decimal_xpath_round_all_scales_and_extremes() {
+    // scale = 0 is always exact, including i128::MAX and i128::MIN.
+    for m in [i128::MIN, -100, -1, 0, 1, 100, i128::MAX] {
+        let r = VmDecimal { mantissa: m, scale: 0 }.xpath_round();
+        assert_eq!(r.scale, 0);
+        assert_eq!(r.mantissa, m);
+    }
+
+    // ±0.5 ties round toward +∞ across scales 1..=18.
+    for scale in 1u8..=18 {
+        let div = 10i128.pow(scale as u32);
+        let half = div / 2;
+
+        // Exact half ties (+0.5 -> 1, -0.5 -> 0, +1.5 -> 2, -1.5 -> -1, +2.5 -> 3, -2.5 -> -2)
+        for (m, expected) in [
+            (half, 1),
+            (-half, 0),
+            (div + half, 2),
+            (-(div + half), -1),
+            (2 * div + half, 3),
+            (-(2 * div + half), -2),
+        ] {
+            let r = VmDecimal { mantissa: m, scale }.xpath_round();
+            assert_eq!((r.mantissa, r.scale), (expected, 0), "tie failed for scale={scale}, m={m}");
+        }
+
+        // Just below/above ±0.5
+        assert_eq!(VmDecimal { mantissa: half - 1, scale }.xpath_round().mantissa, 0);
+        assert_eq!(VmDecimal { mantissa: -(half + 1), scale }.xpath_round().mantissa, -1);
+
+        // Extreme mantissas at every scale 1..=18 satisfy exact half-up error bounds.
+        for extreme in [i128::MAX, i128::MIN] {
+            let r = VmDecimal { mantissa: extreme, scale }.xpath_round();
+            assert_eq!(r.scale, 0);
+            let q = extreme / div;
+            let rem = extreme % div;
+            let expected = if rem >= half {
+                q + 1
+            } else if rem < -half {
+                q - 1
+            } else {
+                q
+            };
+            assert_eq!(r.mantissa, expected, "extreme failed for scale={scale}, m={extreme}");
+        }
+    }
+
+    // scale = 255 clamps to scale 18 (10^18).
+    let div18 = 10i128.pow(18);
+    let half18 = div18 / 2;
+    assert_eq!(VmDecimal { mantissa: half18, scale: 255 }.xpath_round().mantissa, 1);
+    assert_eq!(VmDecimal { mantissa: -half18, scale: 255 }.xpath_round().mantissa, 0);
+    assert_eq!(VmDecimal { mantissa: -(half18 + 1), scale: 255 }.xpath_round().mantissa, -1);
+    assert_eq!(
+        VmDecimal { mantissa: i128::MAX, scale: 255 }.xpath_round().mantissa,
+        VmDecimal { mantissa: i128::MAX, scale: 18 }.xpath_round().mantissa
+    );
+    assert_eq!(
+        VmDecimal { mantissa: i128::MIN, scale: 255 }.xpath_round().mantissa,
+        VmDecimal { mantissa: i128::MIN, scale: 18 }.xpath_round().mantissa
     );
 }

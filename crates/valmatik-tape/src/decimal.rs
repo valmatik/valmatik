@@ -290,15 +290,10 @@ impl VmDecimal {
     /// W3C XPath 2.0 `fn:round($arg)` on exact `xs:decimal`: rounds halves (`0.5`) toward positive infinity (`+∞`)!
     /// Example: `round(100.5) == 101`, `round(-100.5) == -100` — with ZERO `1.005 * 100 = 100.49999999999999` bug!
     pub fn xpath_round(self) -> Self {
-        if self.scale == 0 {
-            return self;
+        Self {
+            mantissa: crate::kernels::round_scaled(self.mantissa, self.scale),
+            scale: 0,
         }
-        let div = POW10[self.scale.min(18) as usize];
-        let half = div / 2;
-        let q = self.mantissa / div;
-        let r = self.mantissa % div;
-        let res = crate::kernels::round_parts(q, r, half);
-        Self { mantissa: res, scale: 0 }
     }
 
     /// W3C XPath 2.0 `fn:round-half-to-even($arg, $precision)` (IEEE-754 Banker's Rounding on exact Base-10 digits!).
@@ -386,8 +381,13 @@ impl Ord for VmDecimal {
     fn cmp(&self, other: &Self) -> Ordering {
         if let Some((am, bm, _)) = Self::align(*self, *other) {
             am.cmp(&bm)
+        } else if self.scale < other.scale {
+            // For valid scales (<= MAX_DEC_SCALE), align only returns None when
+            // self.mantissa * 10^(other.scale - self.scale) overflows i128,
+            // so |self.mantissa * 10^diff| > i128::MAX >= |other.mantissa|.
+            self.mantissa.cmp(&0)
         } else {
-            self.to_f64().partial_cmp(&other.to_f64()).unwrap_or(Ordering::Equal)
+            0.cmp(&other.mantissa)
         }
     }
 }

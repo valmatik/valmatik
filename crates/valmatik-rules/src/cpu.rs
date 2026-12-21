@@ -3020,9 +3020,21 @@ fn contains_padded_norm_zero_alloc(haystack: &str, raw_val: &str) -> bool {
 
 #[cfg(kani)]
 #[kani::proof]
+#[kani::unwind(4)]
 fn decimal_compare_matches_evaluator() {
-    let a = VmDecimal::from_i64(kani::any::<i8>() as i64);
-    let b = VmDecimal::from_i64(kani::any::<i8>() as i64);
+    let pick_mantissa = || match kani::any::<u8>() % 3 {
+        0 => kani::any::<i8>() as i128,
+        1 => i128::MAX,
+        _ => i128::MIN,
+    };
+    let a = VmDecimal {
+        mantissa: pick_mantissa(),
+        scale: kani::any::<u8>() % 3,
+    };
+    let b = VmDecimal {
+        mantissa: pick_mantissa(),
+        scale: kani::any::<u8>() % 3,
+    };
     let op = decode_cmp(kani::any::<u8>() % 12);
     assert_eq!(cmp_ord(op, a.cmp(&b)), crate::vm_expr::compare_decimals(op, a, b));
 }
