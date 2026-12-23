@@ -107,10 +107,10 @@ test('strings are escaped in the target syntax and locale formatting stays separ
   assert.equal(display('1500.00', 'money', 'tr'), '1.500,00');
   assert.equal(display('20261215', 'date', 'de'), '15.12.2026');
 });
-test('every UI phrase covers all six locales', () => {
+test('every UI phrase covers all seven locales', () => {
   const dictionary = JSON.parse(readFileSync(new URL('xray_i18n.json', base)));
   for (const row of Object.values(dictionary))
-    for (const key of ['ar', 'de', 'en', 'fr', 'pl', 'tr']) assert(row[key]);
+    for (const key of ['ar', 'de', 'en', 'es', 'fr', 'pl', 'tr']) assert(row[key]);
 });
 test('164-term EN 16931 BT registry extracts populated and missing terms including attribute BTs', () => {
   const btRegistry = JSON.parse(readFileSync(new URL('bt_registry.json', base)));

@@ -11153,5 +11153,2820 @@
     "c": "profile",
     "t": "Spezifikationskennung darf keine Platzhalter enthalten (IBT-024)",
     "h": "Ersetzen Sie alle Platzhalterzeichen wie '*' in der Spezifikationskennung (IBT-024) durch die exakte Profil-URN."
+  },
+  "ALIGNED-IBRP-000-OM": {
+    "c": "mandatory",
+    "t": "Transaktionstyp (BTOM-001) muss 20-stellige 1/0-Bitmap mit einer '1' sein.",
+    "h": "Setzen Sie BTOM-001 auf eine 20-stellige 1/0-Bitmap mit min. einer '1'."
+  },
+  "ALIGNED-IBRP-001-OM": {
+    "c": "mandatory",
+    "t": "IBT-024 muss mit 'urn:peppol:pint:billing-1@om-1' beginnen.",
+    "h": "Lassen Sie IBT-024 mit 'urn:peppol:pint:billing-1@om-1' beginnen."
+  },
+  "ALIGNED-IBRP-002-OM": {
+    "c": "mandatory",
+    "t": "Geschäftsprozess (IBT-023) muss 'urn:peppol:bis:billing' sein.",
+    "h": "Setzen Sie IBT-023 exakt auf 'urn:peppol:bis:billing'."
+  },
+  "ALIGNED-IBRP-003-OM": {
+    "c": "vat",
+    "t": "USt-Buchungswährung (IBT-006) muss 'OMR' lauten.",
+    "h": "Setzen Sie die Steuerwährung IBT-006 auf 'OMR'."
+  },
+  "ALIGNED-IBRP-016-OM": {
+    "c": "mandatory",
+    "t": "Rechnung muss eine Ausstellungszeit (IBT-168) enthalten.",
+    "h": "Fügen Sie eine gültige Ausstellungszeit in IBT-168 hinzu."
+  },
+  "ALIGNED-IBRP-E-01-OM": {
+    "c": "vat",
+    "t": "Bei 'E' in IBG-25/20/21 fehlt IBG-23 ('E'); außer 01000000000000000000.",
+    "h": "Genau ein IBG-23 mit IBT-118='E' ergänzen (außer 01000000000000000000)."
+  },
+  "ALIGNED-IBRP-E-05-OM": {
+    "c": "vat",
+    "t": "In IBG-25 darf bei IBT-151=\"E\" kein Satz (IBT-152) stehen.",
+    "h": "Entfernen Sie IBT-152 aus allen IBG-25-Zeilen mit IBT-151=\"E\"."
+  },
+  "ALIGNED-IBRP-E-08-OM": {
+    "c": "vat",
+    "t": "IBG-23 \"E\": IBT-116 entspricht nicht sum(IBT-131)-IBT-092+IBT-099.",
+    "h": "Setzen Sie IBT-116 = IBT-131-IBT-092+IBT-099 (außer vereinfachte Rechnung)."
+  },
+  "ALIGNED-IBRP-E-09-OM": {
+    "c": "vat",
+    "t": "In IBG-23 \"E\" muss der Steuerbetrag IBT-117 gleich 0 sein.",
+    "h": "Setzen Sie IBT-117 in IBG-23 \"E\" auf 0 (außer vereinfachte Rechnung)."
+  },
+  "ALIGNED-IBRP-O-01-OM": {
+    "c": "vat",
+    "t": "Für Kategorie O (IBT-151/95/102) fehlt genau ein IBG-23 mit IBT-118=\"O\".",
+    "h": "Außer bei Typ 01000000000000000000 genau ein IBG-23 mit IBT-118=\"O\" im XML anlegen."
+  },
+  "ALIGNED-IBRP-O-05-OM": {
+    "c": "vat",
+    "t": "In IBG-25 darf bei IBT-151=\"O\" kein Satz (IBT-152) stehen.",
+    "h": "Entfernen Sie IBT-152 aus allen IBG-25-Zeilen mit IBT-151=\"O\"."
+  },
+  "ALIGNED-IBRP-O-08-OM": {
+    "c": "vat",
+    "t": "IBG-23 \"O\": IBT-116 entspricht nicht sum(IBT-131)-IBT-092+IBT-099.",
+    "h": "Setzen Sie IBT-116 = IBT-131-IBT-092+IBT-099 (außer vereinfachte Rechnung)."
+  },
+  "ALIGNED-IBRP-O-09-OM": {
+    "c": "vat",
+    "t": "In IBG-23 \"O\" muss der Steuerbetrag IBT-117 gleich 0 sein.",
+    "h": "Setzen Sie IBT-117 in IBG-23 \"O\" auf 0 (außer vereinfachte Rechnung)."
+  },
+  "ALIGNED-IBRP-S-01-OM": {
+    "c": "vat",
+    "t": "Für Kategorie S (IBT-151/95/102) fehlt mindestens ein IBG-23 mit IBT-118=\"S\".",
+    "h": "Fügen Sie im XML mindestens ein IBG-23 mit IBT-118=\"S\" hinzu."
+  },
+  "ALIGNED-IBRP-S-05-OM": {
+    "c": "vat",
+    "t": "In IBG-25 muss der Satz (IBT-152) bei IBT-151=\"S\" gleich 5 sein.",
+    "h": "Setzen Sie IBT-152 im XML auf 5 für alle IBG-25 mit IBT-151=\"S\"."
+  },
+  "ALIGNED-IBRP-S-08-OM": {
+    "c": "vat",
+    "t": "Bemessungsgrundlage IBT-116 für Kategorie S weicht von der Summe ab.",
+    "h": "Setzen Sie IBT-116 in IBG-23 auf IBT-131 + IBT-99 - IBT-92 je Steuersatz IBT-119."
+  },
+  "ALIGNED-IBRP-S-09-OM": {
+    "c": "vat",
+    "t": "Steuerbetrag IBT-117 für Kategorie S weicht von der Zeilensumme ab.",
+    "h": "Setzen Sie IBT-117 in IBG-23 auf Summe(BTOM-016) + Zuschlag-MwSt. - Rabatt-MwSt."
+  },
+  "ALIGNED-IBRP-S-09-OM-WARN": {
+    "c": "vat",
+    "t": "Warnung: IBT-117 weicht leicht ab, liegt aber in der Toleranz (+/- 0.001 OMR).",
+    "h": "Prüfen Sie, ob die Rundung beabsichtigt ist, und kontrollieren Sie IBT-117 und BTOM-016."
+  },
+  "ALIGNED-IBRP-S-10-OM": {
+    "c": "vat",
+    "t": "Kategorie S in IBG-23 darf keinen Befreiungsgrund (IBT-121/IBT-120) haben.",
+    "h": "Entfernen Sie IBT-121 und IBT-120 aus IBG-23, wenn IBT-118 gleich S ist."
+  },
+  "ALIGNED-IBRP-Z-01-OM": {
+    "c": "vat",
+    "t": "Für Kategorie Z (IBT-151/95/102) fehlt genau ein IBG-23 mit IBT-118=\"Z\".",
+    "h": "Außer bei Typ 01000000000000000000 genau ein IBG-23 mit IBT-118=\"Z\" im XML anlegen."
+  },
+  "ALIGNED-IBRP-Z-05-OM": {
+    "c": "vat",
+    "t": "In IBG-25 muss IBT-152 bei IBT-151=\"Zero rated\" gleich 0 sein.",
+    "h": "Setzen Sie IBT-152 in IBG-25 mit IBT-151=\"Zero rated\" im XML auf 0."
+  },
+  "ALIGNED-IBRP-Z-08-OM": {
+    "c": "vat",
+    "t": "IBG-23 \"Z\": IBT-116 entspricht nicht sum(IBT-131)-IBT-092+IBT-099.",
+    "h": "Setzen Sie IBT-116 = IBT-131-IBT-092+IBT-099 (außer vereinfachte Rechnung)."
+  },
+  "ALIGNED-IBRP-Z-09-OM": {
+    "c": "vat",
+    "t": "In IBG-23 \"Z\" muss der Steuerbetrag IBT-117 gleich 0 sein.",
+    "h": "Setzen Sie IBT-117 in IBG-23 \"Z\" auf 0 (außer vereinfachte Rechnung)."
+  },
+  "BR-100-GST-SG": {
+    "c": "vat",
+    "t": "SGD-Gesamtbetrag inkl. GST muss numerisch sein (max. 2 Dezimalstellen).",
+    "h": "Geben Sie sgdtotal-incl-gst numerisch mit maximal 2 Dezimalstellen an."
+  },
+  "BR-101-GST-SG": {
+    "c": "vat",
+    "t": "SGD-Gesamtbetrag exkl. GST muss numerisch sein (max. 2 Dezimalstellen).",
+    "h": "Geben Sie sgdtotal-excl-gst numerisch mit maximal 2 Dezimalstellen an."
+  },
+  "BR-102-GST-SG": {
+    "c": "vat",
+    "t": "Attachment ist bei SGD-GST-Summen, Objekt- oder Projektreferenz unzulässig.",
+    "h": "Entfernen Sie Attachment für sgdtotal-incl-gst, sgdtotal-excl-gst, 130 und 50."
+  },
+  "BR-103-GST-SG": {
+    "c": "vat",
+    "t": "Beim SGD-Gesamtbetrag inkl. GST muss das Element ID auf SGD gesetzt sein.",
+    "h": "Setzen Sie das ID-Element für sgdtotal-incl-gst auf SGD."
+  },
+  "BR-104-GST-SG": {
+    "c": "vat",
+    "t": "Beim SGD-Gesamtbetrag exkl. GST muss das Element ID auf SGD gesetzt sein.",
+    "h": "Setzen Sie das ID-Element für sgdtotal-excl-gst auf SGD."
+  },
+  "BR-105-GST-SG": {
+    "c": "vat",
+    "t": "Bei GST-Code ungleich NG sind IBT-031 oder IBT-063 Pflicht.",
+    "h": "Ergänzen Sie IBT-031 (Verkäufer) oder IBT-063 (Steuervertreter)."
+  },
+  "BR-106-GST-SG": {
+    "c": "vat",
+    "t": "Bei GST-Code ungleich NG sind IBT-035 und IBT-038 Pflicht.",
+    "h": "Ergänzen Sie Adresszeile 1 (IBT-035) und Postleitzahl (IBT-038) des Verkäufers."
+  },
+  "BR-107-GST-SG": {
+    "c": "vat",
+    "t": "Bei GST-Code ungleich NG sind IBT-050 und IBT-053 Pflicht.",
+    "h": "Ergänzen Sie Adresszeile 1 (IBT-050) und Postleitzahl (IBT-053) des Käufers."
+  },
+  "BR-108-GST-SG": {
+    "c": "vat",
+    "t": "Bei GST-Code ungleich NG ist die UUID (BT-SG-003) Pflicht.",
+    "h": "Fügen Sie eine eindeutige Rechnungs-UUID in BT-SG-003 hinzu."
+  },
+  "BR-109-GST-SG": {
+    "c": "vat",
+    "t": "Die eindeutige Rechnungskennung (BT-SG-003) ist keine gültige UUID.",
+    "h": "Formatieren Sie BT-SG-003 im XML nach dem UUID-Standard (8-4-4-4-12)."
+  },
+  "BR-11-SG": {
+    "c": "code",
+    "t": "In der Käuferadresse fehlt der Ländercode (IBT-11).",
+    "h": "Fügen Sie der Käufer-Postadresse im XML den Ländercode IBT-11 hinzu."
+  },
+  "BR-110-GST-SG": {
+    "c": "vat",
+    "t": "Bei Gesamtbeträgen mit/ohne GST in Buchungswährung ist IBT-006 Pflicht.",
+    "h": "Fügen Sie IBT-006 im XML hinzu, sobald GST-inkl./exkl. Gesamtbeträge vorliegen."
+  },
+  "BR-110-SG": {
+    "c": "mandatory",
+    "t": "Bestellreferenzen dürfen nur auf Positions- oder Dokumentebene stehen, nicht beides.",
+    "h": "Belassen Sie Bestellreferenzen im XML nur auf Positions- oder Dokumentebene."
+  },
+  "BR-111-GST-SG": {
+    "c": "vat",
+    "t": "Bei GST-Gutschrift ungleich NG ist IBT-022 Pflicht.",
+    "h": "Geben Sie den Gutschriftgrund im Rechnungsvermerk (IBT-022) an."
+  },
+  "BR-112-GST-SG": {
+    "c": "vat",
+    "t": "Bei GST-Code ungleich NG ist IBT-030 (Verkäufer) Pflicht.",
+    "h": "Ergänzen Sie die Handelsregister-ID des Verkäufers (IBT-030)."
+  },
+  "BR-113-GST-SG": {
+    "c": "vat",
+    "t": "IBT-006 muss 'SGD' sein wenn IBT-005!='SGD', sonst weglassen.",
+    "h": "Setzen Sie IBT-006='SGD' bei IBT-005!='SGD' oder entfernen Sie IBT-006."
+  },
+  "BR-115-SG": {
+    "c": "vat",
+    "t": "IBT-024 sollte nicht 'urn:peppol:pint:billing-1@sg-1:LocalTaxInvoice:sg:1.0' sein.",
+    "h": "Ersetzen Sie IBT-024 im XML durch eine gültige, aktuelle Peppol PINT SG URN."
+  },
+  "BR-118-GST-SG": {
+    "c": "vat",
+    "t": "Bei GST-Code ungleich NG sollte IBT-047 (Käufer) angegeben sein.",
+    "h": "Ergänzen Sie die Handelsregister-ID des Käufers (IBT-047)."
+  },
+  "BR-119-GST-SG": {
+    "c": "vat",
+    "t": "In einer Steuerrechnung sollte jede Position den GST-Satz (IBT-152) enthalten.",
+    "h": "Ergänzen Sie IBT-152 im XML für jede Rechnungs- und Gutschriftsposition."
+  },
+  "BR-120-GST-SG": {
+    "c": "vat",
+    "t": "Jedes GST-Kategorie/Satz-Paar muss genau einmal in IBG-23 stehen.",
+    "h": "Fassen Sie IBT-151/095/102 mit IBT-152/096/103 in je einem IBG-23 zusammen."
+  },
+  "BR-121-GST-SG": {
+    "c": "vat",
+    "t": "GST-Code/Satz in IBG-23 wird in keiner Position verwendet.",
+    "h": "Verwenden Sie IBT-118/IBT-119 in IBG-25, IBG-20 oder IBG-21."
+  },
+  "BR-122-GST-SG": {
+    "c": "vat",
+    "t": "Bei \"SR-DSPS\" soll IBT-117 genau 50% von IBT-116 x (IBT-119/100) sein.",
+    "h": "Setzen Sie in IBG-23 bei \"SR-DSPS\" IBT-117 = 50% x IBT-116 x (IBT-119/100)."
+  },
+  "BR-123-GST-SG": {
+    "c": "vat",
+    "t": "In IBG-23 muss bei IBT-118 \"SR-GMS\" der GST-Betrag (IBT-117) 0 sein.",
+    "h": "Setzen Sie IBT-117 in IBG-23 auf 0, wenn IBT-118 \"SR-GMS\" ist."
+  },
+  "BR-124-GST-SG": {
+    "c": "vat",
+    "t": "GST-Satz fehlt bei Rabatt oder Zuschlag auf Dokumentebene.",
+    "h": "Geben Sie IBT-096 in IBG-20 bzw. IBT-103 in IBG-21 an."
+  },
+  "BR-125-GST-SG": {
+    "c": "vat",
+    "t": "Verwendeter GST-Kategoriecode fehlt in der Gruppe IBG-23.",
+    "h": "Fügen Sie jeden Code aus IBT-151, IBT-095, IBT-102 in IBG-23 hinzu."
+  },
+  "BR-13-GST-SG": {
+    "c": "vat",
+    "t": "Der Gesamtbetrag ohne GST (IBT-109) fehlt in der Rechnung.",
+    "h": "Fügen Sie IBT-109 mit dem Gesamtbetrag ohne GST im XML hinzu."
+  },
+  "BR-14-GST-SG": {
+    "c": "vat",
+    "t": "Der Gesamtbetrag mit GST (IBT-112) fehlt in der Rechnung.",
+    "h": "Fügen Sie IBT-112 mit dem Gesamtbetrag inkl. GST im XML hinzu."
+  },
+  "BR-31-SG": {
+    "c": "math",
+    "t": "Jeder Belegabschlag (IBG-20) muss einen Betrag (IBT-92) enthalten.",
+    "h": "Ergänzen Sie im XML den Abschlagsbetrag IBT-92 in jedem IBG-20-Element."
+  },
+  "BR-45-GST-SG": {
+    "c": "vat",
+    "t": "Jede GST-Aufschlüsselung (IBG-23) benötigt einen Steuerbetrag (IBT-116).",
+    "h": "Fügen Sie in jeder IBG-23-Gruppe im XML den GST-Steuerwert IBT-116 hinzu."
+  },
+  "BR-46-GST-SG": {
+    "c": "vat",
+    "t": "Jede GST-Aufschlüsselung (IBG-23) benötigt einen GST-Betrag (IBT-117).",
+    "h": "Fügen Sie in jeder IBG-23-Gruppe im XML den GST-Steuerbetrag IBT-117 hinzu."
+  },
+  "BR-50-SG": {
+    "c": "mandatory",
+    "t": "Bei Überweisung (IBG-17) muss eine Kontokennung (IBT-84) vorliegen.",
+    "h": "Ergänzen Sie die Zahlungskontokennung IBT-84 im XML, wenn IBG-17 angegeben ist."
+  },
+  "BR-51-SG": {
+    "c": "mandatory",
+    "t": "Kartennummer (IBT-087) muss gemäß PCI maskiert sein.",
+    "h": "Geben Sie in IBT-087 maximal die ersten 6 und letzten 4 Ziffern an."
+  },
+  "BR-53-GST-SG": {
+    "c": "vat",
+    "t": "Bei IBT-006 sind IBT-111 sowie Brutto-/Nettobetrag in Buchungswährung Pflicht.",
+    "h": "Ergänzen Sie bei IBT-006 im XML IBT-111 sowie GST-inkl./exkl. Gesamtbeträge."
+  },
+  "BR-56-GST-SG": {
+    "c": "vat",
+    "t": "Jeder Steuervertreter (IBG-11) benötigt eine GST-ID (IBT-063).",
+    "h": "Ergänzen Sie in jeder Gruppe IBG-11 im XML eine gültige GST-ID (IBT-063)."
+  },
+  "BR-CL-06-GST-SG": {
+    "c": "vat",
+    "t": "Abrechnungszeitraum-Code muss UNCL 2005 D.16B entsprechen.",
+    "h": "Verwenden Sie einen Beschreibungscode aus UNCL 2005 D.16B."
+  },
+  "BR-CL-08-SG": {
+    "c": "code",
+    "t": "Der Betreffcode der Rechnungsnotiz muss aus UNCL4451 stammen.",
+    "h": "Ersetzen Sie den Notiz-Betreffcode im XML durch einen gültigen UNCL4451-Code."
+  },
+  "BR-CL-16-SG": {
+    "c": "code",
+    "t": "Zahlungsart muss per UNCL4461 oder mit dem Code Z01 bzw. Z02 codiert sein.",
+    "h": "Verwenden Sie für die Zahlungsart einen UNCL4461-Code, Z01 oder Z02."
+  },
+  "BR-CL-17-GST-SG": {
+    "c": "vat",
+    "t": "Steuerkategorien der Rechnung müssen gültige Singapur-Codes nutzen.",
+    "h": "Ersetzen Sie die Steuerkategorie durch einen gültigen Singapur-GST-Code."
+  },
+  "BR-CL-18-GST-SG": {
+    "c": "vat",
+    "t": "Steuerkategorien müssen gültige Singapur-Codes verwenden.",
+    "h": "Verwenden Sie für alle Steuerkategorien gültige Singapur-Codes."
+  },
+  "BR-CO-03-GST-SG": {
+    "c": "vat",
+    "t": "Steuerzeitpunkt (IBT-007) und Code (IBT-008) schließen sich gegenseitig aus.",
+    "h": "Entfernen Sie im XML entweder IBT-007 oder IBT-008."
+  },
+  "BR-CO-05-SG": {
+    "c": "code",
+    "t": "IBT-98 und IBT-97 müssen dieselbe Abschlagsart angeben.",
+    "h": "Gleichen Sie den Grundcode IBT-98 und den Grundtext IBT-97 im XML aufeinander ab."
+  },
+  "BR-CO-06-SG": {
+    "c": "code",
+    "t": "IBT-105 und IBT-104 müssen dieselbe Zuschlagsart angeben.",
+    "h": "Gleichen Sie den Grundcode IBT-105 und den Grundtext IBT-104 im XML aufeinander ab."
+  },
+  "BR-CO-07-SG": {
+    "c": "code",
+    "t": "Rabattgrund-Code (IBT-140) und Text (IBT-139) müssen übereinstimmen.",
+    "h": "Gleichen Sie IBT-140 und IBT-139 je Zeile im XML auf denselben Grund an."
+  },
+  "BR-CO-08-SG": {
+    "c": "code",
+    "t": "Grundcode (IBT-145) und Grund (IBT-144) für Zeilenzuschlag müssen übereinstimmen.",
+    "h": "Stimmen Sie IBT-145 und IBT-144 im XML auf denselben Zuschlagsgrund ab."
+  },
+  "BR-CO-10-SG": {
+    "c": "math",
+    "t": "Summe der Positionsnettobeträge (IBT-106) muss Summe IBT-131 entsprechen.",
+    "h": "Setzen Sie IBT-106 im XML auf die Summe aller IBT-131-Beträge."
+  },
+  "BR-CO-11-SG": {
+    "c": "math",
+    "t": "Summe der Belegabschläge (IBT-107) muss Summe IBT-092 entsprechen.",
+    "h": "Setzen Sie IBT-107 im XML auf die Summe aller IBT-092-Beträge."
+  },
+  "BR-CO-12-SG": {
+    "c": "math",
+    "t": "Summe der Belegzuschläge (IBT-108) muss Summe IBT-099 entsprechen.",
+    "h": "Setzen Sie IBT-108 im XML auf die Summe aller IBT-099-Beträge."
+  },
+  "BR-CO-13-GST-SG": {
+    "c": "vat",
+    "t": "IBT-109 (ohne GST) entspricht nicht ΣIBT-131 - IBT-107 + IBT-108.",
+    "h": "Korrigieren Sie IBT-109 im XML als ΣIBT-131 - IBT-107 + IBT-108."
+  },
+  "BR-CO-14-GST-SG": {
+    "c": "vat",
+    "t": "Gesamt-GST (IBT-110) muss der Summe aller IBT-117-Beträge entsprechen.",
+    "h": "Setzen Sie IBT-110 im XML exakt gleich der Summe aller GST-Beträge IBT-117."
+  },
+  "BR-CO-15-GST-SG": {
+    "c": "vat",
+    "t": "Gesamtbetrag inkl. GST (IBT-112) muss IBT-109 + IBT-110 entsprechen.",
+    "h": "Korrigieren Sie IBT-112 auf die Summe aus IBT-109 und IBT-110."
+  },
+  "BR-CO-16-GST-SG": {
+    "c": "vat",
+    "t": "IBT-115 entspricht nicht IBT-112 - IBT-113 + IBT-114.",
+    "h": "Korrigieren Sie IBT-115 im XML als IBT-112 - IBT-113 + IBT-114."
+  },
+  "BR-CO-17-GST-SG": {
+    "c": "vat",
+    "t": "IBT-117 = IBT-116 x (IBT-119 / 100), außer bei \"SR-DSPS\" und \"SR-GMS\".",
+    "h": "Berechnen Sie IBT-117 als IBT-116 x (IBT-119 / 100), außer \"SR-DSPS\"/\"SR-GMS\"."
+  },
+  "BR-CO-18-GST-SG": {
+    "c": "vat",
+    "t": "Die Rechnung muss mindestens eine GST-Aufschlüsselung (IBG-23) enthalten.",
+    "h": "Fügen Sie der Rechnung mindestens eine IBG-23-Gruppe hinzu."
+  },
+  "BR-CO-25-SG": {
+    "c": "math",
+    "t": "Bei positivem IBT-115 fehlen Fälligkeitsdatum (IBT-009) und IBT-020.",
+    "h": "Geben Sie im XML IBT-009 oder IBT-020 an, wenn IBT-115 > 0 ist."
+  },
+  "BR-CO-26-GST-SG": {
+    "c": "vat",
+    "t": "Mindestens IBT-029, IBT-030 oder die GST-ID IBT-031 muss vorhanden sein.",
+    "h": "Fügen Sie im XML mindestens IBT-029, IBT-030 oder IBT-031 (GST-ID) hinzu."
+  },
+  "BR-DEC-01-SG": {
+    "c": "math",
+    "t": "Der Abschlagsbetrag (IBT-092) darf maximal 2 Dezimalstellen haben.",
+    "h": "Runden Sie IBT-092 im XML auf höchstens 2 Nachkommastellen."
+  },
+  "BR-DEC-02-SG": {
+    "c": "math",
+    "t": "Der Abschlagsbasisbetrag (IBT-093) darf maximal 2 Dezimalstellen haben.",
+    "h": "Runden Sie IBT-093 im XML auf höchstens 2 Nachkommastellen."
+  },
+  "BR-DEC-05-SG": {
+    "c": "math",
+    "t": "Der Zuschlagsbetrag (IBT-099) darf maximal 2 Dezimalstellen haben.",
+    "h": "Runden Sie IBT-099 im XML auf höchstens 2 Nachkommastellen."
+  },
+  "BR-DEC-06-SG": {
+    "c": "math",
+    "t": "Der Zuschlagsbasisbetrag (IBT-100) darf maximal 2 Dezimalstellen haben.",
+    "h": "Runden Sie IBT-100 im XML auf höchstens 2 Nachkommastellen."
+  },
+  "BR-DEC-09-SG": {
+    "c": "math",
+    "t": "Die Summe der Positionsnettobeträge (IBT-106) erlaubt max. 2 Dezimalstellen.",
+    "h": "Runden Sie IBT-106 im XML auf maximal 2 Dezimalstellen."
+  },
+  "BR-DEC-10-SG": {
+    "c": "math",
+    "t": "Die Summe der Belegabschläge (IBT-107) erlaubt max. 2 Dezimalstellen.",
+    "h": "Runden Sie IBT-107 im XML auf maximal 2 Dezimalstellen."
+  },
+  "BR-DEC-11-SG": {
+    "c": "math",
+    "t": "Die Summe der Belegzuschläge (IBT-108) erlaubt max. 2 Dezimalstellen.",
+    "h": "Runden Sie IBT-108 im XML auf maximal 2 Dezimalstellen."
+  },
+  "BR-DEC-12-SG": {
+    "c": "vat",
+    "t": "Der Betrag ohne GST (IBT-109) darf maximal 2 Dezimalstellen haben.",
+    "h": "Runden Sie IBT-109 im XML auf höchstens 2 Dezimalstellen."
+  },
+  "BR-DEC-13-GST-SG": {
+    "c": "vat",
+    "t": "Gesamt-GST-Betrag (IBT-110) darf maximal 2 Dezimalstellen haben.",
+    "h": "Runden Sie IBT-110 auf höchstens 2 Nachkommastellen."
+  },
+  "BR-DEC-14-SG": {
+    "c": "vat",
+    "t": "Der Betrag mit GST (IBT-112) darf maximal 2 Dezimalstellen haben.",
+    "h": "Runden Sie IBT-112 im XML auf höchstens 2 Dezimalstellen."
+  },
+  "BR-DEC-15-SG": {
+    "c": "vat",
+    "t": "GST-Gesamtbetrag in Buchungswährung (IBT-111): max. 2 Dezimalen.",
+    "h": "Runden Sie IBT-111 auf höchstens 2 Nachkommastellen."
+  },
+  "BR-DEC-16-SG": {
+    "c": "math",
+    "t": "Der gezahlte Betrag (IBT-113) darf höchstens 2 Nachkommastellen haben.",
+    "h": "Runden Sie IBT-113 im XML auf maximal 2 Dezimalstellen."
+  },
+  "BR-DEC-17-SG": {
+    "c": "math",
+    "t": "Der Rundungsbetrag (IBT-114) darf höchstens 2 Nachkommastellen haben.",
+    "h": "Runden Sie IBT-114 im XML auf maximal 2 Dezimalstellen."
+  },
+  "BR-DEC-19-SG": {
+    "c": "vat",
+    "t": "GST-Steuerbemessungsgrundlage (IBT-116) darf maximal 2 Dezimalstellen haben.",
+    "h": "Runden Sie IBT-116 auf höchstens 2 Dezimalstellen."
+  },
+  "BR-DEC-20-SG": {
+    "c": "vat",
+    "t": "Der GST-Steuerbetrag (IBT-117) darf maximal 2 Dezimalstellen haben.",
+    "h": "Runden Sie IBT-117 auf höchstens 2 Dezimalstellen."
+  },
+  "BR-DEC-24-SG": {
+    "c": "math",
+    "t": "Der Positionsrabattbetrag (IBT-136) darf maximal 2 Dezimalstellen haben.",
+    "h": "Runden Sie IBT-136 im XML auf höchstens 2 Nachkommastellen."
+  },
+  "BR-DEC-25-SG": {
+    "c": "math",
+    "t": "Die Positionsrabatt-Basis (IBT-137) darf maximal 2 Dezimalstellen haben.",
+    "h": "Runden Sie IBT-137 im XML auf höchstens 2 Nachkommastellen."
+  },
+  "BR-DEC-27-SG": {
+    "c": "math",
+    "t": "Der Zeilenzuschlagsbetrag (IBT-141) darf höchstens 2 Nachkommastellen haben.",
+    "h": "Runden Sie IBT-141 im XML auf maximal 2 Dezimalstellen."
+  },
+  "BR-DEC-28-SG": {
+    "c": "math",
+    "t": "Der Basisbetrag des Zeilenzuschlags (IBT-142) darf max. 2 Nachkommastellen haben.",
+    "h": "Runden Sie IBT-142 im XML auf maximal 2 Dezimalstellen."
+  },
+  "BR-FR-01": {
+    "c": "mandatory",
+    "t": "Die Rechnungsnummer (BT-1) darf höchstens 35 Zeichen lang sein.",
+    "h": "Kürzen Sie die Rechnungs-ID (BT-1) im XML auf maximal 35 Zeichen."
+  },
+  "BR-FR-02": {
+    "c": "mandatory",
+    "t": "Die Rechnungsnummer (BT-1) enthält unzulässige Zeichen.",
+    "h": "Verwenden Sie in BT-1 nur A-Z, a-z, 0-9 sowie '-', '+', '_' und '/'."
+  },
+  "BR-FR-03": {
+    "c": "mandatory",
+    "t": "Das Jahr eines Datums muss zwischen 2000 und 2099 liegen.",
+    "h": "Korrigieren Sie alle Datumsangaben im XML auf ein Jahr zwischen 2000 und 2099."
+  },
+  "BR-FR-04": {
+    "c": "code",
+    "t": "Der Dokumenttypcode entspricht nicht den erlaubten UNTDID 1001-Codes.",
+    "h": "Setzen Sie BT-3 auf einen gültigen Code (380, 389, 393, 501, 386, 500, 384, 471-473, 261-262, 381)."
+  },
+  "BR-FR-05": {
+    "c": "code",
+    "t": "Mindestens 3 Notizen (BG-1) mit BT-21 PMT, PMD und AAB sind Pflicht.",
+    "h": "Fügen Sie im XML die Notizen BT-21='PMT' (40 EUR), 'PMD' und 'AAB' samt BT-22-Text hinzu."
+  },
+  "BR-FR-06": {
+    "c": "code",
+    "t": "In BG-3 dürfen PMD, PMT, AAB und TXD jeweils nur einmal vorkommen.",
+    "h": "Entfernen Sie doppelte Notizen mit BT-21 'PMD', 'PMT', 'AAB' oder 'TXD' im XML."
+  },
+  "BR-FR-07": {
+    "c": "code",
+    "t": "Für spezielle Notiztexte (BT-22) ist der passende BT-21-Code nötig.",
+    "h": "Ordnen Sie in BT-21 den korrekten Code zu: ACC, AAI, ADN, SUR, ABL, CUS, BLU oder BAR."
+  },
+  "BR-FR-08": {
+    "c": "vat",
+    "t": "Der Rechnungsrahmen (BT-23) fehlt oder hat einen ungültigen Wert.",
+    "h": "Setzen Sie BT-23 im XML auf einen erlaubten Code: B1-B2, B4, B7-B9, S1-S9 oder M1-M2, M4, M8-M9."
+  },
+  "BR-FR-09": {
+    "c": "vat",
+    "t": "SIRET (0009) muss 14-stellig sein und mit SIREN (0002) beginnen.",
+    "h": "Prüfen Sie im XML, dass SIRET (0009) 14 Stellen hat und seine ersten 9 Stellen SIREN entsprechen."
+  },
+  "BR-FR-10": {
+    "c": "id",
+    "t": "Die SIREN-Nummer des Verkäufers muss im PPF-Verzeichnis aktiv sein.",
+    "h": "Geben Sie im XML eine gültige, im PPF-Verzeichnis aktive SIREN-Nummer des Verkäufers an."
+  },
+  "BR-FR-11": {
+    "c": "id",
+    "t": "Bei B2B-E-Rechnungen ist die Käufer-SIREN (BT-47) Pflicht.",
+    "h": "Tragen Sie eine im PPF aktive Käufer-SIREN in BT-47 im XML ein."
+  },
+  "BR-FR-12": {
+    "c": "id",
+    "t": "Die elektronische Adresse des Käufers (BT-49) ist Pflicht.",
+    "h": "Ergänzen Sie BT-49 mit Schema BT-49-1 (0225 für SIREN oder EAS/EM) im XML."
+  },
+  "BR-FR-13": {
+    "c": "id",
+    "t": "Die elektronische Adresse des Verkäufers (BT-34) ist Pflicht.",
+    "h": "Ergänzen Sie BT-34 mit Schema BT-34-1 (0225 für SIREN oder EAS/EM) im XML."
+  },
+  "BR-FR-14": {
+    "c": "code",
+    "t": "Ab 09/01/2027 sind in BG-15 die Felder BT-75, BT-77, BT-78, BT-80 Pflicht.",
+    "h": "Ergänzen Sie BT-75, BT-77, BT-78, BT-80 in BG-15 oder EXT-FR-FE-BG-10 im XML."
+  },
+  "BR-FR-15": {
+    "c": "vat",
+    "t": "Ungültiger USt-Kategoriecode: nur S, E, AE, K, G, O, Z zulässig.",
+    "h": "Ersetzen Sie unzulässige Codes (L, M) im XML durch S, E, AE, K, G, O oder Z."
+  },
+  "BR-FR-16": {
+    "c": "vat",
+    "t": "Der USt-Satz muss der zulässigen französischen Satzliste entsprechen.",
+    "h": "Geben Sie den Prozentsatz ohne '%' aus der gültigen Liste (z. B. 20, 10, 5.5) ein."
+  },
+  "BR-FR-17": {
+    "c": "code",
+    "t": "Die Belegbeschreibung muss einen zulässigen Anhangscode verwenden.",
+    "h": "Nutzen Sie im XML gültige Codes wie RIB, LISIBLE, PJA oder BON_LIVRAISON."
+  },
+  "BR-FR-18": {
+    "c": "math",
+    "t": "Es darf nicht zwei BG-24-Anlagen mit BT-123='READABLE' geben.",
+    "h": "Entfernen Sie doppelte BG-24-Blöcke mit BT-123='READABLE' im XML."
+  },
+  "BR-FR-19": {
+    "c": "mandatory",
+    "t": "Die Rechnungsdatei inklusive Anhängen überschreitet das 100 MB Limit.",
+    "h": "Komprimieren oder entfernen Sie Anhänge, um unter 100 MB Gesamtgröße zu bleiben."
+  },
+  "BR-FR-20": {
+    "c": "code",
+    "t": "Die BAR-Notiz muss einen gültigen Verarbeitungstyp enthalten.",
+    "h": "Setzen Sie BT-22 bei BT-21='BAR' auf B2B, B2BINT, B2C, OUTOFSCOPE oder ARCHIVEONLY."
+  },
+  "BR-FR-21": {
+    "c": "math",
+    "t": "Käufer-E-Adresse (BT-49) muss mit SIREN (BT-47) starten und BT-49-1=0225 sein.",
+    "h": "Bei B2B-Standardrechnungen BT-49 mit SIREN beginnen und BT-49-1='0225' setzen."
+  },
+  "BR-FR-22": {
+    "c": "math",
+    "t": "Bei Gutschrift muss BT-34 mit SIREN (BT-30) starten und BT-30-1=0225 sein.",
+    "h": "Bei B2B-Gutschriften BT-34 mit SIREN beginnen und BT-30-1='0225' setzen."
+  },
+  "BR-FR-23": {
+    "c": "id",
+    "t": "E-Adresse mit schemeID=0225 erlaubt nur A-Z, a-z, 0-9, '-', '_' und '.'.",
+    "h": "Entfernen Sie unzulässige Zeichen aus der Adresse mit schemeID='0225'."
+  },
+  "BR-FR-24": {
+    "c": "vat",
+    "t": "Routing-Code mit schemeID=0224 erlaubt nur A-Z, a-z, 0-9, '-', '_' und '.'.",
+    "h": "Entfernen Sie unzulässige Zeichen aus der ID mit schemeID='0224'."
+  },
+  "BR-FR-25": {
+    "c": "mandatory",
+    "t": "Alle elektronischen Adressen dürfen maximal 125 Zeichen lang sein.",
+    "h": "Kürzen Sie elektronische Adressen auf höchstens 125 Zeichen."
+  },
+  "BR-FR-26": {
+    "c": "vat",
+    "t": "Private ID mit schemeID=0224 darf maximal 100 Zeichen lang sein.",
+    "h": "Kürzen Sie private IDs mit schemeID='0224' auf höchstens 100 Zeichen."
+  },
+  "BR-FR-27": {
+    "c": "code",
+    "t": "BG-32 muss entweder BT-160 (Name) oder EXT-FR-FE-159 (Code) enthalten.",
+    "h": "Ergänzen Sie BT-160 oder EXT-FR-FE-159 in der Gruppe BG-32."
+  },
+  "BR-FR-28": {
+    "c": "mandatory",
+    "t": "BG-32 muss BT-161 oder EXT-FR-FE-160 samt Einheit EXT-FR-FE-161 haben.",
+    "h": "Geben Sie in BG-32 BT-161 oder EXT-FR-FE-160 und EXT-FR-FE-161 an."
+  },
+  "BR-FR-29": {
+    "c": "mandatory",
+    "t": "In BT-18 dürfen die Schemata BT-18-1 \"AFL\" und \"AVV\" je nur einmal vorkommen.",
+    "h": "Entfernen Sie doppelte BT-18-Einträge mit BT-18-1=\"AFL\" oder \"AVV\"."
+  },
+  "BR-FR-30": {
+    "c": "mandatory",
+    "t": "In BT-128 dürfen BT-128-1 \"AFL\" und \"AVV\" jeweils nur einmal erscheinen.",
+    "h": "Entfernen Sie doppelte BT-128-Einträge mit BT-128-1=\"AFL\" oder \"AVV\"."
+  },
+  "BR-FR-31": {
+    "c": "code",
+    "t": "BAR-Notiz (BT-22) enthält einen ungültigen oder mehrfachen Wert.",
+    "h": "Erlauben Sie bei BT-21=BAR genau einen Wert (B2B, B2BINT, B2C, B2CINT, OUTOFSCOPE, ARCHIVEONLY)."
+  },
+  "BR-FR-32": {
+    "c": "id",
+    "t": "SIREN-Nummer (schemeID 0002 oder 0231) muss 9 Ziffern haben.",
+    "h": "Geben Sie die Kennung mit schemeID 0002 oder 0231 exakt als 9 Ziffern an."
+  },
+  "BR-FR-BD-02": {
+    "c": "math",
+    "t": "Bei BT-23 S9/B9/M9 sind genau 2 \"GROUP\"-Zeilen (BT-30/BT-47) nötig.",
+    "h": "Fügen Sie 2 \"GROUP\"-Zeilen ohne EXT-FR-FE-162 mit EXT-FR-FE-167=BT-30/BT-47 ein."
+  },
+  "BR-FR-BD-13": {
+    "c": "math",
+    "t": "Bei S9/B9/M9 (BT-23) muss BT-3 ein Eigenrechnungscode sein.",
+    "h": "Setzen Sie BT-3 im XML auf 389, 261, 500, 501, 502, 471 oder 473."
+  },
+  "BR-FR-BD-14": {
+    "c": "math",
+    "t": "Bei Eigen-Korrektur (261/502/471/473) fehlen EXT-FR-FE-136 und 138 in GROUP.",
+    "h": "Ergänzen Sie EXT-FR-FE-136 und EXT-FR-FE-138 in GROUP-Zeilen im XML."
+  },
+  "BR-FR-BDMAP-01": {
+    "c": "vat",
+    "t": "Bei S9/B9/M9 ist die Erstellung der zwei Flüsse 1/10.1 fehlerhaft.",
+    "h": "Trennen Sie bei BT-23 S9/B9/M9 DETAIL-Zeilen nach EXT-FR-FE-BG-12 und kehren Sie Vorzeichen um."
+  },
+  "BR-FR-CDV-01": {
+    "c": "mandatory",
+    "t": "Der Kontextparameter MDG-3 ist im Dokument Pflicht.",
+    "h": "Fügen Sie ram:GuidelineSpecifiedDocumentContextParameter korrekt befüllt hinzu."
+  },
+  "BR-FR-CDV-01_MDG-3": {
+    "c": "mandatory",
+    "t": "Der Kontextparameter MDG-3 ist im Dokument Pflicht.",
+    "h": "Fügen Sie ram:GuidelineSpecifiedDocumentContextParameter korrekt befüllt hinzu."
+  },
+  "BR-FR-CDV-02": {
+    "c": "code",
+    "t": "MDT-3 muss eine gültige CDV-Profil-URN enthalten.",
+    "h": "Nutzen Sie :CDV:invoice, oder :einvoicingF2 nur für PPF (0000, 0238, DFH)."
+  },
+  "BR-FR-CDV-02_MDT-3": {
+    "c": "code",
+    "t": "MDT-3 muss eine gültige CDV-Profil-URN enthalten.",
+    "h": "Nutzen Sie :CDV:invoice, oder :einvoicingF2 nur für PPF (0000, 0238, DFH)."
+  },
+  "BR-FR-CDV-03": {
+    "c": "mandatory",
+    "t": "Dokument-ID (ram:ID) in rsm:ExchangedDocument ist Pflicht.",
+    "h": "Fügen Sie das Element ram:ID in rsm:ExchangedDocument hinzu."
+  },
+  "BR-FR-CDV-03_MDT-4": {
+    "c": "mandatory",
+    "t": "Dokument-ID (ram:ID) in rsm:ExchangedDocument ist Pflicht.",
+    "h": "Fügen Sie das Element ram:ID in rsm:ExchangedDocument hinzu."
+  },
+  "BR-FR-CDV-04": {
+    "c": "mandatory",
+    "t": "Ausstellungsdatum (MDG-4 / ram:IssueDateTime) ist Pflicht.",
+    "h": "Fügen Sie ram:IssueDateTime in rsm:ExchangedDocument hinzu."
+  },
+  "BR-FR-CDV-04_MDG-4": {
+    "c": "mandatory",
+    "t": "Ausstellungsdatum (MDG-4 / ram:IssueDateTime) ist Pflicht.",
+    "h": "Fügen Sie ram:IssueDateTime in rsm:ExchangedDocument hinzu."
+  },
+  "BR-FR-CDV-05": {
+    "c": "mandatory",
+    "t": "Absender (MDG-9 / ram:SenderTradeParty) ist Pflicht.",
+    "h": "Fügen Sie ram:SenderTradeParty in rsm:ExchangedDocument hinzu."
+  },
+  "BR-FR-CDV-05_MDG-9": {
+    "c": "mandatory",
+    "t": "Absender (MDG-9 / ram:SenderTradeParty) ist Pflicht.",
+    "h": "Fügen Sie ram:SenderTradeParty in rsm:ExchangedDocument hinzu."
+  },
+  "BR-FR-CDV-06": {
+    "c": "code",
+    "t": "Absenderrolle (MDT-21) ist ein Pflichtfeld.",
+    "h": "Fügen Sie ram:RoleCode in rsm:ExchangedDocument/ram:SenderTradeParty hinzu."
+  },
+  "BR-FR-CDV-06_MDT-21": {
+    "c": "code",
+    "t": "Absenderrolle (MDT-21) ist ein Pflichtfeld.",
+    "h": "Fügen Sie ram:RoleCode in rsm:ExchangedDocument/ram:SenderTradeParty hinzu."
+  },
+  "BR-FR-CDV-07": {
+    "c": "math",
+    "t": "MDT-38 ist bei MDT-77='23' Pflicht und bei '305' verboten.",
+    "h": "ram:IssuerTradeParty/ram:GlobalID bei '23' setzen, bei '305' entfernen."
+  },
+  "BR-FR-CDV-07_MDT-38_no": {
+    "c": "math",
+    "t": "Bei MDT-77='305' darf die Kennung MDT-38 nicht vorkommen.",
+    "h": "Entfernen Sie ram:GlobalID aus ram:IssuerTradeParty."
+  },
+  "BR-FR-CDV-07_MDT-38_yes": {
+    "c": "math",
+    "t": "Bei MDT-77='23' ist die Kennung MDT-38 ein Pflichtfeld.",
+    "h": "Fügen Sie ram:GlobalID in ram:IssuerTradeParty hinzu."
+  },
+  "BR-FR-CDV-08": {
+    "c": "mandatory",
+    "t": "Wenn MDT-59 weder 'WK' noch 'DFH' ist, ist MDT-73 Pflicht.",
+    "h": "Fügen Sie ram:URIID in ram:URIUniversalCommunication hinzu."
+  },
+  "BR-FR-CDV-08_MDT-73": {
+    "c": "mandatory",
+    "t": "Wenn MDT-59 weder 'WK' noch 'DFH' ist, ist MDT-73 Pflicht.",
+    "h": "Fügen Sie ram:URIID in ram:URIUniversalCommunication hinzu."
+  },
+  "BR-FR-CDV-09": {
+    "c": "math",
+    "t": "Bestätigungsdokumenttyp (MDT-77) muss '23' oder '305' sein.",
+    "h": "Setzen Sie MDT-77 im XML auf '23' oder '305'."
+  },
+  "BR-FR-CDV-09_MDT-77": {
+    "c": "math",
+    "t": "Bestätigungsdokumenttyp (MDT-77) muss '23' oder '305' sein.",
+    "h": "Setzen Sie MDT-77 im XML auf '23' oder '305'."
+  },
+  "BR-FR-CDV-10": {
+    "c": "mandatory",
+    "t": "Referenzierte Rechnungs-ID (MDT-87) ist ein Pflichtfeld.",
+    "h": "Fügen Sie ram:IssuerAssignedID in rsm:ReferenceReferencedDocument hinzu."
+  },
+  "BR-FR-CDV-10_MDT-87": {
+    "c": "mandatory",
+    "t": "Referenz-Rechnungs-ID (MDT-87) ist Pflicht.",
+    "h": "ram:IssuerAssignedID in rsm:ReferenceReferencedDocument einfügen."
+  },
+  "BR-FR-CDV-11": {
+    "c": "code",
+    "t": "Außer bei MDT-105='501' ist das Rechnungsdatum (MDG-35) Pflicht.",
+    "h": "Fügen Sie MDG-35 hinzu, sofern MDT-105 nicht '501' ist."
+  },
+  "BR-FR-CDV-11_MDG-35": {
+    "c": "code",
+    "t": "Außer bei MDT-105='501' ist das Rechnungsdatum (MDG-35) Pflicht.",
+    "h": "Fügen Sie MDG-35 hinzu, sofern MDT-105 nicht '501' ist."
+  },
+  "BR-FR-CDV-12": {
+    "c": "code",
+    "t": "Der Rechnungsstatuscode (MDT-105) ist Pflicht.",
+    "h": "ram:ProcessConditionCode in rsm:ReferenceReferencedDocument einfügen."
+  },
+  "BR-FR-CDV-12_MDT-105": {
+    "c": "code",
+    "t": "Der Rechnungsstatuscode (MDT-105) ist Pflicht.",
+    "h": "ram:ProcessConditionCode in rsm:ReferenceReferencedDocument einfügen."
+  },
+  "BR-FR-CDV-13": {
+    "c": "code",
+    "t": "Außer bei MDT-105='501' ist MDT-129 Pflicht und muss BT-30 entsprechen.",
+    "h": "Tragen Sie eine mit BT-30 übereinstimmende Verkäufer-ID in MDT-129 ein."
+  },
+  "BR-FR-CDV-13_MDT-129": {
+    "c": "code",
+    "t": "Außer bei MDT-105='501' ist MDT-129 Pflicht und muss BT-30 entsprechen.",
+    "h": "Tragen Sie eine mit BT-30 übereinstimmende Verkäufer-ID in MDT-129 ein."
+  },
+  "BR-FR-CDV-13_MDT-129-2": {
+    "c": "vat",
+    "t": "Warnung: MDT-105 ist nicht '501' und MDT-129 mit schemeID '0002' fehlt.",
+    "h": "Ergänzen Sie MDT-129 mit schemeID '0002' (SIREN) für USt-pflichtige."
+  },
+  "BR-FR-CDV-14": {
+    "c": "vat",
+    "t": "Bei MDT-105='212' ist MDG-43 mit MDT-207='MEN', MDT-215, MDT-224 Pflicht.",
+    "h": "MDG-43 mit MDT-207='MEN', Betrag MDT-215 und Satz MDT-224 anlegen."
+  },
+  "BR-FR-CDV-14_MDT-207": {
+    "c": "vat",
+    "t": "Bei MDT-105='212' ist MDG-43 mit MDT-207='MEN', MDT-215, MDT-224 Pflicht.",
+    "h": "MDG-43 mit MDT-207='MEN', Betrag MDT-215 und Satz MDT-224 anlegen."
+  },
+  "BR-FR-CDV-15": {
+    "c": "mandatory",
+    "t": "Bei Status 210/213/501/207/206/208 ist ein Grund (MDT-113) nötig.",
+    "h": "Geben Sie MDT-113 an, wenn MDT-105 oder MDT-115 einen dieser Codes hat."
+  },
+  "BR-FR-CDV-15_MDT-113": {
+    "c": "mandatory",
+    "t": "Bei Status 210/213/501/207/206/208 ist ein Grund (MDT-113) nötig.",
+    "h": "Geben Sie MDT-113 an, wenn MDT-105 oder MDT-115 einen dieser Codes hat."
+  },
+  "BR-FR-CDV-16": {
+    "c": "mandatory",
+    "t": "Bei MDG-37 ist die laufende Detailnummer (MDT-124-2) Pflicht.",
+    "h": "Fügen Sie jedem MDG-37-Block eine fortlaufende MDT-124-2-Nummer hinzu."
+  },
+  "BR-FR-CDV-16_MDT-124-2": {
+    "c": "mandatory",
+    "t": "Bei MDG-37 ist die laufende Detailnummer (MDT-124-2) Pflicht.",
+    "h": "Fügen Sie jedem MDG-37-Block eine fortlaufende MDT-124-2-Nummer hinzu."
+  },
+  "BR-FR-CDV-CL-01": {
+    "c": "mandatory",
+    "t": "MDT-2 muss ein gültiger Geschäftsprozess-Code sein.",
+    "h": "MDT-2: REGULATED, NON_REGULATED, B2C, B2CINT, B2BINT oder OUTOFSCOPE."
+  },
+  "BR-FR-CDV-CL-01_MDT-2": {
+    "c": "mandatory",
+    "t": "MDT-2 muss ein gültiger Geschäftsprozess-Code sein.",
+    "h": "MDT-2: REGULATED, NON_REGULATED, B2C, B2CINT, B2BINT oder OUTOFSCOPE."
+  },
+  "BR-FR-CDV-CL-02": {
+    "c": "code",
+    "t": "Absenderrolle (MDT-21) muss für die Statusphase zulässig sein.",
+    "h": "Setzen Sie MDT-21 auf eine für die aktuelle Phase erlaubte Rolle."
+  },
+  "BR-FR-CDV-CL-02_MDT-21_23": {
+    "c": "mandatory",
+    "t": "Bei MDT-77='23' muss MDT-21 eine erlaubte Rolle sein.",
+    "h": "MDT-21: BY, AB, DL, SE, SR, WK, PE, PR, II oder IV verwenden."
+  },
+  "BR-FR-CDV-CL-02_MDT-21_305": {
+    "c": "mandatory",
+    "t": "Bei Status (MDT-77) '305' muss die Rolle (MDT-21) 'WK' sein.",
+    "h": "Setzen Sie MDT-21 auf 'WK', wenn MDT-77 gleich '305' ist."
+  },
+  "BR-FR-CDV-CL-03": {
+    "c": "code",
+    "t": "Ausstellerrolle (MDT-40) muss für die Statusphase zulässig sein.",
+    "h": "Setzen Sie MDT-40 auf eine für die aktuelle Phase erlaubte Rolle."
+  },
+  "BR-FR-CDV-CL-03_MDT-40_23": {
+    "c": "mandatory",
+    "t": "Bei MDT-77='23' ist die Ausstellerrolle (MDT-40) unzulässig.",
+    "h": "Setzen Sie MDT-40 auf einen der Codes: BY, AB, DL, SE, SR, PE, PR, II, IV."
+  },
+  "BR-FR-CDV-CL-03_MDT-40_305": {
+    "c": "mandatory",
+    "t": "Bei MDT-77='305' muss die Ausstellerrolle (MDT-40) 'WK' sein.",
+    "h": "Setzen Sie MDT-40 im XML bei MDT-77='305' (Übermittlung) auf 'WK'."
+  },
+  "BR-FR-CDV-CL-04": {
+    "c": "code",
+    "t": "Die Empfängerrolle (MDT-59) ist nicht in der zulässigen Liste.",
+    "h": "Setzen Sie MDT-59 auf: BY, AB, DL, SE, SR, PE, PR, II, IV, WK, DFH."
+  },
+  "BR-FR-CDV-CL-04_MDT-59": {
+    "c": "code",
+    "t": "Die Empfängerrolle (MDT-59) ist nicht in der zulässigen Liste.",
+    "h": "Setzen Sie MDT-59 auf: BY, AB, DL, SE, SR, PE, PR, II, IV, WK, DFH."
+  },
+  "BR-FR-CDV-CL-05": {
+    "c": "code",
+    "t": "Der Phasenstatuscode (MDT-88) ist für diese Phase unzulässig.",
+    "h": "Wählen Sie in MDT-88 einen zulässigen Code für die aktuelle Phase im XML."
+  },
+  "BR-FR-CDV-CL-05_MDT-88_23": {
+    "c": "code",
+    "t": "Bei MDT-77='23' ist der Statuscode (MDT-88) unzulässig.",
+    "h": "Setzen Sie MDT-88 ggf. auf: '45', '39', '37', '50', '49', '47', '46', '1', '5'."
+  },
+  "BR-FR-CDV-CL-05_MDT-88_305": {
+    "c": "code",
+    "t": "Bei MDT-77='305' ist der Statuscode (MDT-88) unzulässig.",
+    "h": "Falls vorhanden, setzen Sie MDT-88 auf: '10', '51', '43', '8', '48'."
+  },
+  "BR-FR-CDV-CL-06": {
+    "c": "code",
+    "t": "Rechnungsstatuscode (MDT-105/MDT-115) ist nicht zulässig.",
+    "h": "Setzen Sie MDT-105/MDT-115 im XML auf einen zulässigen Code (200-228, 501)."
+  },
+  "BR-FR-CDV-CL-06_MDT-105": {
+    "c": "code",
+    "t": "Der Rechnungsstatuscode (MDT-105) ist nicht zulässig.",
+    "h": "Setzen Sie MDT-105 im XML auf einen zulässigen Code (200-228, 501)."
+  },
+  "BR-FR-CDV-CL-06_MDT-115": {
+    "c": "code",
+    "t": "Der Rechnungsstatuscode (MDT-115) ist nicht zulässig.",
+    "h": "Setzen Sie MDT-115 im XML auf einen zulässigen Code (200-228, 501)."
+  },
+  "BR-FR-CDV-CL-07": {
+    "c": "mandatory",
+    "t": "Rolle des Ausstellers (MDT-132) muss 'SE' (Verkäufer) sein.",
+    "h": "Setzen Sie MDT-132 im XML auf 'SE'."
+  },
+  "BR-FR-CDV-CL-07_MDT-132": {
+    "c": "mandatory",
+    "t": "Rolle des Ausstellers (MDT-132) muss 'SE' (Verkäufer) sein.",
+    "h": "Setzen Sie MDT-132 im XML auf 'SE'."
+  },
+  "BR-FR-CDV-CL-08": {
+    "c": "code",
+    "t": "Empfängerrolle (MDT-158) muss in der zulässigen Liste liegen.",
+    "h": "MDT-158 auf gültigen Code setzen: BY, AB, DL, SE, SR, WK, DFH, PE, PR, II, IV."
+  },
+  "BR-FR-CDV-CL-08_MDT-158": {
+    "c": "code",
+    "t": "Empfängerrolle (MDT-158) muss in der zulässigen Liste liegen.",
+    "h": "MDT-158 auf gültigen Code setzen: BY, AB, DL, SE, SR, WK, DFH, PE, PR, II, IV."
+  },
+  "BR-FR-CDV-CL-09": {
+    "c": "code",
+    "t": "Statusgrundcode (MDT-113) muss für den aktuellen Status zulässig sein.",
+    "h": "Ersetzen Sie MDT-113 im XML durch einen zulässigen Statusgrundcode."
+  },
+  "BR-FR-CDV-CL-09_MDT-113": {
+    "c": "code",
+    "t": "Statusgrundcode (MDT-113) steht nicht in der zulässigen Liste.",
+    "h": "Wählen Sie für MDT-113 im XML einen zulässigen Statusgrundcode."
+  },
+  "BR-FR-CDV-CL-10": {
+    "c": "code",
+    "t": "Aktionscode (MDT-121) muss in der zulässigen Liste liegen.",
+    "h": "Setzen Sie MDT-121 auf: NOA, PIN, NIN, CNF, CNP, CNA oder OTH."
+  },
+  "BR-FR-CDV-CL-10_MDT-121": {
+    "c": "code",
+    "t": "Aktionscode (MDT-121) muss in der zulässigen Liste liegen.",
+    "h": "Setzen Sie MDT-121 auf: NOA, PIN, NIN, CNF, CNP, CNA oder OTH."
+  },
+  "BR-FR-CDV-CL-11": {
+    "c": "code",
+    "t": "TypeCode (MDT-207) muss in der zulässigen geschlossenen Liste liegen.",
+    "h": "TypeCode: MEN, MPA, RAP, ESC, RAB, REM, MAP, MAPTTC, MNA, MNATTC, CBB, DIV, DVA, MAJ."
+  },
+  "BR-FR-CDV-CL-11_MDT-207": {
+    "c": "code",
+    "t": "TypeCode (MDT-207) muss in der zulässigen geschlossenen Liste liegen.",
+    "h": "TypeCode: MEN, MPA, RAP, ESC, RAB, REM, MAP, MAPTTC, MNA, MNATTC, CBB, DIV, DVA, MAJ."
+  },
+  "BR-FR-CO-01": {
+    "c": "mandatory",
+    "t": "Rechnungsdatum (BT-2) darf nicht in der Zukunft liegen.",
+    "h": "Setzen Sie BT-2 auf das Prüfdatum oder ein früheres Datum."
+  },
+  "BR-FR-CO-02": {
+    "c": "vat",
+    "t": "Rechnung nicht eindeutig (BT-1, Jahr aus BT-2 und SIREN BT-30).",
+    "h": "Ändern Sie BT-1, sodass BT-1, Jahr(BT-2) und SIREN(BT-30) eindeutig sind."
+  },
+  "BR-FR-CO-03": {
+    "c": "math",
+    "t": "Bei BT-3=262 fehlen Vertragsnummer (BT-12) oder Zeitraum (BG-14).",
+    "h": "Fügen Sie BT-12 und die Abrechnungsperiode BG-14 für BT-3=262 hinzu."
+  },
+  "BR-FR-CO-04": {
+    "c": "code",
+    "t": "Korrekturrechnung erfordert genau eine Referenz (BT-25 und BT-26).",
+    "h": "Geben Sie bei BT-3 384/471/472/473 genau ein Paar BT-25 und BT-26 an."
+  },
+  "BR-FR-CO-05": {
+    "c": "code",
+    "t": "Gutschrift fehlt eine Referenz (BT-25/26 oder EXT-FR-FE-136/138).",
+    "h": "Geben Sie BT-25/BT-26 oder in jeder DETAIL-Zeile EXT-FR-FE-136/138 an."
+  },
+  "BR-FR-CO-06": {
+    "c": "code",
+    "t": "Bei Vorauszahlung (386/500/503) Zahlungsdatum in BT-9 eintragen.",
+    "h": "Tragen Sie ein abweichendes Vorauszahlungsdatum im Feld BT-9 ein."
+  },
+  "BR-FR-CO-07": {
+    "c": "math",
+    "t": "Fälligkeitsdatum (BT-9) liegt vor dem Rechnungsdatum (BT-2).",
+    "h": "Setzen Sie BT-9 >= BT-2 (außer BT-3 386/500/503 oder BT-23 B2/S2/M2)."
+  },
+  "BR-FR-CO-08": {
+    "c": "mandatory",
+    "t": "Bei Schlussrechnung (B4/S4/M4) ist BT-3 386/500/503 unzulässig.",
+    "h": "Ändern Sie BT-3 oder korrigieren Sie BT-23 (nicht B4, S4 oder M4)."
+  },
+  "BR-FR-CO-09": {
+    "c": "vat",
+    "t": "Bei BT-23 B2/S2/M2 muss BT-113=BT-112, BT-115=0 und BT-9 Zahlungsdatum sein.",
+    "h": "Setzen Sie für B2/S2/M2 BT-113 auf BT-112, BT-115 auf 0 und BT-9 auf Zahlungstag."
+  },
+  "BR-FR-CO-10": {
+    "c": "vat",
+    "t": "Mehrere private IDs (BT-29) dürfen keine identische BT-29-1-Kennung haben.",
+    "h": "Weisen Sie jedem BT-29 eine eindeutige Schema-ID in BT-29-1 zu."
+  },
+  "BR-FR-CO-11": {
+    "c": "vat",
+    "t": "Private Partei-IDs müssen per ICD-Code (0009, 0224, 0231) qualifiziert sein.",
+    "h": "Nutzen Sie 0009 für SIRET, 0224 für Routingcode und 0231 für SIREN in BT-29."
+  },
+  "BR-FR-CO-12": {
+    "c": "vat",
+    "t": "Ist BT-5 ungleich EUR, sind BT-6=EUR, BT-111 und BT-111-1=EUR Pflicht.",
+    "h": "Setzen Sie BT-6 und BT-111-1 auf EUR und ergänzen Sie die USt in BT-111."
+  },
+  "BR-FR-CO-13": {
+    "c": "vat",
+    "t": "Die SIREN in BT-29 (BT-29-1=0231) muss im PPF-Verzeichnis enthalten sein.",
+    "h": "Prüfen Sie die SIREN in BT-29 mit Schema BT-29-1=0231 gegen das PPF-Verzeichnis."
+  },
+  "BR-FR-CO-14": {
+    "c": "vat",
+    "t": "Bei BT-29-1=0231 sind BG-1, BT-21='TXD' und BT-22='MEMBRE_ASSUJETTI_UNIQUE' Pflicht.",
+    "h": "Fügen Sie BG-1 mit BT-21='TXD' und BT-22='MEMBRE_ASSUJETTI_UNIQUE' hinzu."
+  },
+  "BR-FR-CO-15": {
+    "c": "vat",
+    "t": "Bei BT-29-1=0231 ist BG-11 samt USt-IdNr. (BT-63) der AU-Einheit Pflicht.",
+    "h": "Ergänzen Sie den Block BG-11 mit der USt-IdNr. der AU-Einheit in BT-63."
+  },
+  "BR-FR-CO-16": {
+    "c": "vat",
+    "t": "Bei Befreiung: BT-118='E', BT-121='VATEX-FR-FRANCHISE' und ggf. SIREN in BT-32.",
+    "h": "Setzen Sie BT-118='E', BT-121='VATEX-FR-FRANCHISE' und ohne USt-IdNr. SIREN in BT-32."
+  },
+  "BR-FR-CO-17": {
+    "c": "math",
+    "t": "Abweichendes Lieferdatum erfordert BT-72, EXT-FR-FE-BG-11 oder Zeitraum BG-26.",
+    "h": "Geben Sie das Lieferdatum in BT-72, EXT-FR-FE-BG-11 oder als Periode in BG-26 an."
+  },
+  "BR-FR-DEC-01": {
+    "c": "math",
+    "t": "Beträge erlauben max. 19 Zeichen (inkl. '-') mit '.' und max. 2 Dezimalstellen.",
+    "h": "Formatieren Sie den Betrag mit '.', max. 2 Dezimalstellen und max. 19 Zeichen inkl. '-'."
+  },
+  "BR-FR-DEC-02": {
+    "c": "math",
+    "t": "Menge darf max. 19 Zeichen (ohne Punkt) und 4 Dezimalen haben.",
+    "h": "Formatieren Sie die Menge mit '.' und max. 4 Dezimalen (Minus zählt mit)."
+  },
+  "BR-FR-DEC-03": {
+    "c": "math",
+    "t": "Einzelpreis darf max. 19 Ziffern und 6 Dezimalen (positiv) haben.",
+    "h": "Außer bei S9, M9, B9 nur positive Preise mit '.' und max. 6 Dezimalen."
+  },
+  "BR-FR-DEC-04": {
+    "c": "vat",
+    "t": "USt-Satz muss positiv sein, max. 4 Ziffern und 2 Dezimalen haben.",
+    "h": "Formatieren Sie den Steuersatz ohne Vorzeichen mit '.' (4 Ziffern, 2 Dez.)."
+  },
+  "BR-FR-MAP-01": {
+    "c": "mandatory",
+    "t": "Für PPF-Fluss 1/10.1/6 wird die Rechnungs-ID auf 20 Zeichen gekürzt.",
+    "h": "Bei >20 Zeichen rechts 19 Zeichen nehmen und links ein 'T' voranstellen."
+  },
+  "BR-FR-MAP-02": {
+    "c": "math",
+    "t": "Bei BT-3=262 muss der Typcode in Fluss 1 und 10.1 auf 381 gemappt sein.",
+    "h": "Mappen Sie BT-3=262 auf 381 (TT-21), BT-12 auf BT-25/TT-30, BT-73 auf BT-26."
+  },
+  "BR-FR-MAP-03": {
+    "c": "vat",
+    "t": "Bei Sollversteuerung für Dienstleistungen ist BT-8 Pflichtfeld.",
+    "h": "Setzen Sie BT-8 auf 5 (CII) oder 3 (UBL); Fluss 10.1 mappt auf TT-24."
+  },
+  "BR-FR-MAP-04": {
+    "c": "math",
+    "t": "Nur Notizen (BG-3) mit BT-21 AAB, BLU, TXD gehen in Fluss 1/10.1.",
+    "h": "Verwenden Sie BT-21 AAB, BLU oder TXD; Fluss 10.1 mappt TT-26 und TT-27."
+  },
+  "BR-FR-MAP-05": {
+    "c": "vat",
+    "t": "In Fluss 10.1 ist TT-52 bei BT-5 EUR gleich BT-110, sonst BT-111.",
+    "h": "Prüfen Sie das Mapping: BT-5='EUR' -> TT-52=BT-110, sonst BT-111."
+  },
+  "BR-FR-MAP-06": {
+    "c": "vat",
+    "t": "Bei BT-21='TXD' und MEMBRE_ASSUJETTI_UNIQUE muss Fluss 1 umcodieren.",
+    "h": "Übersetzen Sie BT-22 in Fluss 1 zu 'Membre d'un assujetti unique'."
+  },
+  "BR-FR-MAP-07": {
+    "c": "vat",
+    "t": "Bei BT-21='TXD' und MEMBRE_ASSUJETTI_UNIQUE muss Fluss 10.1 umcodieren.",
+    "h": "Übersetzen Sie TT-27 in Fluss 10.1 zu 'Membre d'un assujetti unique'."
+  },
+  "BR-FR-MAP-08": {
+    "c": "vat",
+    "t": "In BG-23 müssen BT-118=\"E\" und VATEX-FR-FRANCHISE in Flow 1 konvertiert werden.",
+    "h": "Setzen Sie BT-118 in Flow 1 auf \"Z\"; löschen Sie BT-121 und ggf. BT-120."
+  },
+  "BR-FR-MAP-09": {
+    "c": "vat",
+    "t": "BG-23 (BT-118=\"E\", VATEX-FR-FRANCHISE) in Flow 10.1 (TT-56) konvertieren.",
+    "h": "Für Flow 10.1 (TT-56): BT-118=\"Z\" setzen; BT-121 und BT-120 nicht senden."
+  },
+  "BR-FR-MAP-10": {
+    "c": "code",
+    "t": "Wenn BT-80 vorhanden ist, fehlen Felder in BG-15 für Flow 1 oder 10.1.",
+    "h": "Füllen Sie BG-15 aus; tragen Sie für fehlende BT-75/BT-78/BT-77 ein \"-\" ein."
+  },
+  "BR-FR-MAP-11": {
+    "c": "code",
+    "t": "Bei EXT-FR-FE-157 fehlen Felder in der Gruppe EXT-FR-FE-BG-10.",
+    "h": "Außer EXT-FR-FE-146/148 füllen; bei fehlendem EXT-FR-FE-151/154/155 \"-\" setzen."
+  },
+  "BR-FR-MAP-12": {
+    "c": "vat",
+    "t": "Der MwSt-Satz ist nicht zulässig oder falsch formatiert.",
+    "h": "Prozentwert ohne '%' angeben (z.B. 20, 5.5, 8.5, 10, 0); '.' zählt nicht mit."
+  },
+  "BR-FR-MAP-13": {
+    "c": "mandatory",
+    "t": "Dieses Datum ist erst in TARGET (09/01/2027) in Flow 1/10.1 Pflicht.",
+    "h": "Im START-Profil optional; für Flow 1 und 10.1 ab 09/01/2027 (TARGET) vorsehen."
+  },
+  "BR-FR-MAP-14": {
+    "c": "code",
+    "t": "Französische Übersee-Ländercodes müssen in Flow 1/10 FR lauten.",
+    "h": "Ersetzen Sie GF, TF, GP, GY, MQ, YT, RE, BL, MF und PM im XML durch FR."
+  },
+  "BR-FR-MAP-15": {
+    "c": "math",
+    "t": "Der Profilwert BT-24 für Flow 1 ist ungültig.",
+    "h": "Verwenden Sie urn.cpro.gouv.fr:1p0:einvoicingextract#Base (START) oder #Full (TARGET)."
+  },
+  "BR-FR-MAP-16": {
+    "c": "vat",
+    "t": "Kennung oder Qualifier für TT-33-1 oder TT-37 in Flow 10 ist ungültig.",
+    "h": "Nutzen Sie 0002 (SIREN,9), 0223 (18), 0227 (18), 0228 (RIDET,9-10) oder 0229 (9)."
+  },
+  "BR-FR-MAP-17": {
+    "c": "mandatory",
+    "t": "Die Datenlänge überschreitet 255 Zeichen in Flow 1.",
+    "h": "Kürzen Sie den Wert in Flow 1 auf die ersten 255 Zeichen von links."
+  },
+  "BR-FR-MAP-18": {
+    "c": "mandatory",
+    "t": "Die Datenlänge für Flow 1 darf 1024 Zeichen nicht überschreiten.",
+    "h": "Behalten Sie links die ersten 1024 Zeichen und löschen Sie den Rest."
+  },
+  "BR-FR-MAP-19": {
+    "c": "mandatory",
+    "t": "Die Datenlänge für Flow 1 darf 10 Zeichen nicht überschreiten.",
+    "h": "Behalten Sie links die ersten 10 Zeichen und löschen Sie den Rest."
+  },
+  "BR-FR-MAP-20": {
+    "c": "mandatory",
+    "t": "Die Datenlänge für Flow 1 darf 100 Zeichen nicht überschreiten.",
+    "h": "Behalten Sie links die ersten 100 Zeichen und löschen Sie den Rest."
+  },
+  "BR-FR-MAP-21": {
+    "c": "mandatory",
+    "t": "Fehlt BT-148, muss für Flow 1 der Nettopreis BT-146 in BT-148 stehen.",
+    "h": "Übertragen Sie BT-146 in BT-148 im Flow-1-XML, wenn BT-148 fehlt."
+  },
+  "BR-FR-MAP-22": {
+    "c": "mandatory",
+    "t": "Fehlt BT-148, muss für Flow 10.1 BT-146 in TT-71 eingetragen werden.",
+    "h": "Übertragen Sie BT-146 in TT-71 im Flow-10.1-XML, wenn BT-148 fehlt."
+  },
+  "BR-FR-MAP-23": {
+    "c": "vat",
+    "t": "In Flow 10.1 müssen Daten im Format YYYYMMDD ohne '-' vorliegen.",
+    "h": "Entfernen Sie '-' aus UBL-Daten (z.B. 2025-02-12 wird zu 20250212)."
+  },
+  "BR-FR-MAP-24": {
+    "c": "math",
+    "t": "Flows 1/10.1 nutzen nur BG-25 ohne Untertyp oder mit EXT-FR-FE-163='DETAIL'.",
+    "h": "Schließen Sie GROUP/INFORMATION-Zeilen aus; nur DETAIL oder leeren Untertyp nutzen."
+  },
+  "BR-FR-MAP-25": {
+    "c": "vat",
+    "t": "Ist in BG-23 BT-121 gesetzt und BT-120 leer, fehlt der VATEX-Text in BT-120.",
+    "h": "Tragen Sie den VATEX-Text zu BT-121 im Flow-1-XML in BT-120 ein."
+  },
+  "BR-FR-MAP-26": {
+    "c": "vat",
+    "t": "Ist in BG-23 BT-121 gesetzt und BT-120 leer, fehlt der VATEX-Text in TT-59.",
+    "h": "Tragen Sie den VATEX-Text zu BT-121 im Flow-10.1-XML in TT-59 ein."
+  },
+  "BR-FR-MAP-27": {
+    "c": "vat",
+    "t": "Ist in BG-23 BT-120 gesetzt und BT-121 leer, muss BT-121 'NR' sein.",
+    "h": "Setzen Sie BT-121 im Flow-1-XML auf 'NR', wenn BT-120 vorhanden ist."
+  },
+  "BR-FR-MAP-28": {
+    "c": "vat",
+    "t": "Fehlt BT-121 bei vorhandenem BT-120 in BG-23, muss TT-59 \"NR\" sein.",
+    "h": "Tragen Sie im Feld TT-59 des Flusses 10.1 den Wert \"NR\" ein."
+  },
+  "BR-FR-MAP-29": {
+    "c": "vat",
+    "t": "Bei BT-8=29 (CII) oder 35 (UBL) erwartet PPF in TT-24: 5 bzw. 3.",
+    "h": "Geben Sie in Fluss 1/10.1 (TT-24) 5 (CII) bzw. 3 (UBL) statt 29/35 an."
+  },
+  "BR-FR-MAP-30": {
+    "c": "mandatory",
+    "t": "Mehrere Preisnachlässe (BT-147) müssen für TT-70 summiert werden.",
+    "h": "Summieren Sie alle BT-147-Rabatte für Fluss 1 (BT-147) und 10.1 (TT-70)."
+  },
+  "BR-FR-MAP-31": {
+    "c": "vat",
+    "t": "Bei BT-118='O' in BG-23 ohne BT-119 ist der Satz 0 anzusetzen.",
+    "h": "Setzen Sie BT-119 (Fluss 1) und TT-57 (Fluss 10.1) bei BT-118='O' auf 0."
+  },
+  "BR-FR-MV-01": {
+    "c": "math",
+    "t": "Bei BT-23 S8/B8/M8/S9/B9/M9 braucht jede BG-25 EXT-FR-FE-163.",
+    "h": "Ergänzen Sie in allen BG-25-Zeilen den Untertyp EXT-FR-FE-163."
+  },
+  "BR-FR-MV-02": {
+    "c": "math",
+    "t": "Bei BT-23 S8/B8/M8 fehlt eine \"GROUP\"-Zeile ohne EXT-FR-FE-162.",
+    "h": "Fügen Sie mindestens eine BG-25 mit EXT-FR-FE-163=\"GROUP\" ohne Eltern-ID hinzu."
+  },
+  "BR-FR-MV-03": {
+    "c": "vat",
+    "t": "In \"GROUP\"-Zeilen fehlen Pflichtfelder EXT-FR-FE-164/167/177/184, BT-128.",
+    "h": "Ergänzen Sie EXT-FR-FE-164, 167, 177, 184 sowie BT-128 mit AFL und AVV."
+  },
+  "BR-FR-MV-04": {
+    "c": "vat",
+    "t": "Bei USt-pflichtigem Verkäufer fehlt in \"GROUP\" EXT-FR-FE-168.",
+    "h": "Ergänzen Sie in jeder \"GROUP\"-Zeile ohne EXT-FR-FE-162 die USt-ID EXT-FR-FE-168."
+  },
+  "BR-FR-MV-05": {
+    "c": "vat",
+    "t": "BT-131 der \"GROUP\"-Zeile muss der Summe ihrer Kindzeilen entsprechen.",
+    "h": "Setzen Sie BT-131 der \"GROUP\"-Zeile auf die Summe der zugehörigen BT-131."
+  },
+  "BR-FR-MV-06": {
+    "c": "math",
+    "t": "Verkäufer-ID der Position (EXT-FR-FE-167) weicht von übergeordneter Zeile ab.",
+    "h": "Gleichen Sie EXT-FR-FE-167 im XML an die Zeile mit BT-126 = EXT-FR-FE-162 an."
+  },
+  "BR-FR-MV-07": {
+    "c": "math",
+    "t": "Positions-Rechnungsnr. (BT-128, AFL) weicht von übergeordneter Zeile ab.",
+    "h": "Gleichen Sie BT-128 (AFL) im XML an die Zeile mit BT-126 = EXT-FR-FE-162 an."
+  },
+  "BR-FR-MV-08": {
+    "c": "vat",
+    "t": "USt-Befreiungstext (EXT-FR-FE-178) muss mit #Rechnungsnr# beginnen.",
+    "h": "Beginnen Sie EXT-FR-FE-178 im XML mit der Rechnungsnummer in # (z.B. #F2025003#)."
+  },
+  "BR-FR-MV-09": {
+    "c": "vat",
+    "t": "EXT-FR-FE-181 der GROUP-Zeile muss der Summe passender BT-117 entsprechen.",
+    "h": "Setzen Sie EXT-FR-FE-181 im XML auf die Summe der BT-117 mit #BT-128#-Bezug."
+  },
+  "BR-FR-MV-10": {
+    "c": "vat",
+    "t": "GROUP-Zeile: Abweichung EXT-FR-FE-184 - BT-131 - EXT-FR-FE-181 zu groß.",
+    "h": "Korrigieren Sie im XML die Differenz auf <= 0.01 * Anzahl der DETAIL-Unterzeilen."
+  },
+  "BR-FR-MV-11": {
+    "c": "math",
+    "t": "Für Hauptverkäufer (BT-30) fehlt GROUP-Zeile mit BT-128 (AFL) = BT-1.",
+    "h": "Ergänzen Sie im XML eine GROUP-Zeile ohne EXT-FR-FE-162 mit BT-128 (AFL) = BT-1."
+  },
+  "BR-FR-MV-12": {
+    "c": "math",
+    "t": "BT-128 (AFL) der GROUP-Zeile muss eindeutig, <35 Zeichen und zulässig sein.",
+    "h": "Vergeben Sie im XML eindeutige BT-128 (AFL) <35 Zeichen (A-Z,a-z,0-9,-,+,_,/)."
+  },
+  "BR-FR-MV-13": {
+    "c": "math",
+    "t": "Bei S8/B8/M8 (BT-23) darf BT-3 kein Eigenrechnungscode (z.B. 389) sein.",
+    "h": "Ändern Sie BT-3 im XML auf einen Code außer 389, 261, 500, 501, 502, 471, 473."
+  },
+  "BR-FR-MV-14": {
+    "c": "math",
+    "t": "Bei Korrektur/Gutschrift fehlen EXT-FR-FE-136 und 138 in GROUP-Zeilen.",
+    "h": "Ergänzen Sie EXT-FR-FE-136 und EXT-FR-FE-138 in jeder GROUP-Zeile im XML."
+  },
+  "BR-FR-MVMAP-01": {
+    "c": "vat",
+    "t": "Bei S8/B8/M8 fehlt die korrekte Einzelrechnung je Verkäufer.",
+    "h": "Erstellen Sie bei BT-23 S8/B8/M8 je GROUP-Zeile (EXT-FR-FE-163) Daten mit EXT-FR-FE-BG-12 und AFL."
+  },
+  "BR-FR-MVMAP-02": {
+    "c": "vat",
+    "t": "Die Zuordnung zu Fluss 1 oder 10.1 bei S8/B8/M8 ist fehlerhaft.",
+    "h": "Ordnen Sie GROUP/DETAIL-Zeilen (EXT-FR-FE-163) über AFL, AVV und EXT-FR-FE-BG-12 dem Fluss zu."
+  },
+  "BR-FREXT-AE-08": {
+    "c": "vat",
+    "t": "In BG-23 'AE' entspricht BT-116 nicht der Summe aus Netto, Zuschlag, Abschlag.",
+    "h": "Setzen Sie BT-116 in BG-23 'AE' gleich Summe aus Netto + Zuschlag - Abschlag im XML."
+  },
+  "BR-FREXT-CO-11": {
+    "c": "math",
+    "t": "Gesamtrabatt (BT-107) weicht von der Summe der BT-92 ab.",
+    "h": "Passen Sie BT-107 an die Summe von BT-92 an (Toleranz <= 0.01 EUR * Anzahl Nachlässe)."
+  },
+  "BR-FREXT-CO-12": {
+    "c": "math",
+    "t": "Gesamtzuschlag (BT-108) weicht von der Summe der BT-99 ab.",
+    "h": "Passen Sie BT-108 an die Summe von BT-99 an (Toleranz <= 0.01 EUR * Anzahl Zuschläge)."
+  },
+  "BR-FREXT-CO-13": {
+    "c": "vat",
+    "t": "Nettobetrag (BT-109) weicht von Zeilen, Rabatten, Zuschlägen ab.",
+    "h": "Gleichen Sie BT-109 an BT-131, BT-92 und BT-99 an (<= 0.01 EUR * Elementanzahl)."
+  },
+  "BR-FREXT-CO-15": {
+    "c": "vat",
+    "t": "Bruttobetrag (BT-112) weicht von BT-109 + BT-110 ab.",
+    "h": "Korrigieren Sie BT-112, sodass |BT-112 - (BT-109 + BT-110)| <= 0.01 EUR gilt."
+  },
+  "BR-FREXT-CO-16": {
+    "c": "vat",
+    "t": "Differenz zwischen BT-115 und BT-112 - BT-113 + BT-114 übersteigt 0.01 €.",
+    "h": "Korrigieren Sie BT-115 im XML auf BT-112 - BT-113 + BT-114 (Toleranz ≤ 0.01 €)."
+  },
+  "BR-FREXT-E-08": {
+    "c": "vat",
+    "t": "In BG-23 'E' entspricht BT-116 nicht der Summe aus Netto, Zuschlag, Abschlag.",
+    "h": "Setzen Sie BT-116 in BG-23 'E' gleich Summe aus Netto + Zuschlag - Abschlag im XML."
+  },
+  "BR-FREXT-G-08": {
+    "c": "vat",
+    "t": "In BG-23 'G' entspricht BT-116 nicht der Summe aus Netto, Zuschlag, Abschlag.",
+    "h": "Setzen Sie BT-116 in BG-23 'G' gleich Summe aus Netto + Zuschlag - Abschlag im XML."
+  },
+  "BR-FREXT-IC-08rev": {
+    "c": "vat",
+    "t": "Warnung: Basis (BT-116) für Kategorie 'K' weicht ab.",
+    "h": "Prüfen Sie in BG-23 ('K'): |BT-116 - (BT-131 + BT-99 - BT-92)| <= 0.01 EUR * Elementanzahl."
+  },
+  "BR-FREXT-K-08": {
+    "c": "vat",
+    "t": "In BG-23 'K' entspricht BT-116 nicht der Summe aus Netto, Zuschlag, Abschlag.",
+    "h": "Setzen Sie BT-116 in BG-23 'K' gleich Summe aus Netto + Zuschlag - Abschlag im XML."
+  },
+  "BR-FREXT-O-08": {
+    "c": "vat",
+    "t": "In BG-23 'O' entspricht BT-116 nicht der Summe aus Netto, Zuschlag, Abschlag.",
+    "h": "Setzen Sie BT-116 in BG-23 'O' gleich Summe aus Netto + Zuschlag - Abschlag im XML."
+  },
+  "BR-FREXT-S-08": {
+    "c": "vat",
+    "t": "Bemessungsgrundlage (BT-116) für Code 'S' weicht ab.",
+    "h": "Prüfen Sie in BG-23 ('S'): |BT-116 - (BT-131 + BT-99 - BT-92)| <= 0.01 EUR * Elementanzahl."
+  },
+  "BR-FREXT-S-08ini": {
+    "c": "vat",
+    "t": "Warnung: Erste Basis (BT-116) für Code 'S' weicht ab.",
+    "h": "Prüfen Sie in BG-23 ('S'): |BT-116 - (BT-131 + BT-99 - BT-92)| <= 0.01 EUR * Elementanzahl."
+  },
+  "BR-FREXT-S-08rev": {
+    "c": "vat",
+    "t": "Warnung: Basis (BT-116) für 'S' mit Befreiungen weicht ab.",
+    "h": "Prüfen Sie in BG-23 ('S'): |BT-116 - (BT-131 + BT-99 - BT-92)| <= 0.01 EUR * Elementanzahl."
+  },
+  "BR-FREXT-Z-08": {
+    "c": "vat",
+    "t": "In BG-23 'Z' entspricht BT-116 nicht der Summe aus Netto, Zuschlag, Abschlag.",
+    "h": "Setzen Sie BT-116 in BG-23 'Z' gleich Summe aus Netto + Zuschlag - Abschlag im XML."
+  },
+  "BR-NG-01-GST-SG": {
+    "c": "vat",
+    "t": "Bei \"NG\" in IBT-151/095/102 ist genau ein IBG-23 mit IBT-118=\"NG\" nötig.",
+    "h": "Fügen Sie genau ein IBG-23 mit GST-Kategoriecode IBT-118=\"NG\" hinzu."
+  },
+  "BR-NG-02-GST-SG": {
+    "c": "vat",
+    "t": "Bei IBT-151=\"NG\" in IBG-25 sind IBT-031, IBT-063 und IBT-048 unzulässig.",
+    "h": "Entfernen Sie IBT-031, IBT-063 und IBT-048 oder ändern Sie IBT-151."
+  },
+  "BR-NG-03-GST-SG": {
+    "c": "vat",
+    "t": "Bei IBT-095=\"NG\" in IBG-20 sind IBT-031, IBT-063 und IBT-048 unzulässig.",
+    "h": "Entfernen Sie IBT-031, IBT-063 und IBT-048 oder ändern Sie IBT-095."
+  },
+  "BR-NG-04-GST-SG": {
+    "c": "vat",
+    "t": "Bei IBT-102=\"NG\" in IBG-21 sind IBT-031, IBT-063 und IBT-048 unzulässig.",
+    "h": "Entfernen Sie IBT-031, IBT-063 und IBT-048 oder ändern Sie IBT-102."
+  },
+  "BR-NG-08-GST-SG": {
+    "c": "vat",
+    "t": "Bei \"NG\" in IBG-23 muss IBT-116 gleich IBT-131 - IBT-092 + IBT-099 sein.",
+    "h": "Berechnen Sie IBT-116 in IBG-23 für \"NG\" (IBT-151/095/102=\"NG\") im XML neu."
+  },
+  "BR-NG-09-GST-SG": {
+    "c": "vat",
+    "t": "Bei IBT-118=\"NG\" in IBG-23 muss die GST-Summe (IBT-117) gleich 0 sein.",
+    "h": "Setzen Sie IBT-117 im XML für IBG-23 mit IBT-118=\"NG\" auf 0."
+  },
+  "BR-NG-11-GST-SG": {
+    "c": "vat",
+    "t": "Bei IBG-23 mit IBT-118=\"NG\" sind keine weiteren IBG-23-Gruppen erlaubt.",
+    "h": "Entfernen Sie alle anderen IBG-23-Gruppen außer IBT-118=\"NG\"."
+  },
+  "BR-NG-12-GST-SG": {
+    "c": "vat",
+    "t": "Bei IBT-118=\"NG\" darf IBT-151 in IBG-25 nicht von \"NG\" abweichen.",
+    "h": "Setzen Sie IBT-151 in allen IBG-25-Zeilen auf \"NG\" oder entfernen Sie sie."
+  },
+  "BR-NG-13-GST-SG": {
+    "c": "vat",
+    "t": "Bei IBT-118=\"NG\" darf IBT-095 in IBG-20 nicht von \"NG\" abweichen.",
+    "h": "Setzen Sie IBT-095 in allen IBG-20-Gruppen auf \"NG\" oder entfernen Sie sie."
+  },
+  "BR-NG-14-GST-SG": {
+    "c": "vat",
+    "t": "Bei IBT-118=\"NG\" darf IBT-102 in IBG-21 nicht von \"NG\" abweichen.",
+    "h": "Setzen Sie IBT-102 in allen IBG-21-Gruppen auf \"NG\" oder entfernen Sie sie."
+  },
+  "BTOM-META-001": {
+    "c": "vat",
+    "t": "PINT-OM-Regelwerk Version 1.0.1 - Behörde: Tax Authority Oman.",
+    "h": "Prüfen Sie die Rechnung nach Tax Authority Oman PINT-OM 1.0.1."
+  },
+  "BTOM-PRE-001": {
+    "c": "mandatory",
+    "t": "Wurzelelement muss UBL 2.1 Invoice oder CreditNote im Namespace sein.",
+    "h": "Setzen Sie UBL 2.1 Invoice oder CreditNote mit korrektem Namespace."
+  },
+  "CL-02-OM": {
+    "c": "code",
+    "t": "Der Grundcode (BTOM-032) muss aus der gültigen Codeliste stammen.",
+    "h": "Ersetzen Sie BTOM-032 durch einen gültigen Gutschrift-/Lastschriftcode."
+  },
+  "CL-03-OM-1": {
+    "c": "vat",
+    "t": "Rechnung kann nicht voll (Bit 1) und vereinfacht (Bit 2) zugleich sein.",
+    "h": "Setzen Sie in BTOM-001 nur Bit 1 oder Bit 2 auf '1', nicht beide."
+  },
+  "CL-03-OM-2": {
+    "c": "vat",
+    "t": "BTOM-001 muss voll (bit 1) oder vereinfacht (bit 2) angeben.",
+    "h": "Setzen Sie in BTOM-001 entweder bit 1 oder bit 2 auf '1'."
+  },
+  "CL-04-OM": {
+    "c": "vat",
+    "t": "IBT-095/102/192/118/151 müssen gültige MwSt-Kategoriecodes sein.",
+    "h": "Verwenden Sie in diesen Feldern nur Codes der MwSt-Kategorieliste."
+  },
+  "CL-05-OM": {
+    "c": "vat",
+    "t": "Bei USt-Code 'E' muss der Grundcode aus VATEX-OM-01..VATEX-OM-12 stammen.",
+    "h": "Setzen Sie IBT-121/186/196/198 im XML auf einen Code aus VATEX-OM-01..VATEX-OM-12."
+  },
+  "CL-06-OM": {
+    "c": "code",
+    "t": "Bei IBT-029/046 müssen BTOM-015 und BTOM-018 aus der Kennungs-Codeliste stammen.",
+    "h": "Wählen Sie im XML gültige Schema-IDs für BTOM-015 und BTOM-018 aus der Codeliste."
+  },
+  "CL-07-OM": {
+    "c": "code",
+    "t": "Die Waren-/Dienstleistungskennung (BTOM-019) muss aus der Artikeltyp-Liste stammen.",
+    "h": "Tragen Sie im XML für BTOM-019 einen gültigen Code der Artikeltyp-Liste ein."
+  },
+  "CL-08-OM-HS": {
+    "c": "code",
+    "t": "cbc:ItemClassificationCode[@listID=\"HS\"] ist kein gültiger 12-stelliger HS-Code.",
+    "h": "Korrigieren Sie cbc:ItemClassificationCode[@listID=\"HS\"] im XML auf 12 Ziffern."
+  },
+  "CL-08-OM-ISIC": {
+    "c": "code",
+    "t": "Der Industriecode (BTOM-033) muss aus der omanischen ISIC-Liste stammen.",
+    "h": "Tragen Sie im XML für BTOM-033 einen gültigen Code der ISIC-Liste ein."
+  },
+  "CL-09-OM": {
+    "c": "code",
+    "t": "Incoterms (BTOM-022) muss einen Code der Incoterms-Codeliste verwenden.",
+    "h": "Ersetzen Sie BTOM-022 im XML durch einen gültigen Code der Incoterms-Liste."
+  },
+  "CL-10-OM": {
+    "c": "vat",
+    "t": "Bei USt-Code 'Z' muss der Grundcode aus VATZR-OM-01..VATZR-OM-16 stammen.",
+    "h": "Setzen Sie IBT-121/186/196/198 im XML auf einen Code aus VATZR-OM-01..VATZR-OM-16."
+  },
+  "CL-11-OM": {
+    "c": "code",
+    "t": "Bei Differenzbesteuerung (BTOM-001) muss BTOM-025 aus CL-11-OM stammen.",
+    "h": "Fügen Sie BTOM-025 im XML hinzu und wählen Sie einen Code aus CL-11-OM."
+  },
+  "CL-12-OM": {
+    "c": "code",
+    "t": "Der Dienstleistungs-Code muss aus der Dienstleistungs-Codeliste stammen.",
+    "h": "Ersetzen Sie den Dienstleistungscode im XML durch einen gültigen Listencode."
+  },
+  "CL-13-OM": {
+    "c": "code",
+    "t": "Der Unterregion-Code von Käufer/Verkäufer muss aus der Codeliste stammen.",
+    "h": "Aktualisieren Sie den Regionscode im XML auf einen gültigen Listeneintrag."
+  },
+  "ES-FE-DATE-01": {
+    "c": "schema",
+    "t": "Ungültiges oder inkonsistentes Datum in der Facturae-Rechnung.",
+    "h": "Prüfen Sie alle Datumsfelder im Facturae-XML auf gültiges Datumsformat und zeitliche Konsistenz."
+  },
+  "ES-FE-IRPF-01": {
+    "c": "vat",
+    "t": "Berechnungsabweichung bei der Facturae-Quellensteuer (IRPF).",
+    "h": "Prüfen und korrigieren Sie im Block TaxesWithheld des Facturae-XML Bemessungsgrundlage, Satz und Betrag der IRPF."
+  },
+  "ES-FE-TAX-01": {
+    "c": "vat",
+    "t": "Berechnungsabweichung bei der Facturae-Steuer (IVA / Recargo de Equivalencia).",
+    "h": "Berechnen Sie in TaxOutputs im Facturae-XML Nettobetrag, Steuersatz sowie IVA und Recargo de Equivalencia neu."
+  },
+  "ES-FE-TOTAL-01": {
+    "c": "math",
+    "t": "Abstimmungsfehler der Facturae-Summen (GrossAmount, TaxOutputs, TaxesWithheld, InvoiceTotal, TotalOutstandingAmount).",
+    "h": "Gleichen Sie GrossAmount, TaxOutputs, TaxesWithheld, InvoiceTotal und TotalOutstandingAmount im Facturae-XML rechnerisch ab."
+  },
+  "ES-NIF-01": {
+    "c": "id",
+    "t": "Ungültige spanische Steuerkennung (NIF/CIF/NIE) des Verkäufers.",
+    "h": "Prüfen Sie die Steuerkennung im Verkäuferblock und tragen Sie eine gültige spanische NIF, CIF oder NIE ein."
+  },
+  "ES-NIF-02": {
+    "c": "id",
+    "t": "Ungültige spanische Steuerkennung (NIF/CIF/NIE) des Käufers.",
+    "h": "Prüfen Sie die Steuerkennung im Käuferblock und tragen Sie eine gültige spanische NIF, CIF oder NIE ein."
+  },
+  "ES-NIF-03": {
+    "c": "id",
+    "t": "Ungültige spanische NIF im Veri*Factu SIF-Aussteller- oder Gegenparteiblock.",
+    "h": "Korrigieren Sie den NIF-Wert im Aussteller- oder Gegenparteiblock des Veri*Factu SIF XML."
+  },
+  "ES-SPFE-01": {
+    "c": "schema",
+    "t": "Ungültige spanische NIF/CIF/NIE oder USt.-IdNr. in der SPFE EN 16931-Rechnung.",
+    "h": "Prüfen Sie die Steuer- und USt.-Kennungen der Parteien im SPFE EN 16931 XML und korrigieren Sie das Format."
+  },
+  "ES-VF-HASH-01": {
+    "c": "format",
+    "t": "Veri*Factu SHA-256 Huella entspricht nicht der Hash-Spezifikation Orden HAC/1177/2024.",
+    "h": "Berechnen Sie das Feld Huella im Veri*Factu-XML gemäß der SHA-256-Spezifikation aus Orden HAC/1177/2024 neu."
+  },
+  "ES-VF-QR-01": {
+    "c": "format",
+    "t": "Ungültige AEAT Veri*Factu ValidarQR-Prüf-URL.",
+    "h": "Prüfen und korrigieren Sie die Struktur und Parameter der AEAT ValidarQR-URL im Veri*Factu-Datensatz."
+  },
+  "ES-VF-TOTAL-01": {
+    "c": "math",
+    "t": "Veri*Factu CuotaTotal oder ImporteTotal stimmt nicht mit der Desglose-Aufschlüsselung überein.",
+    "h": "Prüfen Sie die Aufschlüsselung Desglose im Veri*Factu-XML und gleichen Sie CuotaTotal sowie ImporteTotal daran an."
+  },
+  "GST": {
+    "c": "vat",
+    "t": "Die GST-Nummer des Verkäufers darf höchstens einmal vorkommen.",
+    "h": "Entfernen Sie doppelte Verkäufer-GST-Kennungen im XML."
+  },
+  "IBR-001-OM": {
+    "c": "mandatory",
+    "t": "Transaktionstyp (BTOM-001) muss 20 Zeichen aus '0' und '1' haben.",
+    "h": "Setzen Sie BTOM-001 im XML auf eine 20-stellige Folge aus 0 und 1."
+  },
+  "IBR-002-OM": {
+    "c": "mandatory",
+    "t": "Die Kennung (BTOM-002) fehlt oder ist keine gültige UUID Version 5.",
+    "h": "Tragen Sie im XML eine gültige UUID v5 in BTOM-002 ein."
+  },
+  "IBR-003-OM": {
+    "c": "vat",
+    "t": "IBT-031, IBT-048 und BTOM-006 müssen 'OM' plus 10 Ziffern sein.",
+    "h": "Formatieren Sie IBT-031, IBT-048 und BTOM-006 als 'OM' + 10 Ziffern."
+  },
+  "IBR-004-OM": {
+    "c": "math",
+    "t": "Wenn IBT-005 nicht OMR ist, fehlt der Wechselkurs (BTOM-003).",
+    "h": "Fügen Sie BTOM-003 im XML hinzu, sobald IBT-005 von OMR abweicht."
+  },
+  "IBR-005-OM": {
+    "c": "vat",
+    "t": "Bei IBT-006=OMR und IBT-005≠OMR darf BTOM-003 max. 7 Dezimalen haben.",
+    "h": "Runden Sie BTOM-003 im XML auf höchstens 7 Dezimalstellen."
+  },
+  "IBR-006-OM": {
+    "c": "vat",
+    "t": "Die Verkäufer-Steuernummer (IBT-031) fehlt außerhalb der Ausnahmen.",
+    "h": "Geben Sie IBT-031 im XML an, außer bei Import, RCM oder Margen-BTOM-001."
+  },
+  "IBR-007-OM": {
+    "c": "mandatory",
+    "t": "Für spezielle BTOM-001 fehlt die Schema-ID (IBT-029-1) zu IBT-029.",
+    "h": "Ergänzen Sie IBT-029-1 im XML für Import, RCM, Marge oder Sonderzone."
+  },
+  "IBR-009-OM": {
+    "c": "vat",
+    "t": "Der Steuerschemacode fehlt oder ist nicht 'VAT'.",
+    "h": "Setzen Sie IBT-031-1/BTOM-006-1/IBT-048-1/063-1/095-1/102-1/118-1/167 auf 'VAT'."
+  },
+  "IBR-010-OM": {
+    "c": "code",
+    "t": "In der Verkäuferadresse (IBG-05) fehlen Pflichtfelder zur Anschrift.",
+    "h": "Ergänzen Sie in IBG-05: IBT-035, IBT-036, IBT-162, IBT-037 und IBT-038."
+  },
+  "IBR-011-OM": {
+    "c": "mandatory",
+    "t": "Im Verkäuferkontakt (IBG-06) muss die Telefonnummer (IBT-042) angegeben sein.",
+    "h": "Fügen Sie in IBG-06 die Telefonnummer des Verkäufers (IBT-042) hinzu."
+  },
+  "IBR-012-OM": {
+    "c": "vat",
+    "t": "Bei Exportrechnung mit VATZR-OM-09 darf IBT-080 nicht 'OM' sein.",
+    "h": "Bei BTOM-001 Export und IBT-121=VATZR-OM-09 IBT-080 auf ein Land != OM setzen."
+  },
+  "IBR-013-OM": {
+    "c": "vat",
+    "t": "Bei Exportrechnung mit VATZR-OM-12 sind IBT-122 und BTOM-023 Pflicht.",
+    "h": "Ergänzen Sie IBT-122 und BTOM-023 (UUID) bei Export und IBT-121=VATZR-OM-12."
+  },
+  "IBR-014-OM": {
+    "c": "code",
+    "t": "Bei Exportrechnung (BTOM-001) ist der Lieferlandcode (IBT-080) Pflicht.",
+    "h": "Fügen Sie bei Exportrechnung (BTOM-001) im XML den Code IBT-080 hinzu."
+  },
+  "IBR-015-OM": {
+    "c": "vat",
+    "t": "Bei Drittparteienrechnung müssen Drittparteifelder genau einmal vorkommen.",
+    "h": "Geben Sie BTOM-005..011, BTOM-06-1 und BTOM-13 genau einmal im XML an."
+  },
+  "IBR-016-OM": {
+    "c": "vat",
+    "t": "Für diesen Typ (BTOM-001) ist IBT-046 oder Käufer-VATIN (IBT-048) Pflicht.",
+    "h": "Ergänzen Sie IBT-046 oder IBT-048 im XML für die genannten BTOM-001-Typen."
+  },
+  "IBR-017-OM": {
+    "c": "vat",
+    "t": "Bei diesen BTOM-001-Typen (z.B. RCM) ist Käufer-VATIN (IBT-048) Pflicht.",
+    "h": "Fügen Sie bei Eigen-, RCM- oder Importrechnung IBT-048 im XML hinzu."
+  },
+  "IBR-019-OM": {
+    "c": "vat",
+    "t": "Für diesen BTOM-001-Typ sind alle Käufer-Adressfelder Pflicht.",
+    "h": "Ergänzen Sie im XML IBT-050, IBT-051, IBT-163, IBT-052 und IBT-053."
+  },
+  "IBR-020-OM": {
+    "c": "code",
+    "t": "Bei diesen BTOM-001-Typen muss der Käufer-Ländercode (IBT-055) 'OM' sein.",
+    "h": "Setzen Sie IBT-055 im XML bei Eigen-, RCM- oder Importrechnung auf 'OM'."
+  },
+  "IBR-023-OM": {
+    "c": "code",
+    "t": "Bei IBT-003 = 381, 383 oder 261 ist der Grundcode (BTOM-032) Pflicht.",
+    "h": "Geben Sie für Typ 381, 383 oder 261 einen gültigen BTOM-032-Grundcode an."
+  },
+  "IBR-032-OM": {
+    "c": "code",
+    "t": "Bei IBT-003 381/383/261 sind IBT-025, IBT-026 und BTOM-031 (UUID) Pflicht.",
+    "h": "Ergänzen Sie IBT-025, IBT-026 und BTOM-031 (UUID) der vorherigen Rechnung."
+  },
+  "IBR-033-OM": {
+    "c": "math",
+    "t": "Rabattbetrag (IBT-092/IBT-136) muss Basis*Prozent/100 entsprechen.",
+    "h": "Berechnen Sie IBT-092/IBT-136 als IBT-093/IBT-137 * IBT-094/IBT-138 / 100."
+  },
+  "IBR-034-OM": {
+    "c": "vat",
+    "t": "Ist IBT-005 nicht 'OMR', ist die Steuerwährung (IBT-006) erforderlich.",
+    "h": "Geben Sie in IBT-006 die Steuerwährung an, wenn IBT-005 nicht 'OMR' ist."
+  },
+  "IBR-035-OM": {
+    "c": "math",
+    "t": "Bei Prozent (IBT-138, IBT-143) fehlt der Basisbetrag (IBT-137, IBT-142).",
+    "h": "Geben Sie IBT-137 bzw. IBT-142 an, wenn IBT-138 oder IBT-143 vorliegt."
+  },
+  "IBR-036-OM": {
+    "c": "math",
+    "t": "Bei Sammelrechnung (BTOM-001) müssen IBT-073 und IBT-074 im selben Monat liegen.",
+    "h": "Passen Sie IBT-073 und IBT-074 so an, dass beide im selben Kalendermonat liegen."
+  },
+  "IBR-037-OM": {
+    "c": "math",
+    "t": "Bei Sammel- oder Dauerlieferung (BTOM-001) sind IBT-073 und IBT-074 Pflicht.",
+    "h": "Ergänzen Sie Startdatum (IBT-073) und Enddatum (IBT-074) des Zeitraums."
+  },
+  "IBR-038-OM": {
+    "c": "vat",
+    "t": "Außer bei vereinfachter Rechnung ist BTOM-016 pro Position Pflicht.",
+    "h": "Fügen Sie BTOM-016 im XML hinzu (außer BTOM-001=01000000000000000000)."
+  },
+  "IBR-039-OM": {
+    "c": "vat",
+    "t": "In IBG-30 muss BTOM-016 bei IBT-151='Exempt' gleich 0 sein.",
+    "h": "Setzen Sie BTOM-016 in IBG-30 mit IBT-151='Exempt' im XML auf 0."
+  },
+  "IBR-040-OM": {
+    "c": "code",
+    "t": "Bei E-Commerce (BTOM-001) sind IBT-075/076/165/077/078/080 Pflichtfelder.",
+    "h": "Ergänzen Sie IBT-075, IBT-076, IBT-165, IBT-077, IBT-078 und IBT-080."
+  },
+  "IBR-041-OM": {
+    "c": "math",
+    "t": "Bei Prozent (IBT-094, IBT-101) fehlt der Basisbetrag (IBT-093, IBT-100).",
+    "h": "Geben Sie IBT-093 bzw. IBT-100 an, wenn IBT-094 oder IBT-101 vorliegt."
+  },
+  "IBR-042-OM": {
+    "c": "code",
+    "t": "Ist ein Dokumentenzuschlag (IBG-21) vorhanden, ist der Grundcode Pflicht.",
+    "h": "Fügen Sie in IBG-21 einen gültigen Code für den Zuschlagsgrund hinzu."
+  },
+  "IBR-043-OM": {
+    "c": "mandatory",
+    "t": "Stelle 1 oder 2 von BTOM-001 muss immer 1 sein.",
+    "h": "Setzen Sie die erste oder zweite Position von BTOM-001 auf '1'."
+  },
+  "IBR-045-OM": {
+    "c": "vat",
+    "t": "Ist IBT-102 gleich 'S', muss der Zuschlagssteuersatz (IBT-103) 5 sein.",
+    "h": "Setzen Sie IBT-103 auf 5, wenn IBT-102 im Zuschlag 'S' ist."
+  },
+  "IBR-046-OM": {
+    "c": "vat",
+    "t": "USt-Sätze (IBT-096/103/119/152/193): 0.00 bis 100.00, max. 2 Dezimalen.",
+    "h": "Geben Sie IBT-096/103/119/152/193 ohne % als Zahl (0.00-100.00) an."
+  },
+  "IBR-047-OM": {
+    "c": "vat",
+    "t": "Ist IBT-095 gleich 'S', muss der Rabattsteuersatz (IBT-096) 5 sein.",
+    "h": "Setzen Sie IBT-096 auf 5, wenn IBT-095 im Nachlass 'S' ist."
+  },
+  "IBR-053-OM": {
+    "c": "vat",
+    "t": "Wenn IBT-192 gleich 'S' ist, muss der Steuersatz IBT-193 gleich 5 sein.",
+    "h": "Setzen Sie IBT-193 auf 5, sofern IBT-192 den Wert 'S' hat."
+  },
+  "IBR-054-OM": {
+    "c": "vat",
+    "t": "In IBG-30 muss BTOM-016 bei 'Not Subject to VAT' gleich 0 sein.",
+    "h": "Setzen Sie BTOM-016 in IBG-30 bei IBT-151='Not Subject to VAT' auf 0."
+  },
+  "IBR-056-OM": {
+    "c": "code",
+    "t": "Wenn IBT-158 angegeben ist, muss IBT-158-1 'HS' oder 'MP' sein.",
+    "h": "Setzen Sie IBT-158-1 auf 'HS' (Waren) oder 'MP' (Dienste, CL-12-OM)."
+  },
+  "IBR-057-OM": {
+    "c": "math",
+    "t": "Bei Sammelrechnung müssen IBT-134 und IBT-135 im selben Monat liegen.",
+    "h": "Setzen Sie IBT-134 und IBT-135 bei BTOM-001=00001000000000000000 in denselben Monat."
+  },
+  "IBR-058-OM": {
+    "c": "math",
+    "t": "Bei vorhandenem IBT-180 sind BTOM-027 und BTOM-014 (UUID) Pflicht.",
+    "h": "Ergänzen Sie BTOM-027 und BTOM-014 (UUID), wenn IBT-180 angegeben ist."
+  },
+  "IBR-059-OM": {
+    "c": "vat",
+    "t": "Bei BTOM-003 muss Quellwährung IBT-005 und Zielwährung IBT-006 sein.",
+    "h": "Setzen Sie die Quellwährung auf IBT-005 und die Zielwährung auf IBT-006."
+  },
+  "IBR-061-OM": {
+    "c": "vat",
+    "t": "Bei nicht steuerbarem IBG-23 darf der Steuersatz IBT-119 nicht fehlen/vorliegen.",
+    "h": "Entfernen Sie IBT-119 aus IBG-23, wenn IBT-118 nicht steuerbar ist."
+  },
+  "IBR-062-OM": {
+    "c": "vat",
+    "t": "Bei IBT-095 'E' oder 'Z' in IBG-20 fehlt der Befreiungscode (IBT-196).",
+    "h": "Ergänzen Sie in IBG-20 einen Befreiungsgrundcode im Feld IBT-196."
+  },
+  "IBR-063-OM": {
+    "c": "math",
+    "t": "Betrag (IBT-099, IBT-141) muss Basis * Prozent / 100 entsprechen.",
+    "h": "Prüfen Sie IBT-099=IBT-100*IBT-101/100 und IBT-141=IBT-142*IBT-143/100."
+  },
+  "IBR-064-OM": {
+    "c": "vat",
+    "t": "Bei IBG-21 mit IBT-102 gleich 'E' oder 'Z' ist IBT-198 Pflicht.",
+    "h": "Fügen Sie in IBG-21 den Befreiungscode IBT-198 für 'E' oder 'Z' hinzu."
+  },
+  "IBR-065-OM": {
+    "c": "vat",
+    "t": "Bei IBT-005!='OMR', IBT-006='OMR' muss IBT-111 = BTOM-003 * IBT-110 sein.",
+    "h": "Setzen Sie IBT-111 auf das Produkt aus BTOM-003 und IBT-110."
+  },
+  "IBR-066-OM": {
+    "c": "vat",
+    "t": "Bei IBT-005!='OMR' und IBT-118='S' sind IBT-190, IBT-192, IBT-193 Pflicht.",
+    "h": "Ergänzen Sie IBT-190, IBT-192 und IBT-193 in OMR im XML für Kategorie 'S'."
+  },
+  "IBR-067-OM": {
+    "c": "vat",
+    "t": "Bei steuerbefreitem IBG-23 darf der Steuersatz IBT-119 nicht angegeben werden.",
+    "h": "Entfernen Sie IBT-119 aus IBG-23, wenn IBT-118 steuerbefreit ist."
+  },
+  "IBR-069-OM": {
+    "c": "vat",
+    "t": "IBG-23 mit IBT-118 'E' oder 'Z' benötigt einen Befreiungscode IBT-121.",
+    "h": "Fügen Sie IBT-121 in IBG-23 hinzu, wenn IBT-118 gleich 'E' oder 'Z' ist."
+  },
+  "IBR-070-OM": {
+    "c": "vat",
+    "t": "IBG-23 mit IBT-118 'O' darf keinen Befreiungscode IBT-121 enthalten.",
+    "h": "Entfernen Sie IBT-121 aus IBG-23, wenn IBT-118 den Wert 'O' hat."
+  },
+  "IBR-071-OM": {
+    "c": "math",
+    "t": "Der Nettobetrag (IBT-131) entspricht nicht der Zeilenformel.",
+    "h": "Prüfen Sie im XML: IBT-131=IBT-129*(IBT-146/IBT-149)+ΣIBT-141-ΣIBT-136."
+  },
+  "IBR-072-OM": {
+    "c": "vat",
+    "t": "Bei BTOM-001 1XXX1 sind IBT-134 und IBT-135 Pflichtfelder.",
+    "h": "Ergänzen Sie Startdatum IBT-134 und Enddatum IBT-135 auf jeder Rechnungszeile."
+  },
+  "IBR-073-OM": {
+    "c": "math",
+    "t": "IBT-137/IBT-138 und IBT-142/IBT-143 nur paarweise oder gar nicht angeben.",
+    "h": "Geben Sie IBT-137+IBT-138 und IBT-142+IBT-143 stets zusammen oder leer an."
+  },
+  "IBR-075-OM": {
+    "c": "math",
+    "t": "Bei vorhandenem IBT-148 muss IBT-146 = IBT-148 - IBT-147 sein.",
+    "h": "Berechnen Sie IBT-146 im XML als IBT-148 - IBT-147 neu."
+  },
+  "IBR-076-OM": {
+    "c": "vat",
+    "t": "In einer Rechnungszeile (IBG-25) fehlt der Steuercode (IBT-151).",
+    "h": "Fügen Sie in jedem IBG-25 im XML den Kategoriecode IBT-151 hinzu."
+  },
+  "IBR-077-OM": {
+    "c": "vat",
+    "t": "Bei IBT-151 'Zero Rated' in IBG-30 muss BTOM-016 gleich 0 sein.",
+    "h": "Setzen Sie BTOM-016 in IBG-30 auf 0, wenn IBT-151='Zero Rated' ist."
+  },
+  "IBR-078-OM": {
+    "c": "vat",
+    "t": "Außer bei vereinfachter Rechnung ist BTOM-019 je IBT-153 Pflicht.",
+    "h": "Geben Sie für jedes IBT-153 BTOM-019 an (außer BTOM-001=01000000000000000000)."
+  },
+  "IBR-079-OM": {
+    "c": "vat",
+    "t": "Bei BTOM-019 'Goods' ist IBT-158 (HS) Pflicht, außer bei vereinfachter Rechnung.",
+    "h": "Ergänzen Sie IBT-158 (HS-Code) bei BTOM-019='Goods' im XML."
+  },
+  "IBR-080-OM": {
+    "c": "code",
+    "t": "IBT-158 mit @listID='HS' muss genau 12 Ziffern haben (Oman-HS-Code).",
+    "h": "Korrigieren Sie IBT-158 (@listID='HS') auf genau 12 Ziffern."
+  },
+  "IBR-081-OM": {
+    "c": "vat",
+    "t": "Außer bei Ausnahmetypen ist BTOM-033 in jedem IBG-31 Pflicht.",
+    "h": "Fügen Sie BTOM-033 in jedem IBG-31 hinzu (außer den ausgenommenen BTOM-001)."
+  },
+  "IBR-082-OM": {
+    "c": "vat",
+    "t": "Bei Differenzbesteuerung (BTOM-001) muss BTOM-020 gleich Summe BTOM-017 sein.",
+    "h": "Ergänzen Sie BTOM-020 im XML und setzen Sie es auf die Summe von BTOM-017."
+  },
+  "IBR-084-OM": {
+    "c": "mandatory",
+    "t": "Bei Warenimport (BTOM-001) ist das Ursprungsland (IBT-159) Pflicht.",
+    "h": "Ergänzen Sie IBT-159 im XML bei BTOM-001=00000000000010000000."
+  },
+  "IBR-085-OM": {
+    "c": "mandatory",
+    "t": "Bei Wareneinfuhr (BTOM-001) sind BTOM-030, BTOM-021 und Incoterms Pflicht.",
+    "h": "Fügen Sie BTOM-030, BTOM-021 und Incoterms (BTOM-022) im XML hinzu."
+  },
+  "IBR-086-OM": {
+    "c": "vat",
+    "t": "Bei Margen-Eigenrechnung muss die Steuerkategorie (IBT-151) 'O' sein.",
+    "h": "Setzen Sie IBT-151 auf 'O', wenn BTOM-001=00000000001000000000 ist."
+  },
+  "IBR-087-OM": {
+    "c": "code",
+    "t": "Bei Eigenrechnung Marge (BTOM-001) muss IBT-040 gleich 'OM' sein.",
+    "h": "Setzen Sie im XML den Ländercode IBT-040 auf 'OM' oder korrigieren Sie BTOM-001."
+  },
+  "IBR-091-OM": {
+    "c": "code",
+    "t": "Bei Margenrechnung darf IBT-158 (HS) nicht mit 7101-7104, 01, 06 starten.",
+    "h": "Ändern Sie IBT-158 (listID='HS') für BTOM-001=00000000010000000000."
+  },
+  "IBR-092-OM": {
+    "c": "vat",
+    "t": "Bei IBT-095 'E' darf der Steuersatz (IBT-096) nicht vorhanden sein.",
+    "h": "Entfernen Sie IBT-096, wenn IBT-095 den Wert 'E' hat."
+  },
+  "IBR-093-OM": {
+    "c": "vat",
+    "t": "Bei IBT-095 'O' darf der Steuersatz (IBT-096) nicht vorhanden sein.",
+    "h": "Entfernen Sie IBT-096, wenn IBT-095 den Wert 'O' hat."
+  },
+  "IBR-094-OM": {
+    "c": "vat",
+    "t": "Bei IBT-095 'Z' muss der Steuersatz (IBT-096) gleich 0 sein.",
+    "h": "Setzen Sie IBT-096 auf 0, wenn IBT-095 den Wert 'Z' hat."
+  },
+  "IBR-095-OM": {
+    "c": "vat",
+    "t": "Wenn IBT-192 gleich 'E' ist, darf der Steuersatz IBT-193 fehlen/nicht da sein.",
+    "h": "Entfernen Sie IBT-193, sofern IBT-192 den Wert 'E' hat."
+  },
+  "IBR-096-OM": {
+    "c": "vat",
+    "t": "Ist IBT-192 gleich 'O', darf der Steuersatz (IBT-193) nicht vorhanden sein.",
+    "h": "Entfernen Sie IBT-193, wenn die Kategorie IBT-192 gleich 'O' ist."
+  },
+  "IBR-097-OM": {
+    "c": "vat",
+    "t": "Ist IBT-192 gleich 'Z', muss der Steuersatz (IBT-193) gleich 0 sein.",
+    "h": "Setzen Sie IBT-193 auf 0, wenn IBT-192 gleich 'Z' ist."
+  },
+  "IBR-098-OM": {
+    "c": "vat",
+    "t": "Ist IBT-102 gleich 'E', darf der Steuersatz (IBT-103) nicht vorhanden sein.",
+    "h": "Entfernen Sie IBT-103, wenn IBT-102 im Zuschlag 'E' ist."
+  },
+  "IBR-099-OM": {
+    "c": "vat",
+    "t": "Ist IBT-102 gleich 'O', darf der Steuersatz (IBT-103) nicht vorhanden sein.",
+    "h": "Entfernen Sie IBT-103, wenn IBT-102 im Zuschlag 'O' ist."
+  },
+  "IBR-100-OM": {
+    "c": "vat",
+    "t": "Ist IBT-102 gleich 'Z', muss der Steuersatz (IBT-103) gleich 0 sein.",
+    "h": "Setzen Sie IBT-103 auf 0, wenn IBT-102 im Zuschlag 'Z' ist."
+  },
+  "IBR-136-OM": {
+    "c": "vat",
+    "t": "currencyID muss für USt-Buchungsbeträge mit IBT-006 übereinstimmen.",
+    "h": "Gleichen Sie das Attribut currencyID im XML an den Wert von IBT-006 an."
+  },
+  "IBR-137-OM": {
+    "c": "math",
+    "t": "Außer Rundung (IBT-114) müssen alle Beträge und Mengen >= 0 sein.",
+    "h": "Korrigieren Sie negative Beträge und Mengen im XML außer IBT-114 auf >= 0."
+  },
+  "IBR-138-OM": {
+    "c": "mandatory",
+    "t": "BTOM-001 darf Eigenrechnung nicht mit Export, RCM, Marge oder Import mischen.",
+    "h": "Entfernen Sie widersprüchliche Transaktionsflags im BTOM-001-Feld des XML."
+  },
+  "IBR-139-OM": {
+    "c": "mandatory",
+    "t": "BTOM-001 erlaubt nicht gleichzeitig Drittrechnung und Eigenrechnung.",
+    "h": "Deaktivieren Sie in BTOM-001 im XML eines der beiden widersprüchlichen Flags."
+  },
+  "IBR-140-OM": {
+    "c": "math",
+    "t": "BTOM-001 darf Sammelrechnung nicht mit Dauerleistung, Export, Marge mischen.",
+    "h": "Entfernen Sie widersprüchliche Flags im BTOM-001-Wert des XML."
+  },
+  "IBR-141-OM": {
+    "c": "math",
+    "t": "BTOM-001 darf Dauerleistung nicht mit Sammel-, fiktiver oder Margenrechnung mischen.",
+    "h": "Entfernen Sie widersprüchliche Flags aus BTOM-001 im XML."
+  },
+  "IBR-142-OM": {
+    "c": "math",
+    "t": "BTOM-001 Export Invoice ist mit gewählten Transaktionstypen unvereinbar.",
+    "h": "Kombinieren Sie Export in BTOM-001 nicht mit Self-billed, Summary, Deemed, RCM, Marge oder Import."
+  },
+  "IBR-143-OM": {
+    "c": "mandatory",
+    "t": "BTOM-001 Deemed Supply Invoice ist mit gewählten Typen nicht kombinierbar.",
+    "h": "Kombinieren Sie Deemed Supply in BTOM-001 nicht mit Continuous, Export oder Gewinnmarge."
+  },
+  "IBR-144-OM": {
+    "c": "mandatory",
+    "t": "BTOM-001 Import von Diensten (RCM) ist mit gewählten Typen unvereinbar.",
+    "h": "Kombinieren Sie RCM in BTOM-001 nicht mit Export, Gewinnmarge, Import oder Self-billed."
+  },
+  "IBR-145-OM": {
+    "c": "math",
+    "t": "BTOM-001 Gewinnmargenrechnung ist mit gewählten Typen nicht kombinierbar.",
+    "h": "Trennen Sie Gewinnmarge in BTOM-001 von Summary, Continuous, Export, Deemed, RCM und Import."
+  },
+  "IBR-146-OM": {
+    "c": "math",
+    "t": "BTOM-001 Margen-Eigenrechnung ist mit gewählten Typen nicht kombinierbar.",
+    "h": "Trennen Sie sie in BTOM-001 von Summary, Continuous, Export, Deemed, RCM, Marge und Import."
+  },
+  "IBR-147-OM": {
+    "c": "math",
+    "t": "BTOM-001 Wareneinfuhr ist mit den gewählten BTOM-001-Typen unvereinbar.",
+    "h": "Trennen Sie Import of Goods in BTOM-001 von Summary, Export, RCM, Marge und E-Commerce."
+  },
+  "IBR-148-OM": {
+    "c": "mandatory",
+    "t": "BTOM-001 E-Commerce ist mit Profit Margin Self-Invoice nicht kombinierbar.",
+    "h": "Entfernen Sie in BTOM-001 entweder E-Commerce oder Profit Margin Self-Invoice."
+  },
+  "IBR-149-OM": {
+    "c": "vat",
+    "t": "BTOM-001 vereinfachte Rechnung ist mit gewählten Typen unvereinbar.",
+    "h": "Kombinieren Sie Simplified in BTOM-001 nicht mit Self-billed, Summary, Export, RCM, Marge."
+  },
+  "IBR-150-OM": {
+    "c": "code",
+    "t": "Bei Sonderzonenlieferung sind BTOM-026 und BTOM-024 (CL-13-OM) Pflicht.",
+    "h": "Geben Sie im XML BTOM-026 und BTOM-024 mit gültigen CL-13-OM-Codes an."
+  },
+  "IBR-151-OM": {
+    "c": "math",
+    "t": "Ist BTOM-024!='MO' in Sonderzone, ist IBT-029 mit 'SZLN' Pflicht.",
+    "h": "Fügen Sie im XML IBT-029 mit Schema IBT-029-1='SZLN' hinzu, sofern BTOM-024!='MO'."
+  },
+  "IBR-152-OM": {
+    "c": "math",
+    "t": "Bei Sonderzonenlieferung ist IBT-046 mit IBT-046-1='SZLN' Pflicht.",
+    "h": "Ergänzen Sie IBT-046 mit IBT-046-1='SZLN', außer BTOM-026='MO' oder IBT-049='997770000099'."
+  },
+  "IBR-153-OM": {
+    "c": "mandatory",
+    "t": "Bei Wareneinfuhr (BTOM-001) ist IBT-046 mit IBT-046-1='ICID' Pflicht.",
+    "h": "Fügen Sie bei Wareneinfuhr IBT-046 und Schema-ID IBT-046-1='ICID' im XML hinzu."
+  },
+  "IBR-155-OM": {
+    "c": "vat",
+    "t": "Bei Dienstleistungsexport ist BTOM-034 aus CL-12-OM Pflicht.",
+    "h": "Ergänzen Sie bei Export (BTOM-001) und IBT-121 Dienstleistungstyp BTOM-034 aus CL-12-OM."
+  },
+  "IBR-156-OM": {
+    "c": "mandatory",
+    "t": "Importdatum (BTOM-020) muss gültig im Format YYYY-MM-DD vorliegen.",
+    "h": "Korrigieren Sie BTOM-020 im XML auf ein gültiges Datum im Format YYYY-MM-DD."
+  },
+  "IBR-157-OM": {
+    "c": "math",
+    "t": "Ist IBT-148 vorhanden, muss IBT-146 = IBT-148 - IBT-147 sein.",
+    "h": "Korrigieren Sie IBT-146 auf Bruttopreis (IBT-148) minus Rabatt (IBT-147)."
+  },
+  "IBR-158-OM": {
+    "c": "vat",
+    "t": "BTOM-017 muss IBT-131 + BTOM-016 sein (außer Differenzbesteuerung).",
+    "h": "Setzen Sie BTOM-017 auf IBT-131+BTOM-016 oder bei Marge den Verkaufswert."
+  },
+  "IBR-160-OM": {
+    "c": "code",
+    "t": "Bei RCM-Dienstleistungsimport darf IBT-040 nicht 'OM' sein.",
+    "h": "Ändern Sie bei RCM-Import (BTOM-001) den Verkäufer-Ländercode IBT-040 von 'OM' weg."
+  },
+  "IBR-168-OM": {
+    "c": "vat",
+    "t": "Zeilen-MwSt (BTOM-016) muss IBT-152 * IBT-131 entsprechen.",
+    "h": "Berechnen Sie BTOM-016 als Produkt aus IBT-152 und IBT-131."
+  },
+  "IBR-168-OM-WARN": {
+    "c": "vat",
+    "t": "Warnung: BTOM-016 weicht ab, liegt aber in +/- 0.001 OMR Toleranz.",
+    "h": "Prüfen Sie, ob die Rundung von IBT-131*IBT-152/100 beabsichtigt ist."
+  },
+  "IBR-169-OM": {
+    "c": "math",
+    "t": "Währung von BTOM-020 (Gewinnmarge) muss 'OMR' sein.",
+    "h": "Setzen Sie das Währungsattribut von BTOM-020 im XML auf 'OMR'."
+  },
+  "IBR-171-A-OM": {
+    "c": "mandatory",
+    "t": "Daten in IBT-177, IBT-181 und IBT-009 müssen YYYY-MM-DD entsprechen.",
+    "h": "Formatieren Sie IBT-177, IBT-181 und IBT-009 als YYYY-MM-DD."
+  },
+  "IBR-171-OM": {
+    "c": "mandatory",
+    "t": "Rechnungsdatum (IBT-002) darf nicht in der Zukunft liegen (UTC+04:00).",
+    "h": "Setzen Sie IBT-002 im XML auf heute oder früher (Asia/Muscat, UTC+04:00)."
+  },
+  "IBR-172-OM": {
+    "c": "code",
+    "t": "Bei Währung IBT-005 \"OMR\" darf BTOM-003 nicht vorhanden sein.",
+    "h": "Entfernen Sie den Wechselkurs BTOM-003 aus dem XML, wenn IBT-005 \"OMR\" ist."
+  },
+  "IBR-173-OM": {
+    "c": "mandatory",
+    "t": "Bei IBT-049 '997770000099' muss BTOM-004 eine gültige UUID v5 sein.",
+    "h": "Fügen Sie für IBT-049='997770000099' eine gültige UUID v5 in BTOM-004 im XML hinzu."
+  },
+  "IBR-174-OM": {
+    "c": "code",
+    "t": "Bei BTOM-019 = 'G' sollte der HS-Code (IBT-158) angegeben werden.",
+    "h": "Ergänzen Sie bei Waren (BTOM-019='G') den Oman-HS-Code in IBT-158."
+  },
+  "IBR-175-OM": {
+    "c": "mandatory",
+    "t": "Bei Gewinnmargenrechnung sind IBT-025 und BTOM-031 Pflicht.",
+    "h": "Ergänzen Sie für BTOM-001='00000000010000000000' IBT-025 und BTOM-031 im XML."
+  },
+  "IBR-176-OM": {
+    "c": "math",
+    "t": "BTOM-001 darf nicht zugleich Anzahlung und Sammel-/Differenzrechnung sein.",
+    "h": "Entfernen Sie das widersprüchliche Flag in BTOM-001."
+  },
+  "IBR-177-OM": {
+    "c": "code",
+    "t": "Bei IBT-003=261/389 ist ein gültiger Gutschrifts-/RCM-Wert in BTOM-001 nötig.",
+    "h": "Setzen Sie BTOM-001 auf 0010-Code, RCM-, Margen- oder Importcode."
+  },
+  "IBR-DEC-03-OM": {
+    "c": "math",
+    "t": "Beträge dürfen max. 3, der Wechselkurs (IBR-005-OM) max. 7 Dezimalen haben.",
+    "h": "Runden Sie Beträge/BTOM-020 auf 3 und den Kurs auf 7 Dezimalstellen."
+  },
+  "KSEF-FORMAT": {
+    "c": "profile",
+    "t": "Ungültiges Format: Dies scheint keine gültige KSeF FA(3) (Faktura) XML-Datei zu sein.",
+    "h": "Stellen Sie sicher, dass das Stammelement <Faktura> ist und den offiziellen FA(3)-Namespace des Finanzministeriums (crd.gov.pl/wzor/) verwendet."
+  },
+  "KSEF-XSD-ENUM": {
+    "c": "code",
+    "t": "Wert '{value}' in <{tag}> ist in der zulässigen KSeF FA(3)-Aufzählung nicht enthalten.",
+    "h": "Verwenden Sie einen offiziellen Wert aus KSeF FA(3) ElementarneTypyDanych / StrukturyDanych (z. B. KodWaluty, P_12 USt.-Satz, RodzajFaktury)."
+  },
+  "KSEF-XSD-MISSING": {
+    "c": "mandatory",
+    "t": "Pflicht-Unterelement(e) {expected} innerhalb von <{tag}> fehlen in KSeF FA(3).",
+    "h": "Fügen Sie die erforderlichen Unterelemente in <{tag}> ein (z. B. Naglowek, Podmiot1, Podmiot2, Fa, P_1, P_2, P_15)."
+  },
+  "KSEF-XSD-PATTERN": {
+    "c": "format",
+    "t": "Wert '{value}' in <{tag}> verletzt das KSeF FA(3) XSD-Muster oder den Datentyp.",
+    "h": "Prüfen Sie für <{tag}> die Regeln für polnische NIP (10 Ziffern), Datum (YYYY-MM-DD), Währung (ISO 4217) oder Dezimalstellen."
+  },
+  "KSEF-XSD-UNEXPECTED": {
+    "c": "schema",
+    "t": "Element <{tag}> wird an dieser Position im KSeF FA(3)-Schema nicht erwartet. Erwartet: {expected}.",
+    "h": "Ordnen Sie <{tag}> neu an oder entfernen Sie es, um die strikte XSD-Reihenfolge in KSeF FA(3) schemat.xsd einzuhalten."
+  },
+  "PEPPOL-EN16931-R003-SG": {
+    "c": "mandatory",
+    "t": "Käuferreferenz oder Bestellreferenz muss angegeben sein.",
+    "h": "Geben Sie BuyerReference oder OrderReference in der Rechnung an."
+  },
+  "PEPPOL-EN16931-R004-SG": {
+    "c": "mandatory",
+    "t": "Kennung muss mit 'urn:peppol:pint:billing-1@sg-1' beginnen.",
+    "h": "CustomizationID mit 'urn:peppol:pint:billing-1@sg-1' beginnen lassen."
+  },
+  "PEPPOL-EN16931-R007-SG": {
+    "c": "mandatory",
+    "t": "Geschäftsprozess muss 'urn:peppol:bis:billing' lauten.",
+    "h": "Setzen Sie ProfileID exakt auf 'urn:peppol:bis:billing'."
+  },
+  "PEPPOL-EN16931-R040-SG": {
+    "c": "math",
+    "t": "Betrag muss Basisbetrag * Prozentsatz / 100 entsprechen.",
+    "h": "Berechnen Sie Amount als BaseAmount * MultiplierFactorNumeric / 100."
+  },
+  "PEPPOL-EN16931-R041-SG": {
+    "c": "math",
+    "t": "Bei Abschlag/Zuschlag in Prozent muss der Basisbetrag angegeben sein.",
+    "h": "Geben Sie BaseAmount an, sobald MultiplierFactorNumeric vorliegt."
+  },
+  "PEPPOL-EN16931-R042-SG": {
+    "c": "math",
+    "t": "Bei Basisbetrag für Abschlag/Zuschlag muss Prozent angegeben sein.",
+    "h": "Geben Sie MultiplierFactorNumeric an, sobald BaseAmount vorliegt."
+  },
+  "PEPPOL-EN16931-R046-SG": {
+    "c": "math",
+    "t": "Nettopreis muss Bruttopreis minus Rabatt entsprechen.",
+    "h": "Setzen Sie PriceAmount auf Bruttopreis minus Rabattbetrag."
+  },
+  "PEPPOL-EN16931-R053-SG": {
+    "c": "vat",
+    "t": "Es darf nur ein TaxTotal mit Untersteuern vorhanden sein.",
+    "h": "Behalten Sie genau ein TaxTotal-Element mit TaxSubtotal."
+  },
+  "PEPPOL-EN16931-R054-SG": {
+    "c": "vat",
+    "t": "Mit Steuerwährung ist genau ein TaxTotal ohne Untersteuern nötig.",
+    "h": "Bei TaxCurrencyCode genau ein TaxTotal ohne TaxSubtotal angeben."
+  },
+  "PEPPOL-EN16931-R061-SG": {
+    "c": "mandatory",
+    "t": "Für Lastschrift muss eine Mandatsreferenz angegeben sein.",
+    "h": "Tragen Sie die Mandatsreferenz in PaymentMandate/ID ein."
+  },
+  "PEPPOL-EN16931-R120-SG": {
+    "c": "math",
+    "t": "Der Nettobetrag der Rechnungszeile entspricht nicht der Formel.",
+    "h": "Prüfen Sie: Menge*(Nettopreis/Basismenge)+Zuschläge-Nachlässe im XML."
+  },
+  "SPAIN-ROOT-01": {
+    "c": "schema",
+    "t": "Nicht unterstütztes XML-Stammelement. Laden Sie Facturae 3.2.2, Veri*Factu SIF oder EN 16931 UBL/CII XML hoch.",
+    "h": "Stellen Sie sicher, dass das Stammelement einem Facturae 3.2.2-, AEAT Veri*Factu SIF- oder EN 16931 UBL/CII-XML entspricht."
+  },
+  "UBL-SR-13-GST-SG": {
+    "c": "vat",
+    "t": "Steuerregistrierung des Verkäufers darf nur einmal vorkommen.",
+    "h": "Entfernen Sie doppelte Steuerregistrierungs-Elemente beim Verkäufer."
+  },
+  "UBL-SR-18-SG": {
+    "c": "vat",
+    "t": "GST-Kennung des Käufers darf maximal einmal vorkommen.",
+    "h": "Entfernen Sie doppelte GST-Kennungen beim Käufer."
+  },
+  "UBL-SR-23-GST-SG": {
+    "c": "vat",
+    "t": "GST-ID des Steuervertreters darf maximal einmal vorkommen.",
+    "h": "Entfernen Sie doppelte GST-Kennungen beim Steuervertreter."
+  },
+  "UBL-SR-32-SG": {
+    "c": "vat",
+    "t": "GST-Befreiungsgrund-Text darf maximal einmal vorkommen.",
+    "h": "Entfernen Sie doppelte GST-Befreiungstexte aus dem XML."
+  },
+  "UBL-SR-38-GST-SG": {
+    "c": "vat",
+    "t": "GST-Befreiungsgrund der Position darf nur einmal vorkommen.",
+    "h": "Entfernen Sie doppelte GST-Befreiungstexte in der Rechnungsposition."
+  },
+  "UBL-SR-43-GST-SG": {
+    "c": "vat",
+    "t": "AdditionalDocumentReference/DocumentTypeCode erlaubt nur zulässige Codes.",
+    "h": "Verwenden Sie nur 130, 50, sgdtotal-incl-gst oder sgdtotal-excl-gst."
+  },
+  "aligned-ibr-001-aunz": {
+    "c": "mandatory",
+    "t": "Ist Verkäuferland (ibt-040) Australien, ist die Verkäufer-ABN (ibt-030) Pflicht.",
+    "h": "Tragen Sie die ABN des Verkäufers in ibt-030 ein, wenn ibt-040 Australien ist."
+  },
+  "aligned-ibr-002-aunz": {
+    "c": "mandatory",
+    "t": "Ist Verkäuferland (ibt-040) Neuseeland, ist die Verkäufer-NZBN (ibt-030) Pflicht.",
+    "h": "Tragen Sie die NZBN des Verkäufers in ibt-030 ein, wenn ibt-040 Neuseeland ist."
+  },
+  "aligned-ibr-004-aunz": {
+    "c": "mandatory",
+    "t": "Ist Käuferland (ibt-055) Australien, ist die Käufer-ABN (ibt-047) Pflicht.",
+    "h": "Tragen Sie die ABN des Käufers in ibt-047 ein, wenn ibt-055 Australien ist."
+  },
+  "aligned-ibr-005-aunz": {
+    "c": "mandatory",
+    "t": "Ist Käuferland (ibt-055) Neuseeland, ist die Käufer-NZBN (ibt-047) Pflicht.",
+    "h": "Tragen Sie die NZBN des Käufers in ibt-047 ein, wenn ibt-055 Neuseeland ist."
+  },
+  "aligned-ibr-006-aunz": {
+    "c": "vat",
+    "t": "Steuervertreter des Verkäufers (ibg-11) benötigt eine Steuer-ID (ibt-063).",
+    "h": "Fügen Sie die Steuer-ID ibt-063 in ibg-11 hinzu."
+  },
+  "aligned-ibr-jp-01": {
+    "c": "vat",
+    "t": "Ab 01.10.2023 (ibg-14/ibg-26): Verkäufer-Steuer-ID muss T + 13 Ziffern sein.",
+    "h": "Nutzen Sie ab 01.10.2023 eine 14-stellige ID mit T für den Verkäufer."
+  },
+  "aligned-ibr-jp-03": {
+    "c": "vat",
+    "t": "Steuerschema muss VAT aus der Codeliste UNECE 5153 verwenden.",
+    "h": "Setzen Sie den Steuerschema-Code auf VAT gemäß UNECE 5153."
+  },
+  "aligned-ibr-jp-04": {
+    "c": "vat",
+    "t": "[aligned-ibr-jp-04] Rechnung muss die Verkäufer-Steuer-ID (ibt-031) enthalten.",
+    "h": "Ergänzen Sie die Steuer-ID des Verkäufers im Feld ibt-031."
+  },
+  "aligned-ibr-jp-05": {
+    "c": "vat",
+    "t": "[aligned-ibr-jp-05] Steuerbuchungswährung (ibt-006) muss JPY sein, falls angegeben.",
+    "h": "Setzen Sie ibt-006 gemäß ISO 4217 alpha-3 auf JPY oder entfernen Sie das Feld."
+  },
+  "aligned-ibr-jp-06": {
+    "c": "vat",
+    "t": "[aligned-ibr-jp-06] Steuerbetrag in JPY (ibt-117) und ibt-190 dürfen keine Dezimalen haben.",
+    "h": "Geben Sie ibt-117 (mit JPY) und ibt-190 als ganze Zahlen ohne Nachkommastellen an."
+  },
+  "aligned-ibrp-001-aunz": {
+    "c": "mandatory",
+    "t": "ibt-024 muss mit 'urn:peppol:pint:billing-1@aunz-1' beginnen.",
+    "h": "Setzen Sie ibt-024 mit dem Präfix 'urn:peppol:pint:billing-1@aunz-1'."
+  },
+  "aligned-ibrp-001-jp": {
+    "c": "mandatory",
+    "t": "[aligned-ibrp-001-jp] Spezifikationskennung muss mit gültigem JP-URN-Präfix beginnen.",
+    "h": "Starten Sie den Wert mit 'urn:fdc:peppol:jp:billing:3.0' oder 'urn:peppol:pint:billing-1@jp-1'."
+  },
+  "aligned-ibrp-001-my": {
+    "c": "mandatory",
+    "t": "Kennung (ibt-024) muss mit urn:peppol:pint:billing-1@my-1 beginnen",
+    "h": "Setzen Sie ibt-024 mit dem Präfix urn:peppol:pint:billing-1@my-1 im XML."
+  },
+  "aligned-ibrp-002": {
+    "c": "mandatory",
+    "t": "Geschäftsprozess (ibt-023) muss im Format 'urn:peppol:bis:billing' sein.",
+    "h": "Setzen Sie ibt-023 im XML exakt auf 'urn:peppol:bis:billing'."
+  },
+  "aligned-ibrp-002-jp": {
+    "c": "mandatory",
+    "t": "[aligned-ibrp-002-jp] Geschäftsprozess muss im gültigen Peppol-Format vorliegen.",
+    "h": "Setzen Sie 'urn:fdc:peppol.eu:2017:poacc:billing:01:1.0' oder 'urn:peppol:bis:billing'."
+  },
+  "aligned-ibrp-003": {
+    "c": "mandatory",
+    "t": "Käuferreferenz (ibt-010) oder Bestellreferenz (ibt-013) ist Pflicht.",
+    "h": "Fügen Sie im XML mindestens ibt-010 oder ibt-013 hinzu."
+  },
+  "aligned-ibrp-005": {
+    "c": "math",
+    "t": "Beträge dürfen die Nachkommastellen nach ISO 4217 nicht überschreiten",
+    "h": "Runden Sie alle Beträge auf die in ISO 4217 festgelegten Dezimalstellen der Währung."
+  },
+  "aligned-ibrp-006": {
+    "c": "vat",
+    "t": "Steuerzeitpunkt (ibt-007) und Code (ibt-008) schließen sich aus.",
+    "h": "Entfernen Sie im XML entweder ibt-007 oder ibt-008."
+  },
+  "aligned-ibrp-008": {
+    "c": "mandatory",
+    "t": "Rechnungsbedingungen (ibg-033) dürfen höchstens einmal vorkommen.",
+    "h": "Entfernen Sie doppelte ibg-033-Gruppen im XML."
+  },
+  "aligned-ibrp-009": {
+    "c": "vat",
+    "t": "[aligned-ibrp-009] Verkäufer-Steuer-ID (ibt-031) darf höchstens einmal vorkommen.",
+    "h": "Entfernen Sie doppelte ibt-031-Elemente, sodass höchstens eines vorhanden ist."
+  },
+  "aligned-ibrp-010": {
+    "c": "vat",
+    "t": "[aligned-ibrp-010] Steuer-ID des Steuervertreters (ibt-063) darf max. einmal vorkommen.",
+    "h": "Entfernen Sie doppelte ibt-063-Einträge im Steuervertreter-Block (ibg-11)."
+  },
+  "aligned-ibrp-014": {
+    "c": "mandatory",
+    "t": "[aligned-ibrp-014] Verwendungszweck (ibt-083) darf höchstens einmal vorkommen.",
+    "h": "Entfernen oder bündeln Sie doppelte ibt-083-Elemente zu einem Eintrag."
+  },
+  "aligned-ibrp-016": {
+    "c": "mandatory",
+    "t": "Bei Überweisung (ibg-17) muss eine Kontokennung (ibt-084) vorliegen.",
+    "h": "Wenn ibg-17 angegeben ist, die Zahlungskontokennung ibt-084 im XML ergänzen."
+  },
+  "aligned-ibrp-017": {
+    "c": "mandatory",
+    "t": "Bei Kartenzahlung (ibg-18) sind die letzten 4-6 Ziffern (ibt-87) nötig.",
+    "h": "Tragen Sie die letzten 4-6 Ziffern der Karte (ibt-87) in ibg-18 ein."
+  },
+  "aligned-ibrp-018": {
+    "c": "code",
+    "t": "Bei SEPA-, Lokal- oder Auslandsüberweisung (ibt-081) ist ibt-084 Pflicht.",
+    "h": "Für SEPA- oder andere Überweisungscodes in ibt-081 die Kontokennung ibt-084 im XML angeben."
+  },
+  "aligned-ibrp-019": {
+    "c": "mandatory",
+    "t": "Für Lastschrift ist die Mandatsreferenz (ibt-089) erforderlich.",
+    "h": "Geben Sie bei Lastschrift eine Mandatsreferenz in ibt-089 an."
+  },
+  "aligned-ibrp-021": {
+    "c": "vat",
+    "t": "Genau eine Steuersumme (ibg-38) mit Aufschlüsselung (ibg-23) nötig.",
+    "h": "Behalten Sie im XML nur eine ibg-38-Gruppe mit ibg-23."
+  },
+  "aligned-ibrp-022": {
+    "c": "vat",
+    "t": "Bei Steuerwährung (ibt-006) ist genau ein ibg-37 ohne ibg-23 Pflicht.",
+    "h": "Fügen Sie bei ibt-006 genau ein ibg-37 ohne Untergruppen im XML hinzu."
+  },
+  "aligned-ibrp-032-aunz": {
+    "c": "vat",
+    "t": "Jeder Dokumentrabatt (ibg-20) benötigt einen Steuerkategoriecode (ibt-095).",
+    "h": "Fügen Sie jedem ibg-20 einen gültigen Steuerkategoriecode (ibt-095) hinzu."
+  },
+  "aligned-ibrp-032-jp": {
+    "c": "vat",
+    "t": "[aligned-ibrp-032-jp] Dokumentrabatt (ibg-20) braucht Steuercode (ibt-095) und Satz (ibt-096).",
+    "h": "Fügen Sie jedem ibg-20 außer steuerfreien Bereichen ibt-095 und ibt-096 hinzu."
+  },
+  "aligned-ibrp-037-aunz": {
+    "c": "vat",
+    "t": "Jeder Dokumentzuschlag (ibg-21) benötigt einen Steuerkategoriecode (ibt-102).",
+    "h": "Fügen Sie jedem ibg-21 einen gültigen Steuerkategoriecode (ibt-102) hinzu."
+  },
+  "aligned-ibrp-037-jp": {
+    "c": "vat",
+    "t": "[aligned-ibrp-037-jp] Dokumentzuschlag (ibg-21) braucht Steuercode (ibt-102) und Satz (ibt-103).",
+    "h": "Fügen Sie jedem ibg-21 außer außerhalb des Steuerbereichs ibt-102 und ibt-103 hinzu."
+  },
+  "aligned-ibrp-047-aunz": {
+    "c": "vat",
+    "t": "Jede Steueraufschlüsselung (ibg-23) benötigt einen Steuercode (ibt-118)",
+    "h": "Fügen Sie in jeder Gruppe ibg-23 einen gültigen Steuercode ibt-118 im XML hinzu."
+  },
+  "aligned-ibrp-048-aunz": {
+    "c": "vat",
+    "t": "Jedes ibg-23 benötigt einen Steuersatz (ibt-119), außer nicht steuerbar",
+    "h": "Ergänzen Sie ibt-119 in jeder ibg-23-Gruppe, sofern die Rechnung steuerbar ist."
+  },
+  "aligned-ibrp-049": {
+    "c": "code",
+    "t": "Zahlungsanweisung (ibg-16) muss Zahlungsartcode (ibt-81) angeben.",
+    "h": "Ergänzen Sie den Zahlungsartcode ibt-81 im Block ibg-16."
+  },
+  "aligned-ibrp-050-aunz": {
+    "c": "vat",
+    "t": "Jede Rechnungszeile (ibg-25) benötigt einen Steuerkategoriecode (ibt-151).",
+    "h": "Ordnen Sie jeder ibg-25-Zeile einen Steuerkategoriecode (ibt-151) zu."
+  },
+  "aligned-ibrp-050-jp": {
+    "c": "vat",
+    "t": "[aligned-ibrp-050-jp] Rechnungszeile (ibg-25) braucht Steuercode (ibt-151) und Satz (ibt-152).",
+    "h": "Geben Sie für jede Rechnungszeile (ibg-25) den Code ibt-151 und den Satz ibt-152 an."
+  },
+  "aligned-ibrp-051-aunz": {
+    "c": "vat",
+    "t": "Steuerbetrag (ibt-117) muss Basis (ibt-116) x Satz (ibt-119)/100 entsprechen.",
+    "h": "ibt-117 als ibt-116 x (ibt-119 / 100) auf zwei Dezimalstellen gerundet im XML setzen."
+  },
+  "aligned-ibrp-051-jp": {
+    "c": "vat",
+    "t": "[aligned-ibrp-051-jp] Steuerbetrag (ibt-117) liegt außerhalb der Rundungsgrenzen.",
+    "h": "Runden Sie ibt-117 = ibt-116 x (ibt-119 / 100) auf eine Ganzzahl zwischen Unter- und Obergrenze."
+  },
+  "aligned-ibrp-052": {
+    "c": "mandatory",
+    "t": "[aligned-ibrp-052] Rechnungszeitraum (ibg-14) oder Zeilenzeitraum (ibg-26) fehlt.",
+    "h": "Geben Sie entweder ibg-14 auf Kopfebene oder ibg-26 auf Zeilenebene an."
+  },
+  "aligned-ibrp-053": {
+    "c": "math",
+    "t": "ibt-131 muss ibt-129 * (ibt-146 / ibt-149) + Summe ibt-141 - Summe ibt-136 sein.",
+    "h": "ibt-131 auf ibt-129*(ibt-146/ibt-149)+Σibt-141-Σibt-136 korrigieren."
+  },
+  "aligned-ibrp-053-jp": {
+    "c": "vat",
+    "t": "[aligned-ibrp-053-jp] Nur ein Gesamtsteuerbetrag in Belegwährung (ibt-110) erlaubt.",
+    "h": "Entfernen Sie doppelte ibt-110-Einträge, sodass nur einer vorhanden ist."
+  },
+  "aligned-ibrp-054": {
+    "c": "math",
+    "t": "Rabatt (ibt-092, ibt-136) = Basis (ibt-093, ibt-137) * Satz (ibt-194, ibt-138) / 100.",
+    "h": "ibt-092/ibt-136 auf Basis (ibt-093/ibt-137) * Prozent (ibt-194/ibt-138) / 100 korrigieren."
+  },
+  "aligned-ibrp-055": {
+    "c": "math",
+    "t": "Zuschlag (ibt-099, ibt-141) = Basis (ibt-100, ibt-142) * Satz (ibt-101, ibt-143) / 100.",
+    "h": "ibt-099/ibt-141 auf Basis (ibt-100/ibt-142) * Prozent (ibt-101/ibt-143) / 100 korrigieren."
+  },
+  "aligned-ibrp-059": {
+    "c": "vat",
+    "t": "Rechnungszeilen (ibg-25) müssen genau eine Steuerkategorie (ibt-151) haben.",
+    "h": "Stellen Sie sicher, dass jedes ibg-25 genau ein ibt-151-Element enthält."
+  },
+  "aligned-ibrp-060": {
+    "c": "mandatory",
+    "t": "Zeilen-Dokumentreferenz nur für Rechnungsobjekt (ibg-36) zulässig.",
+    "h": "Dokumentreferenz nur in ibg-36 angeben und aus anderen Elementen entfernen."
+  },
+  "aligned-ibrp-061": {
+    "c": "math",
+    "t": "Bei positivem Zahlbetrag (ibt-115) sind ibt-009 oder ibt-020 Pflicht.",
+    "h": "Bei ibt-115 > 0 Fälligkeitsdatum (ibt-009) oder Zahlungsbedingungen (ibt-020) im XML setzen."
+  },
+  "aligned-ibrp-065": {
+    "c": "mandatory",
+    "t": "Zahlungsreferenz (ibt-083) darf höchstens einmal vorkommen.",
+    "h": "Doppelte ibt-083-Elemente im XML entfernen, sodass höchstens eines vorhanden ist."
+  },
+  "aligned-ibrp-cl-01-aunz": {
+    "c": "vat",
+    "t": "Kategorien ibt-095, ibt-102, ibt-118, ibt-192, ibt-151 müssen UNCL5305 nutzen.",
+    "h": "Gültige UNCL5305-Codes in ibt-095, ibt-102, ibt-118, ibt-192 und ibt-151 eintragen."
+  },
+  "aligned-ibrp-cl-01-jp": {
+    "c": "vat",
+    "t": "Japanische Steuerkategorien müssen nach UNCL5305 codiert sein.",
+    "h": "Verwenden Sie für alle Steuerkategorien Codes aus UNCL5305."
+  },
+  "aligned-ibrp-cl-01-my": {
+    "c": "vat",
+    "t": "Malaysische Steuerkategorien müssen mit malaysischen Codes codiert sein.",
+    "h": "Ersetzen Sie die Steuerkategoriecodes durch gültige Codes der malaysischen Liste."
+  },
+  "aligned-ibrp-cl-02": {
+    "c": "vat",
+    "t": "Steuerzeitpunkt-Datumscode (ibt-008) muss UNTDID 2005 entsprechen.",
+    "h": "Ersetzen Sie ibt-008 durch einen zulässigen UNTDID 2005-Code."
+  },
+  "aligned-ibrp-cl-02-jp": {
+    "c": "code",
+    "t": "Der Dokumenttypcode (ibt-003) muss 380 lauten.",
+    "h": "Setzen Sie den Dokumenttypcode ibt-003 auf den Wert 380."
+  },
+  "aligned-ibrp-cl-04": {
+    "c": "code",
+    "t": "Der MIME-Code (ibt-125-1) muss der zulässigen IANA-Teilmenge entsprechen.",
+    "h": "Setzen Sie ibt-125-1 auf einen gültigen MIME-Typ der IANA-Liste."
+  },
+  "aligned-ibrp-e-01-aunz": {
+    "c": "vat",
+    "t": "Steuerbefreit (ibt-151/095/102) erfordert genau ein ibg-23 (ibt-118).",
+    "h": "Fügen Sie im XML genau ein ibg-23 mit steuerbefreitem ibt-118 hinzu."
+  },
+  "aligned-ibrp-e-05-aunz": {
+    "c": "vat",
+    "t": "In ibg-25 mit ibt-151 \"Exempt from tax\" muss ibt-152 gleich 0 sein.",
+    "h": "Setzen Sie ibt-152 in ibg-25 auf 0, wenn ibt-151 \"Exempt from tax\" ist."
+  },
+  "aligned-ibrp-e-06-aunz": {
+    "c": "vat",
+    "t": "In ibg-20 mit ibt-095 \"Exempt from tax\" muss ibt-096 gleich 0 sein.",
+    "h": "Setzen Sie ibt-096 in ibg-20 auf 0, wenn ibt-095 \"Exempt from tax\" ist."
+  },
+  "aligned-ibrp-e-07-aunz": {
+    "c": "vat",
+    "t": "In ibg-21 mit ibt-102 \"Exempt from tax\" muss ibt-103 gleich 0 sein.",
+    "h": "Setzen Sie ibt-103 in ibg-21 auf 0, wenn ibt-102 \"Exempt from tax\" ist."
+  },
+  "aligned-ibrp-e-08-aunz": {
+    "c": "vat",
+    "t": "Steuerbefreites ibt-116 in ibg-23 stimmt nicht mit der Nettosumme überein.",
+    "h": "Setzen Sie ibt-116 in ibg-23 auf Summe(ibt-131) - Summe(ibt-092) + Summe(ibt-099)."
+  },
+  "aligned-ibrp-e-09-aunz": {
+    "c": "vat",
+    "t": "Steuerbetrag ibt-117 muss bei Steuerbefreiung in ibg-23 gleich 0 sein.",
+    "h": "Setzen Sie ibt-117 in ibg-23 auf 0, wenn ibt-118 steuerbefreit ist."
+  },
+  "aligned-ibrp-g-01": {
+    "c": "vat",
+    "t": "[aligned-ibrp-g-01] Bei \"Export\"-Steuercode fehlt eindeutiger ibt-118=\"Export\" in ibg-23.",
+    "h": "Fügen Sie in ibg-23 genau einen Eintrag mit ibt-118=\"Export\" hinzu."
+  },
+  "aligned-ibrp-g-01-aunz": {
+    "c": "vat",
+    "t": "Export (ibt-151/095/102) erfordert genau ein ibg-23 mit Export ibt-118.",
+    "h": "Fügen Sie im XML genau ein ibg-23 mit ibt-118 gleich Export hinzu."
+  },
+  "aligned-ibrp-g-05": {
+    "c": "vat",
+    "t": "In Zeile (ibg-25): bei ibt-151 'Export' muss ibt-152 gleich 0 sein.",
+    "h": "Setzen Sie ibt-152 in ibg-25 auf 0, wenn ibt-151 'Export' ist."
+  },
+  "aligned-ibrp-g-05-aunz": {
+    "c": "vat",
+    "t": "Steuersatz ibt-152 muss bei Export in ibg-25 gleich 0 sein.",
+    "h": "Setzen Sie ibt-152 in ibg-25 auf 0, wenn ibt-151 Export ist."
+  },
+  "aligned-ibrp-g-06": {
+    "c": "vat",
+    "t": "Nachlass (ibg-20): bei ibt-95 'Export' muss ibt-96 gleich 0 sein.",
+    "h": "Setzen Sie ibt-96 in ibg-20 auf 0, wenn ibt-95 'Export' ist."
+  },
+  "aligned-ibrp-g-06-aunz": {
+    "c": "vat",
+    "t": "Steuersatz ibt-096 muss bei Export-Rabatt in ibg-20 gleich 0 sein.",
+    "h": "Setzen Sie ibt-096 in ibg-20 auf 0, wenn ibt-095 Export ist."
+  },
+  "aligned-ibrp-g-07": {
+    "c": "vat",
+    "t": "Zuschlag (ibg-21): bei ibt-102 'Export' muss ibt-103 gleich 0 sein.",
+    "h": "Setzen Sie ibt-103 in ibg-21 auf 0, wenn ibt-102 'Export' ist."
+  },
+  "aligned-ibrp-g-07-aunz": {
+    "c": "vat",
+    "t": "Steuersatz ibt-103 muss bei Export-Zuschlag in ibg-21 gleich 0 sein.",
+    "h": "Setzen Sie ibt-103 in ibg-21 auf 0, wenn ibt-102 Export ist."
+  },
+  "aligned-ibrp-g-08-aunz": {
+    "c": "vat",
+    "t": "Export-Betrag ibt-116 in ibg-23 stimmt nicht mit der Nettosumme überein.",
+    "h": "Setzen Sie ibt-116 in ibg-23 auf Summe(ibt-131) - Summe(ibt-092) + Summe(ibt-099)."
+  },
+  "aligned-ibrp-g-09": {
+    "c": "vat",
+    "t": "Steueraufschlüsselung (ibg-23): bei ibt-118 'Export' muss ibt-117 0 sein.",
+    "h": "Setzen Sie den Steuerbetrag ibt-117 in ibg-23 bei 'Export' auf 0."
+  },
+  "aligned-ibrp-g-09-aunz": {
+    "c": "vat",
+    "t": "Steuerbetrag ibt-117 muss bei Export in ibg-23 gleich 0 sein.",
+    "h": "Setzen Sie ibt-117 in ibg-23 auf 0, wenn ibt-118 Export ist."
+  },
+  "aligned-ibrp-hvg-08": {
+    "c": "vat",
+    "t": "HVG-Steuerbasis (ibt-116) muss Summe der Beträge mit gleichem Satz (ibt-119) entsprechen.",
+    "h": "In ibg-23 ibt-116 = ibt-131 + ibt-99 - ibt-92 setzen (HVG, ibt-152/103/96 = ibt-119)."
+  },
+  "aligned-ibrp-hvg-09": {
+    "c": "vat",
+    "t": "HVG-Steuerbetrag (ibt-117) muss ibt-116 multipliziert mit ibt-119 entsprechen.",
+    "h": "In ibg-23 bei ibt-118=\"HVG\" ibt-117 auf ibt-116 × ibt-119 korrigieren."
+  },
+  "aligned-ibrp-hvg-10": {
+    "c": "vat",
+    "t": "HVG-Steueraufschlüsselung (ibg-23) darf kein ibt-121 oder ibt-120 enthalten.",
+    "h": "Bei ibt-118=\"HVG\" in ibg-23 ibt-121 und ibt-120 aus der XML entfernen."
+  },
+  "aligned-ibrp-lvg-08": {
+    "c": "vat",
+    "t": "LVG-Steuerbasis (ibt-116) muss Summe der Beträge mit gleichem Satz (ibt-119) entsprechen.",
+    "h": "In ibg-23 ibt-116 = ibt-131 + ibt-99 - ibt-92 setzen (LVG, ibt-152/103/96 = ibt-119)."
+  },
+  "aligned-ibrp-lvg-09": {
+    "c": "vat",
+    "t": "LVG-Steuerbetrag (ibt-117) muss ibt-116 multipliziert mit ibt-119 entsprechen.",
+    "h": "In ibg-23 bei ibt-118=\"LVG\" ibt-117 auf ibt-116 × ibt-119 korrigieren."
+  },
+  "aligned-ibrp-lvg-10": {
+    "c": "vat",
+    "t": "LVG-Steueraufschlüsselung (ibg-23) darf kein ibt-121 oder ibt-120 enthalten.",
+    "h": "Bei ibt-118=\"LVG\" in ibg-23 ibt-121 und ibt-120 aus der XML entfernen."
+  },
+  "aligned-ibrp-o-01-aunz": {
+    "c": "vat",
+    "t": "Nicht steuerbar (ibt-151/095/102) erfordert ein ibg-23 (ibt-118).",
+    "h": "Fügen Sie im XML genau ein ibg-23 mit nicht steuerbarem ibt-118 hinzu."
+  },
+  "aligned-ibrp-o-05-aunz": {
+    "c": "vat",
+    "t": "Nicht steuerbare Zeile ibg-25 darf ibt-152 nicht enthalten.",
+    "h": "Entfernen Sie ibt-152 aus ibg-25, wenn ibt-151 nicht steuerbar ist."
+  },
+  "aligned-ibrp-o-06-aunz": {
+    "c": "vat",
+    "t": "Nicht steuerbarer Rabatt ibg-20 darf ibt-096 nicht enthalten.",
+    "h": "Entfernen Sie ibt-096 aus ibg-20, wenn ibt-095 nicht steuerbar ist."
+  },
+  "aligned-ibrp-o-07-aunz": {
+    "c": "vat",
+    "t": "Nicht steuerbarer Zuschlag ibg-21 darf ibt-103 nicht enthalten.",
+    "h": "Entfernen Sie ibt-103 aus ibg-21, wenn ibt-102 nicht steuerbar ist."
+  },
+  "aligned-ibrp-o-08-aunz": {
+    "c": "vat",
+    "t": "In ibg-23 muss ibt-116 gleich Summe(ibt-131)-ibt-092+ibt-099 (nicht steuerbar) sein.",
+    "h": "ibt-116 aus ibt-131, ibt-092 und ibt-099 für ibt-151/ibt-095/ibt-102 neu berechnen."
+  },
+  "aligned-ibrp-o-09-aunz": {
+    "c": "vat",
+    "t": "In ibg-23 muss ibt-117 gleich 0 sein, wenn ibt-118 nicht steuerbar ist.",
+    "h": "Setzen Sie ibt-117 in ibg-23 auf 0 für nicht steuerbare ibt-118-Kategorien."
+  },
+  "aligned-ibrp-o-11-aunz": {
+    "c": "vat",
+    "t": "Nicht steuerbares ibg-23 (ibt-118) erlaubt keine weiteren ibg-23.",
+    "h": "Löschen Sie andere ibg-23-Gruppen im XML oder korrigieren Sie ibt-118."
+  },
+  "aligned-ibrp-o-12-aunz": {
+    "c": "vat",
+    "t": "Bei 'nicht steuerbar' (ibg-23) müssen alle Zeilen (ibg-25) denselben Code haben",
+    "h": "Wenn ibt-118 in ibg-23 nicht steuerbar ist, setzen Sie ibt-151 in allen ibg-25 identisch."
+  },
+  "aligned-ibrp-o-13-aunz": {
+    "c": "vat",
+    "t": "Bei 'nicht steuerbar' (ibg-23) müssen Abschläge (ibg-20) denselben Code haben",
+    "h": "Wenn ibt-118 in ibg-23 nicht steuerbar ist, setzen Sie ibt-095 in allen ibg-20 identisch."
+  },
+  "aligned-ibrp-o-14-aunz": {
+    "c": "vat",
+    "t": "Bei 'nicht steuerbar' (ibg-23) müssen Zuschläge (ibg-21) denselben Code haben",
+    "h": "Wenn ibt-118 in ibg-23 nicht steuerbar ist, setzen Sie ibt-102 in allen ibg-21 identisch."
+  },
+  "aligned-ibrp-s-01-aunz": {
+    "c": "vat",
+    "t": "Bei Standardsatz muss ibg-23 mindestens einmal ibt-118 enthalten",
+    "h": "Hat ibg-25/ibg-20/ibg-21 Standardsatz (ibt-151/ibt-095/ibt-102), ibt-118 in ibg-23 ergänzen."
+  },
+  "aligned-ibrp-s-05-aunz": {
+    "c": "vat",
+    "t": "In Zeile ibg-25 muss bei ibt-151 \"Standard rated\" ibt-152 > 0 sein.",
+    "h": "Für ibg-25 mit ibt-151 \"Standard rated\" den Steuersatz ibt-152 im XML > 0 setzen."
+  },
+  "aligned-ibrp-s-06-aunz": {
+    "c": "vat",
+    "t": "Bei Abschlag ibg-20 muss für ibt-095 \"Standard rated\" ibt-096 > 0 sein.",
+    "h": "In ibg-20 mit ibt-095 \"Standard rated\" den Steuersatz ibt-096 im XML > 0 setzen."
+  },
+  "aligned-ibrp-s-07-aunz": {
+    "c": "vat",
+    "t": "Bei Zuschlag ibg-21 muss für ibt-102 \"Standard rated\" ibt-103 > 0 sein.",
+    "h": "In ibg-21 mit ibt-102 \"Standard rated\" den Steuersatz ibt-103 im XML > 0 setzen."
+  },
+  "aligned-ibrp-s-08-aunz": {
+    "c": "vat",
+    "t": "In ibg-23 muss ibt-116 (Standard rated) gleich Netto+Zuschlag-Abschlag sein.",
+    "h": "Je ibt-119 im XML ibt-116 = Σibt-131 + Σibt-099 - Σibt-092 für ibt-118 korrigieren."
+  },
+  "aligned-ibrp-s-09-aunz": {
+    "c": "vat",
+    "t": "In ibg-23 muss für ibt-118 \"Standard rated\" ibt-117 = ibt-116 x ibt-119 sein.",
+    "h": "In ibg-23 (ibt-118 \"Standard rated\") ibt-117 als ibt-116 x ibt-119 im XML berechnen."
+  },
+  "aligned-ibrp-s-10-aunz": {
+    "c": "vat",
+    "t": "Steueraufschlüsselung (ibg-23) mit ibt-118 \"Standard rate\" ohne ibt-120/ibt-121.",
+    "h": "Entfernen Sie ibt-120 und ibt-121 aus ibg-23 bei Kategorie ibt-118 \"Standard rate\"."
+  },
+  "aligned-ibrp-sa-08": {
+    "c": "vat",
+    "t": "SA-Bemessungsgrundlage (ibt-116) in ibg-23 muss Summe entsprechen",
+    "h": "Je ibt-119: ibt-116=Σibt-131+Σibt-99-Σibt-92 (SA: ibt-151,ibt-102,ibt-95; ibt-152,ibt-103,ibt-96)."
+  },
+  "aligned-ibrp-sa-09": {
+    "c": "vat",
+    "t": "SA-Steuerbetrag (ibt-117) muss ibt-116 * ibt-119 entsprechen",
+    "h": "Berechnen Sie ibt-117 in ibg-23 (ibt-118=\"SA\") als ibt-116 * ibt-119 neu."
+  },
+  "aligned-ibrp-sa-10": {
+    "c": "vat",
+    "t": "SA-Steueraufschlüsselung (ibg-23) ohne Befreiungsgrund",
+    "h": "Entfernen Sie ibt-121 und ibt-120 aus ibg-23 mit ibt-118=\"SA\"."
+  },
+  "aligned-ibrp-se-08": {
+    "c": "vat",
+    "t": "SE-Bemessungsgrundlage (ibt-116) in ibg-23 muss Summe entsprechen",
+    "h": "Je ibt-119: ibt-116=Σibt-131+Σibt-99-Σibt-92 (SE: ibt-151,ibt-102,ibt-95; ibt-152,ibt-103,ibt-96)."
+  },
+  "aligned-ibrp-se-09": {
+    "c": "vat",
+    "t": "SE-Steuerbetrag (ibt-117) muss ibt-116 * ibt-119 entsprechen",
+    "h": "Berechnen Sie ibt-117 in ibg-23 (ibt-118=\"SE\") als ibt-116 * ibt-119 neu."
+  },
+  "aligned-ibrp-se-10": {
+    "c": "vat",
+    "t": "SE-Steueraufschlüsselung (ibg-23) ohne Befreiungsgrund",
+    "h": "Entfernen Sie ibt-121 und ibt-120 aus ibg-23 mit ibt-118=\"SE\"."
+  },
+  "aligned-ibrp-sr-12-aunz": {
+    "c": "vat",
+    "t": "Steuer-ID des Verkäufers (ibt-031) darf höchstens einmal vorkommen",
+    "h": "Entfernen Sie doppelte ibt-031-Einträge im XML und behalten Sie nur einen Wert."
+  },
+  "aligned-ibrp-sr-13": {
+    "c": "vat",
+    "t": "[aligned-ibrp-sr-13] Verkäufer-Steuerregistrierung (ibt-032) darf max. einmal vorkommen.",
+    "h": "Entfernen Sie doppelte ibt-032-Elemente, sodass höchstens eines vorhanden ist."
+  },
+  "aligned-ibrp-sr-13-aunz": {
+    "c": "vat",
+    "t": "Steuerregistrierung des Verkäufers (ibt-032) darf höchstens einmal vorkommen",
+    "h": "Entfernen Sie doppelte ibt-032-Einträge im XML und behalten Sie nur einen Wert."
+  },
+  "aligned-ibrp-sr-43": {
+    "c": "code",
+    "t": "Schemakennung nur für ibt-018 (Dokumenttyp 130) zulässig.",
+    "h": "Schemakennung nur in ibt-018 mit Wert 130 setzen; aus anderen Referenzen entfernen."
+  },
+  "aligned-ibrp-ttx-08": {
+    "c": "vat",
+    "t": "Tourismussteuer (TTX/AAL) darf keinen Steuerprozentsatz enthalten.",
+    "h": "Entfernen Sie den Prozentsatz (ibt-119) aus der TTX/AAL-Steueraufschlüsselung."
+  },
+  "aligned-ibrp-ttx-09": {
+    "c": "vat",
+    "t": "TTX/AAL-Betrag muss Summe der Positions- und Beleg-TTX-Beträge entsprechen.",
+    "h": "TTX/AAL-Summe auf Positions-TTX plus TTX aus Zu-/Abschlägen auf Belegebene korrigieren."
+  },
+  "aligned-ibrp-z-01-aunz": {
+    "c": "vat",
+    "t": "Bei Nullsatz muss ibg-23 genau einmal ibt-118 enthalten",
+    "h": "Hat ibg-25/ibg-20/ibg-21 Nullsatz (ibt-151/ibt-095/ibt-102), genau ein ibt-118 in ibg-23."
+  },
+  "aligned-ibrp-z-05-aunz": {
+    "c": "vat",
+    "t": "In ibg-25 mit ibt-151 \"Zero rated\" muss der Steuersatz ibt-152 gleich 0 sein.",
+    "h": "Setzen Sie ibt-152 in ibg-25 auf 0, wenn ibt-151 \"Zero rated\" ist."
+  },
+  "aligned-ibrp-z-06-aunz": {
+    "c": "vat",
+    "t": "In ibg-20 mit ibt-095 \"Zero rated\" muss der Steuersatz ibt-096 gleich 0 sein.",
+    "h": "Setzen Sie ibt-096 in ibg-20 auf 0, wenn ibt-095 \"Zero rated\" ist."
+  },
+  "aligned-ibrp-z-07-aunz": {
+    "c": "vat",
+    "t": "In ibg-21 mit ibt-102 \"Zero rated\" muss der Steuersatz ibt-103 gleich 0 sein.",
+    "h": "Setzen Sie ibt-103 in ibg-21 auf 0, wenn ibt-102 \"Zero rated\" ist."
+  },
+  "aligned-ibrp-z-08-aunz": {
+    "c": "vat",
+    "t": "ibg-23 \"Zero rated\": ibt-116 entspricht nicht sum(ibt-131)-ibt-092+ibt-099.",
+    "h": "Setzen Sie ibt-116 gleich sum(ibt-131) - sum(ibt-092) + sum(ibt-099) (\"Zero rated\")."
+  },
+  "aligned-ibrp-z-09-aunz": {
+    "c": "vat",
+    "t": "In ibg-23 mit ibt-118 \"Zero rated\" muss Steuerbetrag ibt-117 gleich 0 sein.",
+    "h": "Setzen Sie ibt-117 in ibg-23 auf 0, wenn ibt-118 \"Zero rated\" ist."
+  },
+  "aligned-ibrp-z-10-aunz": {
+    "c": "vat",
+    "t": "ibg-23 mit ibt-118 \"Zero rated\" darf kein ibt-120 oder ibt-121 enthalten.",
+    "h": "Entfernen Sie ibt-120 und ibt-121 aus ibg-23 bei Kategorie ibt-118 \"Zero rated\"."
+  },
+  "ibr-02-my": {
+    "c": "mandatory",
+    "t": "Die BRN-Nummer des Lieferanten (ibt-030) ist Pflicht",
+    "h": "Fügen Sie ibt-030 mit der BRN-Nummer des Lieferanten hinzu."
+  },
+  "ibr-03-my": {
+    "c": "mandatory",
+    "t": "Die BRN-Nummer des Käufers (ibt-047) ist Pflicht",
+    "h": "Fügen Sie ibt-047 mit der BRN-Nummer des Käufers hinzu."
+  },
+  "ibr-04-my": {
+    "c": "mandatory",
+    "t": "Die TIN des Lieferanten (ibt-032) ist Pflicht",
+    "h": "Fügen Sie ibt-032 mit der TIN des Lieferanten im XML hinzu."
+  },
+  "ibr-cl-05-my": {
+    "c": "vat",
+    "t": "Ist ibt-006 vorhanden, muss es gemäß ISO 4217 als MYR codiert sein.",
+    "h": "Setzen Sie ibt-006 auf \"MYR\" gemäß ISO 4217, wenn das Element vorhanden ist."
   }
 }

@@ -5,7 +5,8 @@
     "de": "Regelpaket",
     "fr": "Jeu de règles",
     "pl": "Pakiet reguł",
-    "ar": "حزمة القواعد"
+    "ar": "حزمة القواعد",
+    "es": "Paquete de reglas"
   },
   "sample": {
     "en": "Sample",
@@ -13,7 +14,8 @@
     "de": "Beispiel",
     "fr": "Exemple",
     "pl": "Przykład",
-    "ar": "مثال"
+    "ar": "مثال",
+    "es": "Ejemplo"
   },
   "open": {
     "en": "Open file",
@@ -21,7 +23,8 @@
     "de": "Datei öffnen",
     "fr": "Ouvrir",
     "pl": "Otwórz",
-    "ar": "فتح ملف"
+    "ar": "فتح ملف",
+    "es": "Abrir archivo"
   },
   "export": {
     "en": "Export",
@@ -29,7 +32,8 @@
     "de": "Exportieren",
     "fr": "Exporter",
     "pl": "Eksportuj",
-    "ar": "تصدير"
+    "ar": "تصدير",
+    "es": "Exportar"
   },
   "privacy": {
     "en": "Local processing",
@@ -37,7 +41,8 @@
     "de": "Lokal verarbeitet",
     "fr": "Traitement local",
     "pl": "Lokalnie",
-    "ar": "معالجة محلية"
+    "ar": "معالجة محلية",
+    "es": "Procesamiento local"
   },
   "private": {
     "en": "Files stay in your browser.",
@@ -45,7 +50,8 @@
     "de": "Dateien bleiben im Browser.",
     "fr": "Vos fichiers restent dans votre navigateur.",
     "pl": "Pliki pozostają w przeglądarce.",
-    "ar": "تبقى الملفات في متصفحك."
+    "ar": "تبقى الملفات في متصفحك.",
+    "es": "Los archivos permanecen en su navegador."
   },
   "summary": {
     "en": "Invoice",
@@ -53,7 +59,8 @@
     "de": "Rechnung",
     "fr": "Facture",
     "pl": "Faktura",
-    "ar": "الفاتورة"
+    "ar": "الفاتورة",
+    "es": "Factura"
   },
   "developer": {
     "en": "Developer",
@@ -61,7 +68,8 @@
     "de": "Entwickler",
     "fr": "Développeur",
     "pl": "Programista",
-    "ar": "المطور"
+    "ar": "المطور",
+    "es": "Desarrollador"
   },
   "diagnostics": {
     "en": "Diagnostics",
@@ -69,7 +77,8 @@
     "de": "Befunde",
     "fr": "Anomalies",
     "pl": "Diagnostyka",
-    "ar": "التشخيص"
+    "ar": "التشخيص",
+    "es": "Diagnósticos"
   },
   "fields": {
     "en": "Invoice fields",
@@ -77,7 +86,8 @@
     "de": "Rechnungsfelder",
     "fr": "Champs",
     "pl": "Pola faktury",
-    "ar": "حقول الفاتورة"
+    "ar": "حقول الفاتورة",
+    "es": "Campos de factura"
   },
   "raw": {
     "en": "Raw JSON",
@@ -85,7 +95,8 @@
     "de": "JSON-Daten",
     "fr": "JSON brut",
     "pl": "Dane JSON",
-    "ar": "بيانات JSON"
+    "ar": "بيانات JSON",
+    "es": "JSON sin procesar"
   },
   "security": {
     "en": "Security / Envelope",
@@ -93,7 +104,8 @@
     "de": "Signatur / Hülle",
     "fr": "Signature / enveloppe",
     "pl": "Podpis / koperta",
-    "ar": "التوقيع والغلاف"
+    "ar": "التوقيع والغلاف",
+    "es": "Seguridad / Sobre"
   },
   "pdf": {
     "en": "PDF preview",
@@ -101,7 +113,8 @@
     "de": "PDF-Vorschau",
     "fr": "Aperçu PDF",
     "pl": "Podgląd PDF",
-    "ar": "معاينة PDF"
+    "ar": "معاينة PDF",
+    "es": "Vista previa PDF"
   },
   "back": {
     "en": "Back to diagnostics",
@@ -109,7 +122,8 @@
     "de": "Zurück zu Befunden",
     "fr": "Retour aux anomalies",
     "pl": "Wróć do diagnostyki",
-    "ar": "العودة إلى التشخيص"
+    "ar": "العودة إلى التشخيص",
+    "es": "Volver a diagnósticos"
   },
   "strict": {
     "en": "Strict",
@@ -117,7 +131,8 @@
     "de": "Streng",
     "fr": "Strict",
     "pl": "Ścisły",
-    "ar": "صارم"
+    "ar": "صارم",
+    "es": "Estricto"
   },
   "profile": {
     "en": "Profile policy",
@@ -125,7 +140,8 @@
     "de": "Profilregeln",
     "fr": "Politique du profil",
     "pl": "Zasady profilu",
-    "ar": "سياسة ملف التعريف"
+    "ar": "سياسة ملف التعريف",
+    "es": "Política de perfil"
   },
   "wrap": {
     "en": "Wrap",
@@ -133,7 +149,8 @@
     "de": "Umbruch",
     "fr": "Retour à la ligne",
     "pl": "Zawijaj",
-    "ar": "التفاف"
+    "ar": "التفاف",
+    "es": "Ajustar texto"
   },
   "modified": {
     "en": "Modified",
@@ -141,7 +158,8 @@
     "de": "Geändert",
     "fr": "Modifié",
     "pl": "Zmieniono",
-    "ar": "معدّل"
+    "ar": "معدّل",
+    "es": "Modificado"
   },
   "reset": {
     "en": "Restore original",
@@ -149,7 +167,8 @@
     "de": "Zurücksetzen",
     "fr": "Restaurer l’original",
     "pl": "Przywróć oryginał",
-    "ar": "استعادة الأصل"
+    "ar": "استعادة الأصل",
+    "es": "Restaurar original"
   },
   "download": {
     "en": "Download copy",
@@ -157,7 +176,8 @@
     "de": "Kopie laden",
     "fr": "Télécharger la copie",
     "pl": "Pobierz kopię",
-    "ar": "تنزيل نسخة"
+    "ar": "تنزيل نسخة",
+    "es": "Descargar copia"
   },
   "details": {
     "en": "Technical details",
@@ -165,7 +185,8 @@
     "de": "Technische Details",
     "fr": "Détails techniques",
     "pl": "Szczegóły techniczne",
-    "ar": "التفاصيل التقنية"
+    "ar": "التفاصيل التقنية",
+    "es": "Detalles técnicos"
   },
   "fix": {
     "en": "Fix to",
@@ -173,7 +194,8 @@
     "de": "Ändern auf",
     "fr": "Corriger à",
     "pl": "Zmień na",
-    "ar": "تصحيح إلى"
+    "ar": "تصحيح إلى",
+    "es": "Corregir a"
   },
   "line": {
     "en": "Line",
@@ -181,7 +203,8 @@
     "de": "Zeile",
     "fr": "Ligne",
     "pl": "Wiersz",
-    "ar": "السطر"
+    "ar": "السطر",
+    "es": "Línea"
   },
   "fatal": {
     "en": "Error",
@@ -189,7 +212,8 @@
     "de": "Fehler",
     "fr": "Erreur",
     "pl": "Błąd",
-    "ar": "خطأ"
+    "ar": "خطأ",
+    "es": "Error"
   },
   "warning": {
     "en": "Warning",
@@ -197,7 +221,8 @@
     "de": "Warnung",
     "fr": "Alerte",
     "pl": "Ostrzeżenie",
-    "ar": "تحذير"
+    "ar": "تحذير",
+    "es": "Advertencia"
   },
   "info": {
     "en": "Info",
@@ -205,7 +230,8 @@
     "de": "Info",
     "fr": "Info",
     "pl": "Informacja",
-    "ar": "معلومات"
+    "ar": "معلومات",
+    "es": "Información"
   },
   "contributor": {
     "en": "Contributor",
@@ -213,7 +239,8 @@
     "de": "Summand",
     "fr": "Contribution",
     "pl": "Składnik",
-    "ar": "مساهمة"
+    "ar": "مساهمة",
+    "es": "Contribuyente"
   },
   "expected": {
     "en": "Expected",
@@ -221,7 +248,8 @@
     "de": "Erwartet",
     "fr": "Attendu",
     "pl": "Oczekiwano",
-    "ar": "المتوقع"
+    "ar": "المتوقع",
+    "es": "Esperado"
   },
   "found": {
     "en": "Entered",
@@ -229,7 +257,8 @@
     "de": "Eingegeben",
     "fr": "Saisi",
     "pl": "Wpisano",
-    "ar": "المدخل"
+    "ar": "المدخل",
+    "es": "Introducido"
   },
   "diff": {
     "en": "Difference",
@@ -237,7 +266,8 @@
     "de": "Differenz",
     "fr": "Écart",
     "pl": "Różnica",
-    "ar": "الفرق"
+    "ar": "الفرق",
+    "es": "Diferencia"
   },
   "valid": {
     "en": "Checks passed",
@@ -245,7 +275,8 @@
     "de": "Prüfungen bestanden",
     "fr": "Contrôles réussis",
     "pl": "Kontrole zaliczone",
-    "ar": "نجحت الفحوصات"
+    "ar": "نجحت الفحوصات",
+    "es": "Comprobaciones correctas"
   },
   "invalid": {
     "en": "Check failed",
@@ -253,7 +284,8 @@
     "de": "Prüfung fehlgeschlagen",
     "fr": "Échec du contrôle",
     "pl": "Błąd kontroli",
-    "ar": "فشل الفحص"
+    "ar": "فشل الفحص",
+    "es": "Comprobación fallida"
   },
   "empty": {
     "en": "Open a file or paste a document.",
@@ -261,7 +293,8 @@
     "de": "Datei öffnen oder Text einfügen.",
     "fr": "Ouvrez ou collez un document.",
     "pl": "Otwórz lub wklej dokument.",
-    "ar": "افتح ملفًا أو الصق مستندًا."
+    "ar": "افتح ملفًا أو الصق مستندًا.",
+    "es": "Abra un archivo o pegue un documento."
   },
   "idle": {
     "en": "Ready",
@@ -269,7 +302,8 @@
     "de": "Bereit",
     "fr": "Prêt",
     "pl": "Gotowe",
-    "ar": "جاهز"
+    "ar": "جاهز",
+    "es": "Listo"
   },
   "validating": {
     "en": "Checking…",
@@ -277,7 +311,8 @@
     "de": "Prüfung…",
     "fr": "Vérification…",
     "pl": "Sprawdzanie…",
-    "ar": "جارٍ الفحص…"
+    "ar": "جارٍ الفحص…",
+    "es": "Comprobando"
   },
   "parse_error": {
     "en": "Syntax error",
@@ -285,7 +320,8 @@
     "de": "Syntaxfehler",
     "fr": "Erreur de syntaxe",
     "pl": "Błąd składni",
-    "ar": "خطأ في الصياغة"
+    "ar": "خطأ في الصياغة",
+    "es": "Error de sintaxis"
   },
   "load_error": {
     "en": "Could not open file",
@@ -293,7 +329,8 @@
     "de": "Dateifehler",
     "fr": "Ouverture impossible",
     "pl": "Błąd otwarcia",
-    "ar": "تعذر فتح الملف"
+    "ar": "تعذر فتح الملف",
+    "es": "No se pudo abrir el archivo"
   },
   "preview": {
     "en": "Syntax only · no matching rules",
@@ -301,7 +338,8 @@
     "de": "Nur Syntax · keine Regeln",
     "fr": "Syntaxe seule · sans règles",
     "pl": "Tylko składnia · brak reguł",
-    "ar": "الصياغة فقط · لا توجد قواعد مطابقة"
+    "ar": "الصياغة فقط · لا توجد قواعد مطابقة",
+    "es": "Solo sintaxis · sin reglas coincidentes"
   },
   "switch": {
     "en": "Switch to",
@@ -309,7 +347,8 @@
     "de": "Wechseln zu",
     "fr": "Utiliser",
     "pl": "Przełącz na",
-    "ar": "التبديل إلى"
+    "ar": "التبديل إلى",
+    "es": "Cambiar a"
   },
   "effective": {
     "en": "Effective from",
@@ -317,7 +356,8 @@
     "de": "Gültig ab",
     "fr": "Applicable dès",
     "pl": "Obowiązuje od",
-    "ar": "ساري من"
+    "ar": "ساري من",
+    "es": "Vigente desde"
   },
   "expired": {
     "en": "Outside validity period",
@@ -325,7 +365,8 @@
     "de": "Außerhalb des Gültigkeitszeitraums",
     "fr": "Hors période de validité",
     "pl": "Poza okresem ważności",
-    "ar": "خارج فترة الصلاحية"
+    "ar": "خارج فترة الصلاحية",
+    "es": "Fuera del periodo de validez"
   },
   "onlyErrors": {
     "en": "Errors only",
@@ -333,7 +374,8 @@
     "de": "Nur Fehler",
     "fr": "Erreurs seules",
     "pl": "Tylko błędy",
-    "ar": "الأخطاء فقط"
+    "ar": "الأخطاء فقط",
+    "es": "Solo errores"
   },
   "credit_note": {
     "en": "Credit note",
@@ -341,7 +383,8 @@
     "de": "Gutschrift",
     "fr": "Avoir",
     "pl": "Nota kredytowa",
-    "ar": "إشعار دائن"
+    "ar": "إشعار دائن",
+    "es": "Nota de abono"
   },
   "correction": {
     "en": "Correction",
@@ -349,7 +392,8 @@
     "de": "Korrektur",
     "fr": "Rectification",
     "pl": "Korekta",
-    "ar": "تصحيح"
+    "ar": "تصحيح",
+    "es": "Rectificación"
   },
   "despatch": {
     "en": "Despatch advice",
@@ -357,7 +401,8 @@
     "de": "Lieferschein",
     "fr": "Avis d’expédition",
     "pl": "Awizo wysyłki",
-    "ar": "إشعار إرسال"
+    "ar": "إشعار إرسال",
+    "es": "Albarán de entrega"
   },
   "lifecycle_status": {
     "en": "Status history",
@@ -365,7 +410,8 @@
     "de": "Statusverlauf",
     "fr": "Historique",
     "pl": "Historia statusu",
-    "ar": "سجل الحالة"
+    "ar": "سجل الحالة",
+    "es": "Historial de estados"
   },
   "e_reporting": {
     "en": "E-reporting",
@@ -373,7 +419,8 @@
     "de": "E-Meldung",
     "fr": "E-reporting",
     "pl": "E-raport",
-    "ar": "التقارير الإلكترونية"
+    "ar": "التقارير الإلكترونية",
+    "es": "Suministro de información"
   },
   "reference": {
     "en": "Reference",
@@ -381,7 +428,8 @@
     "de": "Referenz",
     "fr": "Référence",
     "pl": "Numer referencyjny",
-    "ar": "المرجع"
+    "ar": "المرجع",
+    "es": "Referencia"
   },
   "status": {
     "en": "Status",
@@ -389,7 +437,8 @@
     "de": "Status",
     "fr": "Statut",
     "pl": "Status",
-    "ar": "الحالة"
+    "ar": "الحالة",
+    "es": "Estado"
   },
   "eventDate": {
     "en": "Event date",
@@ -397,7 +446,8 @@
     "de": "Ereignisdatum",
     "fr": "Date de l’événement",
     "pl": "Data zdarzenia",
-    "ar": "تاريخ الحدث"
+    "ar": "تاريخ الحدث",
+    "es": "Fecha del evento"
   },
   "issueDate": {
     "en": "Issue date",
@@ -405,7 +455,8 @@
     "de": "Rechnungsdatum",
     "fr": "Date d’émission",
     "pl": "Data wystawienia",
-    "ar": "تاريخ الإصدار"
+    "ar": "تاريخ الإصدار",
+    "es": "Fecha de expedición"
   },
   "documentNumber": {
     "en": "Document number",
@@ -413,7 +464,8 @@
     "de": "Dokumentnummer",
     "fr": "Numéro",
     "pl": "Numer dokumentu",
-    "ar": "رقم المستند"
+    "ar": "رقم المستند",
+    "es": "Número de factura"
   },
   "currency": {
     "en": "Currency",
@@ -421,7 +473,8 @@
     "de": "Währung",
     "fr": "Devise",
     "pl": "Waluta",
-    "ar": "العملة"
+    "ar": "العملة",
+    "es": "Moneda"
   },
   "seller": {
     "en": "Seller",
@@ -429,7 +482,8 @@
     "de": "Verkäufer",
     "fr": "Vendeur",
     "pl": "Sprzedawca",
-    "ar": "البائع"
+    "ar": "البائع",
+    "es": "Emisor"
   },
   "buyer": {
     "en": "Buyer",
@@ -437,7 +491,8 @@
     "de": "Käufer",
     "fr": "Acheteur",
     "pl": "Nabywca",
-    "ar": "المشتري"
+    "ar": "المشتري",
+    "es": "Receptor"
   },
   "representative": {
     "en": "Tax representative",
@@ -445,7 +500,8 @@
     "de": "Steuervertreter",
     "fr": "Représentant fiscal",
     "pl": "Przedstawiciel podatkowy",
-    "ar": "الممثل الضريبي"
+    "ar": "الممثل الضريبي",
+    "es": "Representante fiscal"
   },
   "subtotal": {
     "en": "Line subtotal",
@@ -453,7 +509,8 @@
     "de": "Zeilensumme",
     "fr": "Total des lignes",
     "pl": "Suma pozycji",
-    "ar": "مجموع البنود"
+    "ar": "مجموع البنود",
+    "es": "Subtotal de líneas"
   },
   "net": {
     "en": "Net total",
@@ -461,7 +518,8 @@
     "de": "Nettobetrag",
     "fr": "Total HT",
     "pl": "Netto",
-    "ar": "الصافي"
+    "ar": "الصافي",
+    "es": "Base imponible"
   },
   "gross": {
     "en": "Gross total",
@@ -469,7 +527,8 @@
     "de": "Bruttobetrag",
     "fr": "Total TTC",
     "pl": "Brutto",
-    "ar": "الإجمالي"
+    "ar": "الإجمالي",
+    "es": "Importe total"
   },
   "payableAmount": {
     "en": "Amount due",
@@ -477,7 +536,8 @@
     "de": "Zahlbetrag",
     "fr": "Net à payer",
     "pl": "Do zapłaty",
-    "ar": "المستحق"
+    "ar": "المستحق",
+    "es": "Importe a pagar"
   },
   "tax": {
     "en": "VAT",
@@ -485,7 +545,8 @@
     "de": "USt.",
     "fr": "TVA",
     "pl": "VAT",
-    "ar": "ضريبة القيمة المضافة"
+    "ar": "ضريبة القيمة المضافة",
+    "es": "Cuota tributaria / IVA"
   },
   "withholding": {
     "en": "Withholding",
@@ -493,7 +554,8 @@
     "de": "Quellensteuer",
     "fr": "Retenue",
     "pl": "Podatek u źródła",
-    "ar": "الاستقطاع"
+    "ar": "الاستقطاع",
+    "es": "Retención"
   },
   "taxCode": {
     "en": "Tax category",
@@ -501,7 +563,8 @@
     "de": "Steuerkategorie",
     "fr": "Catégorie fiscale",
     "pl": "Kategoria podatku",
-    "ar": "فئة الضريبة"
+    "ar": "فئة الضريبة",
+    "es": "Categoría fiscal"
   },
   "rate": {
     "en": "Tax rate",
@@ -509,7 +572,8 @@
     "de": "Steuersatz",
     "fr": "Taux",
     "pl": "Stawka",
-    "ar": "نسبة الضريبة"
+    "ar": "نسبة الضريبة",
+    "es": "Tipo impositivo"
   },
   "amount": {
     "en": "Line amount",
@@ -517,7 +581,8 @@
     "de": "Zeilenbetrag",
     "fr": "Montant",
     "pl": "Kwota",
-    "ar": "مبلغ البند"
+    "ar": "مبلغ البند",
+    "es": "Importe de línea"
   },
   "quantity": {
     "en": "Quantity",
@@ -525,7 +590,8 @@
     "de": "Menge",
     "fr": "Quantité",
     "pl": "Ilość",
-    "ar": "الكمية"
+    "ar": "الكمية",
+    "es": "Cantidad"
   },
   "AE": {
     "en": "Reverse charge",
@@ -533,7 +599,8 @@
     "de": "Steuerschuldumkehr",
     "fr": "Autoliquidation",
     "pl": "Odwrotne obciążenie",
-    "ar": "الاحتساب العكسي"
+    "ar": "الاحتساب العكسي",
+    "es": "Inversión del sujeto pasivo"
   },
   "E": {
     "en": "Exempt",
@@ -541,7 +608,8 @@
     "de": "Steuerfrei",
     "fr": "Exonéré",
     "pl": "Zwolnione",
-    "ar": "معفى"
+    "ar": "معفى",
+    "es": "Exento"
   },
   "Z": {
     "en": "Zero rate",
@@ -549,7 +617,8 @@
     "de": "Nullsatz",
     "fr": "Taux zéro",
     "pl": "Stawka zerowa",
-    "ar": "نسبة صفرية"
+    "ar": "نسبة صفرية",
+    "es": "Tipo cero"
   },
   "subtotalError": {
     "en": "Line amounts do not add up to the subtotal.",
@@ -557,7 +626,8 @@
     "de": "Die Zeilensumme stimmt nicht.",
     "fr": "Le total des lignes est incorrect.",
     "pl": "Suma pozycji się nie zgadza.",
-    "ar": "مجموع البنود غير مطابق."
+    "ar": "مجموع البنود غير مطابق.",
+    "es": "Los importes de las líneas no coinciden con el subtotal."
   },
   "grossError": {
     "en": "Check the net total plus tax.",
@@ -565,7 +635,8 @@
     "de": "Netto plus Steuer prüfen.",
     "fr": "Vérifiez le total HT plus la taxe.",
     "pl": "Sprawdź netto plus podatek.",
-    "ar": "تحقق من الصافي مع الضريبة."
+    "ar": "تحقق من الصافي مع الضريبة.",
+    "es": "Compruebe la base imponible más los impuestos."
   },
   "dueError": {
     "en": "Check the amount due after payments and rounding.",
@@ -573,7 +644,8 @@
     "de": "Zahlbetrag nach Zahlungen und Rundung prüfen.",
     "fr": "Vérifiez le solde après paiements et arrondi.",
     "pl": "Sprawdź należność po wpłatach i zaokrągleniu.",
-    "ar": "تحقق من المستحق بعد الدفع والتقريب."
+    "ar": "تحقق من المستحق بعد الدفع والتقريب.",
+    "es": "Compruebe el importe a pagar tras pagos y redondeo."
   },
   "glnError": {
     "en": "Check the location number and its check digit.",
@@ -581,7 +653,8 @@
     "de": "Standortnummer und Prüfziffer prüfen.",
     "fr": "Vérifiez le numéro GLN et sa clé.",
     "pl": "Sprawdź GLN i cyfrę kontrolną.",
-    "ar": "تحقق من رقم الموقع ورقم التحقق."
+    "ar": "تحقق من رقم الموقع ورقم التحقق.",
+    "es": "Compruebe el número de localización y su dígito de control."
   },
   "unknown": {
     "en": "Not verified",
@@ -589,7 +662,8 @@
     "de": "Nicht geprüft",
     "fr": "Non vérifié",
     "pl": "Nie zweryfikowano",
-    "ar": "لم يتم التحقق"
+    "ar": "لم يتم التحقق",
+    "es": "Sin verificar"
   },
   "signed": {
     "en": "Edits invalidate the original signature.",
@@ -597,7 +671,8 @@
     "de": "Änderungen machen die Signatur ungültig.",
     "fr": "La modification invalide la signature.",
     "pl": "Zmiany unieważniają podpis.",
-    "ar": "التعديلات تبطل التوقيع الأصلي."
+    "ar": "التعديلات تبطل التوقيع الأصلي.",
+    "es": "Las ediciones invalidan la firma original."
   },
   "trust": {
     "en": "Certificate trust not checked",
@@ -605,7 +680,8 @@
     "de": "Vertrauenskette ungeprüft",
     "fr": "Chaîne de confiance non vérifiée",
     "pl": "Nie sprawdzono zaufania do certyfikatu",
-    "ar": "لم يتم فحص سلسلة الثقة"
+    "ar": "لم يتم فحص سلسلة الثقة",
+    "es": "Confianza del certificado no comprobada"
   },
   "offline": {
     "en": "Offline inspector",
@@ -613,7 +689,8 @@
     "de": "Offline-Prüfung",
     "fr": "Inspection hors ligne",
     "pl": "Tryb offline",
-    "ar": "فحص دون اتصال"
+    "ar": "فحص دون اتصال",
+    "es": "Inspector sin conexión"
   },
   "inspection": {
     "en": "Document inspection",
@@ -621,7 +698,8 @@
     "de": "Dokumentprüfung",
     "fr": "Inspection du document",
     "pl": "Kontrola dokumentu",
-    "ar": "فحص المستند"
+    "ar": "فحص المستند",
+    "es": "Inspección de documento"
   },
   "limited": {
     "en": "Only loaded rules were evaluated.",
@@ -629,7 +707,8 @@
     "de": "Nur geladene Regeln wurden geprüft.",
     "fr": "Seules les règles chargées ont été évaluées.",
     "pl": "Sprawdzono tylko wczytane reguły.",
-    "ar": "تم فحص القواعد المحملة فقط."
+    "ar": "تم فحص القواعد المحملة فقط.",
+    "es": "Solo se evaluaron las reglas cargadas."
   },
   "invalidFile": {
     "en": "Unsupported file",
@@ -637,7 +716,8 @@
     "de": "Datei nicht unterstützt",
     "fr": "Fichier non pris en charge",
     "pl": "Nieobsługiwany plik",
-    "ar": "ملف غير مدعوم"
+    "ar": "ملف غير مدعوم",
+    "es": "Archivo no compatible"
   },
   "noFields": {
     "en": "No mapped fields.",
@@ -645,7 +725,8 @@
     "de": "Keine Felder.",
     "fr": "Aucun champ.",
     "pl": "Brak pól.",
-    "ar": "لا توجد حقول."
+    "ar": "لا توجد حقول.",
+    "es": "Sin campos asignados."
   },
   "original": {
     "en": "Original",
@@ -653,7 +734,8 @@
     "de": "Original",
     "fr": "Original",
     "pl": "Oryginał",
-    "ar": "الأصل"
+    "ar": "الأصل",
+    "es": "Original"
   },
   "copy": {
     "en": "Copy",
@@ -661,7 +743,8 @@
     "de": "Kopieren",
     "fr": "Copier",
     "pl": "Kopiuj",
-    "ar": "نسخ"
+    "ar": "نسخ",
+    "es": "Copia"
   },
   "subject": {
     "en": "Subject",
@@ -669,7 +752,8 @@
     "de": "Inhaber",
     "fr": "Titulaire",
     "pl": "Podmiot",
-    "ar": "صاحب الشهادة"
+    "ar": "صاحب الشهادة",
+    "es": "Asunto"
   },
   "issuer": {
     "en": "Issuer",
@@ -677,7 +761,8 @@
     "de": "Aussteller",
     "fr": "Émetteur",
     "pl": "Wystawca",
-    "ar": "جهة الإصدار"
+    "ar": "جهة الإصدار",
+    "es": "Emisor"
   },
   "signedFile": {
     "en": "Signed document",
@@ -685,7 +770,8 @@
     "de": "Signiertes Dokument",
     "fr": "Document signé",
     "pl": "Podpisany dokument",
-    "ar": "مستند موقّع"
+    "ar": "مستند موقّع",
+    "es": "Documento firmado"
   },
   "report": {
     "en": "Report",
@@ -693,7 +779,8 @@
     "de": "Bericht",
     "fr": "Rapport",
     "pl": "Raport",
-    "ar": "تقرير"
+    "ar": "تقرير",
+    "es": "Informe"
   },
   "partial": {
     "en": "Partial field list",
@@ -701,7 +788,8 @@
     "de": "Unvollständige Liste",
     "fr": "Liste partielle",
     "pl": "Lista częściowa",
-    "ar": "قائمة جزئية"
+    "ar": "قائمة جزئية",
+    "es": "Lista parcial de campos"
   },
   "superseded": {
     "en": "Older release",
@@ -709,7 +797,8 @@
     "de": "Ältere Version",
     "fr": "Ancienne version",
     "pl": "Starsza wersja",
-    "ar": "إصدار سابق"
+    "ar": "إصدار سابق",
+    "es": "Versión anterior"
   },
   "payment": {
     "en": "Already paid",
@@ -717,7 +806,8 @@
     "de": "Bereits gezahlt",
     "fr": "Déjà payé",
     "pl": "Zapłacono",
-    "ar": "المدفوع"
+    "ar": "المدفوع",
+    "es": "Ya pagado"
   },
   "rounding": {
     "en": "Rounding",
@@ -725,7 +815,8 @@
     "de": "Rundung",
     "fr": "Arrondi",
     "pl": "Zaokrąglenie",
-    "ar": "التقريب"
+    "ar": "التقريب",
+    "es": "Redondeo"
   },
   "allowances": {
     "en": "Discounts",
@@ -733,7 +824,8 @@
     "de": "Nachlässe",
     "fr": "Remises",
     "pl": "Rabaty",
-    "ar": "خصومات"
+    "ar": "خصومات",
+    "es": "Descuentos"
   },
   "charges": {
     "en": "Charges",
@@ -741,7 +833,8 @@
     "de": "Zuschläge",
     "fr": "Frais",
     "pl": "Opłaty",
-    "ar": "رسوم"
+    "ar": "رسوم",
+    "es": "Recargos"
   },
   "price": {
     "en": "Unit price",
@@ -749,7 +842,8 @@
     "de": "Stückpreis",
     "fr": "Prix unitaire",
     "pl": "Cena jednostkowa",
-    "ar": "سعر الوحدة"
+    "ar": "سعر الوحدة",
+    "es": "Precio unitario"
   },
   "taxable": {
     "en": "Taxable amount",
@@ -757,7 +851,8 @@
     "de": "Steuerbasis",
     "fr": "Base imposable",
     "pl": "Podstawa opodatkowania",
-    "ar": "المبلغ الخاضع للضريبة"
+    "ar": "المبلغ الخاضع للضريبة",
+    "es": "Base imponible"
   },
   "S": {
     "en": "Standard rate",
@@ -765,7 +860,8 @@
     "de": "Regelsatz",
     "fr": "Taux normal",
     "pl": "Stawka podstawowa",
-    "ar": "المعدل القياسي"
+    "ar": "المعدل القياسي",
+    "es": "Tipo general"
   },
   "mismatch": {
     "en": "Profile mismatch",
@@ -773,7 +869,8 @@
     "de": "Profilabweichung",
     "fr": "Profil différent",
     "pl": "Niezgodność profilu",
-    "ar": "عدم تطابق الملف"
+    "ar": "عدم تطابق الملف",
+    "es": "Perfil incompatible"
   },
   "inspectOnly": {
     "en": "Preview",
@@ -781,7 +878,8 @@
     "de": "Vorschau",
     "fr": "Aperçu",
     "pl": "Podgląd",
-    "ar": "معاينة"
+    "ar": "معاينة",
+    "es": "Vista previa"
   },
   "source": {
     "en": "Source",
@@ -789,7 +887,8 @@
     "de": "Quelle",
     "fr": "Source",
     "pl": "Źródło",
-    "ar": "المصدر"
+    "ar": "المصدر",
+    "es": "Origen"
   },
   "auxiliary": {
     "en": "Other fields",
@@ -797,7 +896,8 @@
     "de": "Weitere Felder",
     "fr": "Autres champs",
     "pl": "Inne pola",
-    "ar": "حقول أخرى"
+    "ar": "حقول أخرى",
+    "es": "Otros campos"
   },
   "invoiceLines": {
     "en": "Invoice lines",
@@ -805,7 +905,8 @@
     "de": "Positionen",
     "fr": "Lignes",
     "pl": "Pozycje",
-    "ar": "بنود الفاتورة"
+    "ar": "بنود الفاتورة",
+    "es": "Líneas de factura"
   },
   "parties": {
     "en": "Parties",
@@ -813,7 +914,8 @@
     "de": "Parteien",
     "fr": "Parties",
     "pl": "Strony",
-    "ar": "الأطراف"
+    "ar": "الأطراف",
+    "es": "Partes"
   },
   "totals": {
     "en": "Totals",
@@ -821,7 +923,8 @@
     "de": "Summen",
     "fr": "Totaux",
     "pl": "Sumy",
-    "ar": "المجاميع"
+    "ar": "المجاميع",
+    "es": "Totales"
   },
   "taxes": {
     "en": "Taxes",
@@ -829,7 +932,8 @@
     "de": "Steuern",
     "fr": "Taxes",
     "pl": "Podatki",
-    "ar": "الضرائب"
+    "ar": "الضرائب",
+    "es": "Impuestos"
   },
   "options": {
     "en": "Options",
@@ -837,7 +941,8 @@
     "de": "Optionen",
     "fr": "Options",
     "pl": "Opcje",
-    "ar": "خيارات"
+    "ar": "خيارات",
+    "es": "Opciones"
   },
   "language": {
     "en": "Language",
@@ -845,7 +950,8 @@
     "de": "Sprache",
     "fr": "Langue",
     "pl": "Język",
-    "ar": "اللغة"
+    "ar": "اللغة",
+    "es": "Idioma"
   },
   "rootCause": {
     "en": "Root cause",
@@ -853,7 +959,8 @@
     "de": "Grundursache",
     "fr": "Cause racine",
     "pl": "Przyczyna źródłowa",
-    "ar": "السبب الجذري"
+    "ar": "السبب الجذري",
+    "es": "Causa raíz"
   },
   "cascadedFrom": {
     "en": "Caused by",
@@ -861,7 +968,8 @@
     "de": "Folgefehler von",
     "fr": "Découle de",
     "pl": "Wynika z",
-    "ar": "ينتج عن"
+    "ar": "ينتج عن",
+    "es": "Causado por"
   },
   "affects": {
     "en": "Also impacts",
@@ -869,7 +977,8 @@
     "de": "Betrifft auch",
     "fr": "Impacte aussi",
     "pl": "Wpływa też na",
-    "ar": "يؤثر أيضًا على"
+    "ar": "يؤثر أيضًا على",
+    "es": "También afecta a"
   },
   "notPresent": {
     "en": "not in invoice",
@@ -877,7 +986,8 @@
     "de": "nicht angegeben",
     "fr": "absent",
     "pl": "brak na fakturze",
-    "ar": "غير موجود"
+    "ar": "غير موجود",
+    "es": "no presente en la factura"
   },
   "searchFields": {
     "en": "Search BT code, field name, or value…",
@@ -885,7 +995,8 @@
     "de": "BT-Code, Feldname oder Wert suchen…",
     "fr": "Rechercher code BT, champ ou valeur…",
     "pl": "Szukaj kodu BT, pola lub wartości…",
-    "ar": "ابحث برمز BT أو اسم الحقل أو القيمة…"
+    "ar": "ابحث برمز BT أو اسم الحقل أو القيمة…",
+    "es": "Buscar código BT, campo o valor"
   },
   "showMissing": {
     "en": "Show missing EN 16931 fields",
@@ -893,7 +1004,8 @@
     "de": "Fehlende EN-16931-Felder zeigen",
     "fr": "Afficher les champs EN 16931 manquants",
     "pl": "Pokaż brakujące pola EN 16931",
-    "ar": "إظهار حقول EN 16931 المفقودة"
+    "ar": "إظهار حقول EN 16931 المفقودة",
+    "es": "Mostrar campos EN 16931 ausentes"
   },
   "missingMandatory": {
     "en": "Missing · Required",
@@ -901,7 +1013,8 @@
     "de": "Fehlt · Pflicht",
     "fr": "Manquant · Requis",
     "pl": "Brak · Wymagane",
-    "ar": "مفقود · إلزامي"
+    "ar": "مفقود · إلزامي",
+    "es": "Ausente · Obligatorio"
   },
   "missingOptional": {
     "en": "Not set",
@@ -909,7 +1022,8 @@
     "de": "Nicht gesetzt",
     "fr": "Non renseigné",
     "pl": "Nie podano",
-    "ar": "غير محدد"
+    "ar": "غير محدد",
+    "es": "Sin definir"
   },
   "applyWorkingCopy": {
     "en": "Apply to copy",
@@ -917,7 +1031,8 @@
     "de": "Auf Kopie anwenden",
     "fr": "Appliquer à la copie",
     "pl": "Zastosuj w kopii",
-    "ar": "تطبيق على النسخة"
+    "ar": "تطبيق على النسخة",
+    "es": "Aplicar a la copia"
   },
   "howToFix": {
     "en": "How to fix",
@@ -925,7 +1040,8 @@
     "de": "Lösung",
     "fr": "Comment corriger",
     "pl": "Jak naprawić",
-    "ar": "كيفية الإصلاح"
+    "ar": "كيفية الإصلاح",
+    "es": "Cómo corregirlo"
   },
   "officialRule": {
     "en": "Technical details & official rule",
@@ -933,7 +1049,8 @@
     "de": "Technische Details & Regeltext",
     "fr": "Détails techniques et règle officielle",
     "pl": "Szczegóły techniczne i reguła",
-    "ar": "التفاصيل التقنية والقاعدة الرسمية"
+    "ar": "التفاصيل التقنية والقاعدة الرسمية",
+    "es": "Detalles técnicos y regla oficial"
   },
   "shouldBe": {
     "en": "Should be",
@@ -941,7 +1058,8 @@
     "de": "Sollwert",
     "fr": "Devrait être",
     "pl": "Powinno być",
-    "ar": "المفترض"
+    "ar": "المفترض",
+    "es": "Debería ser"
   },
   "yourInvoice": {
     "en": "Your invoice",
@@ -949,7 +1067,8 @@
     "de": "Ihre Rechnung",
     "fr": "Votre facture",
     "pl": "Twoja faktura",
-    "ar": "في فاتورتك"
+    "ar": "في فاتورتك",
+    "es": "Su factura"
   },
   "xrayTab": {
     "en": "X-Ray",
@@ -957,7 +1076,8 @@
     "de": "X-Ray",
     "fr": "X-Ray",
     "pl": "X-Ray",
-    "ar": "X-Ray"
+    "ar": "X-Ray",
+    "es": "X-Ray"
   },
   "peppol-math-mismatch": {
     "en": "Peppol BIS 3.0: BR-CO-10 Math Mismatch (X-Ray)",
@@ -965,7 +1085,8 @@
     "de": "Peppol BIS 3.0: Summenfehler BR-CO-10 (X-Ray)",
     "fr": "Peppol BIS 3.0 : écart de somme BR-CO-10 (X-Ray)",
     "pl": "Peppol BIS 3.0: błąd sumy BR-CO-10 (X-Ray)",
-    "ar": "فرق المجموع BR-CO-10 في Peppol BIS 3.0 (X-Ray)"
+    "ar": "فرق المجموع BR-CO-10 في Peppol BIS 3.0 (X-Ray)",
+    "es": "Peppol BIS 3.0: Error de cálculo BR-CO-10 (X-Ray)"
   },
   "germany-xrechnung-brde-errors": {
     "en": "Germany XRechnung 3.0: BR-DE-15 + BR-DE-18 Errors",
@@ -973,7 +1094,8 @@
     "de": "Deutschland XRechnung 3.0: Fehler BR-DE-15 und BR-DE-18",
     "fr": "Allemagne XRechnung 3.0 : erreurs BR-DE-15 et BR-DE-18",
     "pl": "Niemcy XRechnung 3.0: błędy BR-DE-15 i BR-DE-18",
-    "ar": "ألمانيا XRechnung 3.0: خطآن في BR-DE-15 وBR-DE-18"
+    "ar": "ألمانيا XRechnung 3.0: خطآن في BR-DE-15 وBR-DE-18",
+    "es": "Alemania XRechnung 3.0: Errores BR-DE-15 + BR-DE-18"
   },
   "germany-xrechnung-ubl-valid": {
     "en": "Germany XRechnung 3.0: Valid KoSIT UBL Invoice",
@@ -981,7 +1103,8 @@
     "de": "Deutschland XRechnung 3.0: gültige KoSIT-UBL-Rechnung",
     "fr": "Allemagne XRechnung 3.0 : facture UBL KoSIT valide",
     "pl": "Niemcy XRechnung 3.0: poprawna faktura UBL KoSIT",
-    "ar": "ألمانيا XRechnung 3.0: فاتورة UBL صحيحة من KoSIT"
+    "ar": "ألمانيا XRechnung 3.0: فاتورة UBL صحيحة من KoSIT",
+    "es": "Alemania XRechnung 3.0: Factura UBL KoSIT válida"
   },
   "uae-pint-ae-invalid": {
     "en": "UAE PINT-AE 2026.11: Bad TRN & VAT Rate Errors",
@@ -989,7 +1112,8 @@
     "de": "VAE PINT-AE 2026.11: falsche TRN und falscher USt.-Satz",
     "fr": "EAU PINT-AE 2026.11 : erreurs de TRN et de taux de TVA",
     "pl": "ZEA PINT-AE 2026.11: błędny TRN i stawka VAT",
-    "ar": "الإمارات PINT-AE 2026.11: خطأ في TRN ونسبة ضريبة القيمة المضافة"
+    "ar": "الإمارات PINT-AE 2026.11: خطأ في TRN ونسبة ضريبة القيمة المضافة",
+    "es": "EAU PINT-AE 2026.11: Errores de TRN y tipo de IVA"
   },
   "uae-pint-ae-valid": {
     "en": "UAE PINT-AE 2026.11: Valid FTA Tax Invoice",
@@ -997,7 +1121,8 @@
     "de": "VAE PINT-AE 2026.11: gültige FTA-Steuerrechnung",
     "fr": "EAU PINT-AE 2026.11 : facture fiscale FTA valide",
     "pl": "ZEA PINT-AE 2026.11: poprawna faktura podatkowa FTA",
-    "ar": "الإمارات PINT-AE 2026.11: فاتورة ضريبية صحيحة وفق FTA"
+    "ar": "الإمارات PINT-AE 2026.11: فاتورة ضريبية صحيحة وفق FTA",
+    "es": "EAU PINT-AE 2026.11: Factura fiscal FTA válida"
   },
   "peppol-valid": {
     "en": "Peppol BIS 3.0: Valid Invoice (0 errors)",
@@ -1005,7 +1130,8 @@
     "de": "Peppol BIS 3.0: gültige Rechnung (0 Fehler)",
     "fr": "Peppol BIS 3.0 : facture valide (0 erreur)",
     "pl": "Peppol BIS 3.0: poprawna faktura (0 błędów)",
-    "ar": "فاتورة صحيحة وفق Peppol BIS 3.0 (0 أخطاء)"
+    "ar": "فاتورة صحيحة وفق Peppol BIS 3.0 (0 أخطاء)",
+    "es": "Peppol BIS 3.0: Factura válida (0 errores)"
   },
   "peppol-vat-mismatch": {
     "en": "Peppol BIS 3.0: VAT Category Mismatch",
@@ -1013,7 +1139,8 @@
     "de": "Peppol BIS 3.0: abweichende USt.-Kategorie",
     "fr": "Peppol BIS 3.0 : catégorie de TVA incohérente",
     "pl": "Peppol BIS 3.0: niezgodna kategoria VAT",
-    "ar": "عدم تطابق فئة ضريبة القيمة المضافة في Peppol BIS 3.0"
+    "ar": "عدم تطابق فئة ضريبة القيمة المضافة في Peppol BIS 3.0",
+    "es": "Peppol BIS 3.0: Categoría de IVA incompatible"
   },
   "en16931-cii-sample": {
     "en": "CEN EN 16931 CII: Valid D16B Invoice",
@@ -1021,7 +1148,8 @@
     "de": "CEN EN 16931 CII: gültige D16B-Rechnung",
     "fr": "CEN EN 16931 CII : facture D16B valide",
     "pl": "CEN EN 16931 CII: poprawna faktura D16B",
-    "ar": "فاتورة D16B صحيحة وفق CEN EN 16931 CII"
+    "ar": "فاتورة D16B صحيحة وفق CEN EN 16931 CII",
+    "es": "CEN EN 16931 CII: Factura D16B válida"
   },
   "xray-br-co-10": {
     "en": "X-Ray Minimal: 2-Line Sum Blame (618 B pack)",
@@ -1029,7 +1157,8 @@
     "de": "X-Ray: Summe zweier Zeilen (618 B)",
     "fr": "X-Ray : somme de deux lignes (618 o)",
     "pl": "X-Ray: suma dwóch pozycji (618 B)",
-    "ar": "X-Ray: مجموع بندين (حزمة 618 بايت)"
+    "ar": "X-Ray: مجموع بندين (حزمة 618 بايت)",
+    "es": "X-Ray mínimo: Error de suma de 2 líneas (618 B)"
   },
   "close": {
     "en": "Close X-Ray",
@@ -1037,7 +1166,8 @@
     "de": "X-Ray schließen",
     "fr": "Fermer X-Ray",
     "pl": "Zamknij X-Ray",
-    "ar": "إغلاق X-Ray"
+    "ar": "إغلاق X-Ray",
+    "es": "Cerrar X-Ray"
   },
   "theme": {
     "en": "Toggle theme",
@@ -1045,7 +1175,8 @@
     "de": "Design wechseln",
     "fr": "Changer de thème",
     "pl": "Zmień motyw",
-    "ar": "تبديل المظهر"
+    "ar": "تبديل المظهر",
+    "es": "Cambiar tema"
   },
   "controls": {
     "en": "Invoice validation controls",
@@ -1053,7 +1184,8 @@
     "de": "Rechnungsprüfung",
     "fr": "Commandes de validation de facture",
     "pl": "Opcje weryfikacji faktury",
-    "ar": "أدوات التحقق من الفاتورة"
+    "ar": "أدوات التحقق من الفاتورة",
+    "es": "Controles de validación de factura"
   },
   "packSample": {
     "en": "Rule pack and sample",
@@ -1061,7 +1193,8 @@
     "de": "Regelpaket und Beispiel",
     "fr": "Jeu de règles et exemple",
     "pl": "Pakiet reguł i przykład",
-    "ar": "حزمة القواعد والمثال"
+    "ar": "حزمة القواعد والمثال",
+    "es": "Paquete de reglas y ejemplo"
   },
   "fileOptions": {
     "en": "File and options",
@@ -1069,7 +1202,8 @@
     "de": "Datei und Optionen",
     "fr": "Fichier et options",
     "pl": "Plik i opcje",
-    "ar": "الملف والخيارات"
+    "ar": "الملف والخيارات",
+    "es": "Archivo y opciones"
   },
   "viewMode": {
     "en": "View mode",
@@ -1077,7 +1211,8 @@
     "de": "Ansichtsmodus",
     "fr": "Mode d’affichage",
     "pl": "Tryb widoku",
-    "ar": "وضع العرض"
+    "ar": "وضع العرض",
+    "es": "Modo de vista"
   },
   "inspector": {
     "en": "Inspector panels",
@@ -1085,7 +1220,8 @@
     "de": "Prüfbereiche",
     "fr": "Volets d’inspection",
     "pl": "Panele inspekcji",
-    "ar": "لوحات الفحص"
+    "ar": "لوحات الفحص",
+    "es": "Paneles del inspector"
   },
   "jsonReport": {
     "en": "JSON report",
@@ -1093,7 +1229,8 @@
     "de": "JSON-Bericht",
     "fr": "Rapport JSON",
     "pl": "Raport JSON",
-    "ar": "تقرير JSON"
+    "ar": "تقرير JSON",
+    "es": "Informe JSON"
   },
   "unknownTerm": {
     "en": "Check {terms} on the highlighted XML line.",
@@ -1101,7 +1238,8 @@
     "de": "Prüfen Sie in der markierten XML-Zeile: {terms}.",
     "fr": "Vérifiez les éléments suivants sur la ligne XML surlignée : {terms}.",
     "pl": "Sprawdź na wyróżnionym wierszu XML: {terms}.",
-    "ar": "تحقق من الحقول في سطر XML المميز: {terms}."
+    "ar": "تحقق من الحقول في سطر XML المميز: {terms}.",
+    "es": "Compruebe {terms} en la línea XML resaltada."
   },
   "unknownRule": {
     "en": "Inspect the highlighted XML element and technical rule details below.",
@@ -1109,7 +1247,8 @@
     "de": "Prüfen Sie das markierte XML-Element und die technischen Regeldetails unten.",
     "fr": "Examinez l’élément XML surligné et les détails techniques de la règle ci-dessous.",
     "pl": "Sprawdź wyróżniony element XML i szczegóły techniczne reguły poniżej.",
-    "ar": "راجع عنصر XML المميز والتفاصيل التقنية للقاعدة أدناه."
+    "ar": "راجع عنصر XML المميز والتفاصيل التقنية للقاعدة أدناه.",
+    "es": "Revise el elemento XML resaltado y los detalles técnicos siguientes."
   },
   "peppol-31-math": {
     "en": "Peppol BIS 3.1: Line total mismatch",
@@ -1117,7 +1256,8 @@
     "de": "Peppol BIS 3.1: abweichende Zeilensumme",
     "fr": "Peppol BIS 3.1 : écart sur le total des lignes",
     "pl": "Peppol BIS 3.1: niezgodna suma pozycji",
-    "ar": "عدم تطابق مجموع البنود في Peppol BIS 3.1"
+    "ar": "عدم تطابق مجموع البنود في Peppol BIS 3.1",
+    "es": "Peppol BIS 3.1: Descuadre en total de línea"
   },
   "germany-xrechnung-cii": {
     "en": "Germany XRechnung 3.0: CII invoice",
@@ -1125,7 +1265,8 @@
     "de": "Deutschland XRechnung 3.0: CII-Rechnung",
     "fr": "Allemagne XRechnung 3.0 : facture CII",
     "pl": "Niemcy XRechnung 3.0: faktura CII",
-    "ar": "ألمانيا XRechnung 3.0: فاتورة CII"
+    "ar": "ألمانيا XRechnung 3.0: فاتورة CII",
+    "es": "Alemania XRechnung 3.0: Factura CII"
   },
   "en16931-ubl-math": {
     "en": "EN 16931 UBL: Line total mismatch",
@@ -1133,7 +1274,8 @@
     "de": "EN 16931 UBL: abweichende Zeilensumme",
     "fr": "EN 16931 UBL : écart sur le total des lignes",
     "pl": "EN 16931 UBL: niezgodna suma pozycji",
-    "ar": "عدم تطابق مجموع البنود في EN 16931 UBL"
+    "ar": "عدم تطابق مجموع البنود في EN 16931 UBL",
+    "es": "EN 16931 UBL: Descuadre en total de línea"
   },
   "preview-invoice": {
     "en": "JSON: Invoice preview",
@@ -1141,7 +1283,8 @@
     "de": "JSON: Rechnungsvorschau",
     "fr": "JSON : aperçu de facture",
     "pl": "JSON: podgląd faktury",
-    "ar": "معاينة فاتورة JSON"
+    "ar": "معاينة فاتورة JSON",
+    "es": "JSON: Vista previa de factura"
   },
   "linesTotal": {
     "en": "invoice lines",
@@ -1149,7 +1292,8 @@
     "de": "Rechnungspositionen",
     "fr": "lignes de facture",
     "pl": "pozycji faktury",
-    "ar": "بنود الفاتورة"
+    "ar": "بنود الفاتورة",
+    "es": "líneas de factura"
   },
   "inspectLines": {
     "en": "Inspect lines",
@@ -1157,7 +1301,8 @@
     "de": "Positionen prüfen",
     "fr": "Inspecter les lignes",
     "pl": "Sprawdź pozycje",
-    "ar": "فحص البنود"
+    "ar": "فحص البنود",
+    "es": "Inspeccionar líneas"
   },
   "hideLines": {
     "en": "Hide lines",
@@ -1165,7 +1310,8 @@
     "de": "Positionen ausblenden",
     "fr": "Masquer les lignes",
     "pl": "Ukryj pozycje",
-    "ar": "إخفاء البنود"
+    "ar": "إخفاء البنود",
+    "es": "Ocultar líneas"
   },
   "suspectsTitle": {
     "en": "Likely causes",
@@ -1173,7 +1319,8 @@
     "de": "Wahrscheinliche Ursachen",
     "fr": "Causes probables",
     "pl": "Prawdopodobne przyczyny",
-    "ar": "الأسباب المحتملة"
+    "ar": "الأسباب المحتملة",
+    "es": "Causas probables"
   },
   "suspectLineFault": {
     "en": "Line math error",
@@ -1181,7 +1328,8 @@
     "de": "Rechenfehler in Zeile",
     "fr": "Erreur de calcul ligne",
     "pl": "Błąd obliczeń pozycji",
-    "ar": "خطأ حسابي في البند"
+    "ar": "خطأ حسابي في البند",
+    "es": "Error de cálculo en línea"
   },
   "suspectExactDelta": {
     "en": "Matches difference",
@@ -1189,7 +1337,8 @@
     "de": "Entspricht der Differenz",
     "fr": "Correspond à l’écart",
     "pl": "Równe różnicy",
-    "ar": "يطابق الفرق تماماً"
+    "ar": "يطابق الفرق تماماً",
+    "es": "Coincide con la diferencia"
   },
   "suspectNegative": {
     "en": "Negative amount",
@@ -1197,7 +1346,8 @@
     "de": "Negativer Betrag",
     "fr": "Montant négatif",
     "pl": "Kwota ujemna",
-    "ar": "مبلغ سالب"
+    "ar": "مبلغ سالب",
+    "es": "Importe negativo"
   },
   "roundingDrift": {
     "en": "Small difference across many lines — check per-line rounding",
@@ -1205,7 +1355,8 @@
     "de": "Kleine Abweichung über viele Positionen — Zeilenrundung prüfen",
     "fr": "Faible écart sur de nombreuses lignes — vérifiez l’arrondi par ligne",
     "pl": "Niewielka różnica przy wielu pozycjach — sprawdź zaokrąglenia wierszy",
-    "ar": "فرق طفيف عبر بنود كثيرة — تحقق من تقريب كل بند"
+    "ar": "فرق طفيف عبر بنود كثيرة — تحقق من تقريب كل بند",
+    "es": "Pequeña diferencia en varias líneas - revise el redondeo por línea"
   },
   "vatGroups": {
     "en": "By VAT category",
@@ -1213,7 +1364,8 @@
     "de": "Nach USt.-Kategorie",
     "fr": "Par catégorie de TVA",
     "pl": "Wg kategorii VAT",
-    "ar": "حسب فئة الضريبة"
+    "ar": "حسب فئة الضريبة",
+    "es": "Por categoría de IVA"
   },
   "searchLines": {
     "en": "Filter by line, item, or amount…",
@@ -1221,7 +1373,8 @@
     "de": "Nach Zeile, Artikel oder Betrag filtern…",
     "fr": "Filtrer par ligne, article ou montant…",
     "pl": "Filtruj wg pozycji, nazwy lub kwoty…",
-    "ar": "تصفية حسب البند أو الصنف أو المبلغ…"
+    "ar": "تصفية حسب البند أو الصنف أو المبلغ…",
+    "es": "Filtrar por línea, artículo o importe"
   },
   "sortSuspects": {
     "en": "Suspects first",
@@ -1229,7 +1382,8 @@
     "de": "Auffällige zuerst",
     "fr": "Suspects en premier",
     "pl": "Podejrzane najpierw",
-    "ar": "المشتبه بها أولاً"
+    "ar": "المشتبه بها أولاً",
+    "es": "Sospechosas primero"
   },
   "sortXml": {
     "en": "XML order",
@@ -1237,7 +1391,8 @@
     "de": "XML-Reihenfolge",
     "fr": "Ordre XML",
     "pl": "Kolejność XML",
-    "ar": "ترتيب XML"
+    "ar": "ترتيب XML",
+    "es": "Orden XML"
   },
   "sortAmount": {
     "en": "Largest amount",
@@ -1245,7 +1400,8 @@
     "de": "Größter Betrag",
     "fr": "Montant le plus élevé",
     "pl": "Najwyższa kwota",
-    "ar": "الأكبر مبلغاً"
+    "ar": "الأكبر مبلغاً",
+    "es": "Mayor importe"
   },
   "sortClosest": {
     "en": "Closest to difference",
@@ -1253,7 +1409,8 @@
     "de": "Nächstes zur Differenz",
     "fr": "Plus proche de l’écart",
     "pl": "Najbliżej różnicy",
-    "ar": "الأقرب للفرق"
+    "ar": "الأقرب للفرق",
+    "es": "Más cercana a la diferencia"
   },
   "prevPage": {
     "en": "Previous",
@@ -1261,7 +1418,8 @@
     "de": "Zurück",
     "fr": "Précédent",
     "pl": "Poprzednia",
-    "ar": "السابق"
+    "ar": "السابق",
+    "es": "Anterior"
   },
   "nextPage": {
     "en": "Next",
@@ -1269,7 +1427,8 @@
     "de": "Weiter",
     "fr": "Suivant",
     "pl": "Następna",
-    "ar": "التالي"
+    "ar": "التالي",
+    "es": "Siguiente"
   },
   "noMatchingLines": {
     "en": "No matching lines",
@@ -1277,7 +1436,8 @@
     "de": "Keine passenden Positionen",
     "fr": "Aucune ligne correspondante",
     "pl": "Brak pasujących pozycji",
-    "ar": "لا توجد بنود مطابقة"
+    "ar": "لا توجد بنود مطابقة",
+    "es": "Sin líneas coincidentes"
   },
   "sortBy": {
     "en": "Sort lines",
@@ -1285,7 +1445,8 @@
     "de": "Positionen sortieren",
     "fr": "Trier les lignes",
     "pl": "Sortuj pozycje",
-    "ar": "ترتيب البنود"
+    "ar": "ترتيب البنود",
+    "es": "Ordenar líneas"
   },
   "allowancesTotal": {
     "en": "allowances",
@@ -1293,7 +1454,8 @@
     "de": "Abschläge",
     "fr": "remises",
     "pl": "rabaty",
-    "ar": "خصومات"
+    "ar": "خصومات",
+    "es": "descuentos"
   },
   "chargesTotal": {
     "en": "charges",
@@ -1301,7 +1463,8 @@
     "de": "Zuschläge",
     "fr": "frais",
     "pl": "opłaty",
-    "ar": "رسوم"
+    "ar": "رسوم",
+    "es": "recargos"
   },
   "vatItemsTotal": {
     "en": "VAT categories",
@@ -1309,7 +1472,8 @@
     "de": "USt.-Kategorien",
     "fr": "catégories de TVA",
     "pl": "kategorie VAT",
-    "ar": "فئات الضريبة"
+    "ar": "فئات الضريبة",
+    "es": "categorías de IVA"
   },
   "itemsTotal": {
     "en": "items",
@@ -1317,7 +1481,8 @@
     "de": "Einträge",
     "fr": "éléments",
     "pl": "elementy",
-    "ar": "عناصر"
+    "ar": "عناصر",
+    "es": "artículos"
   },
   "conflictTitle": {
     "en": "Coupled contradiction",
@@ -1325,7 +1490,8 @@
     "de": "Gekoppelter Widerspruch",
     "fr": "Contradiction couplée",
     "pl": "Sprzeczność powiązanych reguł",
-    "ar": "تعارض مترابط بين القواعد"
+    "ar": "تعارض مترابط بين القواعد",
+    "es": "Contradicción acoplada"
   },
   "rippleWarning": {
     "en": "Single-field edit warning",
@@ -1333,7 +1499,8 @@
     "de": "Warnung bei Einzelfeld-Änderung",
     "fr": "Alerte modification d’un seul champ",
     "pl": "Ostrzeżenie przy edycji jednego pola",
-    "ar": "تحذير تعديل حقل واحد"
+    "ar": "تحذير تعديل حقل واحد",
+    "es": "Aviso de edición en campo único"
   },
   "resolvesRules": {
     "en": "Resolves",
@@ -1341,7 +1508,8 @@
     "de": "Löst",
     "fr": "Résout",
     "pl": "Rozwiązuje",
-    "ar": "يُصلح"
+    "ar": "يُصلح",
+    "es": "Resuelve"
   },
   "triggersRules": {
     "en": "Breaks",
@@ -1349,7 +1517,8 @@
     "de": "Löst neuen Fehler aus",
     "fr": "Déclenche",
     "pl": "Wywołuje błąd",
-    "ar": "يكسر"
+    "ar": "يكسر",
+    "es": "Incumple"
   },
   "remainingIssues": {
     "en": "Remaining",
@@ -1357,7 +1526,8 @@
     "de": "Verbleibend",
     "fr": "Restants",
     "pl": "Pozostałe",
-    "ar": "المتبقية"
+    "ar": "المتبقية",
+    "es": "Pendientes"
   },
   "zeroNewErrors": {
     "en": "0 new errors",
@@ -1365,7 +1535,8 @@
     "de": "0 neue Fehler",
     "fr": "0 nouvelle erreur",
     "pl": "0 nowych błędów",
-    "ar": "0 أخطاء جديدة"
+    "ar": "0 أخطاء جديدة",
+    "es": "0 errores nuevos"
   },
   "consistentPlan": {
     "en": "Verified consistent repair plan",
@@ -1373,7 +1544,8 @@
     "de": "Geprüfter konsistenter Korrekturplan",
     "fr": "Plan de correction cohérent vérifié",
     "pl": "Zweryfikowany spójny plan korekty",
-    "ar": "خطة إصلاح متسقة ومتحقق منها"
+    "ar": "خطة إصلاح متسقة ومتحقق منها",
+    "es": "Plan de reparación coherente verificado"
   },
   "applyConsistentSet": {
     "en": "Apply consistent set to copy",
@@ -1381,7 +1553,8 @@
     "de": "Konsistenten Satz auf Kopie anwenden",
     "fr": "Appliquer l’ensemble cohérent à la copie",
     "pl": "Zastosuj spójny zestaw w kopii",
-    "ar": "تطبيق المجموعة المتسقة على النسخة"
+    "ar": "تطبيق المجموعة المتسقة على النسخة",
+    "es": "Aplicar conjunto coherente a la copia"
   },
   "verifyDryRun": {
     "en": "Verify with dry-run",
@@ -1389,7 +1562,8 @@
     "de": "Im Trockenlauf prüfen",
     "fr": "Vérifier par simulation",
     "pl": "Zweryfikuj symulacją",
-    "ar": "التحقق بالتشغيل التجريبي"
+    "ar": "التحقق بالتشغيل التجريبي",
+    "es": "Verificar con simulación"
   },
   "advisoryHeaderPlan": {
     "en": "Or if the header total is right (check ERP source)",
@@ -1397,7 +1571,8 @@
     "de": "Oder falls die Kopfsumme stimmt (ERP-Quelle prüfen)",
     "fr": "Ou si le total d’en-tête est exact (vérifier l’ERP)",
     "pl": "Lub jeśli suma nagłówkowa jest poprawna (sprawdź ERP)",
-    "ar": "أو إذا كان إجمالي الترويسة صحيحاً (راجع مصدر ERP)"
+    "ar": "أو إذا كان إجمالي الترويسة صحيحاً (راجع مصدر ERP)",
+    "es": "O si el total de cabecera es correcto (revise el ERP)"
   },
   "fieldGuide": {
     "en": "Field & XML guide",
@@ -1405,7 +1580,8 @@
     "de": "Feld- & XML-Leitfaden",
     "fr": "Guide champ & XML",
     "pl": "Przewodnik pola i XML",
-    "ar": "دليل الحقل وXML"
+    "ar": "دليل الحقل وXML",
+    "es": "Guía de campos y XML"
   },
   "whatItIs": {
     "en": "Purpose",
@@ -1413,7 +1589,8 @@
     "de": "Bedeutung",
     "fr": "Rôle",
     "pl": "Znaczenie",
-    "ar": "الغرض"
+    "ar": "الغرض",
+    "es": "Propósito"
   },
   "whereInXml": {
     "en": "XML path",
@@ -1421,7 +1598,8 @@
     "de": "XML-Pfad",
     "fr": "Chemin XML",
     "pl": "Ścieżka XML",
-    "ar": "مسار XML"
+    "ar": "مسار XML",
+    "es": "Ruta XML"
   },
   "insertInside": {
     "en": "Insert inside",
@@ -1429,7 +1607,8 @@
     "de": "Einfügen in",
     "fr": "Insérer dans",
     "pl": "Wstaw wewnątrz",
-    "ar": "أدرج داخل"
+    "ar": "أدرج داخل",
+    "es": "Insertar dentro de"
   },
   "afterTag": {
     "en": "right after",
@@ -1437,7 +1616,8 @@
     "de": "direkt nach",
     "fr": "juste après",
     "pl": "zaraz po",
-    "ar": "مباشرة بعد"
+    "ar": "مباشرة بعد",
+    "es": "justo después de"
   },
   "beforeTag": {
     "en": "right before",
@@ -1445,7 +1625,8 @@
     "de": "direkt vor",
     "fr": "juste avant",
     "pl": "zaraz przed",
-    "ar": "مباشرة قبل"
+    "ar": "مباشرة قبل",
+    "es": "justo antes de"
   },
   "xmlSnippet": {
     "en": "Minimal XML snippet",
@@ -1453,7 +1634,8 @@
     "de": "Minimales XML-Snippet",
     "fr": "Extrait XML minimal",
     "pl": "Minimalny fragment XML",
-    "ar": "مقتطف XML مختصر"
+    "ar": "مقتطف XML مختصر",
+    "es": "Fragmento XML mínimo"
   },
   "copyXml": {
     "en": "Copy XML",
@@ -1461,7 +1643,8 @@
     "de": "XML kopieren",
     "fr": "Copier le XML",
     "pl": "Kopiuj XML",
-    "ar": "نسخ XML"
+    "ar": "نسخ XML",
+    "es": "Copiar XML"
   },
   "copied": {
     "en": "Copied",
@@ -1469,7 +1652,8 @@
     "de": "Kopiert",
     "fr": "Copié",
     "pl": "Skopiowano",
-    "ar": "تم النسخ"
+    "ar": "تم النسخ",
+    "es": "Copiado"
   },
   "copyFailed": {
     "en": "Copy failed",
@@ -1477,7 +1661,8 @@
     "de": "Kopieren fehlgeschlagen",
     "fr": "Échec de la copie",
     "pl": "Kopiowanie nie powiodło się",
-    "ar": "فشل النسخ"
+    "ar": "فشل النسخ",
+    "es": "Error al copiar"
   },
   "moreEdits": {
     "en": "more fields",
@@ -1485,7 +1670,8 @@
     "de": "weitere Felder",
     "fr": "autres champs",
     "pl": "kolejnych pól",
-    "ar": "حقول أخرى"
+    "ar": "حقول أخرى",
+    "es": "campos más"
   },
   "presentInInvoice": {
     "en": "Present",
@@ -1493,7 +1679,8 @@
     "de": "Vorhanden",
     "fr": "Présent",
     "pl": "Obecne",
-    "ar": "موجود"
+    "ar": "موجود",
+    "es": "Presente"
   },
   "missingInInvoice": {
     "en": "Missing",
@@ -1501,7 +1688,8 @@
     "de": "Fehlt",
     "fr": "Manquant",
     "pl": "Brak",
-    "ar": "مفقود"
+    "ar": "مفقود",
+    "es": "Ausente"
   },
   "cardinality": {
     "en": "Occurrence",
@@ -1509,7 +1697,8 @@
     "de": "Kardinalität",
     "fr": "Cardinalité",
     "pl": "Krotność",
-    "ar": "التكرار"
+    "ar": "التكرار",
+    "es": "Ocurrencia"
   },
   "exampleValue": {
     "en": "Example",
@@ -1517,7 +1706,8 @@
     "de": "Beispiel",
     "fr": "Exemple",
     "pl": "Przykład",
-    "ar": "مثال"
+    "ar": "مثال",
+    "es": "Ejemplo"
   },
   "codeList": {
     "en": "Code list",
@@ -1525,7 +1715,8 @@
     "de": "Codeliste",
     "fr": "Liste de codes",
     "pl": "Lista kodów",
-    "ar": "قائمة الرموز"
+    "ar": "قائمة الرموز",
+    "es": "Lista de códigos"
   },
   "groupMembers": {
     "en": "Group fields",
@@ -1533,7 +1724,8 @@
     "de": "Gruppenfelder",
     "fr": "Champs du groupe",
     "pl": "Pola grupy",
-    "ar": "حقول المجموعة"
+    "ar": "حقول المجموعة",
+    "es": "Campos del grupo"
   },
   "triggerRequires": {
     "en": "Triggered by",
@@ -1541,7 +1733,8 @@
     "de": "Ausgelöst durch",
     "fr": "Déclenché par",
     "pl": "Wywołane przez",
-    "ar": "مفعَّل بواسطة"
+    "ar": "مفعَّل بواسطة",
+    "es": "Activado por"
   },
   "jumpToAnchor": {
     "en": "Jump to insertion line",
@@ -1549,7 +1742,8 @@
     "de": "Zur Einfügezeile springen",
     "fr": "Aller à la ligne d’insertion",
     "pl": "Przejdź do wiersza wstawienia",
-    "ar": "الانتقال إلى سطر الإدراج"
+    "ar": "الانتقال إلى سطر الإدراج",
+    "es": "Ir a la línea de inserción"
   },
   "dropFiles": {
     "en": "Drop files or browse",
@@ -1557,7 +1751,8 @@
     "de": "Dateien ablegen oder wählen",
     "fr": "Déposer ou choisir",
     "pl": "Upuść lub wybierz",
-    "ar": "أفلت الملفات أو اخترها"
+    "ar": "أفلت الملفات أو اخترها",
+    "es": "Arrastre archivos o examine"
   },
   "dropMore": {
     "en": "Up to 50 files",
@@ -1565,7 +1760,8 @@
     "de": "Bis zu 50 Dateien",
     "fr": "50 fichiers maximum",
     "pl": "Do 50 plików",
-    "ar": "حتى 50 ملفًا"
+    "ar": "حتى 50 ملفًا",
+    "es": "Hasta 50 archivos"
   },
   "checkedFiles": {
     "en": "Checked",
@@ -1573,7 +1769,8 @@
     "de": "Geprüft",
     "fr": "Vérifiés",
     "pl": "Sprawdzono",
-    "ar": "تم الفحص"
+    "ar": "تم الفحص",
+    "es": "Comprobados"
   },
   "attention": {
     "en": "Needs review",
@@ -1581,7 +1778,8 @@
     "de": "Prüfen",
     "fr": "À vérifier",
     "pl": "Do sprawdzenia",
-    "ar": "تحتاج إلى مراجعة"
+    "ar": "تحتاج إلى مراجعة",
+    "es": "Requiere revisión"
   },
   "noFailures": {
     "en": "No errors found",
@@ -1589,6 +1787,7 @@
     "de": "Keine Fehler",
     "fr": "Aucune erreur",
     "pl": "Bez błędów",
-    "ar": "لا توجد أخطاء"
+    "ar": "لا توجد أخطاء",
+    "es": "Sin errores"
   }
 }

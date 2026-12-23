@@ -11153,5 +11153,2820 @@
     "c": "profile",
     "t": "Spesifikasyon kimliği joker karakter içermemelidir (IBT-024)",
     "h": "Spesifikasyon kimliğindeki (IBT-024) '*' gibi joker karakterleri tam profil URN değeriyle değiştirin."
+  },
+  "ALIGNED-IBRP-000-OM": {
+    "c": "mandatory",
+    "t": "İşlem türü (BTOM-001) en az bir '1' içeren 20 bitlik 1/0 dizisi olmalıdır.",
+    "h": "BTOM-001 değerini en az bir '1' içeren 20 karakterli 1/0 kodu yapın."
+  },
+  "ALIGNED-IBRP-001-OM": {
+    "c": "mandatory",
+    "t": "IBT-024 değeri 'urn:peppol:pint:billing-1@om-1' ile başlamalıdır.",
+    "h": "IBT-024 değerini 'urn:peppol:pint:billing-1@om-1' ile başlatın."
+  },
+  "ALIGNED-IBRP-002-OM": {
+    "c": "mandatory",
+    "t": "İş süreci (IBT-023) 'urn:peppol:bis:billing' olmalıdır.",
+    "h": "IBT-023 değerini tam olarak 'urn:peppol:bis:billing' yapın."
+  },
+  "ALIGNED-IBRP-003-OM": {
+    "c": "vat",
+    "t": "KDV muhasebe para birimi (IBT-006) 'OMR' olmalıdır.",
+    "h": "IBT-006 KDV muhasebe para birimini 'OMR' olarak ayarlayın."
+  },
+  "ALIGNED-IBRP-016-OM": {
+    "c": "mandatory",
+    "t": "Faturada düzenleme saati (IBT-168) bulunmalıdır.",
+    "h": "Fatura XML dosyasına geçerli bir düzenleme saati (IBT-168) ekleyin."
+  },
+  "ALIGNED-IBRP-E-01-OM": {
+    "c": "vat",
+    "t": "IBT-151/95/102 'E' ise bir IBG-23 ('E') gerekir (01000000000000000000 hariç).",
+    "h": "IBT-118='E' olan tek IBG-23 ekleyin (basit fatura 01000000000000000000 hariç)."
+  },
+  "ALIGNED-IBRP-E-05-OM": {
+    "c": "vat",
+    "t": "IBG-25 içinde IBT-151=\"E\" iken KDV oranı (IBT-152) bulunamaz.",
+    "h": "IBT-151=\"E\" olan tüm IBG-25 satırlarından IBT-152 alanını kaldırın."
+  },
+  "ALIGNED-IBRP-E-08-OM": {
+    "c": "vat",
+    "t": "IBG-23 \"E\" için IBT-116 matrahı satır-indirim+masraf toplamına uymuyor.",
+    "h": "Basitleştirilmiş fatura değilse IBT-116=IBT-131-IBT-092+IBT-099 yapın."
+  },
+  "ALIGNED-IBRP-E-09-OM": {
+    "c": "vat",
+    "t": "IBG-23 \"E\" dökümünde IBT-117 vergi tutarı 0 olmalıdır.",
+    "h": "Basitleştirilmiş fatura değilse IBT-118=\"E\" için IBT-117=0 yapın."
+  },
+  "ALIGNED-IBRP-O-01-OM": {
+    "c": "vat",
+    "t": "O kategorisi (IBT-151/95/102) için IBG-23 içinde tek bir IBT-118=\"O\" gerekli.",
+    "h": "Basitleştirilmiş (01000000000000000000) değilse IBG-23 içine tek IBT-118=\"O\" ekleyin."
+  },
+  "ALIGNED-IBRP-O-05-OM": {
+    "c": "vat",
+    "t": "IBG-25 içinde IBT-151=\"O\" iken KDV oranı (IBT-152) bulunamaz.",
+    "h": "IBT-151=\"O\" olan tüm IBG-25 satırlarından IBT-152 alanını kaldırın."
+  },
+  "ALIGNED-IBRP-O-08-OM": {
+    "c": "vat",
+    "t": "IBG-23 \"O\" için IBT-116 matrahı satır-indirim+masraf toplamına uymuyor.",
+    "h": "Basitleştirilmiş fatura değilse IBT-116=IBT-131-IBT-092+IBT-099 yapın."
+  },
+  "ALIGNED-IBRP-O-09-OM": {
+    "c": "vat",
+    "t": "IBG-23 \"O\" dökümünde IBT-117 vergi tutarı 0 olmalıdır.",
+    "h": "Basitleştirilmiş fatura değilse IBT-118=\"O\" için IBT-117=0 yapın."
+  },
+  "ALIGNED-IBRP-S-01-OM": {
+    "c": "vat",
+    "t": "S kategorisi (IBT-151/95/102) için IBG-23 içinde en az bir IBT-118=\"S\" gerekli.",
+    "h": "IBG-23 vergi kırılımına IBT-118=\"S\" olan en az bir kayıt ekleyin."
+  },
+  "ALIGNED-IBRP-S-05-OM": {
+    "c": "vat",
+    "t": "IBG-25 içinde IBT-151=\"S\" olduğunda KDV oranı (IBT-152) 5 olmalıdır.",
+    "h": "IBT-151=\"S\" olan tüm IBG-25 satırlarında IBT-152 değerini 5 yapın."
+  },
+  "ALIGNED-IBRP-S-08-OM": {
+    "c": "vat",
+    "t": "Kategori S (IBG-23) için ibt-116 matrahı toplamla eşleşmiyor.",
+    "h": "IBT-116 değerini IBT-131 + IBT-99 - IBT-92 toplamına eşitleyin (IBT-119 bazında)."
+  },
+  "ALIGNED-IBRP-S-09-OM": {
+    "c": "vat",
+    "t": "Kategori S (IBG-23) için KDV tutarı IBT-117 satır toplamına eşit değil.",
+    "h": "IBT-117 değerini BTOM-016 + masraf KDV - indirim KDV toplamına eşitleyin."
+  },
+  "ALIGNED-IBRP-S-09-OM-WARN": {
+    "c": "vat",
+    "t": "Uyarı: IBT-117 tutarı +/- 0.001 OMR x satır toleransı içinde kabul edildi.",
+    "h": "Yuvarlama farkının kasıtlı olduğunu doğrulayın; gerekirse IBT-117 ve BTOM-016 kontrol edin."
+  },
+  "ALIGNED-IBRP-S-10-OM": {
+    "c": "vat",
+    "t": "Kategori S (IBG-23) içinde muafiyet kodu veya gerekçesi olmamalıdır.",
+    "h": "IBT-118 değeri S ise IBG-23 içinden IBT-121 ve IBT-120 öğelerini kaldırın."
+  },
+  "ALIGNED-IBRP-Z-01-OM": {
+    "c": "vat",
+    "t": "Z kategorisi (IBT-151/95/102) için IBG-23 içinde tek bir IBT-118=\"Z\" gerekli.",
+    "h": "Basitleştirilmiş (01000000000000000000) değilse IBG-23 içine tek IBT-118=\"Z\" ekleyin."
+  },
+  "ALIGNED-IBRP-Z-05-OM": {
+    "c": "vat",
+    "t": "IBG-25 içinde IBT-151=\"Zero rated\" iken IBT-152 sıfır (0) olmalıdır.",
+    "h": "IBT-151=\"Zero rated\" olan tüm IBG-25 satırlarında IBT-152 değerini 0 yapın."
+  },
+  "ALIGNED-IBRP-Z-08-OM": {
+    "c": "vat",
+    "t": "IBG-23 \"Z\" için IBT-116 matrahı satır-indirim+masraf toplamına uymuyor.",
+    "h": "Basitleştirilmiş fatura değilse IBT-116=IBT-131-IBT-092+IBT-099 yapın."
+  },
+  "ALIGNED-IBRP-Z-09-OM": {
+    "c": "vat",
+    "t": "IBG-23 \"Z\" dökümünde IBT-117 vergi tutarı 0 olmalıdır.",
+    "h": "Basitleştirilmiş fatura değilse IBT-118=\"Z\" için IBT-117=0 yapın."
+  },
+  "BR-100-GST-SG": {
+    "c": "vat",
+    "t": "SGD GST dahil toplam tutar sayısal olmalı ve en fazla 2 ondalık içermelidir.",
+    "h": "sgdtotal-incl-gst tutarını en fazla 2 ondalıklı sayısal değer olarak girin."
+  },
+  "BR-101-GST-SG": {
+    "c": "vat",
+    "t": "SGD GST hariç toplam tutar sayısal olmalı ve en fazla 2 ondalık içermelidir.",
+    "h": "sgdtotal-excl-gst tutarını en fazla 2 ondalıklı sayısal değer olarak girin."
+  },
+  "BR-102-GST-SG": {
+    "c": "vat",
+    "t": "SGD GST toplamları, faturalanan nesne veya proje referansında ek dosya kullanılamaz.",
+    "h": "sgdtotal-incl-gst, sgdtotal-excl-gst, 130 veya 50 için Attachment öğesini kaldırın."
+  },
+  "BR-103-GST-SG": {
+    "c": "vat",
+    "t": "SGD GST dahil toplam verilirken ID öğesi SGD kod değerine ayarlanmalıdır.",
+    "h": "sgdtotal-incl-gst referansındaki ID öğesini SGD olarak ayarlayın."
+  },
+  "BR-104-GST-SG": {
+    "c": "vat",
+    "t": "SGD GST hariç toplam verilirken ID öğesi SGD kod değerine ayarlanmalıdır.",
+    "h": "sgdtotal-excl-gst referansındaki ID öğesini SGD olarak ayarlayın."
+  },
+  "BR-105-GST-SG": {
+    "c": "vat",
+    "t": "NG dışı GST faturalarında IBT-031 veya IBT-063 zorunludur.",
+    "h": "Satıcı (IBT-031) veya vergi temsilcisi (IBT-063) GST kimliğini ekleyin."
+  },
+  "BR-106-GST-SG": {
+    "c": "vat",
+    "t": "NG dışı GST faturalarında IBT-035 ve IBT-038 zorunludur.",
+    "h": "Satıcı adres satırı 1 (IBT-035) ve posta kodunu (IBT-038) ekleyin."
+  },
+  "BR-107-GST-SG": {
+    "c": "vat",
+    "t": "NG dışı GST faturalarında IBT-050 ve IBT-053 zorunludur.",
+    "h": "Alıcı adres satırı 1 (IBT-050) ve posta kodunu (IBT-053) ekleyin."
+  },
+  "BR-108-GST-SG": {
+    "c": "vat",
+    "t": "NG dışı GST faturalarında UUID (BT-SG-003) zorunludur.",
+    "h": "Belgeye benzersiz fatura tanımlayıcısı UUID (BT-SG-003) ekleyin."
+  },
+  "BR-109-GST-SG": {
+    "c": "vat",
+    "t": "Benzersiz fatura kimliği (BT-SG-003) UUID standardına uymuyor.",
+    "h": "BT-SG-003 değerini geçerli bir UUID biçiminde (8-4-4-4-12) girin."
+  },
+  "BR-11-SG": {
+    "c": "code",
+    "t": "Alıcı posta adresinde ülke kodu (IBT-11) bulunmuyor.",
+    "h": "Alıcı adres bölümüne geçerli ülke kodunu içeren IBT-11 alanını ekleyin."
+  },
+  "BR-110-GST-SG": {
+    "c": "vat",
+    "t": "Muhasebe para biriminde GST dahil/hariç toplam varsa IBT-006 zorunludur.",
+    "h": "GST dahil veya hariç toplam ekliyse XML içinde IBT-006 para birimi kodunu ekleyin."
+  },
+  "BR-110-SG": {
+    "c": "mandatory",
+    "t": "Sipariş referansı ya satır ya belge düzeyinde olmalı, ikisinde birden olamaz.",
+    "h": "XML'de sipariş referansını yalnızca satır veya yalnızca belge düzeyinde bırakın."
+  },
+  "BR-111-GST-SG": {
+    "c": "vat",
+    "t": "NG dışı GST alacak dekontlarında IBT-022 notu zorunludur.",
+    "h": "İade/alacak gerekçesini fatura notu (IBT-022) olarak ekleyin."
+  },
+  "BR-112-GST-SG": {
+    "c": "vat",
+    "t": "NG dışı GST faturalarında satıcı sicil no (IBT-030) zorunludur.",
+    "h": "Satıcı yasal kayıt kimliğini (IBT-030) ekleyin."
+  },
+  "BR-113-GST-SG": {
+    "c": "vat",
+    "t": "IBT-005 SGD değilse IBT-006 SGD olmalı; SGD ise boş kalmalıdır.",
+    "h": "IBT-005 != 'SGD' ise IBT-006='SGD' yapın; aksi halde IBT-006'yı silin."
+  },
+  "BR-115-SG": {
+    "c": "vat",
+    "t": "IBT-024 değeri 'urn:peppol:pint:billing-1@sg-1:LocalTaxInvoice:sg:1.0' olmamalıdır.",
+    "h": "XML'de IBT-024 değerini güncel ve geçerli bir Peppol PINT SG URN ile değiştirin."
+  },
+  "BR-118-GST-SG": {
+    "c": "vat",
+    "t": "NG dışı GST faturalarında alıcı sicil no (IBT-047) önerilir.",
+    "h": "Alıcı yasal kayıt kimliğini (IBT-047) ekleyin."
+  },
+  "BR-119-GST-SG": {
+    "c": "vat",
+    "t": "Vergi faturasında her satır için GST oranı (IBT-152) girilmelidir.",
+    "h": "XML'de her fatura ve iade faturası satırına GST oranı (IBT-152) ekleyin."
+  },
+  "BR-120-GST-SG": {
+    "c": "vat",
+    "t": "Her GST kategori/oran çifti tek bir IBG-23 bloğunda yer almalıdır.",
+    "h": "IBT-151/095/102 ve IBT-152/096/103 çiftlerini tek IBG-23'te birleştirin."
+  },
+  "BR-121-GST-SG": {
+    "c": "vat",
+    "t": "IBG-23 içindeki GST kodu ve oranı hiçbir kalemde kullanılmamış.",
+    "h": "IBT-118/IBT-119 çiftini IBG-25, IBG-20 veya IBG-21 ile eşleştirin."
+  },
+  "BR-122-GST-SG": {
+    "c": "vat",
+    "t": "\"SR-DSPS\" için IBT-117, IBT-116 x (IBT-119/100) değerinin %50'si olmalıdır.",
+    "h": "IBG-23'te IBT-118 \"SR-DSPS\" ise IBT-117 = %50 x IBT-116 x (IBT-119/100) yapın."
+  },
+  "BR-123-GST-SG": {
+    "c": "vat",
+    "t": "IBG-23'te IBT-118 \"SR-GMS\" ise GST tutarı (IBT-117) 0 olmalıdır.",
+    "h": "IBT-118 \"SR-GMS\" olan IBG-23 GST kırılımında IBT-117 değerini 0 yapın."
+  },
+  "BR-124-GST-SG": {
+    "c": "vat",
+    "t": "Belge düzeyi indirim veya masrafta GST oranı eksik.",
+    "h": "IBG-20 için IBT-096, IBG-21 için IBT-103 GST oranını ekleyin."
+  },
+  "BR-125-GST-SG": {
+    "c": "vat",
+    "t": "Kullanılan GST kategori kodu IBG-23 kırılımında yer almıyor.",
+    "h": "IBT-151, IBT-095 veya IBT-102 kodunu IBG-23 grubuna ekleyin."
+  },
+  "BR-13-GST-SG": {
+    "c": "vat",
+    "t": "Faturada GST hariç toplam tutar (IBT-109) eksik.",
+    "h": "XML'e GST hariç toplam tutarı içeren IBT-109 alanını ekleyin."
+  },
+  "BR-14-GST-SG": {
+    "c": "vat",
+    "t": "Faturada GST dahil toplam tutar (IBT-112) eksik.",
+    "h": "XML'e GST dahil toplam tutarı içeren IBT-112 alanını ekleyin."
+  },
+  "BR-31-SG": {
+    "c": "math",
+    "t": "Her belge indirimi (IBG-20) bir indirim tutarı (IBT-92) içermelidir.",
+    "h": "Eksik olan IBG-20 belge indirimi bloğuna IBT-92 tutarını XML'de ekleyin."
+  },
+  "BR-45-GST-SG": {
+    "c": "vat",
+    "t": "Her GST dağılımı (IBG-23) bir vergiye tabi tutar (IBT-116) içermelidir.",
+    "h": "XML içindeki her IBG-23 grubuna GST matrah tutarını (IBT-116) ekleyin."
+  },
+  "BR-46-GST-SG": {
+    "c": "vat",
+    "t": "Her GST dağılımı (IBG-23) bir GST vergi tutarı (IBT-117) içermelidir.",
+    "h": "XML içindeki her IBG-23 grubuna GST vergi tutarını (IBT-117) ekleyin."
+  },
+  "BR-50-SG": {
+    "c": "mandatory",
+    "t": "Havale (IBG-17) varsa ödeme hesabı kimliği (IBT-84) zorunludur.",
+    "h": "IBG-17 havale bilgisi içeren faturada IBT-84 ödeme hesabı kimliğini XML'e ekleyin."
+  },
+  "BR-51-SG": {
+    "c": "mandatory",
+    "t": "Kart numarası (IBT-087) PCI kurallarına göre maskelenmelidir.",
+    "h": "IBT-087 içinde en fazla ilk 6 ve son 4 haneyi bırakın."
+  },
+  "BR-53-GST-SG": {
+    "c": "vat",
+    "t": "IBT-006 varsa muhasebe para biriminde GST toplamı ve GST dahil/hariç tutar olmalıdır.",
+    "h": "IBT-006 ekliyse IBT-111 ile muhasebe para biriminde GST dahil ve hariç toplamları ekleyin."
+  },
+  "BR-56-GST-SG": {
+    "c": "vat",
+    "t": "Her satıcı vergi temsilcisi (IBG-11) bir GST kimliği (IBT-063) içermelidir.",
+    "h": "XML içindeki her IBG-11 grubuna geçerli bir IBT-063 (GST) kimliği ekleyin."
+  },
+  "BR-CL-06-GST-SG": {
+    "c": "vat",
+    "t": "Fatura dönemi açıklama kodu UNCL 2005 D.16B ile uyumlu olmalıdır.",
+    "h": "Fatura dönemi açıklama kodunu UNCL 2005 D.16B listesinden seçin."
+  },
+  "BR-CL-08-SG": {
+    "c": "code",
+    "t": "Fatura notu konu kodu UNCL4451 kod listesiyle girilmelidir.",
+    "h": "XML'deki not konu kodunu geçerli bir UNCL4451 kodu ile değiştirin."
+  },
+  "BR-CL-16-SG": {
+    "c": "code",
+    "t": "Ödeme aracı kodu UNCL4461 listesini veya Z01 ya da Z02 kodunu kullanmalıdır.",
+    "h": "Ödeme aracı kodunu geçerli bir UNCL4461, Z01 veya Z02 değeriyle güncelleyin."
+  },
+  "BR-CL-17-GST-SG": {
+    "c": "vat",
+    "t": "Fatura vergi kategorileri geçerli Singapur kod değerleriyle kodlanmalıdır.",
+    "h": "Vergi kategori kodlarını geçerli Singapur GST kodlarıyla değiştirin."
+  },
+  "BR-CL-18-GST-SG": {
+    "c": "vat",
+    "t": "Fatura vergi kategorileri geçerli Singapur kodlarını kullanmalıdır.",
+    "h": "Tüm vergi kategorisi kodlarını geçerli Singapur kod listesine göre ayarlayın."
+  },
+  "BR-CO-03-GST-SG": {
+    "c": "vat",
+    "t": "Vergi tarihi (IBT-007) ve kodu (IBT-008) birlikte kullanılamaz.",
+    "h": "XML'de yalnızca IBT-007 veya yalnızca IBT-008 bırakıp diğerini silin."
+  },
+  "BR-CO-05-SG": {
+    "c": "code",
+    "t": "IBT-98 kodu ve IBT-97 açıklaması aynı indirim türünü belirtmelidir.",
+    "h": "IBT-98 indirim neden kodu ile IBT-97 metnini aynı türle eşleşecek şekilde güncelleyin."
+  },
+  "BR-CO-06-SG": {
+    "c": "code",
+    "t": "IBT-105 kodu ve IBT-104 açıklaması aynı masraf türünü belirtmelidir.",
+    "h": "IBT-105 masraf neden kodu ile IBT-104 metnini aynı türle eşleşecek şekilde güncelleyin."
+  },
+  "BR-CO-07-SG": {
+    "c": "code",
+    "t": "Satır indirim neden kodu (IBT-140) ve açıklaması (IBT-139) eşleşmelidir.",
+    "h": "XML'de IBT-140 kodunu ve IBT-139 metnini aynı indirim nedeni olacak şekilde güncelleyin."
+  },
+  "BR-CO-08-SG": {
+    "c": "code",
+    "t": "Satır masraf neden kodu (IBT-145) ve açıklaması (IBT-144) aynı türü göstermelidir.",
+    "h": "XML'de IBT-145 ve IBT-144 değerlerinin aynı masraf nedenini gösterdiğini doğrulayın."
+  },
+  "BR-CO-10-SG": {
+    "c": "math",
+    "t": "Satır net tutarları toplamı (IBT-106), IBT-131 toplamına eşit olmalıdır.",
+    "h": "IBT-106 değerini tüm satırlardaki IBT-131 tutarlarının toplamına eşitleyin."
+  },
+  "BR-CO-11-SG": {
+    "c": "math",
+    "t": "Belge indirim toplamı (IBT-107), IBT-092 toplamına eşit olmalıdır.",
+    "h": "IBT-107 değerini tüm belge düzeyi indirimlerin (IBT-092) toplamına eşitleyin."
+  },
+  "BR-CO-12-SG": {
+    "c": "math",
+    "t": "Belge ek ücret toplamı (IBT-108), IBT-099 toplamına eşit olmalıdır.",
+    "h": "IBT-108 değerini tüm belge düzeyi ek ücretlerin (IBT-099) toplamına eşitleyin."
+  },
+  "BR-CO-13-GST-SG": {
+    "c": "vat",
+    "t": "IBT-109 (GST hariç toplam) satır, indirim ve ek ücret toplamına uymuyor.",
+    "h": "XML'de IBT-109 = ΣIBT-131 - IBT-107 + IBT-108 olacak şekilde düzeltin."
+  },
+  "BR-CO-14-GST-SG": {
+    "c": "vat",
+    "t": "Toplam GST (IBT-110), tüm IBT-117 GST tutarlarının toplamına eşit olmalıdır.",
+    "h": "IBT-110 değerini XML'deki tüm IBT-117 GST tutarlarının toplamı olarak güncelleyin."
+  },
+  "BR-CO-15-GST-SG": {
+    "c": "vat",
+    "t": "GST dahil toplam (IBT-112), IBT-109 + IBT-110 toplamına eşit olmalıdır.",
+    "h": "IBT-112 değerini IBT-109 + IBT-110 olacak şekilde güncelleyin."
+  },
+  "BR-CO-16-GST-SG": {
+    "c": "vat",
+    "t": "Ödenecek tutar (IBT-115) = IBT-112 - IBT-113 + IBT-114 değil.",
+    "h": "XML'de IBT-115 değerini IBT-112 - IBT-113 + IBT-114 olarak güncelleyin."
+  },
+  "BR-CO-17-GST-SG": {
+    "c": "vat",
+    "t": "IBT-117 = IBT-116 x (IBT-119 / 100) olmalıdır (\"SR-DSPS\", \"SR-GMS\" hariç).",
+    "h": "\"SR-DSPS\" ve \"SR-GMS\" dışında IBT-117'yi IBT-116 x (IBT-119/100) yapın."
+  },
+  "BR-CO-18-GST-SG": {
+    "c": "vat",
+    "t": "Faturada en az bir GST dağılım grubu (IBG-23) bulunmalıdır.",
+    "h": "Fatura XML dosyasına en az bir IBG-23 GST dağılım grubu ekleyin."
+  },
+  "BR-CO-25-SG": {
+    "c": "math",
+    "t": "IBT-115 pozitifken vade tarihi (IBT-009) veya ödeme koşulu (IBT-020) eksik.",
+    "h": "XML'e IBT-009 (vade tarihi) veya IBT-020 (ödeme koşulu) ekleyin."
+  },
+  "BR-CO-26-GST-SG": {
+    "c": "vat",
+    "t": "IBT-029, IBT-030 veya IBT-031 satıcı kimliklerinden en az biri olmalıdır.",
+    "h": "XML'e IBT-029, IBT-030 veya GST kimliği IBT-031 değerinden en az birini ekleyin."
+  },
+  "BR-DEC-01-SG": {
+    "c": "math",
+    "t": "Belge indirimi tutarı (IBT-092) en fazla 2 ondalık basamak içerebilir.",
+    "h": "XML'de IBT-092 değerini en fazla 2 ondalık basamağa yuvarlayın."
+  },
+  "BR-DEC-02-SG": {
+    "c": "math",
+    "t": "İndirim matrah tutarı (IBT-093) en fazla 2 ondalık basamak içerebilir.",
+    "h": "XML'de IBT-093 değerini en fazla 2 ondalık basamağa yuvarlayın."
+  },
+  "BR-DEC-05-SG": {
+    "c": "math",
+    "t": "Belge masrafı tutarı (IBT-099) en fazla 2 ondalık basamak içerebilir.",
+    "h": "XML'de IBT-099 değerini en fazla 2 ondalık basamağa yuvarlayın."
+  },
+  "BR-DEC-06-SG": {
+    "c": "math",
+    "t": "Masraf matrah tutarı (IBT-100) en fazla 2 ondalık basamak içerebilir.",
+    "h": "XML'de IBT-100 değerini en fazla 2 ondalık basamağa yuvarlayın."
+  },
+  "BR-DEC-09-SG": {
+    "c": "math",
+    "t": "Satır net tutarları toplamı (IBT-106) en fazla 2 ondalık basamak içerebilir.",
+    "h": "XML içinde IBT-106 değerini en fazla 2 ondalık basamağa yuvarlayın."
+  },
+  "BR-DEC-10-SG": {
+    "c": "math",
+    "t": "Belge indirim toplamı (IBT-107) en fazla 2 ondalık basamak içerebilir.",
+    "h": "XML içinde IBT-107 değerini en fazla 2 ondalık basamağa yuvarlayın."
+  },
+  "BR-DEC-11-SG": {
+    "c": "math",
+    "t": "Belge ek ücret toplamı (IBT-108) en fazla 2 ondalık basamak içerebilir.",
+    "h": "XML içinde IBT-108 değerini en fazla 2 ondalık basamağa yuvarlayın."
+  },
+  "BR-DEC-12-SG": {
+    "c": "vat",
+    "t": "GST hariç toplam tutar (IBT-109) en fazla 2 ondalık basamak içerebilir.",
+    "h": "XML'deki IBT-109 değerini en fazla 2 ondalık basamağa yuvarlayın."
+  },
+  "BR-DEC-13-GST-SG": {
+    "c": "vat",
+    "t": "Toplam GST tutarı (IBT-110) en fazla 2 ondalık içermelidir.",
+    "h": "IBT-110 değerini en fazla 2 ondalık basamağa yuvarlayın."
+  },
+  "BR-DEC-14-SG": {
+    "c": "vat",
+    "t": "GST dahil toplam tutar (IBT-112) en fazla 2 ondalık basamak içerebilir.",
+    "h": "XML'deki IBT-112 değerini en fazla 2 ondalık basamağa yuvarlayın."
+  },
+  "BR-DEC-15-SG": {
+    "c": "vat",
+    "t": "Muhasebe para birimi toplam GST (IBT-111) en fazla 2 ondalık alabilir.",
+    "h": "IBT-111 değerini en fazla 2 ondalık basamağa yuvarlayın."
+  },
+  "BR-DEC-16-SG": {
+    "c": "math",
+    "t": "Ödenen tutar (IBT-113) en fazla 2 ondalık basamak içerebilir.",
+    "h": "XML içinde IBT-113 değerini en fazla 2 ondalık basamağa yuvarlayın."
+  },
+  "BR-DEC-17-SG": {
+    "c": "math",
+    "t": "Yuvarlama tutarı (IBT-114) en fazla 2 ondalık basamak içerebilir.",
+    "h": "XML içinde IBT-114 değerini en fazla 2 ondalık basamağa yuvarlayın."
+  },
+  "BR-DEC-19-SG": {
+    "c": "vat",
+    "t": "GST matrah tutarı (IBT-116) en fazla 2 ondalık basamak içerebilir.",
+    "h": "IBT-116 değerini en fazla 2 ondalık basamağa yuvarlayın."
+  },
+  "BR-DEC-20-SG": {
+    "c": "vat",
+    "t": "GST vergi tutarı (IBT-117) en fazla 2 ondalık basamak içerebilir.",
+    "h": "IBT-117 değerini en fazla 2 ondalık basamağa yuvarlayın."
+  },
+  "BR-DEC-24-SG": {
+    "c": "math",
+    "t": "Satır indirim tutarı (IBT-136) en fazla 2 ondalık basamak içerebilir.",
+    "h": "XML'de IBT-136 değerini en fazla 2 ondalık basamağa yuvarlayın."
+  },
+  "BR-DEC-25-SG": {
+    "c": "math",
+    "t": "Satır indirim matrahı (IBT-137) en fazla 2 ondalık basamak içerebilir.",
+    "h": "XML'de IBT-137 değerini en fazla 2 ondalık basamağa yuvarlayın."
+  },
+  "BR-DEC-27-SG": {
+    "c": "math",
+    "t": "Satır masraf tutarı (IBT-141) en fazla 2 ondalık basamak içerebilir.",
+    "h": "IBT-141 değerini XML dosyasında en fazla 2 ondalık basamağa yuvarlayın."
+  },
+  "BR-DEC-28-SG": {
+    "c": "math",
+    "t": "Satır masraf matrahı (IBT-142) en fazla 2 ondalık basamak içerebilir.",
+    "h": "IBT-142 değerini XML dosyasında en fazla 2 ondalık basamağa yuvarlayın."
+  },
+  "BR-FR-01": {
+    "c": "mandatory",
+    "t": "Fatura numarası (BT-1) en fazla 35 karakter olabilir.",
+    "h": "XML'deki BT-1 fatura kimliğini 35 karakter veya daha kısa olacak şekilde kısaltın."
+  },
+  "BR-FR-02": {
+    "c": "mandatory",
+    "t": "Fatura numarası (BT-1) yalnızca izin verilen karakterleri içerebilir.",
+    "h": "BT-1 değerinde yalnızca A-Z, a-z, 0-9 ve '-', '+', '_', '/' karakterlerini kullanın."
+  },
+  "BR-FR-03": {
+    "c": "mandatory",
+    "t": "Tarihlerin yıl değeri 2000 ile 2099 arasında olmalıdır.",
+    "h": "XML'deki tüm tarih alanlarının yılını 2000-2099 aralığında olacak şekilde düzeltin."
+  },
+  "BR-FR-04": {
+    "c": "code",
+    "t": "Fatura belge tür kodu izin verilen UNTDID 1001 listesinde değil.",
+    "h": "BT-3 için yalnızca 380, 389, 393, 501, 386, 500, 384, 471-473, 261-262, 381, 396, 502-503 kullanın."
+  },
+  "BR-FR-05": {
+    "c": "code",
+    "t": "Faturada PMT, PMD ve AAB kodlu en az 3 not (BG-1) olmalıdır.",
+    "h": "XML'e BT-21='PMT' (40 EUR), 'PMD' ve 'AAB' kodlu zorunlu BT-22 notlarını ekleyin."
+  },
+  "BR-FR-06": {
+    "c": "code",
+    "t": "BG-3 içinde PMD, PMT, AAB ve TXD kodları en fazla bir kez bulunabilir.",
+    "h": "XML'de BT-21='PMD', 'PMT', 'AAB' veya 'TXD' içeren yinelenen notları kaldırın."
+  },
+  "BR-FR-07": {
+    "c": "code",
+    "t": "BT-22 not bilgileri için doğru BT-21 konu kodu kullanılmalıdır.",
+    "h": "İçeriğe göre BT-21 kodunu ACC, AAI, ADN, SUR, ABL, CUS, BLU veya BAR yapın."
+  },
+  "BR-FR-08": {
+    "c": "vat",
+    "t": "Faturalama çerçevesi (BT-23) zorunludur ve geçerli bir kod olmalıdır.",
+    "h": "XML'de BT-23 alanına geçerli bir B1-B9, S1-S9 veya M1-M9 (S3/S5/S6 dahil) kodu girin."
+  },
+  "BR-FR-09": {
+    "c": "vat",
+    "t": "SIRET (0009) 14 haneli olmalı ve ilk 9 hanesi SIREN (0002) ile eşleşmelidir.",
+    "h": "XML'de SIRET (0009) değerini 14 haneli yapıp ilk 9 hanesini SIREN (0002) ile eşitleyin."
+  },
+  "BR-FR-10": {
+    "c": "id",
+    "t": "Satıcının SIREN numarası zorunludur ve PPF dizininde aktif olmalıdır.",
+    "h": "Satıcı için geçerli ve PPF dizininde aktif bir SIREN numarasını (schemeID 0002) ekleyin."
+  },
+  "BR-FR-11": {
+    "c": "id",
+    "t": "B2B e-invoicing kapsamında alıcı SIREN numarası (BT-47) zorunludur.",
+    "h": "PPF dizininde aktif alıcı SIREN numarasını XML'deki BT-47 alanına ekleyin."
+  },
+  "BR-FR-12": {
+    "c": "id",
+    "t": "Alıcı elektronik adresi (BT-49) ve şema kodu (BT-49-1) zorunludur.",
+    "h": "BT-49 alanına 0225 (SIREN) veya EAS/EM şemalı geçerli alıcı adresini ekleyin."
+  },
+  "BR-FR-13": {
+    "c": "id",
+    "t": "Satıcı elektronik adresi (BT-34) ve şema kodu (BT-34-1) zorunludur.",
+    "h": "BT-34 alanına 0225 (SIREN) veya EAS/EM şemalı geçerli satıcı adresini ekleyin."
+  },
+  "BR-FR-14": {
+    "c": "code",
+    "t": "BG-15 teslimat adresi BG-8'den farklıysa BT-75, BT-77, BT-78, BT-80 zorunludur.",
+    "h": "01.09.2027'den itibaren BG-15 veya EXT-FR-FE-BG-10 içine BT-75/77/78/80 ekleyin."
+  },
+  "BR-FR-15": {
+    "c": "vat",
+    "t": "KDV kategori kodu geçersiz: yalnızca S, E, AE, K, G, O, Z kabul edilir.",
+    "h": "L veya M yerine Fransa'da geçerli olan S, E, AE, K, G, O veya Z kodunu kullanın."
+  },
+  "BR-FR-16": {
+    "c": "vat",
+    "t": "KDV oranı Fransa'da yetkili yüzde oranları listesinde yer almalıdır.",
+    "h": "Oranı '%' işareti olmadan geçerli listeden (ör. 0, 2.1, 5.5, 10, 20) girin."
+  },
+  "BR-FR-17": {
+    "c": "code",
+    "t": "Destekleyici belge açıklaması yetkili kodlardan biri olmalıdır.",
+    "h": "XML ek açıklamasını RIB, LISIBLE, PJA, BON_LIVRAISON gibi geçerli kodla değiştirin."
+  },
+  "BR-FR-18": {
+    "c": "math",
+    "t": "BG-24 içinde BT-123='READABLE' olan iki ek belge bulunamaz.",
+    "h": "XML'de BT-123='READABLE' değerine sahip yinelenen BG-24 öğesini kaldırın."
+  },
+  "BR-FR-19": {
+    "c": "mandatory",
+    "t": "Ekler dahil fatura dosyası boyutu 100 MB sınırını aşıyor.",
+    "h": "Ekleri sıkıştırarak veya küçülterek toplam fatura boyutunu 100 MB altına indirin."
+  },
+  "BR-FR-20": {
+    "c": "code",
+    "t": "BAR notu değeri B2B, B2BINT, B2C, OUTOFSCOPE veya ARCHIVEONLY olmalıdır.",
+    "h": "BT-21='BAR' notundaki BT-22 değerini B2B, B2BINT, B2C, OUTOFSCOPE veya ARCHIVEONLY yapın."
+  },
+  "BR-FR-21": {
+    "c": "math",
+    "t": "Alıcı e-adresi (BT-49) SIREN (BT-47) ile başlamalı ve BT-49-1=0225 olmalıdır.",
+    "h": "B2B öz-fatura dışı belgede BT-49'u SIREN ile başlatıp BT-49-1='0225' yapın."
+  },
+  "BR-FR-22": {
+    "c": "math",
+    "t": "Öz-faturada satıcı BT-34 adresi SIREN (BT-30) ile başlamalı, BT-30-1=0225 olmalı.",
+    "h": "B2B öz-faturada BT-34'ü SIREN ile başlatıp schemeID (BT-30-1)='0225' yapın."
+  },
+  "BR-FR-23": {
+    "c": "id",
+    "t": "schemeID=0225 e-adresi yalnızca A-Z, a-z, 0-9, '-', '_' ve '.' içerebilir.",
+    "h": "schemeID='0225' adresinden izin verilmeyen özel karakterleri kaldırın."
+  },
+  "BR-FR-24": {
+    "c": "vat",
+    "t": "schemeID=0224 yönlendirme kodu yalnızca A-Z, a-z, 0-9, '-', '_' ve '.' içerebilir.",
+    "h": "schemeID='0224' özel kimliğinden izin verilmeyen karakterleri temizleyin."
+  },
+  "BR-FR-25": {
+    "c": "mandatory",
+    "t": "Tüm elektronik adresler en fazla 125 karakter uzunluğunda olmalıdır.",
+    "h": "125 karakteri aşan elektronik adresleri kısaltın."
+  },
+  "BR-FR-26": {
+    "c": "vat",
+    "t": "schemeID=0224 özel kimliği en fazla 100 karakter uzunluğunda olmalıdır.",
+    "h": "schemeID='0224' değerine sahip özel kimliği 100 karakterle sınırlayın."
+  },
+  "BR-FR-27": {
+    "c": "code",
+    "t": "BG-32 grubu BT-160 (ad) veya EXT-FR-FE-159 (kod) içermelidir.",
+    "h": "BG-32 içine BT-160 ya da EXT-FR-FE-159 alanlarından birini ekleyin."
+  },
+  "BR-FR-28": {
+    "c": "mandatory",
+    "t": "BG-32 grubu BT-161 veya EXT-FR-FE-160 ile EXT-FR-FE-161 içermelidir.",
+    "h": "BG-32'ye BT-161 ya da EXT-FR-FE-160 ve birimi EXT-FR-FE-161 ekleyin."
+  },
+  "BR-FR-29": {
+    "c": "mandatory",
+    "t": "BT-18 içinde BT-18-1 şemalarından \"AFL\" ve \"AVV\" en fazla birer kez olabilir.",
+    "h": "Yinelenen \"AFL\" veya \"AVV\" BT-18-1 şemalı BT-18 kayıtlarını kaldırın."
+  },
+  "BR-FR-30": {
+    "c": "mandatory",
+    "t": "BT-128 içinde BT-128-1 şemalarından \"AFL\" ve \"AVV\" birer kez olabilir.",
+    "h": "Yinelenen \"AFL\" veya \"AVV\" BT-128-1 şemalı BT-128 kayıtlarını silin."
+  },
+  "BR-FR-31": {
+    "c": "code",
+    "t": "BAR konulu notta (BT-22) izin verilmeyen veya birden fazla değer var.",
+    "h": "BT-21=BAR notlarında BT-22 için yalnızca bir geçerli değer (B2B, B2C vb.) kullanın."
+  },
+  "BR-FR-32": {
+    "c": "id",
+    "t": "schemeID 0002 veya 0231 olan SIREN numarası 9 haneli olmalıdır.",
+    "h": "İlgili taraf kimliğini (schemeID 0002/0231) tam 9 rakam olarak girin."
+  },
+  "BR-FR-BD-02": {
+    "c": "math",
+    "t": "BT-23 S9/B9/M9 ise tam 2 \"GROUP\" satırı (BT-30 ve BT-47) olmalıdır.",
+    "h": "EXT-FR-FE-162 olmayan 2 \"GROUP\" satırını BT-30 ve BT-47 ile eşleştirin."
+  },
+  "BR-FR-BD-13": {
+    "c": "math",
+    "t": "S9/B9/M9 (BT-23) için BT-3 kendi kendine fatura kodu olmalıdır.",
+    "h": "XML'de BT-3 değerini 389, 261, 500, 501, 502, 471 veya 473 olarak ayarlayın."
+  },
+  "BR-FR-BD-14": {
+    "c": "math",
+    "t": "Düzeltme/iade (261/502/471/473) GROUP satırında EXT-FR-FE-136 ve 138 eksik.",
+    "h": "XML'de BT-3 261/502/471/473 için GROUP satırlarına EXT-FR-FE-136 ve 138 ekleyin."
+  },
+  "BR-FR-BDMAP-01": {
+    "c": "vat",
+    "t": "İki yönlü faturada (S9/B9/M9) 2 akış 1/10.1 eşlemesi hatalı.",
+    "h": "BT-23 S9/B9/M9 için DETAIL satırlarını EXT-FR-FE-BG-12 ile ayırıp ters fatura kodlarını eşleyin."
+  },
+  "BR-FR-CDV-01": {
+    "c": "mandatory",
+    "t": "MDG-3 bağlam parametresi belgede zorunludur.",
+    "h": "ram:GuidelineSpecifiedDocumentContextParameter öğesini ekleyip doldurun."
+  },
+  "BR-FR-CDV-01_MDG-3": {
+    "c": "mandatory",
+    "t": "MDG-3 bağlam parametresi belgede zorunludur.",
+    "h": "ram:GuidelineSpecifiedDocumentContextParameter öğesini ekleyip doldurun."
+  },
+  "BR-FR-CDV-02": {
+    "c": "code",
+    "t": "MDT-3 yalnızca izin verilen CDV profil URN değerini alabilir.",
+    "h": "MDT-3'ü :invoice yapın; tek alıcı PPF (0000/0238/DFH) ise :einvoicingF2 kullanın."
+  },
+  "BR-FR-CDV-02_MDT-3": {
+    "c": "code",
+    "t": "MDT-3 yalnızca izin verilen CDV profil URN değerini alabilir.",
+    "h": "MDT-3'ü :invoice yapın; tek alıcı PPF (0000/0238/DFH) ise :einvoicingF2 kullanın."
+  },
+  "BR-FR-CDV-03": {
+    "c": "mandatory",
+    "t": "Belge kimliği (ram:ID) rsm:ExchangedDocument içinde zorunludur.",
+    "h": "rsm:ExchangedDocument altına ram:ID öğesini ekleyin."
+  },
+  "BR-FR-CDV-03_MDT-4": {
+    "c": "mandatory",
+    "t": "Belge kimliği (ram:ID) rsm:ExchangedDocument içinde zorunludur.",
+    "h": "rsm:ExchangedDocument altına ram:ID öğesini ekleyin."
+  },
+  "BR-FR-CDV-04": {
+    "c": "mandatory",
+    "t": "Belge tarihi (MDG-4 / ram:IssueDateTime) zorunludur.",
+    "h": "rsm:ExchangedDocument altına ram:IssueDateTime öğesini ekleyin."
+  },
+  "BR-FR-CDV-04_MDG-4": {
+    "c": "mandatory",
+    "t": "Belge tarihi (MDG-4 / ram:IssueDateTime) zorunludur.",
+    "h": "rsm:ExchangedDocument altına ram:IssueDateTime öğesini ekleyin."
+  },
+  "BR-FR-CDV-05": {
+    "c": "mandatory",
+    "t": "Gönderici taraf (MDG-9 / ram:SenderTradeParty) zorunludur.",
+    "h": "rsm:ExchangedDocument altına ram:SenderTradeParty öğesini ekleyin."
+  },
+  "BR-FR-CDV-05_MDG-9": {
+    "c": "mandatory",
+    "t": "Gönderici taraf (MDG-9 / ram:SenderTradeParty) zorunludur.",
+    "h": "rsm:ExchangedDocument altına ram:SenderTradeParty öğesini ekleyin."
+  },
+  "BR-FR-CDV-06": {
+    "c": "code",
+    "t": "Gönderici taraf rolü (MDT-21) zorunludur.",
+    "h": "rsm:ExchangedDocument/ram:SenderTradeParty içine ram:RoleCode ekleyin."
+  },
+  "BR-FR-CDV-06_MDT-21": {
+    "c": "code",
+    "t": "Gönderici taraf rolü (MDT-21) zorunludur.",
+    "h": "rsm:ExchangedDocument/ram:SenderTradeParty içine ram:RoleCode ekleyin."
+  },
+  "BR-FR-CDV-07": {
+    "c": "math",
+    "t": "MDT-77 kodu '23' ise MDT-38 zorunlu, '305' ise yasaktır.",
+    "h": "ram:IssuerTradeParty/ram:GlobalID öğesini '23' için ekleyin, '305' için kaldırın."
+  },
+  "BR-FR-CDV-07_MDT-38_no": {
+    "c": "math",
+    "t": "MDT-77 kodu '305' iken MDT-38 kimliği yer almamalıdır.",
+    "h": "ram:IssuerTradeParty içinden ram:GlobalID öğesini kaldırın."
+  },
+  "BR-FR-CDV-07_MDT-38_yes": {
+    "c": "math",
+    "t": "MDT-77 kodu '23' iken MDT-38 kimliği zorunludur.",
+    "h": "ram:IssuerTradeParty içine ram:GlobalID öğesini ekleyin."
+  },
+  "BR-FR-CDV-08": {
+    "c": "mandatory",
+    "t": "MDT-59 rolü 'WK'/'DFH' değilse MDT-73 elektronik adresi zorunludur.",
+    "h": "ram:URIUniversalCommunication içine ram:URIID öğesini ekleyin."
+  },
+  "BR-FR-CDV-08_MDT-73": {
+    "c": "mandatory",
+    "t": "MDT-59 rolü 'WK'/'DFH' değilse MDT-73 elektronik adresi zorunludur.",
+    "h": "ram:URIUniversalCommunication içine ram:URIID öğesini ekleyin."
+  },
+  "BR-FR-CDV-09": {
+    "c": "math",
+    "t": "Onay belge türü kodu (MDT-77) zorunludur: '23' veya '305'.",
+    "h": "MDT-77 öğesini ekleyin ve değerini '23' veya '305' yapın."
+  },
+  "BR-FR-CDV-09_MDT-77": {
+    "c": "math",
+    "t": "Onay belge türü kodu (MDT-77) zorunludur: '23' veya '305'.",
+    "h": "MDT-77 öğesini ekleyin ve değerini '23' veya '305' yapın."
+  },
+  "BR-FR-CDV-10": {
+    "c": "mandatory",
+    "t": "Referans verilen fatura kimliği (MDT-87) zorunludur.",
+    "h": "rsm:ReferenceReferencedDocument içine ram:IssuerAssignedID ekleyin."
+  },
+  "BR-FR-CDV-10_MDT-87": {
+    "c": "mandatory",
+    "t": "Referans fatura kimliği (MDT-87) zorunludur.",
+    "h": "rsm:ReferenceReferencedDocument içine ram:IssuerAssignedID ekleyin."
+  },
+  "BR-FR-CDV-11": {
+    "c": "code",
+    "t": "MDT-105 '501' değilse fatura düzenleme tarihi (MDG-35) zorunludur.",
+    "h": "MDT-105 '501' dışındaysa MDG-35 tarih bloğunu ekleyin."
+  },
+  "BR-FR-CDV-11_MDG-35": {
+    "c": "code",
+    "t": "MDT-105 '501' değilse fatura düzenleme tarihi (MDG-35) zorunludur.",
+    "h": "MDT-105 '501' dışındaysa MDG-35 tarih bloğunu ekleyin."
+  },
+  "BR-FR-CDV-12": {
+    "c": "code",
+    "t": "Fatura durum kodu (MDT-105) zorunludur.",
+    "h": "rsm:ReferenceReferencedDocument içine ram:ProcessConditionCode ekleyin."
+  },
+  "BR-FR-CDV-12_MDT-105": {
+    "c": "code",
+    "t": "Fatura durum kodu (MDT-105) zorunludur.",
+    "h": "rsm:ReferenceReferencedDocument içine ram:ProcessConditionCode ekleyin."
+  },
+  "BR-FR-CDV-13": {
+    "c": "code",
+    "t": "MDT-105 '501' değilse MDT-129 zorunlu ve BT-30 ile eşleşmelidir.",
+    "h": "Faturadaki BT-30 ile eşleşen satıcı yasal kimliğini MDT-129 içine ekleyin."
+  },
+  "BR-FR-CDV-13_MDT-129": {
+    "c": "code",
+    "t": "MDT-105 '501' değilse MDT-129 zorunlu ve BT-30 ile eşleşmelidir.",
+    "h": "Faturadaki BT-30 ile eşleşen satıcı yasal kimliğini MDT-129 içine ekleyin."
+  },
+  "BR-FR-CDV-13_MDT-129-2": {
+    "c": "vat",
+    "t": "Uyarı: MDT-105 '501' değil ve schemeID '0002' (SIREN) MDT-129 yok.",
+    "h": "KDV mükellefi satıcı için MDT-129 içine schemeID '0002' (SIREN) ekleyin."
+  },
+  "BR-FR-CDV-14": {
+    "c": "vat",
+    "t": "MDT-105='212' ise MDT-207='MEN', MDT-215 ve MDT-224 içeren MDG-43 şart.",
+    "h": "MDG-43 ekleyip MDT-207='MEN', MDT-215 tutar ve MDT-224 KDV % girin."
+  },
+  "BR-FR-CDV-14_MDT-207": {
+    "c": "vat",
+    "t": "MDT-105='212' ise MDT-207='MEN', MDT-215 ve MDT-224 içeren MDG-43 şart.",
+    "h": "MDG-43 ekleyip MDT-207='MEN', MDT-215 tutar ve MDT-224 KDV % girin."
+  },
+  "BR-FR-CDV-15": {
+    "c": "mandatory",
+    "t": "Durum 210/213/501/207/206/208 ise durum nedeni (MDT-113) zorunludur.",
+    "h": "MDT-105 veya MDT-115 bu kodlardan biriyse MDT-113 nedenini ekleyin."
+  },
+  "BR-FR-CDV-15_MDT-113": {
+    "c": "mandatory",
+    "t": "Durum 210/213/501/207/206/208 ise durum nedeni (MDT-113) zorunludur.",
+    "h": "MDT-105 veya MDT-115 bu kodlardan biriyse MDT-113 nedenini ekleyin."
+  },
+  "BR-FR-CDV-16": {
+    "c": "mandatory",
+    "t": "MDG-37 bloğu varsa durum detay sıra no (MDT-124-2) zorunludur.",
+    "h": "Her MDG-37 durum detayı bloğuna artan bir MDT-124-2 sıra no ekleyin."
+  },
+  "BR-FR-CDV-16_MDT-124-2": {
+    "c": "mandatory",
+    "t": "MDG-37 bloğu varsa durum detay sıra no (MDT-124-2) zorunludur.",
+    "h": "Her MDG-37 durum detayı bloğuna artan bir MDT-124-2 sıra no ekleyin."
+  },
+  "BR-FR-CDV-CL-01": {
+    "c": "mandatory",
+    "t": "MDT-2 değeri geçerli iş süreci kodlarından biri olmalıdır.",
+    "h": "MDT-2: REGULATED, NON_REGULATED, B2C, B2CINT, B2BINT veya OUTOFSCOPE."
+  },
+  "BR-FR-CDV-CL-01_MDT-2": {
+    "c": "mandatory",
+    "t": "MDT-2 değeri geçerli iş süreci kodlarından biri olmalıdır.",
+    "h": "MDT-2: REGULATED, NON_REGULATED, B2C, B2CINT, B2BINT veya OUTOFSCOPE."
+  },
+  "BR-FR-CDV-CL-02": {
+    "c": "code",
+    "t": "Gönderen rolü (MDT-21) mevcut durum aşaması için yetkili olmalıdır.",
+    "h": "MDT-21 değerini bu durum aşamasına izin verilen rol koduyla değiştirin."
+  },
+  "BR-FR-CDV-CL-02_MDT-21_23": {
+    "c": "mandatory",
+    "t": "MDT-77='23' ise MDT-21 izin verilen rol kodlarından biri olmalıdır.",
+    "h": "MDT-21: BY, AB, DL, SE, SR, WK, PE, PR, II veya IV kullanın."
+  },
+  "BR-FR-CDV-CL-02_MDT-21_305": {
+    "c": "mandatory",
+    "t": "Durum (MDT-77) '305' ise gönderen rolü (MDT-21) 'WK' olmalıdır.",
+    "h": "MDT-77='305' (Transmission) olduğunda MDT-21 değerini 'WK' yapın."
+  },
+  "BR-FR-CDV-CL-03": {
+    "c": "code",
+    "t": "Düzenleyen rolü (MDT-40) mevcut durum aşaması için yetkili olmalıdır.",
+    "h": "MDT-40 değerini bu durum aşamasına izin verilen rol koduyla değiştirin."
+  },
+  "BR-FR-CDV-CL-03_MDT-40_23": {
+    "c": "mandatory",
+    "t": "MDT-77='23' iken veren taraf rolü (MDT-40) yetkili listede değil.",
+    "h": "MDT-40 değerini şu kodlardan biri yapın: BY, AB, DL, SE, SR, PE, PR, II, IV."
+  },
+  "BR-FR-CDV-CL-03_MDT-40_305": {
+    "c": "mandatory",
+    "t": "MDT-77='305' iken veren taraf rolü (MDT-40) 'WK' olmalıdır.",
+    "h": "MDT-77='305' (İletim) için XML'de MDT-40 değerini 'WK' yapın."
+  },
+  "BR-FR-CDV-CL-04": {
+    "c": "code",
+    "t": "Alıcı taraf rolü (MDT-59) yetkili listede bulunmuyor.",
+    "h": "MDT-59 değerini şuradan seçin: BY, AB, DL, SE, SR, PE, PR, II, IV, WK, DFH."
+  },
+  "BR-FR-CDV-CL-04_MDT-59": {
+    "c": "code",
+    "t": "Alıcı taraf rolü (MDT-59) yetkili listede bulunmuyor.",
+    "h": "MDT-59 değerini şuradan seçin: BY, AB, DL, SE, SR, PE, PR, II, IV, WK, DFH."
+  },
+  "BR-FR-CDV-CL-05": {
+    "c": "code",
+    "t": "Aşama durum kodu (MDT-88) mevcut aşama için yetkili değil.",
+    "h": "MDT-88 değerini geçerli iletim veya işleme aşaması kodlarından biri yapın."
+  },
+  "BR-FR-CDV-CL-05_MDT-88_23": {
+    "c": "code",
+    "t": "MDT-77='23' iken durum kodu (MDT-88) yetkili listede değil.",
+    "h": "MDT-88 varsa şuradan seçin: '45', '39', '37', '50', '49', '47', '46', '1', '5'."
+  },
+  "BR-FR-CDV-CL-05_MDT-88_305": {
+    "c": "code",
+    "t": "MDT-77='305' iken durum kodu (MDT-88) yetkili listede değil.",
+    "h": "MDT-88 varsa değerini şuradan seçin: '10', '51', '43', '8', '48'."
+  },
+  "BR-FR-CDV-CL-06": {
+    "c": "code",
+    "t": "Fatura durum kodu (MDT-105/MDT-115) yetkili listede değil.",
+    "h": "MDT-105/MDT-115 değerini yetkili yaşam döngüsü kodlarına (200-228, 501) ayarlayın."
+  },
+  "BR-FR-CDV-CL-06_MDT-105": {
+    "c": "code",
+    "t": "Fatura durum kodu (MDT-105) yetkili listede bulunmuyor.",
+    "h": "XML'de MDT-105 değerini yetkili kodlardan (200-228, 501) biri yapın."
+  },
+  "BR-FR-CDV-CL-06_MDT-115": {
+    "c": "code",
+    "t": "Fatura durum kodu (MDT-115) yetkili listede bulunmuyor.",
+    "h": "XML'de MDT-115 değerini yetkili kodlardan (200-228, 501) biri yapın."
+  },
+  "BR-FR-CDV-CL-07": {
+    "c": "mandatory",
+    "t": "Düzenleyen taraf rolü (MDT-132) 'SE' (Satıcı) olmalıdır.",
+    "h": "XML içinde MDT-132 değerini 'SE' olarak ayarlayın."
+  },
+  "BR-FR-CDV-CL-07_MDT-132": {
+    "c": "mandatory",
+    "t": "Düzenleyen taraf rolü (MDT-132) 'SE' (Satıcı) olmalıdır.",
+    "h": "XML içinde MDT-132 değerini 'SE' olarak ayarlayın."
+  },
+  "BR-FR-CDV-CL-08": {
+    "c": "code",
+    "t": "Alıcı taraf rolü (MDT-158) yetkili rol listesinde olmalıdır.",
+    "h": "MDT-158 değerini şu kodlardan biri yapın: BY, AB, DL, SE, SR, WK, DFH, PE, PR, II, IV."
+  },
+  "BR-FR-CDV-CL-08_MDT-158": {
+    "c": "code",
+    "t": "Alıcı taraf rolü (MDT-158) yetkili rol listesinde olmalıdır.",
+    "h": "MDT-158 değerini şu kodlardan biri yapın: BY, AB, DL, SE, SR, WK, DFH, PE, PR, II, IV."
+  },
+  "BR-FR-CDV-CL-09": {
+    "c": "code",
+    "t": "Durum gerekçe kodu (MDT-113) mevcut durum için yetkili olmalıdır.",
+    "h": "XML'de MDT-113 değerini mevcut duruma uygun yetkili kodla değiştirin."
+  },
+  "BR-FR-CDV-CL-09_MDT-113": {
+    "c": "code",
+    "t": "Durum gerekçe kodu (MDT-113) yetkili kod listesinde bulunmuyor.",
+    "h": "XML'de MDT-113 değerini yetkili durum gerekçe kodlarından biriyle değiştirin."
+  },
+  "BR-FR-CDV-CL-10": {
+    "c": "code",
+    "t": "Fatura işlem kodu (MDT-121) yetkili listede olmalıdır.",
+    "h": "MDT-121 değerini şunlardan biri yapın: NOA, PIN, NIN, CNF, CNP, CNA, OTH."
+  },
+  "BR-FR-CDV-CL-10_MDT-121": {
+    "c": "code",
+    "t": "Fatura işlem kodu (MDT-121) yetkili listede olmalıdır.",
+    "h": "MDT-121 değerini şunlardan biri yapın: NOA, PIN, NIN, CNF, CNP, CNA, OTH."
+  },
+  "BR-FR-CDV-CL-11": {
+    "c": "code",
+    "t": "TypeCode (MDT-207) kapalı yetkili ödeme tipi listesinde olmalıdır.",
+    "h": "TypeCode: MEN, MPA, RAP, ESC, RAB, REM, MAP, MAPTTC, MNA, MNATTC, CBB, DIV, DVA, MAJ."
+  },
+  "BR-FR-CDV-CL-11_MDT-207": {
+    "c": "code",
+    "t": "TypeCode (MDT-207) kapalı yetkili ödeme tipi listesinde olmalıdır.",
+    "h": "TypeCode: MEN, MPA, RAP, ESC, RAB, REM, MAP, MAPTTC, MNA, MNATTC, CBB, DIV, DVA, MAJ."
+  },
+  "BR-FR-CO-01": {
+    "c": "mandatory",
+    "t": "Fatura tarihi (BT-2) kontrol tarihinden ileri olamaz.",
+    "h": "BT-2 fatura tarihini bugüne veya daha önceki bir tarihe ayarlayın."
+  },
+  "BR-FR-CO-02": {
+    "c": "vat",
+    "t": "Fatura benzersizliği (BT-1, BT-2 yılı ve SIREN BT-30) ihlal edildi.",
+    "h": "Yinelenen BT-1 numarasını değiştirin; yıl (BT-2) ve SIREN (BT-30) ile tekil yapın."
+  },
+  "BR-FR-CO-03": {
+    "c": "math",
+    "t": "BT-3=262 (Toplu alacak dekontu) için BT-12 ve BG-14 zorunludur.",
+    "h": "BT-3 kodu 262 ise sözleşme numarasını (BT-12) ve dönemi (BG-14) ekleyin."
+  },
+  "BR-FR-CO-04": {
+    "c": "code",
+    "t": "Düzeltme faturasında tam bir önceki fatura (BT-25 ve BT-26) gerekir.",
+    "h": "BT-3 384/471/472/473 ise tam bir BT-25 ve tarih BT-26 ekleyin."
+  },
+  "BR-FR-CO-05": {
+    "c": "code",
+    "t": "Alacak dekontunda önceki fatura referansı (BT-25/26 veya satır bazlı) eksik.",
+    "h": "BT-25/BT-26 veya her DETAIL satırında EXT-FR-FE-136/138 ekleyin."
+  },
+  "BR-FR-CO-06": {
+    "c": "code",
+    "t": "Ön ödeme belgesinde (386/500/503) avans ödeme tarihi BT-9'a girilmelidir.",
+    "h": "Avans ödeme tarihi fatura tarihinden farklıysa bu tarihi BT-9 alanına yazın."
+  },
+  "BR-FR-CO-07": {
+    "c": "math",
+    "t": "Vade tarihi (BT-9) fatura tarihinden (BT-2) önce olamaz.",
+    "h": "BT-9 tarihini BT-2 veya sonrasına alın (386/500/503 veya B2/S2/M2 hariç)."
+  },
+  "BR-FR-CO-08": {
+    "c": "mandatory",
+    "t": "Nihai fatura çerçevesinde (B4/S4/M4) ön ödeme türü (386/500/503) kullanılamaz.",
+    "h": "BT-23 B4/S4/M4 ise BT-3 kodunu değiştirin veya BT-23 değerini güncelleyin."
+  },
+  "BR-FR-CO-09": {
+    "c": "vat",
+    "t": "BT-23 B2/S2/M2 ise BT-113=BT-112, BT-115=0 ve BT-9 ödeme tarihi olmalıdır.",
+    "h": "BT-23 B2/S2/M2 için BT-113'ü BT-112 yapın, BT-115'i 0 ve BT-9'u ödeme tarihi girin."
+  },
+  "BR-FR-CO-10": {
+    "c": "vat",
+    "t": "Birden çok özel kimlik (BT-29) aynı şema kimliğini (BT-29-1) paylaşamaz.",
+    "h": "Her BT-29 öğesine BT-29-1 içinde benzersiz bir şema kimliği atayın."
+  },
+  "BR-FR-CO-11": {
+    "c": "vat",
+    "t": "Özel taraf kimlikleri geçerli ICD şema koduyla (0009, 0224, 0231) nitelenmelidir.",
+    "h": "SIRET için 0009, yönlendirme için 0224 ve BT-29 SIREN için 0231 şemasını kullanın."
+  },
+  "BR-FR-CO-12": {
+    "c": "vat",
+    "t": "BT-5 EUR değilse BT-6=EUR, BT-111 mevcut ve BT-111-1=EUR olmalıdır.",
+    "h": "BT-5 EUR dışındaysa BT-6 ve BT-111-1'i EUR yapın, BT-111 KDV tutarını ekleyin."
+  },
+  "BR-FR-CO-13": {
+    "c": "vat",
+    "t": "BT-29-1=0231 olan BT-29 SIREN numarası PPF dizininde kayıtlı olmalıdır.",
+    "h": "BT-29 (BT-29-1=0231) içindeki SIREN değerini PPF dizinindekiyle doğrulayın."
+  },
+  "BR-FR-CO-14": {
+    "c": "vat",
+    "t": "BT-29-1=0231 varsa BG-1 içinde BT-21='TXD' ve BT-22='MEMBRE_ASSUJETTI_UNIQUE' şart.",
+    "h": "BG-1 ekleyip BT-21='TXD' ve BT-22='MEMBRE_ASSUJETTI_UNIQUE' olarak ayarlayın."
+  },
+  "BR-FR-CO-15": {
+    "c": "vat",
+    "t": "BT-29-1=0231 varsa BG-11 bloğu ve BT-63 KDV numarası zorunludur.",
+    "h": "BG-11 vergi temsilcisi bloğunu ve BT-63 KDV numarasını faturaya ekleyin."
+  },
+  "BR-FR-CO-16": {
+    "c": "vat",
+    "t": "KDV muafiyetinde BT-118='E', BT-121='VATEX-FR-FRANCHISE' ve gerekirse BT-32 şart.",
+    "h": "BT-118='E', BT-121='VATEX-FR-FRANCHISE' ekleyin; KDV no yoksa SIREN'i BT-32'ye yazın."
+  },
+  "BR-FR-CO-17": {
+    "c": "math",
+    "t": "Fatura tarihinden farklı teslimat/hizmet tarihi BT-72, EXT-FR-FE-BG-11 veya BG-26 ister.",
+    "h": "Teslimat tarihini BT-72, satır bazında EXT-FR-FE-BG-11 veya dönem olarak BG-26'ya girin."
+  },
+  "BR-FR-DEC-01": {
+    "c": "math",
+    "t": "Tutarlar nokta (.) ayraçlı, en fazla 2 ondalıklı ve toplam 19 karakteri aşmamalıdır.",
+    "h": "Tutarı '-' dahil en fazla 19 karakter, '.' ayraçlı ve max 2 ondalıklı biçimde yazın."
+  },
+  "BR-FR-DEC-02": {
+    "c": "math",
+    "t": "Miktar en fazla 19 karakter (nokta hariç) ve 4 ondalıklı olmalıdır.",
+    "h": "Miktarı '.' ayırıcı, en fazla 4 ondalık ve eksi dahil 19 hane olarak girin."
+  },
+  "BR-FR-DEC-03": {
+    "c": "math",
+    "t": "Birim fiyat en fazla 19 hane ve 6 ondalıklı (pozitif) olmalıdır.",
+    "h": "S9/M9/B9 dışı süreçlerde pozitif, '.' ayırıcılı ve maks. 6 ondalık girin."
+  },
+  "BR-FR-DEC-04": {
+    "c": "vat",
+    "t": "KDV oranı pozitif, en fazla 4 hane ve 2 ondalıklı olmalıdır.",
+    "h": "KDV oranını işaretsiz, '.' ayırıcılı, maks. 4 hane ve 2 ondalık girin."
+  },
+  "BR-FR-MAP-01": {
+    "c": "mandatory",
+    "t": "PPF akış 1/10.1/6 için fatura no 20 karakteri aşarsa kısaltılır.",
+    "h": "20+ karakterde sağdan 19 karakteri alıp başına 'T' ekleyerek eşleyin."
+  },
+  "BR-FR-MAP-02": {
+    "c": "math",
+    "t": "BT-3=262 ise akış 1 ve 10.1 içinde 381 olarak eşlenmelidir.",
+    "h": "BT-3=262 için BT-12 -> BT-25/TT-30 ve BT-73 -> BT-26/TT-31 eşleyin."
+  },
+  "BR-FR-MAP-03": {
+    "c": "vat",
+    "t": "Tahakkuk KDV seçeneğinde hizmet faturası için BT-8 zorunludur.",
+    "h": "BT-8 için CII'de 5, UBL'de 3 girin; akış 10.1 içinde TT-24'e eşleyin."
+  },
+  "BR-FR-MAP-04": {
+    "c": "math",
+    "t": "Yalnızca AAB, BLU ve TXD konulu notlar (BG-3) akış 1/10.1'e aktarılır.",
+    "h": "Aktarılacak notlarda BT-21='AAB'/'BLU'/'TXD' kullanın (TT-26=BT-21, TT-27)."
+  },
+  "BR-FR-MAP-05": {
+    "c": "vat",
+    "t": "Akış 10.1 içinde TT-52, BT-5 EUR ise BT-110 değilse BT-111 olmalıdır.",
+    "h": "BT-5='EUR' ise TT-52=BT-110, aksi halde TT-52=BT-111 olarak eşleyin."
+  },
+  "BR-FR-MAP-06": {
+    "c": "vat",
+    "t": "BT-21='TXD' ve 'MEMBRE_ASSUJETTI_UNIQUE' akış 1'de çevrilmelidir.",
+    "h": "Akış 1 BT-22 metnini 'Membre d'un assujetti unique' olarak dönüştürün."
+  },
+  "BR-FR-MAP-07": {
+    "c": "vat",
+    "t": "BT-21='TXD' ve 'MEMBRE_ASSUJETTI_UNIQUE' akış 10.1'de çevrilmelidir.",
+    "h": "Akış 10.1 TT-27 metnini 'Membre d'un assujetti unique' olarak dönüştürün."
+  },
+  "BR-FR-MAP-08": {
+    "c": "vat",
+    "t": "BG-23 içinde BT-118=\"E\" ve VATEX-FR-FRANCHISE akış 1'de dönüştürülmeli.",
+    "h": "Akış 1'de BT-118 değerini \"Z\" yapın; BT-121 ve varsa BT-120 alanlarını silin."
+  },
+  "BR-FR-MAP-09": {
+    "c": "vat",
+    "t": "BG-23 (BT-118=\"E\", VATEX-FR-FRANCHISE) akış 10.1'de (TT-56) dönüştürülmeli.",
+    "h": "Akış 10.1 (TT-56) için BT-118=\"Z\" yapın; BT-121 ve BT-120 göndermeyin."
+  },
+  "BR-FR-MAP-10": {
+    "c": "code",
+    "t": "BT-80 varken teslimat adresi grubu (BG-15) akış 1 veya 10.1'de eksik.",
+    "h": "BG-15 alanlarını doldurun; BT-75, BT-78 veya BT-77 eksikse \"-\" girin."
+  },
+  "BR-FR-MAP-11": {
+    "c": "code",
+    "t": "EXT-FR-FE-157 varken EXT-FR-FE-BG-10 teslimat adresi alanları eksik.",
+    "h": "EXT-FR-FE-146/148 hariç doldurun; EXT-FR-FE-151/154/155 eksikse \"-\" girin."
+  },
+  "BR-FR-MAP-12": {
+    "c": "vat",
+    "t": "KDV oranı izin verilen değerlerden biri değil veya geçersiz biçimde.",
+    "h": "Yüzdeyi '%' olmadan girin (ör. 20, 5.5, 8.5, 10, 0); '.' 5 karaktere dahil değil."
+  },
+  "BR-FR-MAP-13": {
+    "c": "mandatory",
+    "t": "Bu veri START aşamasında değil TARGET (09/01/2027) kapsamında zorunludur.",
+    "h": "Akış 1 ve 10.1'de bu alanı 09/01/2027 itibarıyla TARGET için planlayın."
+  },
+  "BR-FR-MAP-14": {
+    "c": "code",
+    "t": "Fransız denizaşırı bölge ülke kodları akış 1/10'da FR olmalıdır.",
+    "h": "GF, TF, GP, GY, MQ, YT, RE, BL, MF ve PM kodlarını FR ile değiştirin."
+  },
+  "BR-FR-MAP-15": {
+    "c": "math",
+    "t": "Akış 1 için BT-24 profil değeri beklenen biçimde değil.",
+    "h": "START için #Base, TARGET için #Full ekini urn.cpro.gouv.fr:1p0:einvoicingextract ile kullanın."
+  },
+  "BR-FR-MAP-16": {
+    "c": "vat",
+    "t": "Akış 10'da satıcı (TT-33-1) veya alıcı (TT-37) kimlik niteleyicisi hatalı.",
+    "h": "0002 (SIREN,9), 0223 (18), 0227 (18), 0228 (RIDET,9-10) veya 0229 (TAHITI,9) kullanın."
+  },
+  "BR-FR-MAP-17": {
+    "c": "mandatory",
+    "t": "Akış 1 için veri uzunluğu 255 karakter sınırını aşıyor.",
+    "h": "Akış 1 raporlamasında soldan ilk 255 karakteri tutup kalanını silin."
+  },
+  "BR-FR-MAP-18": {
+    "c": "mandatory",
+    "t": "Akış 1 için veri uzunluğu 1024 karakteri aşamaz.",
+    "h": "İlk 1024 karakteri soldan koruyun ve kalan karakterleri XML'den silin."
+  },
+  "BR-FR-MAP-19": {
+    "c": "mandatory",
+    "t": "Akış 1 için veri uzunluğu 10 karakteri aşamaz.",
+    "h": "İlk 10 karakteri soldan koruyun ve kalan karakterleri XML'den silin."
+  },
+  "BR-FR-MAP-20": {
+    "c": "mandatory",
+    "t": "Akış 1 için veri uzunluğu 100 karakteri aşamaz.",
+    "h": "İlk 100 karakteri soldan koruyun ve kalan karakterleri XML'den silin."
+  },
+  "BR-FR-MAP-21": {
+    "c": "mandatory",
+    "t": "Brüt birim fiyat (BT-148) eksikse akış 1 için BT-146 değeri girilmelidir.",
+    "h": "BT-148 boşsa akış 1 XML çıktısında BT-148 alanına BT-146 değerini kopyalayın."
+  },
+  "BR-FR-MAP-22": {
+    "c": "mandatory",
+    "t": "Brüt birim fiyat (BT-148) eksikse akış 10.1 için TT-71'e BT-146 girilir.",
+    "h": "BT-148 yoksa akış 10.1 XML'inde TT-71 alanına BT-146 değerini kopyalayın."
+  },
+  "BR-FR-MAP-23": {
+    "c": "vat",
+    "t": "Akış 10.1'de tarihler YYYYMMDD formatında ve tiresiz olmalıdır.",
+    "h": "UBL tarihlerindeki '-' karakterlerini kaldırın (ör. 2025-02-12 -> 20250212)."
+  },
+  "BR-FR-MAP-24": {
+    "c": "math",
+    "t": "Akış 1 ve 10.1 yalnız alt tipsiz veya EXT-FR-FE-163='DETAIL' satırlarını alır.",
+    "h": "GROUP/INFORMATION satırlarını hariç tutun; yalnız DETAIL veya alt tipsiz BG-25 kullanın."
+  },
+  "BR-FR-MAP-25": {
+    "c": "vat",
+    "t": "BG-23'te BT-121 var ve BT-120 yoksa VATEX metni BT-120'ye yazılmalıdır.",
+    "h": "Akış 1 XML'inde BT-120 alanına BT-121 VATEX kodunun resmi açıklamasını ekleyin."
+  },
+  "BR-FR-MAP-26": {
+    "c": "vat",
+    "t": "BG-23'te BT-121 var ve BT-120 yoksa VATEX metni TT-59'a yazılmalıdır.",
+    "h": "Akış 10.1'de TT-59 alanına BT-121 VATEX koduna karşılık gelen metni girin."
+  },
+  "BR-FR-MAP-27": {
+    "c": "vat",
+    "t": "BG-23'te BT-120 var ve BT-121 yoksa BT-121 değeri 'NR' olmalıdır.",
+    "h": "Akış 1 XML'inde BT-120 dolu ve BT-121 boşsa BT-121 alanına 'NR' yazın."
+  },
+  "BR-FR-MAP-28": {
+    "c": "vat",
+    "t": "BG-23'te BT-120 varsa ve BT-121 yoksa TT-59 alanı \"NR\" olmalıdır.",
+    "h": "Akış 10.1'de muafiyet kod alanına (TT-59) \"NR\" değerini girin."
+  },
+  "BR-FR-MAP-29": {
+    "c": "vat",
+    "t": "BT-8=29 (CII) veya 35 (UBL) ise PPF için TT-24'e 5 veya 3 girilmelidir.",
+    "h": "Akış 1 veya 10.1 (TT-24) alanında CII için 5, UBL için 3 değerini kullanın."
+  },
+  "BR-FR-MAP-30": {
+    "c": "mandatory",
+    "t": "Birden fazla birim fiyat indirimi (BT-147) toplanarak aktarılmalıdır.",
+    "h": "Tüm BT-147 indirimlerini toplayıp Akış 1 (BT-147) ve 10.1 (TT-70)'e yazın."
+  },
+  "BR-FR-MAP-31": {
+    "c": "vat",
+    "t": "BG-23'te BT-118='O' ve BT-119 eksikse KDV oranı 0 olmalıdır.",
+    "h": "BT-118='O' olduğunda BT-119 ve TT-57 alanlarına 0 değerini atayın."
+  },
+  "BR-FR-MV-01": {
+    "c": "math",
+    "t": "BT-23 S8/B8/M8/S9/B9/M9 ise tüm satırlarda EXT-FR-FE-163 olmalıdır.",
+    "h": "Her BG-25 satırına geçerli bir satır alt türü (EXT-FR-FE-163) ekleyin."
+  },
+  "BR-FR-MV-02": {
+    "c": "math",
+    "t": "BT-23 S8/B8/M8 ise en az bir üst satırsız \"GROUP\" satırı olmalıdır.",
+    "h": "EXT-FR-FE-162 olmadan EXT-FR-FE-163=\"GROUP\" olan bir BG-25 ekleyin."
+  },
+  "BR-FR-MV-03": {
+    "c": "vat",
+    "t": "\"GROUP\" satırlarında satıcı ve tutar EXT-FR/BT-128 alanları eksiktir.",
+    "h": "GROUP satırına EXT-FR-FE-164/167/177/184 ile BT-128 (AFL, AVV) ekleyin."
+  },
+  "BR-FR-MV-04": {
+    "c": "vat",
+    "t": "KDV'ye tabi satıcı \"GROUP\" satırında EXT-FR-FE-168 zorunludur.",
+    "h": "KDV mükellefi satıcı için \"GROUP\" satırına EXT-FR-FE-168 KDV no ekleyin."
+  },
+  "BR-FR-MV-05": {
+    "c": "vat",
+    "t": "\"GROUP\" BT-131 tutarı bağlı alt satırların BT-131 toplamına eşit olmalıdır.",
+    "h": "GROUP BT-131 değerini EXT-FR-FE-162=BT-126 olan satırların toplamına eşitleyin."
+  },
+  "BR-FR-MV-06": {
+    "c": "math",
+    "t": "Satırdaki satıcı kimliği (EXT-FR-FE-167) üst satırla eşleşmiyor.",
+    "h": "XML'de EXT-FR-FE-167 değerini EXT-FR-FE-162 ile bağlı üst satırla eşitleyin."
+  },
+  "BR-FR-MV-07": {
+    "c": "math",
+    "t": "Satır fatura no (BT-128, BT-128-1=AFL) üst satırla eşleşmiyor.",
+    "h": "XML'de BT-128 (AFL) değerini BT-126=EXT-FR-FE-162 olan üst satırla eşitleyin."
+  },
+  "BR-FR-MV-08": {
+    "c": "vat",
+    "t": "KDV muafiyet metni (EXT-FR-FE-178) #faturaNo# ile başlamalıdır.",
+    "h": "XML'de BT-23 S8/B8/M8/S9/B9/M9 için EXT-FR-FE-178 metnini #faturaNo# ile başlatın."
+  },
+  "BR-FR-MV-09": {
+    "c": "vat",
+    "t": "GROUP satırındaki EXT-FR-FE-181 ilgili BT-117 toplamına eşit olmalıdır.",
+    "h": "XML'de GROUP satırı EXT-FR-FE-181 değerini eşleşen BT-117 toplamıyla eşitleyin."
+  },
+  "BR-FR-MV-10": {
+    "c": "vat",
+    "t": "GROUP satırında EXT-FR-FE-184 - BT-131 - EXT-FR-FE-181 toleransı aştı.",
+    "h": "XML'de farkı <= 0.01 * DETAIL alt satır sayısı olacak şekilde düzeltin."
+  },
+  "BR-FR-MV-11": {
+    "c": "math",
+    "t": "Ana satıcı (BT-30) için BT-128(AFL)=BT-1 olan GROUP satırı eksik.",
+    "h": "XML'de ana satıcı grubu için EXT-FR-FE-163=GROUP ve BT-128(AFL)=BT-1 satırı ekleyin."
+  },
+  "BR-FR-MV-12": {
+    "c": "math",
+    "t": "GROUP satırı BT-128 (AFL) no benzersiz, alfanümerik ve <35 karakter olmalı.",
+    "h": "XML'de BT-128 (AFL) değerini benzersiz, <35 karakter (A-Z,0-9,-,+/_/ ) yapın."
+  },
+  "BR-FR-MV-13": {
+    "c": "math",
+    "t": "S8/B8/M8 (BT-23) için BT-3 kendi kendine fatura kodu (389 vb.) olamaz.",
+    "h": "XML'de BT-3 değerini 389,261,500,501,502,471,473 dışındaki bir kodla değiştirin."
+  },
+  "BR-FR-MV-14": {
+    "c": "math",
+    "t": "Düzeltme/iade faturasında GROUP satırı EXT-FR-FE-136 ve 138 içermelidir.",
+    "h": "XML'de S8/B8/M8 ve BT-3 384/472/381/396/503 için EXT-FR-FE-136 ve 138 ekleyin."
+  },
+  "BR-FR-MVMAP-01": {
+    "c": "vat",
+    "t": "Çok satıcılı faturada (S8/B8/M8) satıcı başına birim fatura oluşturulamadı.",
+    "h": "BT-23 S8/B8/M8 ise her GROUP (EXT-FR-FE-163) için EXT-FR-FE-BG-12 ve AFL ile birim fatura üretin."
+  },
+  "BR-FR-MVMAP-02": {
+    "c": "vat",
+    "t": "Çok satıcılı faturada (S8/B8/M8) akış 1 veya 10.1 eşlemesi hatalı.",
+    "h": "BT-23 S8/B8/M8 için GROUP/DETAIL satırlarını (EXT-FR-FE-163), AFL ve AVV ile akışa eşleyin."
+  },
+  "BR-FREXT-AE-08": {
+    "c": "vat",
+    "t": "BG-23 'AE' kategorisinde BT-116 matrahı satır, masraf ve indirim toplamına eşit değil.",
+    "h": "BG-23 'AE' için BT-116 değerini ilgili net satır + masraf - indirim toplamına eşitleyin."
+  },
+  "BR-FREXT-CO-11": {
+    "c": "math",
+    "t": "Toplam indirim (BT-107), BT-92 indirimleri toplamından sapıyor.",
+    "h": "BT-107 değerini tüm BT-92 toplamına <= 0.01 EUR * indirim sayısı toleransla eşitleyin."
+  },
+  "BR-FREXT-CO-12": {
+    "c": "math",
+    "t": "Toplam masraf (BT-108), BT-99 masrafları toplamından sapıyor.",
+    "h": "BT-108 değerini tüm BT-99 toplamına <= 0.01 EUR * masraf sayısı toleransla eşitleyin."
+  },
+  "BR-FREXT-CO-13": {
+    "c": "vat",
+    "t": "KDV hariç toplam (BT-109), kalem/indirim/masraf toplamından sapıyor.",
+    "h": "BT-109 ile BT-131 + BT-99 - BT-92 farkını <= 0.01 EUR * öğe sayısı olacak şekilde düzeltin."
+  },
+  "BR-FREXT-CO-15": {
+    "c": "vat",
+    "t": "KDV dahil toplam (BT-112), BT-109 + BT-110 toplamından sapıyor.",
+    "h": "BT-112 ile BT-109 + BT-110 arasındaki farkı 0.01 EUR veya daha az yapın."
+  },
+  "BR-FREXT-CO-16": {
+    "c": "vat",
+    "t": "BT-115 ile BT-112 - BT-113 + BT-114 arasındaki fark 0.01 € sınırını aşıyor.",
+    "h": "XML'de BT-115 = BT-112 - BT-113 + BT-114 farkının ≤ 0.01 € olmasını sağlayın."
+  },
+  "BR-FREXT-E-08": {
+    "c": "vat",
+    "t": "BG-23 'E' kategorisinde BT-116 matrahı satır, masraf ve indirim toplamına eşit değil.",
+    "h": "BG-23 'E' için BT-116 değerini ilgili net satır + masraf - indirim toplamına eşitleyin."
+  },
+  "BR-FREXT-G-08": {
+    "c": "vat",
+    "t": "BG-23 'G' kategorisinde BT-116 matrahı satır, masraf ve indirim toplamına eşit değil.",
+    "h": "BG-23 'G' için BT-116 değerini ilgili net satır + masraf - indirim toplamına eşitleyin."
+  },
+  "BR-FREXT-IC-08rev": {
+    "c": "vat",
+    "t": "Uyarı: 'K' kodlu AB içi matrah (BT-116) toplamlarla uyuşmuyor.",
+    "h": "BG-23 ('K') içinde BT-116 ile BT-131 + BT-99 - BT-92 farkını <= 0.01 EUR * öğe sayısı yapın."
+  },
+  "BR-FREXT-K-08": {
+    "c": "vat",
+    "t": "BG-23 'K' kategorisinde BT-116 matrahı satır, masraf ve indirim toplamına eşit değil.",
+    "h": "BG-23 'K' için BT-116 değerini ilgili net satır + masraf - indirim toplamına eşitleyin."
+  },
+  "BR-FREXT-O-08": {
+    "c": "vat",
+    "t": "BG-23 'O' kategorisinde BT-116 matrahı satır, masraf ve indirim toplamına eşit değil.",
+    "h": "BG-23 'O' için BT-116 değerini ilgili net satır + masraf - indirim toplamına eşitleyin."
+  },
+  "BR-FREXT-S-08": {
+    "c": "vat",
+    "t": "'S' kodlu KDV matrahı (BT-116) toplamlarla uyuşmuyor.",
+    "h": "BG-23 ('S') içinde BT-116 ile BT-131 + BT-99 - BT-92 farkını <= 0.01 EUR * öğe sayısı yapın."
+  },
+  "BR-FREXT-S-08ini": {
+    "c": "vat",
+    "t": "Uyarı: 'S' kodlu ilk KDV matrahı (BT-116) toplamlarla uyuşmuyor.",
+    "h": "BG-23 ('S') içinde BT-116 ile BT-131 + BT-99 - BT-92 farkını <= 0.01 EUR * öğe sayısı yapın."
+  },
+  "BR-FREXT-S-08rev": {
+    "c": "vat",
+    "t": "Uyarı: İstisnalı 'S' KDV matrahı (BT-116) toplamlarla uyuşmuyor.",
+    "h": "BG-23 ('S') içinde BT-116 ile BT-131 + BT-99 - BT-92 farkını <= 0.01 EUR * öğe sayısı yapın."
+  },
+  "BR-FREXT-Z-08": {
+    "c": "vat",
+    "t": "BG-23 'Z' kategorisinde BT-116 matrahı satır, masraf ve indirim toplamına eşit değil.",
+    "h": "BG-23 'Z' için BT-116 değerini ilgili net satır + masraf - indirim toplamına eşitleyin."
+  },
+  "BR-NG-01-GST-SG": {
+    "c": "vat",
+    "t": "IBT-151, IBT-095 veya IBT-102 \"NG\" ise tek bir IBG-23 (IBT-118=\"NG\") olmalıdır.",
+    "h": "Tek bir IBG-23 ekleyin ve GST kategori kodunu (IBT-118) \"NG\" olarak ayarlayın."
+  },
+  "BR-NG-02-GST-SG": {
+    "c": "vat",
+    "t": "IBG-25 içinde IBT-151=\"NG\" ise IBT-031, IBT-063 ve IBT-048 bulunmamalıdır.",
+    "h": "IBT-151=\"NG\" içeren satır varsa IBT-031, IBT-063 ve IBT-048 öğelerini kaldırın."
+  },
+  "BR-NG-03-GST-SG": {
+    "c": "vat",
+    "t": "IBG-20 içinde IBT-095=\"NG\" ise IBT-031, IBT-063 ve IBT-048 bulunmamalıdır.",
+    "h": "IBT-095=\"NG\" içeren indirim varsa IBT-031, IBT-063 ve IBT-048 öğelerini kaldırın."
+  },
+  "BR-NG-04-GST-SG": {
+    "c": "vat",
+    "t": "IBG-21 içinde IBT-102=\"NG\" ise IBT-031, IBT-063 ve IBT-048 bulunmamalıdır.",
+    "h": "IBT-102=\"NG\" içeren ek ücret varsa IBT-031, IBT-063 ve IBT-048 öğelerini kaldırın."
+  },
+  "BR-NG-08-GST-SG": {
+    "c": "vat",
+    "t": "\"NG\" GST kırılımında (IBG-23) IBT-116, IBT-131 - IBT-092 + IBT-099 olmalıdır.",
+    "h": "XML'de \"NG\" IBG-23 için IBT-116 tutarını (IBT-151/095/102=\"NG\") yeniden hesaplayın."
+  },
+  "BR-NG-09-GST-SG": {
+    "c": "vat",
+    "t": "\"NG\" GST kategorili (IBT-118) IBG-23 grubunda IBT-117 sıfır (0) olmalıdır.",
+    "h": "XML'de IBT-118=\"NG\" olan IBG-23 içindeki IBT-117 değerini 0 yapın."
+  },
+  "BR-NG-11-GST-SG": {
+    "c": "vat",
+    "t": "IBT-118=\"NG\" içeren IBG-23 varsa başka bir IBG-23 grubu bulunmamalıdır.",
+    "h": "\"NG\" dışındaki diğer tüm IBG-23 GST dağılım gruplarını kaldırın."
+  },
+  "BR-NG-12-GST-SG": {
+    "c": "vat",
+    "t": "IBT-118=\"NG\" ise IBG-25 satırlarında IBT-151 \"NG\" dışında olamaz.",
+    "h": "Tüm IBG-25 satırlarındaki IBT-151 değerini \"NG\" yapın veya satırı kaldırın."
+  },
+  "BR-NG-13-GST-SG": {
+    "c": "vat",
+    "t": "IBT-118=\"NG\" ise IBG-20 indirimlerinde IBT-095 \"NG\" dışında olamaz.",
+    "h": "Tüm IBG-20 öğelerindeki IBT-095 değerini \"NG\" yapın veya indirimi kaldırın."
+  },
+  "BR-NG-14-GST-SG": {
+    "c": "vat",
+    "t": "IBT-118=\"NG\" ise IBG-21 ek ücretlerinde IBT-102 \"NG\" dışında olamaz.",
+    "h": "Tüm IBG-21 öğelerindeki IBT-102 değerini \"NG\" yapın veya ek ücreti kaldırın."
+  },
+  "BTOM-META-001": {
+    "c": "vat",
+    "t": "PINT-OM kural seti sürümü 1.0.1 - Yetkili: Tax Authority Oman.",
+    "h": "Faturayı Tax Authority Oman PINT-OM 1.0.1 kurallarına göre doğrulayın."
+  },
+  "BTOM-PRE-001": {
+    "c": "mandatory",
+    "t": "Belge kökü doğru ad alanında UBL 2.1 Invoice veya CreditNote olmalıdır.",
+    "h": "Kök elemanı doğru ad alanında UBL 2.1 Invoice veya CreditNote yapın."
+  },
+  "CL-02-OM": {
+    "c": "code",
+    "t": "Neden kodu (BTOM-032) geçerli bir kod listesinden seçilmelidir.",
+    "h": "BTOM-032 değerini resmi alacak/borç dekontu neden kod listesiyle düzeltin."
+  },
+  "CL-03-OM-1": {
+    "c": "vat",
+    "t": "Fatura aynı anda hem tam (Bit 1) hem basitleştirilmiş (Bit 2) olamaz.",
+    "h": "BTOM-001 içinde Bit 1 veya Bit 2'den yalnızca birini '1' olarak ayarlayın."
+  },
+  "CL-03-OM-2": {
+    "c": "vat",
+    "t": "BTOM-001 tam (bit 1) veya basitleştirilmiş (bit 2) fatura belirtmelidir.",
+    "h": "BTOM-001 alanında bit 1 veya bit 2'yi '1' olarak işaretleyin."
+  },
+  "CL-04-OM": {
+    "c": "vat",
+    "t": "IBT-095, IBT-102, IBT-192, IBT-118, IBT-151 KDV listesinde olmalıdır.",
+    "h": "Bu alanlarda geçerli KDV kategori kodlarını kullanın."
+  },
+  "CL-05-OM": {
+    "c": "vat",
+    "t": "KDV kodu 'E' ise muafiyet kodu VATEX-OM-01..VATEX-OM-12 listesinden olmalıdır.",
+    "h": "XML'de IBT-121/186/196/198 alanına geçerli VATEX-OM-01..VATEX-OM-12 kodu girin."
+  },
+  "CL-06-OM": {
+    "c": "code",
+    "t": "IBT-029/046 varsa BTOM-015 ve BTOM-018 geçerli kimlik şema kodlarını kullanmalıdır.",
+    "h": "XML'de BTOM-015 ve BTOM-018 şema kimliklerini resmi alıcı/satıcı listesinden seçin."
+  },
+  "CL-07-OM": {
+    "c": "code",
+    "t": "Mal/hizmet tanımı (BTOM-019) geçerli kalem türü kod listesinden seçilmelidir.",
+    "h": "XML'de BTOM-019 alanına resmi kalem türü kod listesinden geçerli bir değer girin."
+  },
+  "CL-08-OM-HS": {
+    "c": "code",
+    "t": "cbc:ItemClassificationCode[@listID=\"HS\"] geçerli 12 haneli Umman HS kodu değil.",
+    "h": "XML'de listID=\"HS\" olan cbc:ItemClassificationCode değerini 12 haneli HS kodu yapın."
+  },
+  "CL-08-OM-ISIC": {
+    "c": "code",
+    "t": "Sanayi sınıflandırma kodu (BTOM-033) Umman ISIC listesinden seçilmelidir.",
+    "h": "XML'de BTOM-033 alanına resmi Umman ISIC listesinden geçerli bir kod girin."
+  },
+  "CL-09-OM": {
+    "c": "code",
+    "t": "Incoterms (BTOM-022) resmi Incoterms kod listesinden girilmelidir.",
+    "h": "XML'de BTOM-022 değerini resmi Incoterms listesindeki geçerli bir kodla değiştirin."
+  },
+  "CL-10-OM": {
+    "c": "vat",
+    "t": "KDV kodu 'Z' ise sıfır oran kodu VATZR-OM-01..VATZR-OM-16 listesinden olmalıdır.",
+    "h": "XML'de IBT-121/186/196/198 alanına geçerli VATZR-OM-01..VATZR-OM-16 kodu girin."
+  },
+  "CL-11-OM": {
+    "c": "code",
+    "t": "Kar marjı faturasında (BTOM-001) BTOM-025, CL-11-OM listesinden girilmelidir.",
+    "h": "XML'de BTOM-025 ekleyin ve CL-11-OM kar marjı listesinden geçerli bir kod girin."
+  },
+  "CL-12-OM": {
+    "c": "code",
+    "t": "Hizmet türü sınıflandırma kodu geçerli hizmet türü kod listesinden olmalıdır.",
+    "h": "XML'de hizmet türü kodunu resmi hizmet türü kod listesindeki değerle değiştirin."
+  },
+  "CL-13-OM": {
+    "c": "code",
+    "t": "Alıcı/satıcı alt bölge kodu geçerli ülke alt birim kod listesinden olmalıdır.",
+    "h": "XML'de ülke alt birim kodunu resmi alt bölge kod listesinden bir kodla güncelleyin."
+  },
+  "ES-FE-DATE-01": {
+    "c": "schema",
+    "t": "Facturae faturasında geçersiz veya tutarsız tarih.",
+    "h": "Facturae XML içindeki tarih alanlarının geçerli takvim tarihi formatında ve mantıksal sıra içinde olduğundan emin olun."
+  },
+  "ES-FE-IRPF-01": {
+    "c": "vat",
+    "t": "Facturae stopaj vergisi (IRPF) hesaplamasında uyumsuzluk.",
+    "h": "Facturae XML içindeki TaxesWithheld bloğunda IRPF matrahını, oranını ve kesinti tutarını yeniden hesaplayıp doğrulayın."
+  },
+  "ES-FE-TAX-01": {
+    "c": "vat",
+    "t": "Facturae hesaplanan vergi (IVA / Recargo de Equivalencia) tutarında uyumsuzluk.",
+    "h": "Facturae XML içindeki TaxOutputs bloğunda Matrah, oran ve hesaplanan IVA ile Recargo de Equivalencia tutarlarını yeniden hesaplayın."
+  },
+  "ES-FE-TOTAL-01": {
+    "c": "math",
+    "t": "Facturae parasal toplam mutabakat hatası (GrossAmount, TaxOutputs, TaxesWithheld, InvoiceTotal, TotalOutstandingAmount).",
+    "h": "Facturae XML içindeki GrossAmount, TaxOutputs, TaxesWithheld, InvoiceTotal ve TotalOutstandingAmount alanlarının birbirleriyle mutabık olmasını sağlayın."
+  },
+  "ES-NIF-01": {
+    "c": "id",
+    "t": "Satıcıya ait İspanyol vergi kimlik numarası (NIF/CIF/NIE) geçersiz.",
+    "h": "Satıcı tarafındaki vergi kimlik numarasını doğrulayın ve geçerli bir İspanyol NIF, CIF veya NIE değeri girin."
+  },
+  "ES-NIF-02": {
+    "c": "id",
+    "t": "Alıcıya ait İspanyol vergi kimlik numarası (NIF/CIF/NIE) geçersiz.",
+    "h": "Alıcı tarafındaki vergi kimlik numarasını doğrulayın ve geçerli bir İspanyol NIF, CIF veya NIE değeri girin."
+  },
+  "ES-NIF-03": {
+    "c": "id",
+    "t": "Veri*Factu SIF düzenleyici veya karşı taraf bloğunda geçersiz İspanyol NIF.",
+    "h": "Veri*Factu SIF XML içindeki düzenleyici ve karşı taraf alanlarında yer alan NIF değerlerinin formatını ve kontrol karakterini düzeltin."
+  },
+  "ES-SPFE-01": {
+    "c": "schema",
+    "t": "SPFE EN 16931 faturasında geçersiz İspanyol NIF/CIF/NIE veya KDV numarası.",
+    "h": "SPFE EN 16931 XML içindeki taraf vergi kimlik numaralarını kontrol edin ve geçerli bir NIF, CIF, NIE veya KDV numarası girin."
+  },
+  "ES-VF-HASH-01": {
+    "c": "format",
+    "t": "Veri*Factu SHA-256 Huella değeri Orden HAC/1177/2024 özet spesifikasyonuyla eşleşmiyor.",
+    "h": "Veri*Factu XML içindeki Huella değerini Orden HAC/1177/2024 kurallarına göre SHA-256 ile yeniden üretin."
+  },
+  "ES-VF-QR-01": {
+    "c": "format",
+    "t": "AEAT Veri*Factu ValidarQR doğrulama URL adresi geçersiz.",
+    "h": "Veri*Factu doğrulama QR bağlantısındaki AEAT ValidarQR URL yapısını ve parametrelerini kontrol edip düzeltin."
+  },
+  "ES-VF-TOTAL-01": {
+    "c": "math",
+    "t": "Veri*Factu CuotaTotal veya ImporteTotal değeri Desglose kırılımıyla uyuşmuyor.",
+    "h": "Veri*Factu XML içindeki Desglose vergi kırılımını kontrol ederek CuotaTotal ve ImporteTotal toplamlarını yeniden hesaplayın."
+  },
+  "GST": {
+    "c": "vat",
+    "t": "Satıcı GST numarası en fazla bir kez yer almalıdır.",
+    "h": "XML'de yinelenen satıcı GST kimliğini silin ve tek kayıt bırakın."
+  },
+  "IBR-001-OM": {
+    "c": "mandatory",
+    "t": "İşlem türü (BTOM-001) yalnız '1' ve '0' içeren 20 karakterli metin olmalıdır.",
+    "h": "BTOM-001 değerini yalnız 0 ve 1 içeren 20 karakterli ikili dizi yapın."
+  },
+  "IBR-002-OM": {
+    "c": "mandatory",
+    "t": "Benzersiz kimlik (BTOM-002) eksik veya geçerli bir UUID sürüm 5 değil.",
+    "h": "XML'e geçerli bir UUID v5 formatında BTOM-002 değeri ekleyin."
+  },
+  "IBR-003-OM": {
+    "c": "vat",
+    "t": "IBT-031, IBT-048 ve BTOM-006 'OM' + 10 rakam (12 karakter) olmalıdır.",
+    "h": "IBT-031, IBT-048 ve BTOM-006 değerini 'OM' ve 10 hane olarak girin."
+  },
+  "IBR-004-OM": {
+    "c": "math",
+    "t": "Fatura para birimi (IBT-005) OMR değilken döviz kuru (BTOM-003) zorunludur.",
+    "h": "IBT-005 değeri OMR dışındaysa XML'e döviz kuru BTOM-003 ekleyin."
+  },
+  "IBR-005-OM": {
+    "c": "vat",
+    "t": "IBT-006=OMR ve IBT-005≠OMR iken BTOM-003 en fazla 7 ondalık içermelidir.",
+    "h": "IBT-006=OMR ve IBT-005≠OMR ise BTOM-003 değerini en çok 7 ondalığa yuvarlayın."
+  },
+  "IBR-006-OM": {
+    "c": "vat",
+    "t": "Satıcı vergi kimliği (IBT-031) istisnai işlem türleri dışında zorunludur.",
+    "h": "BTOM-001 istisna (ithalat/RCM/kar marjı) değilse XML'e IBT-031 ekleyin."
+  },
+  "IBR-007-OM": {
+    "c": "mandatory",
+    "t": "İstisnai BTOM-001 türlerinde IBT-029 şema kimliği (IBT-029-1) zorunludur.",
+    "h": "İthalat, RCM, kar marjı veya özel bölge için XML'e IBT-029-1 ekleyin."
+  },
+  "IBR-009-OM": {
+    "c": "vat",
+    "t": "Vergi şeması kodu eksik veya 'VAT' değil.",
+    "h": "IBT-031-1/BTOM-006-1/IBT-048-1/063-1/095-1/102-1/118-1/167 alanını 'VAT' yapın."
+  },
+  "IBR-010-OM": {
+    "c": "code",
+    "t": "Satıcı adresinde (IBG-05) tüm zorunlu adres alanları girilmelidir.",
+    "h": "IBG-05 içinde IBT-035, IBT-036, IBT-162, IBT-037 ve IBT-038 alanlarını doldurun."
+  },
+  "IBR-011-OM": {
+    "c": "mandatory",
+    "t": "Satıcı iletişiminde (IBG-06) telefon numarası (IBT-042) zorunludur.",
+    "h": "XML içinde IBG-06 altına satıcı telefon numarasını (IBT-042) ekleyin."
+  },
+  "IBR-012-OM": {
+    "c": "vat",
+    "t": "İhracat faturasında VATZR-OM-09 varken teslimat ülkesi (IBT-080) OM olamaz.",
+    "h": "BTOM-001 ihracat ve IBT-121=VATZR-OM-09 ise IBT-080 değerini OM dışında ayarlayın."
+  },
+  "IBR-013-OM": {
+    "c": "vat",
+    "t": "İhracat faturasında VATZR-OM-12 varken IBT-122 ve BTOM-023 zorunludur.",
+    "h": "BTOM-001 ihracat ve IBT-121=VATZR-OM-12 ise IBT-122 ile BTOM-023 (UUID) ekleyin."
+  },
+  "IBR-014-OM": {
+    "c": "code",
+    "t": "İhracat faturasında (BTOM-001) teslimat ülke kodu (IBT-080) zorunludur.",
+    "h": "BTOM-001 ihracat faturası ise XML içinde IBT-080 ülke kodunu ekleyin."
+  },
+  "IBR-015-OM": {
+    "c": "vat",
+    "t": "Üçüncü taraf faturasında (BTOM-001) taraf bilgileri bir kez girilmelidir.",
+    "h": "BTOM-005..011, BTOM-06-1 ve BTOM-13 alanlarını yalnızca bir kez XML'e ekleyin."
+  },
+  "IBR-016-OM": {
+    "c": "vat",
+    "t": "Bu işlem türünde (BTOM-001) IBT-046 veya alıcı VATIN (IBT-048) zorunludur.",
+    "h": "Belirtilen BTOM-001 türleri için XML'e alıcı IBT-046 veya IBT-048 ekleyin."
+  },
+  "IBR-017-OM": {
+    "c": "vat",
+    "t": "Seçili BTOM-001 türlerinde (ör. RCM) alıcı VATIN (IBT-048) zorunludur.",
+    "h": "Self-billed, RCM veya ithalat faturasında XML'e alıcı IBT-048 ekleyin."
+  },
+  "IBR-019-OM": {
+    "c": "vat",
+    "t": "Bu işlem türünde (BTOM-001) alıcının tüm adres alanları zorunludur.",
+    "h": "XML içinde IBT-050, IBT-051, IBT-163, IBT-052 ve IBT-053 alanlarını ekleyin."
+  },
+  "IBR-020-OM": {
+    "c": "code",
+    "t": "Seçili BTOM-001 türlerinde alıcı ülke kodu (IBT-055) 'OM' olmalıdır.",
+    "h": "Self-billed, RCM veya ithalat faturasında IBT-055 değerini 'OM' yapın."
+  },
+  "IBR-023-OM": {
+    "c": "code",
+    "t": "IBT-003 381, 383 veya 261 ise neden kodu (BTOM-032) zorunludur.",
+    "h": "381, 383 veya 261 belge türleri için geçerli bir BTOM-032 neden kodu ekleyin."
+  },
+  "IBR-032-OM": {
+    "c": "code",
+    "t": "IBT-003 381/383/261 ise IBT-025, IBT-026 ve BTOM-031 (UUID) zorunludur.",
+    "h": "Önceki fatura için IBT-025, IBT-026 ve BTOM-031 (UUID) alanlarını ekleyin."
+  },
+  "IBR-033-OM": {
+    "c": "math",
+    "t": "İndirim tutarı (IBT-092/IBT-136) taban*yüzde/100 değerine eşit olmalıdır.",
+    "h": "IBT-092/IBT-136 değerini IBT-093/IBT-137 * IBT-094/IBT-138 / 100 olarak hesaplayın."
+  },
+  "IBR-034-OM": {
+    "c": "vat",
+    "t": "IBT-005 'OMR' değilse KDV muhasebe para birimi (IBT-006) zorunludur.",
+    "h": "IBT-005 'OMR' dışındaysa IBT-006 alanına KDV muhasebe para birimini ekleyin."
+  },
+  "IBR-035-OM": {
+    "c": "math",
+    "t": "Yüzde (IBT-138, IBT-143) varsa matrah (IBT-137, IBT-142) zorunludur.",
+    "h": "IBT-138 veya IBT-143 girildiğinde IBT-137 veya IBT-142 ekleyin."
+  },
+  "IBR-036-OM": {
+    "c": "math",
+    "t": "Özet faturada (BTOM-001) IBT-073 ve IBT-074 aynı takvim ayında olmalıdır.",
+    "h": "IBT-073 ve IBT-074 tarihlerini aynı ay içinde olacak şekilde düzeltin."
+  },
+  "IBR-037-OM": {
+    "c": "math",
+    "t": "Özet veya sürekli teslimde (BTOM-001) IBT-073 ve IBT-074 zorunludur.",
+    "h": "Özet/sürekli teslim faturası için IBT-073 ve IBT-074 tarihlerini ekleyin."
+  },
+  "IBR-038-OM": {
+    "c": "vat",
+    "t": "Basit fatura dışında faturada satır KDV tutarı (BTOM-016) zorunludur.",
+    "h": "BTOM-001=01000000000000000000 değilse XML'e satır BTOM-016 tutarını ekleyin."
+  },
+  "IBR-039-OM": {
+    "c": "vat",
+    "t": "IBG-30 içinde IBT-151 muaf (Exempt) iken BTOM-016 sıfır olmalıdır.",
+    "h": "IBT-151='Exempt' olan IBG-30 kayıtlarında BTOM-016 değerini 0 yapın."
+  },
+  "IBR-040-OM": {
+    "c": "code",
+    "t": "E-ticaret teslimatında (BTOM-001) IBT-075,076,165,077,078,080 zorunludur.",
+    "h": "E-ticaret teslimatı için eksik IBT-075, IBT-076, IBT-165, IBT-077, IBT-078, IBT-080 ekleyin."
+  },
+  "IBR-041-OM": {
+    "c": "math",
+    "t": "Yüzde (IBT-094, IBT-101) varsa matrah (IBT-093, IBT-100) zorunludur.",
+    "h": "IBT-094 veya IBT-101 girildiğinde IBT-093 veya IBT-100 ekleyin."
+  },
+  "IBR-042-OM": {
+    "c": "code",
+    "t": "Belge düzeyi masraf (IBG-21) varsa masraf neden kodu zorunludur.",
+    "h": "IBG-21 öğesi içine geçerli bir belge düzeyi masraf neden kodu ekleyin."
+  },
+  "IBR-043-OM": {
+    "c": "mandatory",
+    "t": "BTOM-001 işlem türünün ilk veya ikinci konumu her zaman 1 olmalıdır.",
+    "h": "BTOM-001 değerinin 1. veya 2. karakterini '1' olacak şekilde düzeltin."
+  },
+  "IBR-045-OM": {
+    "c": "vat",
+    "t": "Belge masrafı kategorisi (IBT-102) 'S' ise vergi oranı (IBT-103) 5 olmalıdır.",
+    "h": "IBT-102 değeri 'S' olan belge masraflarında IBT-103 değerini 5 yapın."
+  },
+  "IBR-046-OM": {
+    "c": "vat",
+    "t": "KDV oranları (IBT-096/103/119/152/193) % olmadan 0.00-100.00 olmalı.",
+    "h": "IBT-096, IBT-103, IBT-119, IBT-152, IBT-193 için en çok 2 ondalık girin."
+  },
+  "IBR-047-OM": {
+    "c": "vat",
+    "t": "Belge indirimi kategorisi (IBT-095) 'S' ise vergi oranı (IBT-096) 5 olmalıdır.",
+    "h": "IBT-095 değeri 'S' olan belge indirimlerinde IBT-096 değerini 5 yapın."
+  },
+  "IBR-053-OM": {
+    "c": "vat",
+    "t": "IBT-192 değeri S iken IBT-193 vergi oranı 5 olmalıdır.",
+    "h": "IBT-192 kodu 'S' ise IBT-193 oran değerini 5 olarak ayarlayın."
+  },
+  "IBR-054-OM": {
+    "c": "vat",
+    "t": "IBG-30 içinde IBT-151 KDV dışı iken BTOM-016 sıfır olmalıdır.",
+    "h": "IBT-151='Not Subject to VAT' olan IBG-30 içinde BTOM-016 değerini 0 yapın."
+  },
+  "IBR-056-OM": {
+    "c": "code",
+    "t": "IBT-158 verildiğinde IBT-158-1 değeri 'HS' veya 'MP' olmalıdır.",
+    "h": "Mal için 'HS', hizmet için (CL-12-OM) 'MP' olacak şekilde IBT-158-1 ayarlayın."
+  },
+  "IBR-057-OM": {
+    "c": "math",
+    "t": "Özet faturada IBT-134 ve IBT-135 aynı takvim ayında olmalıdır.",
+    "h": "BTOM-001=00001000000000000000 ise IBT-134 ve IBT-135 tarihlerini aynı aya alın."
+  },
+  "IBR-058-OM": {
+    "c": "math",
+    "t": "IBT-180 varsa ön ödeme no (BTOM-027) ve UUID (BTOM-014) zorunludur.",
+    "h": "IBT-180 doluysa BTOM-027 ve BTOM-014 (UUID) alanlarını ekleyin."
+  },
+  "IBR-059-OM": {
+    "c": "vat",
+    "t": "BTOM-003 varsa kaynak para birimi IBT-005, hedef IBT-006 olmalıdır.",
+    "h": "BTOM-003 mevcutken kaynak para birimini IBT-005, hedefi IBT-006 yapın."
+  },
+  "IBR-061-OM": {
+    "c": "vat",
+    "t": "KDV kapsamı dışı (IBG-23) kırılımında IBT-119 oranı belirtilmemelidir.",
+    "h": "IBT-118 kapsam dışı ise IBG-23 içinden IBT-119 öğesini kaldırın."
+  },
+  "IBR-062-OM": {
+    "c": "vat",
+    "t": "IBG-20 içinde IBT-095 'E' veya 'Z' ise muafiyet nedeni kodu (IBT-196) gerekir.",
+    "h": "IBG-20 bloğuna geçerli bir KDV muafiyet nedeni kodu (IBT-196) ekleyin."
+  },
+  "IBR-063-OM": {
+    "c": "math",
+    "t": "Masraf tutarı (IBT-099, IBT-141) matrah * yüzde / 100 olmalıdır.",
+    "h": "IBT-099=IBT-100*IBT-101/100 ve IBT-141=IBT-142*IBT-143/100 yapın."
+  },
+  "IBR-064-OM": {
+    "c": "vat",
+    "t": "IBG-21 içinde IBT-102 'E' veya 'Z' ise muafiyet neden kodu (IBT-198) zorunludur.",
+    "h": "IBT-102 'E' veya 'Z' olan IBG-21 içine IBT-198 kodunu ekleyin."
+  },
+  "IBR-065-OM": {
+    "c": "vat",
+    "t": "IBT-005!='OMR' ve IBT-006='OMR' ise IBT-111 = BTOM-003 * IBT-110 olmalıdır.",
+    "h": "IBT-111 değerini BTOM-003 * IBT-110 olarak hesaplayıp XML dosyasına ekleyin."
+  },
+  "IBR-066-OM": {
+    "c": "vat",
+    "t": "IBT-005!='OMR' ve IBT-118='S' ise IBT-190, IBT-192, IBT-193 zorunludur.",
+    "h": "XML'de 'S' vergi kategorisi için OMR cinsinden IBT-190, IBT-192 ve IBT-193 ekleyin."
+  },
+  "IBR-067-OM": {
+    "c": "vat",
+    "t": "KDV'den muaf (IBG-23) kırılımında IBT-119 oranı belirtilmemelidir.",
+    "h": "IBT-118 muaf ise IBG-23 içinden IBT-119 öğesini kaldırın."
+  },
+  "IBR-069-OM": {
+    "c": "vat",
+    "t": "IBT-118 kodu E veya Z olan IBG-23 için IBT-121 muafiyet kodu zorunludur.",
+    "h": "IBG-23 içinde IBT-118 değeri E veya Z ise geçerli bir IBT-121 kodu ekleyin."
+  },
+  "IBR-070-OM": {
+    "c": "vat",
+    "t": "IBT-118 kodu O olan IBG-23 içinde IBT-121 muafiyet kodu olmamalıdır.",
+    "h": "IBG-23 içinde IBT-118 değeri O ise IBT-121 öğesini kaldırın."
+  },
+  "IBR-071-OM": {
+    "c": "math",
+    "t": "Satır net tutarı (IBT-131) beklenen fiyat formülüne uymuyor.",
+    "h": "IBT-131=IBT-129*(IBT-146/IBT-149)+ΣIBT-141-ΣIBT-136 olacak şekilde düzeltin."
+  },
+  "IBR-072-OM": {
+    "c": "vat",
+    "t": "BTOM-001 1XXX1 ise satır dönemi IBT-134 ve IBT-135 zorunludur.",
+    "h": "Tam vergi ve özet faturada her satıra IBT-134 ve IBT-135 tarihlerini ekleyin."
+  },
+  "IBR-073-OM": {
+    "c": "math",
+    "t": "IBT-137/IBT-138 ve IBT-142/IBT-143 çiftleri birlikte veya hiç verilmelidir.",
+    "h": "IBT-137 ile IBT-138 ve IBT-142 ile IBT-143 alanlarını eşli tutun."
+  },
+  "IBR-075-OM": {
+    "c": "math",
+    "t": "IBT-148 verildiğinde net fiyat (IBT-146) = IBT-148 - IBT-147 olmalıdır.",
+    "h": "Brüt fiyat (IBT-148) varsa IBT-146 değerini IBT-148 - IBT-147 yapın."
+  },
+  "IBR-076-OM": {
+    "c": "vat",
+    "t": "Fatura satırında (IBG-25) vergi kategori kodu (IBT-151) eksik.",
+    "h": "Her IBG-25 satırına geçerli IBT-151 vergi kategori kodunu ekleyin."
+  },
+  "IBR-077-OM": {
+    "c": "vat",
+    "t": "IBG-30'da IBT-151 'Zero Rated' ise satır KDV tutarı (BTOM-016) 0 olmalıdır.",
+    "h": "IBG-30 içinde IBT-151='Zero Rated' olduğunda BTOM-016 değerini 0 yapın."
+  },
+  "IBR-078-OM": {
+    "c": "vat",
+    "t": "Basit fatura dışında her kalem adı (IBT-153) için BTOM-019 zorunludur.",
+    "h": "BTOM-001 basitleştirilmiş fatura değilse her IBT-153 için BTOM-019 ekleyin."
+  },
+  "IBR-079-OM": {
+    "c": "vat",
+    "t": "BTOM-019 'Goods' ise (basit fatura hariç) HS kodu (IBT-158) zorunludur.",
+    "h": "BTOM-019='Goods' iken XML'e IBT-158 HS kodunu ekleyin (basit fatura hariç)."
+  },
+  "IBR-080-OM": {
+    "c": "code",
+    "t": "listID='HS' olan IBT-158 tam 12 haneli Umman HS kodu olmalıdır.",
+    "h": "IBT-158 (@listID='HS') değerini tam 12 rakamlı geçerli Umman HS kodu yapın."
+  },
+  "IBR-081-OM": {
+    "c": "vat",
+    "t": "İstisna dışındaki BTOM-001 türlerinde her IBG-31 için BTOM-033 zorunludur.",
+    "h": "Basit, ithalat veya marj öz-faturası dışında her IBG-31'e BTOM-033 ekleyin."
+  },
+  "IBR-082-OM": {
+    "c": "vat",
+    "t": "Kar marjı faturasında (BTOM-001) BTOM-020, BTOM-017 toplamına eşit olmalıdır.",
+    "h": "XML'de BTOM-020 alanını ekleyin ve BTOM-017 toplamına eşit olacak şekilde düzeltin."
+  },
+  "IBR-084-OM": {
+    "c": "mandatory",
+    "t": "Mal ithalatı faturasında (BTOM-001) menşe ülke (IBT-159) zorunludur.",
+    "h": "BTOM-001=00000000000010000000 ise XML'e menşe ülke kodunu (IBT-159) ekleyin."
+  },
+  "IBR-085-OM": {
+    "c": "mandatory",
+    "t": "Mal ithalatında (BTOM-001) BTOM-030, BTOM-021 ve Incoterms (BTOM-022) zorunludur.",
+    "h": "XML'de ithalat tarihi (BTOM-030), beyanname (BTOM-021) ve Incoterms (BTOM-022) ekleyin."
+  },
+  "IBR-086-OM": {
+    "c": "vat",
+    "t": "Kâr marjı öz-faturasında IBT-151 vergi kategori kodu 'O' olmalıdır.",
+    "h": "BTOM-001=00000000001000000000 ise IBT-151 değerini 'O' olarak ayarlayın."
+  },
+  "IBR-087-OM": {
+    "c": "code",
+    "t": "Kar marjı kendi kendine faturada (BTOM-001) IBT-040 'OM' olmalıdır.",
+    "h": "XML'de satıcı ülke kodunu (IBT-040) 'OM' olarak ayarlayın veya BTOM-001'i düzeltin."
+  },
+  "IBR-091-OM": {
+    "c": "code",
+    "t": "Kâr marjı faturasında HS kodu 7101-7104, 01 veya 06 ile başlayamaz.",
+    "h": "BTOM-001=00000000010000000000 ise yasaklı HS öneki içermeyen IBT-158 girin."
+  },
+  "IBR-092-OM": {
+    "c": "vat",
+    "t": "IBT-095 değeri 'E' ise indirim vergi oranı (IBT-096) bulunmamalıdır.",
+    "h": "IBT-095 'E' olduğunda IBT-096 alanını XML dosyasından kaldırın."
+  },
+  "IBR-093-OM": {
+    "c": "vat",
+    "t": "IBT-095 değeri 'O' ise indirim vergi oranı (IBT-096) bulunmamalıdır.",
+    "h": "IBT-095 'O' olduğunda IBT-096 alanını XML dosyasından kaldırın."
+  },
+  "IBR-094-OM": {
+    "c": "vat",
+    "t": "IBT-095 değeri 'Z' ise indirim vergi oranı (IBT-096) 0 olmalıdır.",
+    "h": "IBT-095 'Z' olduğunda IBT-096 değerini 0 olarak ayarlayın."
+  },
+  "IBR-095-OM": {
+    "c": "vat",
+    "t": "IBT-192 değeri E iken IBT-193 vergi oranı yer almamalıdır.",
+    "h": "IBT-192 kodu 'E' ise XML içinden IBT-193 öğesini kaldırın."
+  },
+  "IBR-096-OM": {
+    "c": "vat",
+    "t": "IBT-192 'O' olduğunda vergi oranı (IBT-193) bulunmamalıdır.",
+    "h": "IBT-192 değeri 'O' olan vergi kırılımında IBT-193 öğesini kaldırın."
+  },
+  "IBR-097-OM": {
+    "c": "vat",
+    "t": "IBT-192 'Z' olduğunda vergi oranı (IBT-193) 0 olmalıdır.",
+    "h": "IBT-192 değeri 'Z' olan vergi kırılımında IBT-193 değerini 0 yapın."
+  },
+  "IBR-098-OM": {
+    "c": "vat",
+    "t": "Belge masrafı kategorisi (IBT-102) 'E' ise vergi oranı (IBT-103) bulunmamalıdır.",
+    "h": "IBT-102 değeri 'E' olan belge masraflarında IBT-103 öğesini kaldırın."
+  },
+  "IBR-099-OM": {
+    "c": "vat",
+    "t": "Belge masrafı kategorisi (IBT-102) 'O' ise vergi oranı (IBT-103) bulunmamalıdır.",
+    "h": "IBT-102 değeri 'O' olan belge masraflarında IBT-103 öğesini kaldırın."
+  },
+  "IBR-100-OM": {
+    "c": "vat",
+    "t": "Belge masrafı kategorisi (IBT-102) 'Z' ise vergi oranı (IBT-103) 0 olmalıdır.",
+    "h": "IBT-102 değeri 'Z' olan belge masraflarında IBT-103 değerini 0 yapın."
+  },
+  "IBR-136-OM": {
+    "c": "vat",
+    "t": "KDV muhasebe tutarlarında currencyID, IBT-006 ile eşleşmelidir.",
+    "h": "XML'de ilgili tutarların currencyID özniteliğini IBT-006 değeriyle eşitleyin."
+  },
+  "IBR-137-OM": {
+    "c": "math",
+    "t": "Yuvarlama (IBT-114) hariç tüm tutar ve miktarlar sıfır veya pozitif olmalıdır.",
+    "h": "XML'de IBT-114 dışındaki negatif tutar ve miktarları sıfır veya pozitif yapın."
+  },
+  "IBR-138-OM": {
+    "c": "mandatory",
+    "t": "BTOM-001 kendi kendine fatura ise diğer çelişen (RCM, ihracat vb.) türlerle birleşemez.",
+    "h": "XML'de BTOM-001 kodunda çelişen işlem türü bayraklarını kaldırın."
+  },
+  "IBR-139-OM": {
+    "c": "mandatory",
+    "t": "BTOM-001 üçüncü taraf faturası ile kendi kendine fatura birlikte olamaz.",
+    "h": "XML'de BTOM-001 alanında iki türden yalnızca birini etkin bırakın."
+  },
+  "IBR-140-OM": {
+    "c": "math",
+    "t": "BTOM-001 özet faturası sürekli teslim, ihracat, marj veya ithalatla birleşemez.",
+    "h": "XML'de BTOM-001 alanındaki çelişen işlem türü bayraklarını kaldırın."
+  },
+  "IBR-141-OM": {
+    "c": "math",
+    "t": "BTOM-001 sürekli teslim özet, sayılan teslim, marj veya ithalatla birleşemez.",
+    "h": "XML'de BTOM-001 alanındaki çelişen işlem türü bayraklarını temizleyin."
+  },
+  "IBR-142-OM": {
+    "c": "math",
+    "t": "BTOM-001 Export Invoice diğer uyumsuz işlem bayraklarıyla birleştirilemez.",
+    "h": "BTOM-001 içinde Export bayrağını Self-billed, Summary, Deemed, RCM, marj veya Import ile kaldırın."
+  },
+  "IBR-143-OM": {
+    "c": "mandatory",
+    "t": "BTOM-001 Deemed Supply Invoice uyumsuz işlem türleriyle birleştirilemez.",
+    "h": "BTOM-001 içinde Deemed Supply'ı Continuous, Export veya kâr marjı bayraklarıyla kullanmayın."
+  },
+  "IBR-144-OM": {
+    "c": "mandatory",
+    "t": "BTOM-001 RCM hizmet ithalatı diğer uyumsuz işlem türleriyle kullanılamaz.",
+    "h": "BTOM-001 içinde RCM bayrağını Export, kâr marjı, Import veya Self-billed ile birleştirmeyin."
+  },
+  "IBR-145-OM": {
+    "c": "math",
+    "t": "BTOM-001 kâr marjı faturası uyumsuz işlem türleriyle birleştirilemez.",
+    "h": "BTOM-001 içinde Profit margin'i Summary, Continuous, Export, Deemed, RCM, Import ile kullanmayın."
+  },
+  "IBR-146-OM": {
+    "c": "math",
+    "t": "BTOM-001 kâr marjı kendi kendine fatura uyumsuz türlerle birleştirilemez.",
+    "h": "BTOM-001 içinde Profit Margin Self-Invoice'ı Summary, Export, Deemed, RCM, marj, Import'tan ayırın."
+  },
+  "IBR-147-OM": {
+    "c": "math",
+    "t": "BTOM-001 mal ithalatı diğer uyumsuz işlem bayraklarıyla birleştirilemez.",
+    "h": "BTOM-001 içinde Import of Goods'u Summary, Continuous, Export, RCM, marj, e-ticaretten ayırın."
+  },
+  "IBR-148-OM": {
+    "c": "mandatory",
+    "t": "BTOM-001 e-ticaret tedariki kâr marjı kendi kendine faturayla kullanılamaz.",
+    "h": "BTOM-001 içinde E-commerce ve Profit Margin Self-Invoice bayraklarından birini kaldırın."
+  },
+  "IBR-149-OM": {
+    "c": "vat",
+    "t": "BTOM-001 basitleştirilmiş fatura uyumsuz işlem türleriyle kullanılamaz.",
+    "h": "BTOM-001 içinde Simplified'ı Self-billed, Summary, Export, RCM, marj ve Import'tan ayırın."
+  },
+  "IBR-150-OM": {
+    "c": "code",
+    "t": "Özel bölge tedarikinde BTOM-026 ve BTOM-024 (CL-13-OM) zorunludur.",
+    "h": "XML'de BTOM-026 ve BTOM-024 alanlarına geçerli CL-13-OM alt bölüm kodlarını ekleyin."
+  },
+  "IBR-151-OM": {
+    "c": "math",
+    "t": "Özel bölgede BTOM-024!='MO' ise IBT-029 ve IBT-029-1='SZLN' zorunludur.",
+    "h": "XML'de BTOM-024 'MO' değilse IBT-029 değerini IBT-029-1='SZLN' şemasıyla ekleyin."
+  },
+  "IBR-152-OM": {
+    "c": "math",
+    "t": "Özel bölge işleminde IBT-046-1='SZLN' ile IBT-046 zorunludur.",
+    "h": "BTOM-026!='MO' ve IBT-049!='997770000099' ise IBT-046 ve IBT-046-1='SZLN' ekleyin."
+  },
+  "IBR-153-OM": {
+    "c": "mandatory",
+    "t": "Mal ithalatında (BTOM-001) IBT-046-1='ICID' ile IBT-046 zorunludur.",
+    "h": "Mal ithalatı faturasında XML'e IBT-046-1='ICID' ve alıcı IBT-046 değerini ekleyin."
+  },
+  "IBR-155-OM": {
+    "c": "vat",
+    "t": "Hizmet ihracatında CL-12-OM listesinden BTOM-034 zorunludur.",
+    "h": "İhracat (BTOM-001) ve IBT-121 hizmet ihracatında CL-12-OM'dan BTOM-034 ekleyin."
+  },
+  "IBR-156-OM": {
+    "c": "mandatory",
+    "t": "İthalat tarihi (BTOM-020) geçerli YYYY-MM-DD biçiminde olmalıdır.",
+    "h": "BTOM-020 tarih değerini XML'de geçerli bir YYYY-MM-DD tarihi olarak düzeltin."
+  },
+  "IBR-157-OM": {
+    "c": "math",
+    "t": "IBT-148 varsa net fiyat (IBT-146) = IBT-148 - IBT-147 olmalıdır.",
+    "h": "IBT-146 değerini IBT-148 eksi IBT-147 olacak şekilde düzeltin."
+  },
+  "IBR-158-OM": {
+    "c": "vat",
+    "t": "BTOM-017, IBT-131 + BTOM-016 olmalıdır (kar marjı faturası hariç).",
+    "h": "BTOM-017 tutarını IBT-131+BTOM-016 veya kar marjında satış değeri yapın."
+  },
+  "IBR-160-OM": {
+    "c": "code",
+    "t": "RCM hizmet ithalatında satıcı ülke kodu (IBT-040) 'OM' olamaz.",
+    "h": "BTOM-001 RCM hizmet ithalatı ise XML'de IBT-040 değerini 'OM' dışında bir ülke yapın."
+  },
+  "IBR-168-OM": {
+    "c": "vat",
+    "t": "Satır KDV tutarı (BTOM-016) = IBT-131 * IBT-152 olmalıdır.",
+    "h": "BTOM-016 değerini IBT-131 ile IBT-152 çarpımına göre düzeltin."
+  },
+  "IBR-168-OM-WARN": {
+    "c": "vat",
+    "t": "Uyarı: BTOM-016 tam eşleşmiyor ama +/- 0.001 OMR tolerans içinde.",
+    "h": "IBT-131*IBT-152/100 yuvarlamasının kasıtlı olduğunu doğrulayın."
+  },
+  "IBR-169-OM": {
+    "c": "math",
+    "t": "Kar marjı toplam tutar (BTOM-020) para birimi 'OMR' olmalıdır.",
+    "h": "XML'de BTOM-020 kar marjı tutarının para birimi özniteliğini 'OMR' olarak ayarlayın."
+  },
+  "IBR-171-A-OM": {
+    "c": "mandatory",
+    "t": "IBT-177, IBT-181 ve IBT-009 tarihleri YYYY-MM-DD biçiminde olmalıdır.",
+    "h": "IBT-177, IBT-181 ve IBT-009 tarihlerini YYYY-MM-DD biçimine çevirin."
+  },
+  "IBR-171-OM": {
+    "c": "mandatory",
+    "t": "Fatura tarihi (IBT-002) gelecekte olamaz (Asia/Muscat, UTC+04:00).",
+    "h": "IBT-002 değerini Asia/Muscat (UTC+04:00) saat diliminde bugüne veya öncesine çekin."
+  },
+  "IBR-172-OM": {
+    "c": "code",
+    "t": "Para birimi (IBT-005) \"OMR\" ise kur (BTOM-003) bulunmamalıdır.",
+    "h": "IBT-005 değeri \"OMR\" olduğunda BTOM-003 döviz kuru öğesini XML'den kaldırın."
+  },
+  "IBR-173-OM": {
+    "c": "mandatory",
+    "t": "IBT-049 '997770000099' ise BTOM-004 geçerli bir UUID v5 olmalıdır.",
+    "h": "IBT-049='997770000099' için XML'e geçerli bir UUID sürüm 5 olarak BTOM-004 ekleyin."
+  },
+  "IBR-174-OM": {
+    "c": "code",
+    "t": "BTOM-019 'G' olduğunda HS kodu (IBT-158) girilmelidir.",
+    "h": "Mal satırlarında (BTOM-019='G') Umman Gümrük HS kodunu IBT-158'e ekleyin."
+  },
+  "IBR-175-OM": {
+    "c": "mandatory",
+    "t": "Kar marjı faturasında IBT-025 ve BTOM-031 alanları zorunludur.",
+    "h": "BTOM-001='00000000010000000000' ise XML'e önceki fatura IBT-025 ve BTOM-031 ekleyin."
+  },
+  "IBR-176-OM": {
+    "c": "math",
+    "t": "BTOM-001 aynı anda ön ödeme ile özet/varsayılan/kâr marjı olamaz.",
+    "h": "BTOM-001 değerinden çakışan işlem tipi bayrağını kaldırın."
+  },
+  "IBR-177-OM": {
+    "c": "code",
+    "t": "IBT-003=261/389 ise BTOM-001 geçerli öz-fatura tipinde olmalıdır.",
+    "h": "BTOM-001 değerini 0010/RCM/kâr marjı/ithalat kodlarından birine ayarlayın."
+  },
+  "IBR-DEC-03-OM": {
+    "c": "math",
+    "t": "Tutarlar en fazla 3, döviz kuru (IBR-005-OM) 7 ondalık içerebilir.",
+    "h": "Tutar ve BTOM-020 alanlarını 3, kuru 7 ondalık basamağa yuvarlayın."
+  },
+  "KSEF-FORMAT": {
+    "c": "profile",
+    "t": "Geçersiz format: Geçerli bir KSeF FA(3) (Faktura) XML dosyası gibi görünmüyor.",
+    "h": "Kök öğenin <Faktura> olduğundan ve resmi Maliye Bakanlığı FA(3) ad alanını (crd.gov.pl/wzor/) kullandığından emin olun."
+  },
+  "KSEF-XSD-ENUM": {
+    "c": "code",
+    "t": "<{tag}> içindeki '{value}' değeri izin verilen KSeF FA(3) liste değerlerinde yer almıyor.",
+    "h": "KSeF FA(3) ElementarneTypyDanych / StrukturyDanych içinden resmi bir değer kullanın (örn. KodWaluty, P_12 KDV oranı, RodzajFaktury)."
+  },
+  "KSEF-XSD-MISSING": {
+    "c": "mandatory",
+    "t": "KSeF FA(3) içinde <{tag}> altında zorunlu alt öğe(ler) eksik: {expected}.",
+    "h": "<{tag}> içine gerekli alt öğe(ler)i ekleyin (örn. Naglowek, Podmiot1, Podmiot2, Fa, P_1, P_2, P_15)."
+  },
+  "KSEF-XSD-PATTERN": {
+    "c": "format",
+    "t": "<{tag}> içindeki '{value}' değeri KSeF FA(3) XSD desenini veya veri tipini ihlal ediyor.",
+    "h": "<{tag}> için Polonya NIP (10 hane), tarih (YYYY-MM-DD), para birimi (ISO 4217) veya ondalık hassasiyet kurallarını kontrol edin."
+  },
+  "KSEF-XSD-UNEXPECTED": {
+    "c": "schema",
+    "t": "<{tag}> öğesi KSeF FA(3) şemasında bu konumda beklenmiyor. Beklenen: {expected}.",
+    "h": "KSeF FA(3) schemat.xsd içindeki katı XSD sırasına uyması için <{tag}> öğesini yeniden sıralayın veya kaldırın."
+  },
+  "PEPPOL-EN16931-R003-SG": {
+    "c": "mandatory",
+    "t": "Alıcı referansı veya satın alma siparişi referansı girilmelidir.",
+    "h": "BuyerReference veya OrderReference alanlarından en az birini ekleyin."
+  },
+  "PEPPOL-EN16931-R004-SG": {
+    "c": "mandatory",
+    "t": "Şartname kimliği 'urn:peppol:pint:billing-1@sg-1' ile başlamalıdır.",
+    "h": "CustomizationID değerini 'urn:peppol:pint:billing-1@sg-1' ile başlatın."
+  },
+  "PEPPOL-EN16931-R007-SG": {
+    "c": "mandatory",
+    "t": "İş süreci değeri 'urn:peppol:bis:billing' olmalıdır.",
+    "h": "ProfileID değerini tam olarak 'urn:peppol:bis:billing' yapın."
+  },
+  "PEPPOL-EN16931-R040-SG": {
+    "c": "math",
+    "t": "İndirim/masraf tutarı matrah * yüzde / 100 değerine eşit olmalı.",
+    "h": "Amount değerini BaseAmount * MultiplierFactorNumeric / 100 yapın."
+  },
+  "PEPPOL-EN16931-R041-SG": {
+    "c": "math",
+    "t": "İndirim/masraf yüzdesi varsa matrah tutarı da girilmelidir.",
+    "h": "MultiplierFactorNumeric varsa BaseAmount değerini de ekleyin."
+  },
+  "PEPPOL-EN16931-R042-SG": {
+    "c": "math",
+    "t": "İndirim/masraf matrahı varsa yüzde oranı da girilmelidir.",
+    "h": "BaseAmount varsa MultiplierFactorNumeric değerini de ekleyin."
+  },
+  "PEPPOL-EN16931-R046-SG": {
+    "c": "math",
+    "t": "Brüt fiyat varsa net fiyat (brüt fiyat - indirim) olmalıdır.",
+    "h": "PriceAmount değerini brüt fiyat eksi indirim tutarına eşitleyin."
+  },
+  "PEPPOL-EN16931-R053-SG": {
+    "c": "vat",
+    "t": "Alt toplamları olan yalnızca bir vergi toplamı bulunmalıdır.",
+    "h": "Vergi alt toplamlı (TaxSubtotal) tek bir TaxTotal elemanı bırakın."
+  },
+  "PEPPOL-EN16931-R054-SG": {
+    "c": "vat",
+    "t": "Vergi para birimi varsa alt toplamsız tek vergi toplamı olmalıdır.",
+    "h": "TaxCurrencyCode varsa TaxSubtotal içermeyen tek bir TaxTotal ekleyin."
+  },
+  "PEPPOL-EN16931-R061-SG": {
+    "c": "mandatory",
+    "t": "Otomatik ödeme için yetki referansı girilmelidir.",
+    "h": "Otomatik ödeme için PaymentMandate/ID değerini ekleyin."
+  },
+  "PEPPOL-EN16931-R120-SG": {
+    "c": "math",
+    "t": "Fatura satır net tutarı miktar, fiyat, ek ücret ve indirim hesabına uymuyor.",
+    "h": "Net tutarı miktar*(net fiyat/baz miktar)+ek ücret-indirim olarak düzeltin."
+  },
+  "SPAIN-ROOT-01": {
+    "c": "schema",
+    "t": "Desteklenmeyen XML kök öğesi. Facturae 3.2.2, AEAT Veri*Factu SIF veya EN 16931 UBL/CII XML yükleyin.",
+    "h": "Dosya kök öğesinin <Facturae>, AEAT Veri*Factu SIF veya EN 16931 UBL/CII şemalarından birine ait olduğunu doğrulayıp yeniden yükleyin."
+  },
+  "UBL-SR-13-GST-SG": {
+    "c": "vat",
+    "t": "Satıcı vergi kaydı en fazla bir kez yer almalıdır.",
+    "h": "Yinelenen satıcı vergi kaydı öğesini XML içinden kaldırın."
+  },
+  "UBL-SR-18-SG": {
+    "c": "vat",
+    "t": "Alıcı GST kimliği en fazla bir kez yer almalıdır.",
+    "h": "Yinelenen alıcı GST kimliği öğesini XML içinden kaldırın."
+  },
+  "UBL-SR-23-GST-SG": {
+    "c": "vat",
+    "t": "Satıcı vergi temsilcisi GST kimliği en fazla bir kez olabilir.",
+    "h": "Temsilcide yinelenen GST kimliği öğesini XML içinden kaldırın."
+  },
+  "UBL-SR-32-SG": {
+    "c": "vat",
+    "t": "GST muafiyet gerekçe metni en fazla bir kez yer almalıdır.",
+    "h": "Yinelenen GST muafiyet gerekçe metnini XML içinden kaldırın."
+  },
+  "UBL-SR-38-GST-SG": {
+    "c": "vat",
+    "t": "Kalem GST muafiyet gerekçe metni en fazla bir kez yer almalıdır.",
+    "h": "Satırdaki yinelenen GST muafiyet gerekçe metnini kaldırın."
+  },
+  "UBL-SR-43-GST-SG": {
+    "c": "vat",
+    "t": "AdditionalDocumentReference/DocumentTypeCode yalnızca izinli kodları kullanabilir.",
+    "h": "Sadece 130, 50, sgdtotal-incl-gst veya sgdtotal-excl-gst kodlarını kullanın."
+  },
+  "aligned-ibr-001-aunz": {
+    "c": "mandatory",
+    "t": "Satıcı ülkesi (ibt-040) Avustralya ise satıcı ABN (ibt-030) zorunludur.",
+    "h": "ibt-040 Avustralya olduğunda ibt-030 alanına satıcının ABN numarasını ekleyin."
+  },
+  "aligned-ibr-002-aunz": {
+    "c": "mandatory",
+    "t": "Satıcı ülkesi (ibt-040) Yeni Zelanda ise satıcı NZBN (ibt-030) zorunludur.",
+    "h": "ibt-040 Yeni Zelanda olduğunda ibt-030 alanına satıcının NZBN numarasını ekleyin."
+  },
+  "aligned-ibr-004-aunz": {
+    "c": "mandatory",
+    "t": "Alıcı ülkesi (ibt-055) Avustralya ise alıcı ABN (ibt-047) zorunludur.",
+    "h": "ibt-055 Avustralya olduğunda ibt-047 alanına alıcının ABN numarasını ekleyin."
+  },
+  "aligned-ibr-005-aunz": {
+    "c": "mandatory",
+    "t": "Alıcı ülkesi (ibt-055) Yeni Zelanda ise alıcı NZBN (ibt-047) zorunludur.",
+    "h": "ibt-055 Yeni Zelanda olduğunda ibt-047 alanına alıcının NZBN numarasını ekleyin."
+  },
+  "aligned-ibr-006-aunz": {
+    "c": "vat",
+    "t": "Satıcı vergi temsilcisi (ibg-11) bir vergi kimliğine (ibt-063) sahip olmalıdır.",
+    "h": "ibg-11 içine satıcı vergi temsilcisinin ibt-063 vergi kimliğini ekleyin."
+  },
+  "aligned-ibr-jp-01": {
+    "c": "vat",
+    "t": "1 Ekim 2023+ ibg-14/ibg-26 için satıcı no T ile başlayan 14 hane olmalı.",
+    "h": "Satıcı vergi kimliğini Japonya'da T ile başlayan 14 haneli kayıt no yapın."
+  },
+  "aligned-ibr-jp-03": {
+    "c": "vat",
+    "t": "Vergi şeması UNECE 5153 listesinden VAT kodunu kullanmalıdır.",
+    "h": "Vergi şeması kodunu UNECE 5153 listesindeki VAT olarak ayarlayın."
+  },
+  "aligned-ibr-jp-04": {
+    "c": "vat",
+    "t": "[aligned-ibr-jp-04] Fatura satıcı vergi kimliğini (ibt-031) içermelidir.",
+    "h": "Satıcı bölümüne geçerli satıcı vergi kimliğini (ibt-031) ekleyin."
+  },
+  "aligned-ibr-jp-05": {
+    "c": "vat",
+    "t": "[aligned-ibr-jp-05] Vergi muhasebe para birimi (ibt-006) varsa JPY olmalıdır.",
+    "h": "ibt-006 alanını ISO 4217 alpha-3 listesine göre JPY olarak kodlayın veya kaldırın."
+  },
+  "aligned-ibr-jp-06": {
+    "c": "vat",
+    "t": "[aligned-ibr-jp-06] JPY vergi tutarı (ibt-117) ve muhasebe tutarı (ibt-190) ondalıksız olmalı.",
+    "h": "JPY kodlu ibt-117 ve ibt-190 tutarlarını ondalık basamak olmadan tam sayı yazın."
+  },
+  "aligned-ibrp-001-aunz": {
+    "c": "mandatory",
+    "t": "ibt-024 değeri 'urn:peppol:pint:billing-1@aunz-1' ile başlamalıdır.",
+    "h": "ibt-024 alanını 'urn:peppol:pint:billing-1@aunz-1' ile başlayacak şekilde ayarlayın."
+  },
+  "aligned-ibrp-001-jp": {
+    "c": "mandatory",
+    "t": "[aligned-ibrp-001-jp] Belirtim kimliği Japonya PINT URN önekiyle başlamalıdır.",
+    "h": "Değeri 'urn:fdc:peppol:jp:billing:3.0' veya 'urn:peppol:pint:billing-1@jp-1' ile başlatın."
+  },
+  "aligned-ibrp-001-my": {
+    "c": "mandatory",
+    "t": "Özellik kimliği (ibt-024) urn:peppol:pint:billing-1@my-1 ile başlamalı",
+    "h": "ibt-024 değerini urn:peppol:pint:billing-1@my-1 ile başlatacak şekilde güncelleyin."
+  },
+  "aligned-ibrp-002": {
+    "c": "mandatory",
+    "t": "İş süreci (ibt-023) 'urn:peppol:bis:billing' biçiminde olmalıdır.",
+    "h": "XML'de ibt-023 değerini tam olarak 'urn:peppol:bis:billing' olarak ayarlayın."
+  },
+  "aligned-ibrp-002-jp": {
+    "c": "mandatory",
+    "t": "[aligned-ibrp-002-jp] İş süreci kimliği geçerli Peppol faturalama biçiminde olmalıdır.",
+    "h": "Değeri 'urn:fdc:peppol.eu:2017:poacc:billing:01:1.0' veya 'urn:peppol:bis:billing' yapın."
+  },
+  "aligned-ibrp-003": {
+    "c": "mandatory",
+    "t": "Alıcı referansı (ibt-010) veya sipariş referansı (ibt-013) girilmelidir.",
+    "h": "XML'de en az bir ibt-010 veya ibt-013 elemanı ekleyin."
+  },
+  "aligned-ibrp-005": {
+    "c": "math",
+    "t": "Tutarlar ISO 4217 ondalık basamak sınırını aşmamalıdır",
+    "h": "Tutarları para birimi için ISO 4217 tarafından tanımlanan en fazla ondalık basamağa yuvarlayın."
+  },
+  "aligned-ibrp-006": {
+    "c": "vat",
+    "t": "Vergi tarihi (ibt-007) ve kodu (ibt-008) birlikte kullanılamaz.",
+    "h": "XML'de yalnızca ibt-007 veya ibt-008 bırakın, diğerini kaldırın."
+  },
+  "aligned-ibrp-008": {
+    "c": "mandatory",
+    "t": "Fatura koşulları (ibg-033) en fazla bir kez yer almalıdır.",
+    "h": "XML'de yinelenen ibg-033 gruplarını birleştirin veya silin."
+  },
+  "aligned-ibrp-009": {
+    "c": "vat",
+    "t": "[aligned-ibrp-009] Satıcı vergi kimliği (ibt-031) en fazla bir kez yer almalıdır.",
+    "h": "Yinelenen satıcı vergi kimliği (ibt-031) öğelerini kaldırarak tek bir kayıt bırakın."
+  },
+  "aligned-ibrp-010": {
+    "c": "vat",
+    "t": "[aligned-ibrp-010] Vergi temsilcisi vergi kimliği (ibt-063) en fazla bir kez yer almalıdır.",
+    "h": "ibg-11 grubu varsa yinelenen ibt-063 öğelerini kaldırıp tek kayıt bırakın."
+  },
+  "aligned-ibrp-014": {
+    "c": "mandatory",
+    "t": "[aligned-ibrp-014] Ödeme açıklama bilgisi (ibt-083) en fazla bir kez yer almalıdır.",
+    "h": "Yinelenen ibt-083 öğelerini silin veya tek bir ödeme referansında birleştirin."
+  },
+  "aligned-ibrp-016": {
+    "c": "mandatory",
+    "t": "Havale (ibg-17) varsa ödeme hesabı kimliği (ibt-084) zorunludur.",
+    "h": "ibg-17 havale bilgisi ekli faturada ibt-084 ödeme hesabı kimliğini XML'e ekleyin."
+  },
+  "aligned-ibrp-017": {
+    "c": "mandatory",
+    "t": "Ödeme kartı (ibg-18) varsa son 4-6 hane (ibt-87) zorunludur.",
+    "h": "ibg-18 içine kart numarasının son 4-6 hanesini (ibt-87) ekleyin."
+  },
+  "aligned-ibrp-018": {
+    "c": "code",
+    "t": "SEPA, yerel veya uluslararası havalede (ibt-081) ibt-084 zorunludur.",
+    "h": "ibt-081 SEPA veya diğer havale koduysa ibt-084 ödeme hesabı kimliğini XML'e ekleyin."
+  },
+  "aligned-ibrp-019": {
+    "c": "mandatory",
+    "t": "Otomatik ödeme için yetki referansı (ibt-089) zorunludur.",
+    "h": "Otomatik ödeme bloğuna geçerli bir yetki referansı (ibt-089) ekleyin."
+  },
+  "aligned-ibrp-021": {
+    "c": "vat",
+    "t": "Alt kırılımlı (ibg-23) yalnızca bir vergi toplamı (ibg-38) olmalıdır.",
+    "h": "XML'de ibg-23 içeren tek bir ibg-38 grubu tutun."
+  },
+  "aligned-ibrp-022": {
+    "c": "vat",
+    "t": "Vergi döviz kodu (ibt-006) varsa kırılımsız tek ibg-37 olmalıdır.",
+    "h": "ibt-006 tanımlıysa XML'de alt kırılımsız tek ibg-37 ekleyin."
+  },
+  "aligned-ibrp-032-aunz": {
+    "c": "vat",
+    "t": "Her belge düzeyi indirimin (ibg-20) vergi kategori kodu (ibt-095) olmalıdır.",
+    "h": "Her ibg-20 öğesine geçerli bir vergi kategori kodu (ibt-095) ekleyin."
+  },
+  "aligned-ibrp-032-jp": {
+    "c": "vat",
+    "t": "[aligned-ibrp-032-jp] Belge indirimi (ibg-20) vergi kodu (ibt-095) ve oranı (ibt-096) içermeli.",
+    "h": "Vergi kapsamı dışındaki indirimler hariç her ibg-20 öğesine ibt-095 ve ibt-096 ekleyin."
+  },
+  "aligned-ibrp-037-aunz": {
+    "c": "vat",
+    "t": "Her belge düzeyi ek ücretin (ibg-21) vergi kategori kodu (ibt-102) olmalıdır.",
+    "h": "Her ibg-21 öğesine geçerli bir vergi kategori kodu (ibt-102) ekleyin."
+  },
+  "aligned-ibrp-037-jp": {
+    "c": "vat",
+    "t": "[aligned-ibrp-037-jp] Belge masrafı (ibg-21) vergi kodu (ibt-102) ve oranı (ibt-103) içermeli.",
+    "h": "Vergi kapsamı dışındaki masraflar hariç her ibg-21 öğesine ibt-102 ve ibt-103 ekleyin."
+  },
+  "aligned-ibrp-047-aunz": {
+    "c": "vat",
+    "t": "Her vergi dağılımında (ibg-23) bir vergi kodu (ibt-118) olmalıdır",
+    "h": "XML içindeki her ibg-23 grubuna geçerli bir ibt-118 vergi kategori kodu ekleyin."
+  },
+  "aligned-ibrp-048-aunz": {
+    "c": "vat",
+    "t": "Her ibg-23 için vergi oranı (ibt-119) zorunludur (vergi dışı hariç)",
+    "h": "Fatura vergiye tabi ise her ibg-23 grubuna uygun ibt-119 vergi oranını ekleyin."
+  },
+  "aligned-ibrp-049": {
+    "c": "code",
+    "t": "Ödeme talimatı (ibg-16) ödeme yöntemi kodunu (ibt-81) içermelidir.",
+    "h": "ibg-16 bloğunda ödeme yöntemi türü kodunu (ibt-81) belirtin."
+  },
+  "aligned-ibrp-050-aunz": {
+    "c": "vat",
+    "t": "Her fatura satırı (ibg-25) bir vergi kategori kodu (ibt-151) ile sınıflandırılmalıdır.",
+    "h": "Her ibg-25 satırına bir vergi kategori kodu (ibt-151) ekleyin."
+  },
+  "aligned-ibrp-050-jp": {
+    "c": "vat",
+    "t": "[aligned-ibrp-050-jp] Fatura kalemi (ibg-25) vergi kodu (ibt-151) ve oranı (ibt-152) içermeli.",
+    "h": "Her fatura kalemi (ibg-25) için ibt-151 vergi kategori kodunu ve ibt-152 oranını girin."
+  },
+  "aligned-ibrp-051-aunz": {
+    "c": "vat",
+    "t": "Vergi tutarı (ibt-117) matrah (ibt-116) x oran (ibt-119)/100 olmalıdır.",
+    "h": "ibt-117 değerini ibt-116 x (ibt-119 / 100) olarak iki ondalığa yuvarlayıp XML'e yazın."
+  },
+  "aligned-ibrp-051-jp": {
+    "c": "vat",
+    "t": "[aligned-ibrp-051-jp] Vergi tutarı (ibt-117) yuvarlanmış matrah x oran/100 aralığında değil.",
+    "h": "ibt-117 değerini ibt-116 x (ibt-119 / 100) sonucunun taban ve tavan tam sayıları arasına ayarlayın."
+  },
+  "aligned-ibrp-052": {
+    "c": "mandatory",
+    "t": "[aligned-ibrp-052] Fatura dönemi (ibg-14) veya kalem dönemi (ibg-26) zorunludur.",
+    "h": "Fatura düzeyinde ibg-14 veya kalem düzeyinde ibg-26 dönem tarihlerini ekleyin."
+  },
+  "aligned-ibrp-053": {
+    "c": "math",
+    "t": "ibt-131 = ibt-129 * (ibt-146 / ibt-149) + toplam ibt-141 - toplam ibt-136 olmalıdır.",
+    "h": "ibt-131 net tutarını ibt-129*(ibt-146/ibt-149)+Σibt-141-Σibt-136 olarak güncelleyin."
+  },
+  "aligned-ibrp-053-jp": {
+    "c": "vat",
+    "t": "[aligned-ibrp-053-jp] Belge para biriminde yalnız bir toplam vergi tutarı (ibt-110) olabilir.",
+    "h": "Yinelenen ibt-110 toplam vergi tutarı öğelerini kaldırarak tek bir kayıt bırakın."
+  },
+  "aligned-ibrp-054": {
+    "c": "math",
+    "t": "İndirim (ibt-092, ibt-136) = taban (ibt-093, ibt-137) * yüzde (ibt-194, ibt-138) / 100.",
+    "h": "ibt-092/ibt-136 tutarını (ibt-093/ibt-137 * ibt-194/ibt-138 / 100) olarak düzeltin."
+  },
+  "aligned-ibrp-055": {
+    "c": "math",
+    "t": "Ek ücret (ibt-099, ibt-141) = taban (ibt-100, ibt-142) * yüzde (ibt-101, ibt-143) / 100.",
+    "h": "ibt-099/ibt-141 tutarını (ibt-100/ibt-142 * ibt-101/ibt-143 / 100) olarak düzeltin."
+  },
+  "aligned-ibrp-059": {
+    "c": "vat",
+    "t": "Fatura satırları (ibg-25) yalnızca bir vergi kategorisi (ibt-151) içermelidir.",
+    "h": "Her ibg-25 satırında tam olarak bir ibt-151 öğesi bulunduğundan emin olun."
+  },
+  "aligned-ibrp-060": {
+    "c": "mandatory",
+    "t": "Satır belge referansı yalnızca fatura satırı nesnesi (ibg-36) için kullanılabilir.",
+    "h": "Belge referansını yalnızca ibg-36 içinde kullanın; diğer satır öğelerinden kaldırın."
+  },
+  "aligned-ibrp-061": {
+    "c": "math",
+    "t": "Ödenecek tutar (ibt-115) pozitifse ibt-009 veya ibt-020 zorunludur.",
+    "h": "ibt-115 > 0 olduğunda XML'e vade tarihi (ibt-009) veya ödeme koşulu (ibt-020) ekleyin."
+  },
+  "aligned-ibrp-065": {
+    "c": "mandatory",
+    "t": "Ödeme referansı (ibt-083) en fazla bir kez yer alabilir.",
+    "h": "Fatura XML'inde yinelenen ibt-083 etiketlerini kaldırıp en fazla bir adet bırakın."
+  },
+  "aligned-ibrp-cl-01-aunz": {
+    "c": "vat",
+    "t": "ibt-095, ibt-102, ibt-118, ibt-192, ibt-151 vergi kategorileri UNCL5305 kullanmalı.",
+    "h": "ibt-095, ibt-102, ibt-118, ibt-192 ve ibt-151 alanlarına geçerli UNCL5305 kodu girin."
+  },
+  "aligned-ibrp-cl-01-jp": {
+    "c": "vat",
+    "t": "Japonya fatura vergi kategorileri UNCL5305 ile kodlanmalıdır.",
+    "h": "Vergi kategorisi kodlarını UNCL5305 kod listesinden seçin."
+  },
+  "aligned-ibrp-cl-01-my": {
+    "c": "vat",
+    "t": "Malezya fatura vergi kategorileri Malezya kodlarıyla kodlanmalıdır.",
+    "h": "Vergi kategorisi kodlarını Malezya resmi kod listesinden geçerli değerlerle değiştirin."
+  },
+  "aligned-ibrp-cl-02": {
+    "c": "vat",
+    "t": "Vergi noktası tarih kodu (ibt-008) UNTDID 2005 kısıtlamasına uymalıdır.",
+    "h": "ibt-008 değerini izin verilen UNTDID 2005 tarih koduyla değiştirin."
+  },
+  "aligned-ibrp-cl-02-jp": {
+    "c": "code",
+    "t": "Belge türü kodu (ibt-003) 380 olmalıdır.",
+    "h": "Belge türü kodunu (ibt-003) 380 olarak güncelleyin."
+  },
+  "aligned-ibrp-cl-04": {
+    "c": "code",
+    "t": "MIME kodu (ibt-125-1) izin verilen IANA alt kümesine ait olmalıdır.",
+    "h": "ibt-125-1 alanını izin verilen IANA MIME türlerinden biriyle güncelleyin."
+  },
+  "aligned-ibrp-e-01-aunz": {
+    "c": "vat",
+    "t": "Vergiden muaf (ibt-151/095/102) kalem için tek ibg-23 (ibt-118) gerekir.",
+    "h": "Muaf kalem varsa XML'e vergiden muaf ibt-118 içeren tek ibg-23 ekleyin."
+  },
+  "aligned-ibrp-e-05-aunz": {
+    "c": "vat",
+    "t": "Fatura satırında ibt-151 \"Exempt from tax\" ise ibt-152 oranı 0 olmalıdır.",
+    "h": "ibt-151 \"Exempt from tax\" olan ibg-25 satırında ibt-152 değerini 0 yapın."
+  },
+  "aligned-ibrp-e-06-aunz": {
+    "c": "vat",
+    "t": "Belge indirimi ibg-20 ibt-095 \"Exempt from tax\" ise ibt-096 oranı 0 olmalıdır.",
+    "h": "ibt-095 \"Exempt from tax\" olan ibg-20 bloğunda ibt-096 değerini 0 yapın."
+  },
+  "aligned-ibrp-e-07-aunz": {
+    "c": "vat",
+    "t": "Belge masrafı ibg-21 ibt-102 \"Exempt from tax\" ise ibt-103 oranı 0 olmalıdır.",
+    "h": "ibt-102 \"Exempt from tax\" olan ibg-21 bloğunda ibt-103 değerini 0 yapın."
+  },
+  "aligned-ibrp-e-08-aunz": {
+    "c": "vat",
+    "t": "Muaf vergi (ibg-23) için ibt-116 tutarı net hesapla eşleşmiyor.",
+    "h": "ibg-23 içinde ibt-116 değerini ibt-131 - ibt-092 + ibt-099 toplamına eşitleyin."
+  },
+  "aligned-ibrp-e-09-aunz": {
+    "c": "vat",
+    "t": "Muaf vergi (ibg-23) için ibt-117 vergi tutarı 0 olmalıdır.",
+    "h": "ibg-23 içinde ibt-118 muaf ise ibt-117 değerini 0 yapın."
+  },
+  "aligned-ibrp-g-01": {
+    "c": "vat",
+    "t": "[aligned-ibrp-g-01] \"Export\" kodlu öğeler için vergi kırılımında tek \"Export\" olmalı.",
+    "h": "ibt-151, ibt-95 veya ibt-102 \"Export\" ise ibg-23 içinde tam bir ibt-118=\"Export\" ekleyin."
+  },
+  "aligned-ibrp-g-01-aunz": {
+    "c": "vat",
+    "t": "Export (ibt-151/095/102) varsa ibg-23 içinde tek Export ibt-118 gerekir.",
+    "h": "Export kalem için XML'e ibt-118 değeri Export olan tek ibg-23 ekleyin."
+  },
+  "aligned-ibrp-g-05": {
+    "c": "vat",
+    "t": "Kalemde (ibg-25) ibt-151 'Export' ise vergi oranı (ibt-152) 0 olmalıdır.",
+    "h": "ibg-25 içinde ibt-151 'Export' olduğunda ibt-152 değerini 0 yapın."
+  },
+  "aligned-ibrp-g-05-aunz": {
+    "c": "vat",
+    "t": "İhracat kalemi (ibg-25) için ibt-152 vergi oranı 0 olmalıdır.",
+    "h": "ibg-25 içinde ibt-151 ihracat ise ibt-152 değerini 0 yapın."
+  },
+  "aligned-ibrp-g-06": {
+    "c": "vat",
+    "t": "İndirimde (ibg-20) ibt-95 'Export' ise vergi oranı (ibt-96) 0 olmalıdır.",
+    "h": "ibg-20 içinde ibt-95 'Export' olduğunda ibt-96 değerini 0 yapın."
+  },
+  "aligned-ibrp-g-06-aunz": {
+    "c": "vat",
+    "t": "İhracat indirimi (ibg-20) için ibt-096 vergi oranı 0 olmalıdır.",
+    "h": "ibg-20 içinde ibt-095 ihracat ise ibt-096 değerini 0 yapın."
+  },
+  "aligned-ibrp-g-07": {
+    "c": "vat",
+    "t": "Ek masrafta (ibg-21) ibt-102 'Export' ise oran (ibt-103) 0 olmalıdır.",
+    "h": "ibg-21 içinde ibt-102 'Export' olduğunda ibt-103 değerini 0 yapın."
+  },
+  "aligned-ibrp-g-07-aunz": {
+    "c": "vat",
+    "t": "İhracat masrafı (ibg-21) için ibt-103 vergi oranı 0 olmalıdır.",
+    "h": "ibg-21 içinde ibt-102 ihracat ise ibt-103 değerini 0 yapın."
+  },
+  "aligned-ibrp-g-08-aunz": {
+    "c": "vat",
+    "t": "İhracat (ibg-23) için ibt-116 tutarı net hesapla eşleşmiyor.",
+    "h": "ibg-23 içinde ibt-116 değerini ibt-131 - ibt-092 + ibt-099 toplamına eşitleyin."
+  },
+  "aligned-ibrp-g-09": {
+    "c": "vat",
+    "t": "Vergi dökümünde (ibg-23) ibt-118 'Export' ise ibt-117 0 olmalıdır.",
+    "h": "ibg-23 içinde ibt-118 'Export' olduğunda vergi tutarını (ibt-117) 0 yapın."
+  },
+  "aligned-ibrp-g-09-aunz": {
+    "c": "vat",
+    "t": "İhracat (ibg-23) için ibt-117 vergi tutarı 0 olmalıdır.",
+    "h": "ibg-23 içinde ibt-118 ihracat ise ibt-117 değerini 0 yapın."
+  },
+  "aligned-ibrp-hvg-08": {
+    "c": "vat",
+    "t": "HVG matrahı (ibt-116), aynı oranlı satır ve belge tutarlarının toplamına eşit olmalıdır.",
+    "h": "ibg-23 içinde ibt-116=ibt-131+ibt-99-ibt-92 yapın (ibt-151/102/95=\"HVG\", oran ibt-119 ile aynı)."
+  },
+  "aligned-ibrp-hvg-09": {
+    "c": "vat",
+    "t": "HVG vergi tutarı (ibt-117), matrah (ibt-116) ile oran (ibt-119) çarpımına eşit olmalıdır.",
+    "h": "ibg-23 içinde ibt-118=\"HVG\" iken ibt-117 değerini ibt-116 × ibt-119 olarak güncelleyin."
+  },
+  "aligned-ibrp-hvg-10": {
+    "c": "vat",
+    "t": "HVG vergi kırılımı (ibg-23) muafiyet kodu (ibt-121) veya metni (ibt-120) içeremez.",
+    "h": "ibg-23 içinde ibt-118=\"HVG\" ise ibt-121 ve ibt-120 öğelerini XML'den kaldırın."
+  },
+  "aligned-ibrp-lvg-08": {
+    "c": "vat",
+    "t": "LVG matrahı (ibt-116), aynı oranlı satır ve belge tutarlarının toplamına eşit olmalıdır.",
+    "h": "ibg-23 içinde ibt-116=ibt-131+ibt-99-ibt-92 yapın (ibt-151/102/95=\"LVG\", oran ibt-119 ile aynı)."
+  },
+  "aligned-ibrp-lvg-09": {
+    "c": "vat",
+    "t": "LVG vergi tutarı (ibt-117), matrah (ibt-116) ile oran (ibt-119) çarpımına eşit olmalıdır.",
+    "h": "ibg-23 içinde ibt-118=\"LVG\" iken ibt-117 değerini ibt-116 × ibt-119 olarak güncelleyin."
+  },
+  "aligned-ibrp-lvg-10": {
+    "c": "vat",
+    "t": "LVG vergi kırılımı (ibg-23) muafiyet kodu (ibt-121) veya metni (ibt-120) içeremez.",
+    "h": "ibg-23 içinde ibt-118=\"LVG\" ise ibt-121 ve ibt-120 öğelerini XML'den kaldırın."
+  },
+  "aligned-ibrp-o-01-aunz": {
+    "c": "vat",
+    "t": "Vergiye tabi değil (ibt-151/095/102) için tek ibg-23 (ibt-118) gerekir.",
+    "h": "Bu kalem varsa XML'e vergiye tabi olmayan ibt-118 ile tek ibg-23 ekleyin."
+  },
+  "aligned-ibrp-o-05-aunz": {
+    "c": "vat",
+    "t": "Vergiye tabi olmayan ibg-25 satırında ibt-152 bulunmamalıdır.",
+    "h": "ibg-25 içinde ibt-151 kapsam dışı ise ibt-152 öğesini kaldırın."
+  },
+  "aligned-ibrp-o-06-aunz": {
+    "c": "vat",
+    "t": "Vergiye tabi olmayan ibg-20 indiriminde ibt-096 bulunmamalıdır.",
+    "h": "ibg-20 içinde ibt-095 kapsam dışı ise ibt-096 öğesini kaldırın."
+  },
+  "aligned-ibrp-o-07-aunz": {
+    "c": "vat",
+    "t": "Vergiye tabi olmayan ibg-21 masrafında ibt-103 bulunmamalıdır.",
+    "h": "ibg-21 içinde ibt-102 kapsam dışı ise ibt-103 öğesini kaldırın."
+  },
+  "aligned-ibrp-o-08-aunz": {
+    "c": "vat",
+    "t": "ibg-23 içinde ibt-116, vergiye tabi olmayan ibt-131-ibt-092+ibt-099 toplamına eşit olmalı.",
+    "h": "ibt-151, ibt-095, ibt-102 vergisiz kalemlerden ibt-116 değerini yeniden hesaplayın."
+  },
+  "aligned-ibrp-o-09-aunz": {
+    "c": "vat",
+    "t": "ibg-23 içinde ibt-118 vergiye tabi değilken ibt-117 sıfır (0) olmalıdır.",
+    "h": "ibt-118 vergiye tabi değil olarak seçiliyse ibg-23 içindeki ibt-117 değerini 0 yapın."
+  },
+  "aligned-ibrp-o-11-aunz": {
+    "c": "vat",
+    "t": "Vergiye tabi olmayan ibg-23 (ibt-118) varsa başka ibg-23 olmamalıdır.",
+    "h": "XML'de diğer ibg-23 gruplarını silin veya ibt-118 kodunu düzeltin."
+  },
+  "aligned-ibrp-o-12-aunz": {
+    "c": "vat",
+    "t": "Vergiye tabi değilse satır vergi kodu (ibt-151) de aynı olmalıdır",
+    "h": "ibg-23 içinde ibt-118 vergi dışıysa tüm ibg-25 satırlarında ibt-151 değerini aynı yapın."
+  },
+  "aligned-ibrp-o-13-aunz": {
+    "c": "vat",
+    "t": "Vergiye tabi değilse belge indirimi vergi kodu (ibt-095) aynı olmalıdır",
+    "h": "ibg-23 içinde ibt-118 vergi dışıysa tüm ibg-20 indirimlerinde ibt-095 değerini aynı yapın."
+  },
+  "aligned-ibrp-o-14-aunz": {
+    "c": "vat",
+    "t": "Vergiye tabi değilse belge masrafı vergi kodu (ibt-102) aynı olmalıdır",
+    "h": "ibg-23 içinde ibt-118 vergi dışıysa tüm ibg-21 masraflarında ibt-102 değerini aynı yapın."
+  },
+  "aligned-ibrp-s-01-aunz": {
+    "c": "vat",
+    "t": "Standart oranlı kalem varsa ibg-23 içinde en az bir ibt-118 olmalıdır",
+    "h": "ibg-25, ibg-20 veya ibg-21'de ibt-151, ibt-095, ibt-102 standartsa ibg-23'e ibt-118 ekleyin."
+  },
+  "aligned-ibrp-s-05-aunz": {
+    "c": "vat",
+    "t": "ibg-25 satırında ibt-151 \"Standard rated\" ise ibt-152 > 0 olmalıdır.",
+    "h": "Standart oranlı (ibt-151) ibg-25 fatura satırında ibt-152 vergi oranını > 0 yapın."
+  },
+  "aligned-ibrp-s-06-aunz": {
+    "c": "vat",
+    "t": "ibg-20 indiriminde ibt-095 \"Standard rated\" ise ibt-096 > 0 olmalıdır.",
+    "h": "Standart oranlı (ibt-095) ibg-20 belge indiriminde ibt-096 oranını > 0 yapın."
+  },
+  "aligned-ibrp-s-07-aunz": {
+    "c": "vat",
+    "t": "ibg-21 masrafında ibt-102 \"Standard rated\" ise ibt-103 > 0 olmalıdır.",
+    "h": "Standart oranlı (ibt-102) ibg-21 belge masrafında ibt-103 oranını > 0 yapın."
+  },
+  "aligned-ibrp-s-08-aunz": {
+    "c": "vat",
+    "t": "ibg-23 ibt-116, ibt-118 \"Standard rated\" için net+masraf-indirim olmalı.",
+    "h": "Her ibt-119 için ibt-116 = Σibt-131 + Σibt-099 - Σibt-092 olacak şekilde XML'i düzeltin."
+  },
+  "aligned-ibrp-s-09-aunz": {
+    "c": "vat",
+    "t": "ibg-23'te ibt-118 \"Standard rated\" ise ibt-117 = ibt-116 x ibt-119 olmalı.",
+    "h": "Standart oranlı (ibt-118) ibg-23 vergi kırılımında ibt-117 = ibt-116 x ibt-119 yapın."
+  },
+  "aligned-ibrp-s-10-aunz": {
+    "c": "vat",
+    "t": "Standart oran (S) ibg-23 vergi dökümünde ibt-121 veya ibt-120 yer alamaz.",
+    "h": "ibt-118 \"S\" olan ibg-23 bloğundan ibt-121 ve ibt-120 alanlarını kaldırın."
+  },
+  "aligned-ibrp-sa-08": {
+    "c": "vat",
+    "t": "SA matrahı (ibt-116) ibg-23 içinde satır/ek ücret/indirim toplamına eşit olmalı",
+    "h": "ibt-119 için ibt-116=Σibt-131+Σibt-99-Σibt-92 (SA: ibt-151,ibt-102,ibt-95; ibt-152,ibt-103,ibt-96)."
+  },
+  "aligned-ibrp-sa-09": {
+    "c": "vat",
+    "t": "SA vergi tutarı (ibt-117), matrah (ibt-116) x oran (ibt-119) olmalı",
+    "h": "ibg-23 (ibt-118=\"SA\") içinde ibt-117 değerini ibt-116 * ibt-119 olarak yeniden hesaplayın."
+  },
+  "aligned-ibrp-sa-10": {
+    "c": "vat",
+    "t": "SA vergi kırılımı (ibg-23) muafiyet kodu veya metni içeremez",
+    "h": "ibt-118=\"SA\" olan ibg-23 içinden ibt-121 ve ibt-120 alanlarını kaldırın."
+  },
+  "aligned-ibrp-se-08": {
+    "c": "vat",
+    "t": "SE matrahı (ibt-116) ibg-23 içinde satır/ek ücret/indirim toplamına eşit olmalı",
+    "h": "ibt-119 için ibt-116=Σibt-131+Σibt-99-Σibt-92 (SE: ibt-151,ibt-102,ibt-95; ibt-152,ibt-103,ibt-96)."
+  },
+  "aligned-ibrp-se-09": {
+    "c": "vat",
+    "t": "SE vergi tutarı (ibt-117), matrah (ibt-116) x oran (ibt-119) olmalı",
+    "h": "ibg-23 (ibt-118=\"SE\") içinde ibt-117 değerini ibt-116 * ibt-119 olarak yeniden hesaplayın."
+  },
+  "aligned-ibrp-se-10": {
+    "c": "vat",
+    "t": "SE vergi kırılımı (ibg-23) muafiyet kodu veya metni içeremez",
+    "h": "ibt-118=\"SE\" olan ibg-23 içinden ibt-121 ve ibt-120 alanlarını kaldırın."
+  },
+  "aligned-ibrp-sr-12-aunz": {
+    "c": "vat",
+    "t": "Satıcı vergi kimliği (ibt-031) en fazla bir kez bulunmalıdır",
+    "h": "Fatura XML dosyasında yinelenen ibt-031 öğelerini kaldırın; yalnızca bir tane bırakın."
+  },
+  "aligned-ibrp-sr-13": {
+    "c": "vat",
+    "t": "[aligned-ibrp-sr-13] Satıcı vergi kaydı (ibt-032) en fazla bir kez yer almalıdır.",
+    "h": "Yinelenen satıcı vergi kaydı (ibt-032) öğelerini kaldırarak en fazla bir kayıt bırakın."
+  },
+  "aligned-ibrp-sr-13-aunz": {
+    "c": "vat",
+    "t": "Satıcı vergi kaydı (ibt-032) en fazla bir kez bulunmalıdır",
+    "h": "Fatura XML dosyasında yinelenen ibt-032 öğelerini kaldırın; yalnızca bir tane bırakın."
+  },
+  "aligned-ibrp-sr-43": {
+    "c": "code",
+    "t": "Şema kimliği yalnızca ibt-018 (tür kodu 130) için kullanılabilir.",
+    "h": "Şema kimliğini yalnızca ibt-018 (belge türü 130) içinde kullanın, diğerlerinden kaldırın."
+  },
+  "aligned-ibrp-ttx-08": {
+    "c": "vat",
+    "t": "Turizm Vergisi (TTX/AAL) bir vergi yüzdesi içermemelidir.",
+    "h": "TTX/AAL vergi kırılımındaki vergi yüzdesi öğesini (ibt-119) XML'den kaldırın."
+  },
+  "aligned-ibrp-ttx-09": {
+    "c": "vat",
+    "t": "TTX/AAL tutarı, satır ve belge indirim/ücret TTX toplamına eşit olmalıdır.",
+    "h": "TTX/AAL toplamını satır düzeyi TTX ve belge indirim/ücret TTX toplamıyla eşitleyin."
+  },
+  "aligned-ibrp-z-01-aunz": {
+    "c": "vat",
+    "t": "Sıfır oranlı kalem varsa ibg-23 içinde tam bir ibt-118 olmalıdır",
+    "h": "ibg-25, ibg-20 veya ibg-21'de ibt-151, ibt-095, ibt-102 sıfırsa ibg-23'e tek ibt-118 ekleyin."
+  },
+  "aligned-ibrp-z-05-aunz": {
+    "c": "vat",
+    "t": "Fatura satırında (ibg-25) ibt-151 \"Zero rated\" ise ibt-152 oranı 0 olmalıdır.",
+    "h": "ibt-151 \"Zero rated\" olan ibg-25 satırında ibt-152 değerini 0 yapın."
+  },
+  "aligned-ibrp-z-06-aunz": {
+    "c": "vat",
+    "t": "Belge indirimi (ibg-20) ibt-095 \"Zero rated\" ise ibt-096 oranı 0 olmalıdır.",
+    "h": "ibt-095 \"Zero rated\" olan ibg-20 bloğunda ibt-096 değerini 0 yapın."
+  },
+  "aligned-ibrp-z-07-aunz": {
+    "c": "vat",
+    "t": "Belge masrafı (ibg-21) ibt-102 \"Zero rated\" ise ibt-103 oranı 0 olmalıdır.",
+    "h": "ibt-102 \"Zero rated\" olan ibg-21 bloğunda ibt-103 değerini 0 yapın."
+  },
+  "aligned-ibrp-z-08-aunz": {
+    "c": "vat",
+    "t": "ibg-23 \"Zero rated\" için ibt-116 matrahı satır-indirim+masraf toplamına uymuyor.",
+    "h": "ibt-116 değerini ibt-131 - ibt-092 + ibt-099 (\"Zero rated\") toplamına eşitleyin."
+  },
+  "aligned-ibrp-z-09-aunz": {
+    "c": "vat",
+    "t": "ibt-118 \"Zero rated\" olan ibg-23 dökümünde ibt-117 vergi tutarı 0 olmalıdır.",
+    "h": "ibt-118 \"Zero rated\" olan ibg-23 bloğunda ibt-117 değerini 0 yapın."
+  },
+  "aligned-ibrp-z-10-aunz": {
+    "c": "vat",
+    "t": "Sıfır oranlı (\"Zero rated\") ibg-23 dökümünde ibt-120/ibt-121 yer alamaz.",
+    "h": "ibt-118 \"Zero rated\" olan ibg-23 bloğundan ibt-120 ve ibt-121'i kaldırın."
+  },
+  "ibr-02-my": {
+    "c": "mandatory",
+    "t": "Tedarikçinin BRN numarası (ibt-030) zorunludur",
+    "h": "XML'e tedarikçinin BRN numarasını içeren ibt-030 alanını ekleyin."
+  },
+  "ibr-03-my": {
+    "c": "mandatory",
+    "t": "Alıcının BRN numarası (ibt-047) zorunludur",
+    "h": "XML'e alıcının BRN numarasını içeren ibt-047 alanını ekleyin."
+  },
+  "ibr-04-my": {
+    "c": "mandatory",
+    "t": "Tedarikçinin TIN numarası (ibt-032) zorunludur",
+    "h": "XML'e tedarikçinin TIN numarasını içeren ibt-032 alanını ekleyin."
+  },
+  "ibr-cl-05-my": {
+    "c": "vat",
+    "t": "Vergi muhasebe para birimi (ibt-006) varsa ISO 4217'de MYR olmalıdır.",
+    "h": "ibt-006 mevcutsa değerini ISO 4217 kod listesine göre \"MYR\" olarak ayarlayın."
   }
 }

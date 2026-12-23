@@ -164,7 +164,7 @@ copyFileSync(
   path("assets/pdf.worker.min.mjs"),
 );
 mkdirSync(path("packs/i18n"), { recursive: true });
-for (const loc of ["en", "tr", "de", "fr", "pl", "ar"]) {
+for (const loc of ["en", "tr", "de", "fr", "pl", "ar", "es"]) {
   copyFileSync(`i18n/rules.${loc}.json`, path(`packs/i18n/rules.${loc}.json`));
 }
 copyFileSync("chapters.vtt", path("assets/chapters.vtt"));

@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BT_PATH = ROOT / "crates" / "valmatik" / "src" / "bt_registry.json"
 I18N_DIR = ROOT / "web" / "i18n"
-LOCALES = ("en", "tr", "de", "fr", "pl", "ar")
+LOCALES = ("en", "tr", "de", "fr", "pl", "ar", "es")
 FULL_PARITY_LOCALES = LOCALES
 VALID_CATEGORIES = {"math", "vat", "mandatory", "id", "payment", "code", "format", "profile", "schema"}
 
@@ -69,8 +69,8 @@ for loc in LOCALES:
     text = fp.read_text(encoding="utf-8")
     data = json.loads(text, object_pairs_hook=unique_rules)
     catalogs[loc] = data
-    if loc in FULL_PARITY_LOCALES and len(data) < 2231:
-        errors.append(f"{fp.name} has only {len(data)} entries (expected >= 2231)")
+    if loc in FULL_PARITY_LOCALES and len(data) < 2794:
+        errors.append(f"{fp.name} has only {len(data)} entries (expected >= 2794)")
     for rid, row in data.items():
         cat = row.get("c", "")
         title = row.get("t", "")
@@ -120,4 +120,4 @@ if errors:
     sys.exit(1)
 
 counts = ", ".join(f"{loc}={len(catalogs[loc])}" for loc in LOCALES)
-print(f"OK: bt_registry ({bt['termCount']} BTs × 6 locales) + rule catalogs ({counts}) verified clean.")
+print(f"OK: bt_registry ({bt['termCount']} BTs × 7 locales) + rule catalogs ({counts}) verified clean.")
